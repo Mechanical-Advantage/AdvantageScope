@@ -9,7 +9,7 @@
  * Special case for running commands. Commands have a start time, end time, and data that doesn't change over time.
  * This is used to optimize storage and data lookup for controllers and renderers.
  */
-export interface LogCommand {
+export interface V3LogCommand {
   /**
    * Name of the command.
    */
@@ -35,7 +35,7 @@ export interface LogCommand {
   /**
    * Any children of this command.
    */
-  children: LogCommand[];
+  children: V3LogCommand[];
 
   /**
    * Depth of the command in the command tree. 0 for roots and positive for children.
@@ -54,18 +54,18 @@ export interface LogCommand {
 /**
  * 1-to-1 mapping to the v3 mechanism protobuf.
  */
-export type MechanismProto = {
+export type V3MechanismProto = {
   name: string;
 };
 
 /**
  * 1-to-1 mapping to the v3 command protobuf.
  */
-export type CommandProto = {
+export type V3CommandProto = {
   name: string;
   id: number;
   parent_id?: number;
-  requirements: MechanismProto[];
+  requirements: V3MechanismProto[];
   last_time_ms: number;
   total_time_ms: number;
   is_default_command?: boolean;
@@ -74,8 +74,8 @@ export type CommandProto = {
 /**
  * 1-to-1 mapping to the v3 scheduler protobuf.
  */
-export type SchedulerProto = {
-  running_commands: CommandProto[];
-  queued_commands: CommandProto[];
+export type V3SchedulerProto = {
+  running_commands: V3CommandProto[];
+  queued_commands: V3CommandProto[];
   last_time_ms: number;
 };

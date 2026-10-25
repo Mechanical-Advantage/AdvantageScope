@@ -9,7 +9,7 @@ import { ensureThemeContrast } from "../../shared/Colors";
 import LineGraphFilter from "../../shared/LineGraphFilter";
 import { SelectionMode } from "../../shared/Selection";
 import { SourceListState } from "../../shared/SourceListConfig";
-import { LogCommand } from "../../shared/log/LogCommandState";
+import { V3LogCommand } from "../../shared/log/LogCommandState";
 import { getLogValueText } from "../../shared/log/LogUtil";
 import { LogValueSetNumber } from "../../shared/log/LogValueSets";
 import { AKIT_TIMESTAMP_KEYS, getRobotStateRanges } from "../../shared/log/RobotState";
@@ -824,16 +824,16 @@ export default class LineGraphController implements TabController {
       .getState()
       .filter((fieldItem) => fieldItem.visible && fieldItem.type === "commands")
       .forEach((fieldItem) => {
-        let logCommands = window.log.getCommands(fieldItem.logKey, timeRange[0], timeRange[1]);
+        let logCommands = window.log.getV3Commands(fieldItem.logKey, timeRange[0], timeRange[1]);
         if (logCommands.length === 0) {
           return;
         }
 
         // If the user has specified that default commands should be hidden, mark all default commands and all their
         // descendants as hidden. None of them will be rendered.
-        let hiddenDefaultCommands = new Set<LogCommand>();
+        let hiddenDefaultCommands = new Set<V3LogCommand>();
         if ("defaultCommands" in fieldItem.options && fieldItem.options.defaultCommands === "hide") {
-          let markDescendants = (cmd: LogCommand) => {
+          let markDescendants = (cmd: V3LogCommand) => {
             hiddenDefaultCommands.add(cmd);
             for (const child of cmd.children) {
               markDescendants(child);
@@ -846,12 +846,12 @@ export default class LineGraphController implements TabController {
           }
         }
 
-        let commandMap = new Map<number, LogCommand>();
+        let commandMap = new Map<number, V3LogCommand>();
         logCommands.forEach((cmd) => commandMap.set(cmd.id, cmd));
 
-        let isDefaultOrDescendant = (cmd: LogCommand): boolean => {
+        let isDefaultOrDescendant = (cmd: V3LogCommand): boolean => {
           if (hiddenDefaultCommands.has(cmd)) return true;
-          let curr: LogCommand | undefined = cmd;
+          let curr: V3LogCommand | undefined = cmd;
           while (curr) {
             if (curr.isDefaultCommand || hiddenDefaultCommands.has(curr)) {
               hiddenDefaultCommands.add(cmd);
@@ -863,7 +863,7 @@ export default class LineGraphController implements TabController {
           return false;
         };
 
-        let commandFilter = (cmd: LogCommand): boolean => {
+        let commandFilter = (cmd: V3LogCommand): boolean => {
           if ("depth" in fieldItem.options) {
             const depth = fieldItem.options.depth;
             switch (depth) {
@@ -928,9 +928,9 @@ export default class LineGraphController implements TabController {
         let filteredCommands = new Set(logCommands); // store in a set for faster lookup
 
         // Collect all descendants of a command that fall within the current window range
-        let getWindowDescendants = (cmd: LogCommand): LogCommand[] => {
-          let descendants: LogCommand[] = [];
-          let traverse = (curr: LogCommand) => {
+        let getWindowDescendants = (cmd: V3LogCommand): V3LogCommand[] => {
+          let descendants: V3LogCommand[] = [];
+          let traverse = (curr: V3LogCommand) => {
             for (const child of curr.children) {
               if (child.range[1] >= timeRange[0] && child.range[0] <= timeRange[1] && filteredCommands.has(child)) {
                 descendants.push(child);
@@ -944,8 +944,8 @@ export default class LineGraphController implements TabController {
 
         // Every command in the window tracks the maximum instantaneous number of descendants
         // it ever has within the bounds of the window. Height is 1 + maxNumDescendants.
-        let commandHeights = new Map<LogCommand, number>();
-        let computeCommandHeight = (cmd: LogCommand): number => {
+        let commandHeights = new Map<V3LogCommand, number>();
+        let computeCommandHeight = (cmd: V3LogCommand): number => {
           if (commandHeights.has(cmd)) return commandHeights.get(cmd)!;
 
           let descendants = getWindowDescendants(cmd);
@@ -1051,7 +1051,7 @@ export default class LineGraphController implements TabController {
         };
 
         // Recursively assign discrete row coordinates to parent and child commands
-        let assignCommandRows = (cmd: LogCommand, topRow: number, level: number = 0) => {
+        let assignCommandRows = (cmd: V3LogCommand, topRow: number, level: number = 0) => {
           // Every command in the window tracks its start and end time, bounded to the start and end
           // of the current window range. This controls the width of its bounding box.
           let boundedRange: [number, number] = [

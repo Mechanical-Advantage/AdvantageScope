@@ -9,7 +9,7 @@ import { Decoder } from "@msgpack/msgpack";
 import { Pose2d, Translation2d } from "../geometry";
 import { Units } from "../units";
 import { arraysEqual, checkArrayType } from "../util";
-import { LogCommand, SchedulerProto } from "./LogCommandState";
+import { V3LogCommand, V3SchedulerProto } from "./LogCommandState";
 import LogField from "./LogField";
 import LogFieldTree from "./LogFieldTree";
 import LoggableType from "./LoggableType";
@@ -39,9 +39,9 @@ export default class Log {
   private photonDecoder = new PhotonStructDecoder();
 
   private fields: { [id: string]: LogField } = {};
-  private commandSchedulers: {
+  private v3CommandSchedulers: {
     [id: string]: {
-      commands: Map<number, LogCommand>;
+      commands: Map<number, V3LogCommand>;
       liveCommands: Set<number>;
     };
   } = {};
@@ -142,7 +142,7 @@ export default class Log {
     Object.values(this.fields).forEach((field) => {
       field.clearBeforeTime(timestamp);
     });
-    Object.values(this.commandSchedulers).forEach((scheduler) => {
+    Object.values(this.v3CommandSchedulers).forEach((scheduler) => {
       let idsToDelete: number[] = [];
       scheduler.commands.forEach((cmd, id) => {
         if (cmd.range[1] < timestamp) {
@@ -231,12 +231,12 @@ export default class Log {
    * @param start The start time of the range to search for commands
    * @param end The end time of the range to search for commands
    */
-  getCommands(schedulerKey: string, start: number, end: number): LogCommand[] {
-    if (!(schedulerKey in this.commandSchedulers)) {
+  getV3Commands(schedulerKey: string, start: number, end: number): V3LogCommand[] {
+    if (!(schedulerKey in this.v3CommandSchedulers)) {
       return [];
     }
 
-    const scheduler = this.commandSchedulers[schedulerKey];
+    const scheduler = this.v3CommandSchedulers[schedulerKey];
 
     // Look for commands for the specified mechanism
     return scheduler.commands
@@ -246,9 +246,9 @@ export default class Log {
   }
 
   /** Returns the list of commands for a command scheduler key. */
-  getCommandScheduler(key: string): LogCommand[] | undefined {
-    if (key in this.commandSchedulers) {
-      return Array.from(this.commandSchedulers[key].commands.values()).map((cmd) => ({
+  getV3CommandScheduler(key: string): V3LogCommand[] | undefined {
+    if (key in this.v3CommandSchedulers) {
+      return Array.from(this.v3CommandSchedulers[key].commands.values()).map((cmd) => ({
         id: cmd.id,
         parentId: cmd.parentId,
         name: cmd.name,
@@ -264,8 +264,8 @@ export default class Log {
   }
 
   /** Sets the command scheduler data for a key. */
-  setCommandScheduler(key: string, commandList: LogCommand[]) {
-    let commands = new Map<number, LogCommand>();
+  setV3CommandScheduler(key: string, commandList: V3LogCommand[]) {
+    let commands = new Map<number, V3LogCommand>();
     commandList.forEach((cmd) => {
       commands.set(cmd.id, {
         id: cmd.id,
@@ -286,7 +286,7 @@ export default class Log {
         }
       }
     });
-    this.commandSchedulers[key] = {
+    this.v3CommandSchedulers[key] = {
       commands: commands,
       liveCommands: new Set()
     };
@@ -1009,14 +1009,14 @@ export default class Log {
         } catch {}
 
         if (decodedData !== null) {
-          let scheduler = decodedData.data as SchedulerProto;
-          this.commandSchedulers[key] ||= {
+          let scheduler = decodedData.data as V3SchedulerProto;
+          this.v3CommandSchedulers[key] ||= {
             commands: new Map(),
             liveCommands: new Set()
           };
 
-          let localCommands = this.commandSchedulers[key].commands;
-          let localLiveCommands = this.commandSchedulers[key].liveCommands;
+          let localCommands = this.v3CommandSchedulers[key].commands;
+          let localLiveCommands = this.v3CommandSchedulers[key].liveCommands;
 
           localLiveCommands.forEach((id) => {
             let range = localCommands.get(id)?.range;
@@ -1035,7 +1035,7 @@ export default class Log {
               existingCommand.range[1] = timestamp;
             } else {
               // First time, add a record for it
-              const newCommand: LogCommand = {
+              const newCommand: V3LogCommand = {
                 id: cmd.id,
                 parentId: cmd.parent_id,
                 name: cmd.name,
@@ -1227,10 +1227,10 @@ export default class Log {
     this.protoDecoder = ProtoDecoder.fromSerialized(protoDescriptors);
 
     // Merge command schedulers
-    Object.entries(source.commandSchedulers).forEach(([key, scheduler]) => {
+    Object.entries(source.v3CommandSchedulers).forEach(([key, scheduler]) => {
       let targetKey = applyKeyPrefix(prefix, key);
       if (prefix.length > 0 && targetKey === prefix) return;
-      let commands: LogCommand[] = Array.from(scheduler.commands.values()).map((cmd) => ({
+      let commands: V3LogCommand[] = Array.from(scheduler.commands.values()).map((cmd) => ({
         id: cmd.id,
         parentId: cmd.parentId,
         name: cmd.name,
@@ -1240,7 +1240,7 @@ export default class Log {
         depth: cmd.depth,
         isDefaultCommand: cmd.isDefaultCommand
       }));
-      this.setCommandScheduler(targetKey, commands);
+      this.setV3CommandScheduler(targetKey, commands);
     });
 
     return offset;
@@ -1248,9 +1248,9 @@ export default class Log {
 
   /** Returns a serialized version of the data from this log. */
   toSerialized(): any {
-    let commandSchedulers: { [key: string]: LogCommand[] } = {};
-    Object.entries(this.commandSchedulers).forEach(([key, scheduler]) => {
-      commandSchedulers[key] = Array.from(scheduler.commands.values()).map((cmd) => ({
+    let v3CommandSchedulers: { [key: string]: V3LogCommand[] } = {};
+    Object.entries(this.v3CommandSchedulers).forEach(([key, scheduler]) => {
+      v3CommandSchedulers[key] = Array.from(scheduler.commands.values()).map((cmd) => ({
         id: cmd.id,
         parentId: cmd.parentId,
         name: cmd.name,
@@ -1271,7 +1271,7 @@ export default class Log {
       queuedStructs: this.queuedStructs,
       queuedStructArrays: this.queuedStructArrays,
       queuedProtos: this.queuedProtos,
-      commandSchedulers: commandSchedulers
+      v3CommandSchedulers: v3CommandSchedulers
     };
     Object.entries(this.fields).forEach(([key, value]) => {
       result.fields[key] = value.toSerialized();
@@ -1293,9 +1293,9 @@ export default class Log {
     log.queuedStructs = serializedData.queuedStructs;
     log.queuedStructArrays = serializedData.queuedStructArrays;
     log.queuedProtos = serializedData.queuedProtos;
-    if (serializedData.commandSchedulers) {
-      Object.entries(serializedData.commandSchedulers).forEach(([key, commandList]) => {
-        log.setCommandScheduler(key, commandList as LogCommand[]);
+    if (serializedData.v3CommandSchedulers) {
+      Object.entries(serializedData.v3CommandSchedulers).forEach(([key, commandList]) => {
+        log.setV3CommandScheduler(key, commandList as V3LogCommand[]);
       });
     }
     return log;

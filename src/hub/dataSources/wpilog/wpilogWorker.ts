@@ -317,7 +317,7 @@ function parseField(key: string, skipMessage = false) {
       key: childKey,
       data: serialized,
       generatedParent: log.isGeneratedParent(childKey),
-      commandScheduler: log.getCommandScheduler(childKey)
+      v3CommandScheduler: log.getV3CommandScheduler(childKey)
     });
   });
   if (!hasRoot) {
@@ -327,7 +327,7 @@ function parseField(key: string, skipMessage = false) {
         key: key,
         data: field.toSerialized(),
         generatedParent: log.isGeneratedParent(key),
-        commandScheduler: log.getCommandScheduler(key)
+        v3CommandScheduler: log.getV3CommandScheduler(key)
       });
     }
   }
