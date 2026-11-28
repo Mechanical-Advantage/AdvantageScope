@@ -6,7 +6,6 @@
 // at the root directory of this project.
 
 import Log from "../../shared/log/Log";
-import { V3LogCommand } from "../../shared/log/LogCommandState";
 import LogField from "../../shared/log/LogField";
 import {
   applyKeyPrefix,
@@ -262,13 +261,6 @@ export class HistoricalDataSource {
               field.data.timestamps = (field.data.timestamps as number[]).map((timestamp) => timestamp + offset);
               this.log?.setField(key, LogField.fromSerialized(field.data));
               if (field.generatedParent) this.log?.setGeneratedParent(key);
-              if (field.v3CommandScheduler && this.log) {
-                let shiftedCommands = field.v3CommandScheduler.map((cmd) => ({
-                  ...cmd,
-                  range: [cmd.range[0] + offset, cmd.range[1] + offset] as [number, number]
-                }));
-                this.log.setV3CommandScheduler(key, shiftedCommands);
-              }
               this.requestedFields.delete(key);
               this.finishedFields.add(key);
 
@@ -533,7 +525,6 @@ export type HistoricalDataSource_WorkerFieldResponse = {
   key: string;
   data: any;
   generatedParent: boolean;
-  v3CommandScheduler?: V3LogCommand[];
 };
 
 export enum HistoricalDataSourceStatus {

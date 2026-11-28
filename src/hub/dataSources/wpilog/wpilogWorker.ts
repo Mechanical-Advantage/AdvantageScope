@@ -316,8 +316,7 @@ function parseField(key: string, skipMessage = false) {
     fieldData.push({
       key: childKey,
       data: serialized,
-      generatedParent: log.isGeneratedParent(childKey),
-      v3CommandScheduler: log.getV3CommandScheduler(childKey)
+      generatedParent: log.isGeneratedParent(childKey)
     });
   });
   if (!hasRoot) {
@@ -326,8 +325,7 @@ function parseField(key: string, skipMessage = false) {
       fieldData.push({
         key: key,
         data: field.toSerialized(),
-        generatedParent: log.isGeneratedParent(key),
-        v3CommandScheduler: log.getV3CommandScheduler(key)
+        generatedParent: log.isGeneratedParent(key)
       });
     }
   }
