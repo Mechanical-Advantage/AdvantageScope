@@ -24,9 +24,12 @@ download:
   statusPreparing: "Preparing" # Progress status when preparation is starting
   statusFinished: "Finished" # Progress status when download finishes successfully
   progressSimple: "{{current}}MB / {{total}}MB" # Log download progress detail simple
+  progressSimpleGB: "{{current}}GB / {{total}}GB" # Log download progress detail simple in GB
   progressDetailed: "{{current}}MB / {{total}}MB ({{speed}}Mb/s, {{minutes}}m{{seconds}}s)" # Log download progress details with speed and time remaining
+  progressDetailedGB: "{{current}}GB / {{total}}GB ({{speed}}Mb/s, {{minutes}}m{{seconds}}s)" # Log download progress details with speed and time remaining in GB
   sizeLessThanMinimum: "(<0.1 MB)" # Size label for files under 0.1 MB
   sizeValue: "({{size}} MB)" # Size label for files with their size in MB
+  sizeValueGB: "({{size}} GB)" # Size label for files with their size in GB
   alertSelectLog: "Please select a log to download." # Dialog alert when clicking download without selecting files
   alertNoNewLogs: "No new logs found." # Dialog alert when all files to download are already present
   alertSaved_one: "Saved {{count}} log to <u>{{path}}</u>" # Dialog alert when saving a single log finishes
@@ -36,8 +39,8 @@ download:
   matchPractice: "Practice {{number}}" # Practice match label in log picker summary
   matchQualification: "Qualification {{number}}" # Qualification match label in log picker summary
   matchPlayoff: "Playoff {{number}}" # Playoff match label in log picker summary
-  selectedSummary_one: "{{count}} log selected ({{size}} MB)" # Footer summary when one log is selected
-  selectedSummary_other: "{{count}} logs selected ({{size}} MB)" # Footer summary when multiple logs are selected
+  selectedSummary_one: "{{count}} log selected {{size}}" # Footer summary when one log is selected
+  selectedSummary_other: "{{count}} logs selected {{size}}" # Footer summary when multiple logs are selected
 
 editFov:
   title: "Edit FOV — AdvantageScope" # Window title for camera FOV configuration

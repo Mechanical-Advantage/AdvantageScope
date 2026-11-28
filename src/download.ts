@@ -169,8 +169,21 @@ function handleMainMessage(message: NamedMessage) {
         let totalSize: number = message.data.total;
         if (startTime === null) startTime = new Date().getTime() / 1000;
 
-        let currentMB = Math.floor(currentSize / 1e6).toLocaleString(undefined, { useGrouping: false });
-        let totalMB = Math.floor(totalSize / 1e6).toLocaleString(undefined, { useGrouping: false });
+        let useGB = totalSize >= 1e9;
+        let currentText = useGB
+          ? (Math.floor(currentSize / 1e7) / 100).toLocaleString(undefined, {
+              minimumFractionDigits: 2,
+              maximumFractionDigits: 2,
+              useGrouping: false
+            })
+          : Math.floor(currentSize / 1e6).toLocaleString(undefined, { useGrouping: false });
+        let totalText = useGB
+          ? (Math.floor(totalSize / 1e7) / 100).toLocaleString(undefined, {
+              minimumFractionDigits: 2,
+              maximumFractionDigits: 2,
+              useGrouping: false
+            })
+          : Math.floor(totalSize / 1e6).toLocaleString(undefined, { useGrouping: false });
         let detailsText = "";
         if (new Date().getTime() / 1000 - startTime > 0.5 && currentSize > 1e6) {
           // Wait to establish speed
@@ -180,17 +193,17 @@ function handleMainMessage(message: NamedMessage) {
           );
           let remainingMinutes = Math.floor(remainingSeconds / 60);
           remainingSeconds -= remainingMinutes * 60;
-          detailsText = t("download.progressDetailed", {
-            current: currentMB,
-            total: totalMB,
+          detailsText = t(useGB ? "download.progressDetailedGB" : "download.progressDetailed", {
+            current: currentText,
+            total: totalText,
             speed: speed.toLocaleString(undefined, { useGrouping: false }),
             minutes: remainingMinutes.toLocaleString(undefined, { useGrouping: false }),
             seconds: zfill(remainingSeconds.toString(), 2)
           });
         } else {
-          detailsText = t("download.progressSimple", {
-            current: currentMB,
-            total: totalMB
+          detailsText = t(useGB ? "download.progressSimpleGB" : "download.progressSimple", {
+            current: currentText,
+            total: totalText
           });
         }
 
@@ -324,11 +337,7 @@ function handleMainMessage(message: NamedMessage) {
         filenameSpan.innerText = file.name;
         let sizeSpan = document.createElement("span");
         item.appendChild(sizeSpan);
-        sizeSpan.innerText =
-          " " +
-          (file.size < 1e5
-            ? t("download.sizeLessThanMinimum")
-            : t("download.sizeValue", { size: (Math.round(file.size / 1e5) / 10).toString() }));
+        sizeSpan.innerText = " " + formatSizeLabel(file.size);
       });
 
       updateFiller();
@@ -338,6 +347,17 @@ function handleMainMessage(message: NamedMessage) {
     default:
       console.warn("Unknown message from main process", message);
       break;
+  }
+}
+
+/** Formats a byte count as a parenthesized size label in MB or GB. */
+function formatSizeLabel(bytes: number): string {
+  if (bytes < 1e5) {
+    return t("download.sizeLessThanMinimum");
+  } else if (Math.round(bytes / 1e5) >= 10000) {
+    return t("download.sizeValueGB", { size: (Math.round(bytes / 1e7) / 100).toString() });
+  } else {
+    return t("download.sizeValue", { size: (Math.round(bytes / 1e5) / 10).toString() });
   }
 }
 
@@ -355,10 +375,9 @@ function updateSelectionSummary() {
     selectedFiles.forEach((name) => {
       totalSize += fileSizes.get(name) ?? 0;
     });
-    const sizeText = totalSize < 1e5 ? "<0.1" : (Math.round(totalSize / 1e5) / 10).toString();
     SELECTION_SUMMARY.innerText = t("download.selectedSummary", {
       count: selectedFiles.length,
-      size: sizeText
+      size: formatSizeLabel(totalSize)
     });
     SELECTION_SUMMARY.hidden = false;
     return;
