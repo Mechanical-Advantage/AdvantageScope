@@ -15,6 +15,66 @@ export function arraysEqual(a: any[], b: any[]): boolean {
   );
 }
 
+/**
+ * Returns the first index `i >= startIndex` in a sorted array where `array[i] >= target`,
+ * or `array.length` if no such element exists.
+ */
+export function lowerBound(array: number[], target: number, startIndex = 0): number {
+  let length = array.length;
+  if (length === 0 || startIndex >= length || !(array[length - 1] >= target)) {
+    return length;
+  }
+  if (startIndex > 0) {
+    if (array[startIndex] >= target) {
+      return startIndex;
+    }
+    if (startIndex + 1 < length && array[startIndex + 1] >= target) {
+      return startIndex + 1;
+    }
+  }
+  let low = startIndex;
+  let high = length - 1;
+  while (low < high) {
+    let mid = (low + high) >>> 1;
+    if (array[mid] >= target) {
+      high = mid;
+    } else {
+      low = mid + 1;
+    }
+  }
+  return low;
+}
+
+/**
+ * Returns the first index `i >= startIndex` in a sorted array where `array[i] > target`,
+ * or `array.length` if no such element exists.
+ */
+export function upperBound(array: number[], target: number, startIndex = 0): number {
+  let length = array.length;
+  if (length === 0 || startIndex >= length || !(array[length - 1] > target)) {
+    return length;
+  }
+  if (startIndex > 0) {
+    if (array[startIndex] > target) {
+      return startIndex;
+    }
+    if (startIndex + 1 < length && array[startIndex + 1] > target) {
+      return startIndex + 1;
+    }
+  }
+  let low = startIndex;
+  let high = length - 1;
+  while (low < high) {
+    let mid = (low + high) >>> 1;
+    if (array[mid] > target) {
+      high = mid;
+    } else {
+      low = mid + 1;
+    }
+  }
+  return low;
+}
+
 /** Checks whether two sets are equal. */
 export function setsEqual(a: Set<any>, b: Set<any>): boolean {
   return (
@@ -92,9 +152,48 @@ export function cleanFloat(float: number) {
 
 /** Formats a time with milliseconds using three decimal places. */
 export function formatTimeWithMS(time: number): string {
-  let seconds = Math.floor(time);
-  let milliseconds = Math.floor((time - seconds) * 1000);
-  return seconds.toString() + "." + milliseconds.toString().padStart(3, "0");
+  return time.toLocaleString(undefined, {
+    useGrouping: false,
+    minimumFractionDigits: 3,
+    maximumFractionDigits: 3
+  });
+}
+
+/** Formats a number according to the current locale. */
+export function formatNumber(value: number, fractionDigits?: number): string {
+  if (fractionDigits === undefined) {
+    return value.toLocaleString(undefined, { useGrouping: false });
+  } else {
+    return value.toLocaleString(undefined, {
+      useGrouping: false,
+      minimumFractionDigits: fractionDigits,
+      maximumFractionDigits: fractionDigits
+    });
+  }
+}
+
+/** Formats a number for general display, choosing scientific or fixed notation based on magnitude. */
+export function formatNumberAuto(value: number): string {
+  if (Math.abs(value) < 1e-9) {
+    return (0).toLocaleString(undefined, { useGrouping: false });
+  } else if (Math.abs(value) >= 1e5 || Math.abs(value) < 1e-3) {
+    return value
+      .toLocaleString(undefined, {
+        useGrouping: false,
+        notation: "scientific",
+        minimumFractionDigits: 1,
+        maximumFractionDigits: 1
+      })
+      .toLowerCase();
+  } else if (value % 1 === 0) {
+    return value.toLocaleString(undefined, { useGrouping: false });
+  } else {
+    return value.toLocaleString(undefined, {
+      useGrouping: false,
+      minimumFractionDigits: 3,
+      maximumFractionDigits: 3
+    });
+  }
 }
 
 /** Formats a date to YYYY-MM-DD in local time. */
@@ -255,4 +354,71 @@ export function getSpiralIndex(x: number, y: number): number {
     offset = off1 + off2 + off3 + off4;
     return interiorCount + offset;
   }
+}
+
+/**
+ * Localizes an online documentation URL by appending the language code if not English.
+ * @param url The documentation URL (must start with https://docs.advantagescope.org)
+ * @param lang The language code (e.g., "en-US", "es-419")
+ */
+export function getDocsUrl(url: string, lang: string): string {
+  if (lang === "en-US") {
+    return url;
+  }
+  return url.replace("https://docs.advantagescope.org", `https://docs.advantagescope.org/${lang}`);
+}
+
+/**
+ * Localizes a WPILib documentation URL based on the current language.
+ * @param url The WPILib documentation URL (e.g. https://docs.wpilib.org)
+ * @param lang The language code (e.g. "es-419", "fr")
+ */
+export function getWpilibDocsUrl(url: string, lang: string): string {
+  const wpilibLangMap: Record<string, string> = {
+    "es-419": "es",
+    fr: "fr",
+    he: "he",
+    "pt-BR": "pt",
+    tr: "tr",
+    "zh-CN": "zh-cn",
+    "zh-TW": "zh-cn"
+  };
+  const wpilibLang = wpilibLangMap[lang];
+  if (wpilibLang) {
+    if (url === "https://docs.wpilib.org" || url === "https://docs.wpilib.org/") {
+      return `https://docs.wpilib.org/${wpilibLang}/stable/index.html`;
+    }
+    return url.replace("https://docs.wpilib.org/en/", `https://docs.wpilib.org/${wpilibLang}/`);
+  }
+  return url;
+}
+
+/** Returns whether the application is currently using dark theme. */
+export function isDarkTheme(): boolean {
+  return document.documentElement.classList.contains("dark");
+}
+
+const DS_LOG_EXTRA_HEADER = new TextEncoder().encode("DS Log File");
+export const DS_LOG_HEADER_LENGTH = 12 + DS_LOG_EXTRA_HEADER.length;
+
+/** Returns whether the given WPILOG file header bytes belong to a FIRST Driver Station log. */
+export function isDsLogHeader(header: Uint8Array): boolean {
+  if (header.length < DS_LOG_HEADER_LENGTH) return false;
+  if (
+    header[0] !== 0x57 || // W
+    header[1] !== 0x50 || // P
+    header[2] !== 0x49 || // I
+    header[3] !== 0x4c || // L
+    header[4] !== 0x4f || // O
+    header[5] !== 0x47 // G
+  ) {
+    return false;
+  }
+  if (header[7] !== 1) return false;
+  const view = new DataView(header.buffer, header.byteOffset, header.byteLength);
+  if (view.getUint32(8, true) !== DS_LOG_EXTRA_HEADER.length) return false;
+  for (let i = 0; i < DS_LOG_EXTRA_HEADER.length; i++) {
+    if (header[12 + i] !== DS_LOG_EXTRA_HEADER[i]) return false;
+  }
+  return true;
 }

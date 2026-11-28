@@ -5,17 +5,21 @@ slug: /
 ---
 
 import DocCardList from "@theme/DocCardList";
-import ScreenshotLight from "./img/screenshot-light.png";
-import ScreenshotDark from "./img/screenshot-dark.png";
 
 #
 
-![AdvantageScope](./img/banner.png)
+<img src="/img/banner-ltr-light.webp" className="light-only" />
+<img src="/img/banner-ltr-dark.webp" className="dark-only" />
 
 AdvantageScope is a robot diagnostics, log review/analysis, and data visualization application for FIRST teams developed by [Team 6328](https://littletonrobotics.org). It reads logs in WPILOG, Hoot (CTRE), REVLOG (REV Robotics), Road Runner, CSV, NI DS log, and RLOG file formats, plus live robot data viewing using NT4, Phoenix, RLOG, or FTC Dashboard streaming. AdvantageScope can be used with any WPILib project, but is also optimized for use with our [AdvantageKit](https://docs.advantagekit.org) log replay framework. Note that **AdvantageKit is not required to use AdvantageScope**.
 
 <DocCardList
 items={[
+{
+type: "category",
+label: "Tutorials",
+href: "/category/tutorials"
+},
 {
 type: "category",
 label: "Overview",
@@ -25,11 +29,6 @@ href: "/category/overview"
 type: "category",
 label: "Tab Reference",
 href: "/category/tab-reference"
-},
-{
-type: "category",
-label: "More Features",
-href: "/category/more-features"
 },
 {
 type: "category",
@@ -61,5 +60,5 @@ style={{ marginBottom: "15px" }}
 
 Feedback, feature requests, and bug reports are welcome on the [issues page](https://github.com/Mechanical-Advantage/AdvantageScope/issues). See the [contribution page](https://github.com/Mechanical-Advantage/AdvantageScope/blob/main/CONTRIBUTING.md) for more information on contributing to AdvantageScope. For non-public inquiries, please send a message to software@team6328.org.
 
-<img src={ScreenshotLight} className="light-only" />
-<img src={ScreenshotDark} className="dark-only" />
+<img src="/img/screenshot-light.webp" className="light-only" />
+<img src="/img/screenshot-dark.webp" className="dark-only" />

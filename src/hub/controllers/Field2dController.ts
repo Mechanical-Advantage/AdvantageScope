@@ -5,6 +5,7 @@
 // license that can be found in the LICENSE file
 // at the root directory of this project.
 
+import { getAssetName } from "../../shared/AdvantageScopeAssets";
 import { SourceListItemState, SourceListState } from "../../shared/SourceListConfig";
 import {
   AnnotatedPose2d,
@@ -25,7 +26,7 @@ import {
   Orientation
 } from "../../shared/renderers/Field2dRenderer";
 import { Units } from "../../shared/units";
-import { createUUID } from "../../shared/util";
+import { clampValue, createUUID } from "../../shared/util";
 import SourceList from "../SourceList";
 import Field2dController_Config from "./Field2dController_Config";
 import TabController, { setupKeyboardControls } from "./TabController";
@@ -35,6 +36,8 @@ export default class Field2dController implements TabController {
 
   private static TRAIL_LENGTH_SECS = 3;
   private static TRAIL_DT = 0.1;
+
+  private static FADE_LENGTH_SECS = 1.5;
 
   private SETTINGS: HTMLElement;
   private ORIENTATION_SWITCHER: HTMLElement;
@@ -46,6 +49,7 @@ export default class Field2dController implements TabController {
 
   private orientationSetting = Orientation.DEG_0;
   private sizeSetting: "large" | "medium" | "small" = "large";
+  private lastCoordinateSystemAlert: "none" | "frc" | "ftc" = "none";
 
   constructor(root: HTMLElement) {
     this.sourceList = new SourceList(
@@ -112,7 +116,7 @@ export default class Field2dController implements TabController {
     if (window.assets !== null) {
       window.assets.field2ds.forEach((field) => {
         let option = document.createElement("option");
-        option.innerText = field.name;
+        option.innerText = getAssetName(field, window.lang);
         option.value = field.id;
         options.push(field.id);
         (field.isFTC ? ftcGroup : frcGroup).appendChild(option);
@@ -240,6 +244,24 @@ export default class Field2dController implements TabController {
       (window.preferences?.coordinateSystem === "automatic"
         ? fieldData?.coordinateSystem
         : window.preferences?.coordinateSystem) ?? "center-red";
+    if (fieldData !== undefined && window.preferences !== null) {
+      let currentAlert: "none" | "frc" | "ftc" = "none";
+      if (!fieldData.isFTC && fieldData.coordinateSystem !== "center-red") {
+        currentAlert = "frc";
+      } else if (fieldData.isFTC && fieldData.coordinateSystem === "center-red") {
+        currentAlert = "ftc";
+      }
+      if (currentAlert !== this.lastCoordinateSystemAlert) {
+        if (window.preferences.coordinateSystem === "automatic") {
+          if (currentAlert === "frc") {
+            window.sendMainMessage("frc-coordinate-system-warning");
+          } else if (currentAlert === "ftc") {
+            window.sendMainMessage("ftc-coordinate-system-warning");
+          }
+        }
+        this.lastCoordinateSystemAlert = currentAlert;
+      }
+    }
 
     // Get alliance
     let isRedAlliance = time === null ? false : getIsRedAlliance(window.log, time);
@@ -322,6 +344,20 @@ export default class Field2dController implements TabController {
               trails[index].push(pose.pose.translation);
             });
           });
+        }
+      }
+
+      // Get time since update and fade opacity for ghost
+      let fadeFactor: number = 1;
+      if (time !== null && source.type === "ghost" && source.options.fadeOut === "on") {
+        const values = window.log.getRange(source.logKey, time, time, this.UUID);
+
+        if (values !== undefined && values.timestamps.length > 0) {
+          const ageSeconds = time - values.timestamps[0];
+
+          fadeFactor =
+            clampValue(Field2dController.FADE_LENGTH_SECS - ageSeconds, 0, Field2dController.FADE_LENGTH_SECS) /
+            Field2dController.FADE_LENGTH_SECS;
         }
       }
 
@@ -420,6 +456,7 @@ export default class Field2dController implements TabController {
             type: "ghost",
             poses: poses,
             color: source.options.color,
+            fadeFactor: fadeFactor,
             visionTargets: visionTargets,
             swerveModuleVelocities: swerveModuleVelocities
           });

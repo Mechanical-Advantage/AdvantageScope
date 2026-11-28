@@ -5,8 +5,10 @@
 // license that can be found in the LICENSE file
 // at the root directory of this project.
 
+import { KeyboardUtil } from "../shared/KeyboardUtil";
 import Selection, { SelectionMode } from "../shared/Selection";
 import TabType from "../shared/TabType";
+import { findKey } from "../shared/log/LogKeyUtils";
 import { AKIT_TIMESTAMP_KEYS } from "../shared/log/RobotState";
 
 export default class SelectionImpl implements Selection {
@@ -47,6 +49,7 @@ export default class SelectionImpl implements Selection {
         window.sendMainMessage("ask-playback-options", {
           speed: this.playbackSpeed,
           looping: this.playbackLooping,
+          isRtl: document.documentElement.dir === "rtl",
           rect: {
             x: rect.x,
             y: rect.y,
@@ -65,38 +68,29 @@ export default class SelectionImpl implements Selection {
       ) {
         return;
       }
-      switch (event.code) {
-        case "Space":
-          event.preventDefault();
-          this.togglePlayback();
-          break;
 
-        case "KeyL":
-          if (
-            window.tabs.getSelectedTabType() === TabType.Field3d &&
-            !(window.platform === "darwin" ? event.metaKey : event.ctrlKey)
-          ) {
-            return;
-          }
+      if (event.code === "Space") {
+        event.preventDefault();
+        if (!event.repeat) this.togglePlayback();
+      } else if (KeyboardUtil.matchesKey(event, "l")) {
+        if (window.tabs.getSelectedTabType() === TabType.Field3d && !KeyboardUtil.isPrimaryModifier(event)) {
+          return;
+        }
 
-          event.preventDefault();
-          this.toggleLock();
-          break;
+        event.preventDefault();
+        if (!event.repeat) this.toggleLock();
+      } else if (event.code === "ArrowLeft" || event.code === "ArrowRight") {
+        // Unlocked video uses arrow keys to navigate by frame
+        if (
+          window.tabs.isUnlockedVideoSelected() ||
+          this.mode !== SelectionMode.Static ||
+          KeyboardUtil.isPrimaryModifier(event)
+        ) {
+          return;
+        }
 
-        case "ArrowLeft":
-        case "ArrowRight":
-          // Unlocked video uses arrow keys to navigate by frame
-          if (
-            window.tabs.isUnlockedVideoSelected() ||
-            this.mode !== SelectionMode.Static ||
-            (window.platform === "darwin" ? event.metaKey : event.ctrlKey)
-          ) {
-            return;
-          }
-
-          event.preventDefault();
-          this.stepCycle(event.code === "ArrowRight");
-          break;
+        event.preventDefault();
+        this.stepCycle(event.code === "ArrowRight");
       }
     });
   }
@@ -269,7 +263,7 @@ export default class SelectionImpl implements Selection {
 
   /** Steps forward or backward by one cycle. */
   stepCycle(isForward: boolean) {
-    const akitTimestampKey = window.log.getFieldKeys().find((key) => AKIT_TIMESTAMP_KEYS.includes(key));
+    const akitTimestampKey = findKey(window.log, AKIT_TIMESTAMP_KEYS);
     if (akitTimestampKey !== undefined) {
       const timestampData = window.log.getNumber(akitTimestampKey, -Infinity, Infinity);
       if (timestampData === undefined) return;

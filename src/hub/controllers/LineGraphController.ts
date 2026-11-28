@@ -9,10 +9,11 @@ import { ensureThemeContrast } from "../../shared/Colors";
 import LineGraphFilter from "../../shared/LineGraphFilter";
 import { SelectionMode } from "../../shared/Selection";
 import { SourceListState } from "../../shared/SourceListConfig";
+import { isChildLog } from "../../shared/log/LogKeyUtils";
 import { V3LogCommand } from "../../shared/log/LogCommandState";
 import { getLogValueText } from "../../shared/log/LogUtil";
 import { LogValueSetNumber } from "../../shared/log/LogValueSets";
-import { AKIT_TIMESTAMP_KEYS, getRobotStateRanges } from "../../shared/log/RobotState";
+import { getAkitTimestampKeyForField, getRobotStateRanges } from "../../shared/log/RobotState";
 import {
   LineGraphRendererCommand,
   LineGraphRendererCommand_Alert,
@@ -22,7 +23,7 @@ import {
   LineGraphRendererCommand_NumericField
 } from "../../shared/renderers/LineGraphRenderer";
 import { Units } from "../../shared/units";
-import { clampValue, createUUID, scaleValueClamped } from "../../shared/util";
+import { clampValue, createUUID, isDarkTheme, lowerBound, scaleValueClamped, upperBound } from "../../shared/util";
 import SourceList from "../SourceList";
 import { LineGraphController_DiscreteConfig, LineGraphController_NumericConfig } from "./LineGraphController_Config";
 import TabController from "./TabController";
@@ -36,7 +37,7 @@ export default class LineGraphController implements TabController {
   private MIN_AXIS_RANGE = 1e-5;
   private MAX_AXIS_RANGE = 1e20;
   private MAX_VALUE = 1e20;
-  private PREVIEW_FORMAT = new Intl.NumberFormat("en-US", {
+  private PREVIEW_FORMAT = new Intl.NumberFormat(undefined, {
     maximumFractionDigits: 6,
     useGrouping: false
   });
@@ -92,13 +93,14 @@ export default class LineGraphController implements TabController {
           autoUnitDefault: sourceVisible.length === 1 ? window.log.getUnit(sourceVisible[0].logKey) : null,
           unitConversion: this.leftUnitConversion,
           filter: this.leftFilter,
-          config: LineGraphController_NumericConfig
+          config: LineGraphController_NumericConfig,
+          isRtl: document.documentElement.dir === "rtl"
         });
       },
       (key: string, time: number) =>
         this.getPreview(key, time, this.leftNumericCommandCache, this.leftUnitCache, this.leftFilter)
     );
-    this.leftSourceList.setTitle("Left Axis");
+    this.leftSourceList.setTitle(t("hub.lineGraph.leftAxis"));
 
     this.rightSourceList = new SourceList(
       root.getElementsByClassName("line-graph-right")[0] as HTMLElement,
@@ -132,13 +134,14 @@ export default class LineGraphController implements TabController {
           autoUnitSelected: autoUnitSelected,
           autoUnitDefault: sourceVisible.length === 1 ? window.log.getUnit(sourceVisible[0].logKey) : null,
           filter: this.rightFilter,
-          config: LineGraphController_NumericConfig
+          config: LineGraphController_NumericConfig,
+          isRtl: document.documentElement.dir === "rtl"
         });
       },
       (key: string, time: number) =>
         this.getPreview(key, time, this.rightNumericCommandCache, this.rightUnitCache, this.rightFilter)
     );
-    this.rightSourceList.setTitle("Right Axis");
+    this.rightSourceList.setTitle(t("hub.lineGraph.rightAxis"));
 
     this.discreteSourceList = new SourceList(
       root.getElementsByClassName("line-graph-discrete")[0] as HTMLElement,
@@ -149,7 +152,8 @@ export default class LineGraphController implements TabController {
           rect: rect,
           legend: "discrete",
           showRobotMode: this.showRobotMode,
-          config: LineGraphController_DiscreteConfig
+          config: LineGraphController_DiscreteConfig,
+          isRtl: document.documentElement.dir === "rtl"
         });
       }
     );
@@ -214,52 +218,52 @@ export default class LineGraphController implements TabController {
   private updateAxisLabels() {
     let leftLabels: string[] = [];
     if (this.leftLockedRange !== null) {
-      leftLabels.push("Locked");
+      leftLabels.push(t("hub.lineGraph.locked"));
     }
     if (this.leftUnitConversion.preset !== null) {
       if (this.leftUnitConversion.preset.type !== null || this.leftUnitConversion.preset.factor !== 1) {
-        leftLabels.push("Converted");
+        leftLabels.push(t("hub.lineGraph.converted"));
       } else {
-        leftLabels.push("No Units");
+        leftLabels.push(t("hub.lineGraph.noUnits"));
       }
     }
     switch (this.leftFilter) {
       case LineGraphFilter.Differentiate:
-        leftLabels.push("Differentiated");
+        leftLabels.push(t("hub.lineGraph.differentiated"));
         break;
       case LineGraphFilter.Integrate:
-        leftLabels.push("Integrated");
+        leftLabels.push(t("hub.lineGraph.integrated"));
         break;
     }
     if (leftLabels.length > 0) {
-      this.leftSourceList.setTitle("Left Axis [" + leftLabels.join(", ") + "]");
+      this.leftSourceList.setTitle(t("hub.lineGraph.leftAxisWithModifiers", { modifiers: leftLabels }));
     } else {
-      this.leftSourceList.setTitle("Left Axis");
+      this.leftSourceList.setTitle(t("hub.lineGraph.leftAxis"));
     }
 
     let rightLabels: string[] = [];
     if (this.rightLockedRange !== null) {
-      rightLabels.push("Locked");
+      rightLabels.push(t("hub.lineGraph.locked"));
     }
     if (this.rightUnitConversion.preset !== null) {
       if (this.rightUnitConversion.preset.type !== null || this.rightUnitConversion.preset.factor !== 1) {
-        rightLabels.push("Converted");
+        rightLabels.push(t("hub.lineGraph.converted"));
       } else {
-        rightLabels.push("No Units");
+        rightLabels.push(t("hub.lineGraph.noUnits"));
       }
     }
     switch (this.rightFilter) {
       case LineGraphFilter.Differentiate:
-        rightLabels.push("Differentiated");
+        rightLabels.push(t("hub.lineGraph.differentiated"));
         break;
       case LineGraphFilter.Integrate:
-        rightLabels.push("Integrated");
+        rightLabels.push(t("hub.lineGraph.integrated"));
         break;
     }
     if (rightLabels.length > 0) {
-      this.rightSourceList.setTitle("Right Axis [" + rightLabels.join(", ") + "]");
+      this.rightSourceList.setTitle(t("hub.lineGraph.rightAxisWithModifiers", { modifiers: rightLabels }));
     } else {
-      this.rightSourceList.setTitle("Right Axis");
+      this.rightSourceList.setTitle(t("hub.lineGraph.rightAxis"));
     }
   }
 
@@ -354,18 +358,19 @@ export default class LineGraphController implements TabController {
       return null;
     }
     let command = commandCache[key];
-    let index = command.timestamps.findLastIndex((sample) => sample <= time);
+    let index = upperBound(command.timestamps, time) - 1;
     if (index === -1) {
       return null;
     }
-    let output = this.PREVIEW_FORMAT.format(command.values[index]);
+    let formattedValue = this.PREVIEW_FORMAT.format(command.values[index]);
     if (unitCache !== null && command.hasUnit) {
-      let suffix = Units.getSuffixForFilter(unitCache.suffix, filter);
-      output += suffix.length > 1 ? " " : "";
-      output += suffix;
-      if (filter === LineGraphFilter.None && unitCache.pluralizeSuffix && command.values[index] !== 1) output += "s";
+      let unitKey = Object.keys(Units.ALL_UNITS).find((k) => Units.ALL_UNITS[k] === unitCache) ?? null;
+      if (unitKey !== null) {
+        let filteredKey = Units.getFilteredUnitKey(unitKey, filter);
+        return t(`units.values.${filteredKey}`, { value: formattedValue, count: command.values[index] });
+      }
     }
-    return output;
+    return formattedValue;
   }
 
   /** Returns the auto target type for an axis, based on a manual override or field selection. */
@@ -437,17 +442,17 @@ export default class LineGraphController implements TabController {
     let rightFieldsCommand: LineGraphRendererCommand_NumericField[] = [];
     let discreteFieldsCommand: LineGraphRendererCommand_DiscreteField[] = [];
     const timeRange = window.selection.getTimelineRange();
+    const isRtl = document.documentElement.dir === "rtl";
 
     // Add numeric fields
     this.leftNumericCommandCache = {};
     this.rightNumericCommandCache = {};
     this.leftUnitCache = null;
     this.rightUnitCache = null;
-    const akitTimestampField = window.log.getFieldKeys().find((key) => AKIT_TIMESTAMP_KEYS.includes(key));
-    const akitTimestamps =
-      akitTimestampField === undefined
-        ? undefined
-        : window.log.getNumber(akitTimestampField, -Infinity, Infinity)?.timestamps;
+    const childLogKeys = window.log
+      .getFieldKeys()
+      .filter((key) => isChildLog(window.log.getWpilibType(key), window.log.getStructuredType(key)));
+    const akitTimestampsCache = new Map<string, number[] | undefined>();
     let addNumeric = (
       source: SourceListState,
       dataRange: [number, number],
@@ -477,12 +482,23 @@ export default class LineGraphController implements TabController {
         if (data === undefined) return;
 
         // Add AdvantageKit samples
-        if (akitTimestamps !== undefined) {
-          // Only if its needed for rendering intermediate points, or for a filter.
-          if (fieldItem.type !== "stepped" || filter !== LineGraphFilter.None) {
+        // Only if it's needed for rendering intermediate points, or for a filter.
+        if (data.timestamps.length > 0 && (fieldItem.type !== "stepped" || filter !== LineGraphFilter.None)) {
+          const akitTimestampField = getAkitTimestampKeyForField(window.log, fieldItem.logKey, childLogKeys);
+          let akitTimestamps: number[] | undefined = undefined;
+          if (akitTimestampField !== undefined) {
+            if (!akitTimestampsCache.has(akitTimestampField)) {
+              akitTimestampsCache.set(
+                akitTimestampField,
+                window.log.getNumber(akitTimestampField, -Infinity, Infinity)?.timestamps
+              );
+            }
+            akitTimestamps = akitTimestampsCache.get(akitTimestampField);
+          }
+          if (akitTimestamps !== undefined && akitTimestamps.length > 0) {
             let newData: LogValueSetNumber = { timestamps: [], values: [] };
             let sourceIndex = 0;
-            let akitIndex = akitTimestamps.findIndex((akitTime) => akitTime >= data!.timestamps[0]);
+            let akitIndex = lowerBound(akitTimestamps, data!.timestamps[0]);
             while (
               akitIndex < akitTimestamps.length &&
               akitTimestamps[akitIndex] <= data!.timestamps[data!.timestamps.length - 1]
@@ -669,7 +685,7 @@ export default class LineGraphController implements TabController {
 
       // Filter out ranges outside the time range
       let relevantRanges = ranges.filter(
-        (range) => range.start <= timeRange[1] && (range.end === undefined || range.end >= timeRange[0])
+        (range) => range.start <= timeRange[1] && (range.end === undefined || range.end > timeRange[0])
       );
 
       if (relevantRanges.length > 0) {
@@ -678,9 +694,13 @@ export default class LineGraphController implements TabController {
 
         relevantRanges.forEach((range) => {
           let start = Math.max(range.start, timeRange[0]);
-          if (timestamps.length === 0 || start > timestamps[timestamps.length - 1]) {
+          let value = t(`hub.lineGraph.robotMode.${range.mode}`);
+          if (timestamps.length > 0 && start <= timestamps[timestamps.length - 1]) {
+            // Same timestamp, later range wins
+            values[values.length - 1] = value;
+          } else {
             timestamps.push(start);
-            values.push(range.mode.charAt(0).toUpperCase() + range.mode.slice(1));
+            values.push(value);
           }
         });
 
@@ -691,18 +711,17 @@ export default class LineGraphController implements TabController {
           values.push(""); // Terminate visual block
         }
 
-        let light = !window.matchMedia("(prefers-color-scheme: dark)").matches;
-        let colorMap: { [key: string]: string } = {
-          Disabled: light ? "#dddddd" : "#444444",
-          Teleop: light ? "#5a83ff" : "#3957dd",
-          Auto: light ? "#efab28" : "#c38615",
-          Utility: light ? "#888888" : "#777777"
-        };
+        let light = !isDarkTheme();
+        let colorMap: { [key: string]: string } = {};
+        colorMap[t("hub.lineGraph.robotMode.disabled")] = light ? "#dddddd" : "#444444";
+        colorMap[t("hub.lineGraph.robotMode.teleop")] = light ? "#5a83ff" : "#3957dd";
+        colorMap[t("hub.lineGraph.robotMode.auto")] = light ? "#efab28" : "#c38615";
+        colorMap[t("hub.lineGraph.robotMode.utility")] = light ? "#888888" : "#777777";
 
         discreteFieldsCommand.push({
           timestamps: timestamps,
           values: values,
-          color: colorMap["Disabled"], // fallback color
+          color: colorMap[t("hub.lineGraph.robotMode.disabled")], // fallback color
           colorMap: colorMap,
           type: "stripes",
           toggleReference: false
@@ -735,7 +754,7 @@ export default class LineGraphController implements TabController {
       // Convert to text
       let logType = window.log.getType(fieldItem.logKey);
       if (logType === null) return;
-      data.values = data.values.map((value) => getLogValueText(value, logType!));
+      data.values = data.values.map((value) => getLogValueText(value, logType!, true));
 
       // Add field command
       discreteFieldsCommand.push({
@@ -1154,7 +1173,27 @@ export default class LineGraphController implements TabController {
     let showLeftAxis = this.leftLockedRange !== null || leftFieldsCommand.length > 0;
     let showRightAxis = this.rightLockedRange !== null || rightFieldsCommand.length > 0;
     if (!showLeftAxis && !showRightAxis) {
-      showLeftAxis = true;
+      if (isRtl) {
+        showRightAxis = true;
+      } else {
+        showLeftAxis = true;
+      }
+    }
+
+    // Get priority axis
+    let priorityAxis: "left" | "right";
+    if (isRtl) {
+      priorityAxis =
+        (this.rightLockedRange === null && this.leftLockedRange !== null) ||
+        (rightFieldsCommand.length === 0 && leftFieldsCommand.length > 0)
+          ? "left"
+          : "right";
+    } else {
+      priorityAxis =
+        (this.leftLockedRange === null && this.rightLockedRange !== null) ||
+        (leftFieldsCommand.length === 0 && rightFieldsCommand.length > 0)
+          ? "right"
+          : "left";
     }
 
     // Return command
@@ -1176,11 +1215,7 @@ export default class LineGraphController implements TabController {
       rightUnits: this.rightUnitCache,
       leftFilter: this.leftFilter,
       rightFilter: this.rightFilter,
-      priorityAxis:
-        (this.leftLockedRange === null && this.rightLockedRange !== null) ||
-        (leftFieldsCommand.length === 0 && rightFieldsCommand.length > 0)
-          ? "right"
-          : "left",
+      priorityAxis: priorityAxis,
       leftFields: leftFieldsCommand,
       rightFields: rightFieldsCommand,
       discreteFields: discreteFieldsCommand,

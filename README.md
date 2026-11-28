@@ -1,4 +1,10 @@
-# ![AdvantageScope](/docs/docs/img/banner.png)
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/static/img/banner-ltr-dark.webp">
+    <source media="(prefers-color-scheme: light)" srcset="docs/static/img/banner-ltr-light.webp">
+    <img alt="AdvantageScope" src="docs/static/img/banner-ltr-light.webp">
+  </picture>
+</h1>
 
 [![Build](https://github.com/Mechanical-Advantage/AdvantageScope/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/Mechanical-Advantage/AdvantageScope/actions/workflows/build.yml)
 
@@ -19,4 +25,4 @@ AdvantageScope includes the following tools:
 
 Feedback, feature requests, and bug reports are welcome on the [issues page](https://github.com/Mechanical-Advantage/AdvantageScope/issues). See the [contribution page](CONTRIBUTING.md) for more information on contributing to AdvantageScope. For non-public inquiries, please send a message to software@team6328.org.
 
-![Example screenshot](/docs/docs/img/screenshot-light.png)
+![Example screenshot](/docs/static/img/screenshot-light.webp)

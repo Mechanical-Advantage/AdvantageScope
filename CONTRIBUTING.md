@@ -21,8 +21,8 @@ Please remember to behave with **Gracious Professionalism** in all interactions.
 
 AdvantageScope is a Node.js application using Electron and TypeScript. It also uses C++ (via WebAssembly) for high-performance tasks, which requires Emscripten.
 
-1. **Node.js Version:** Ensure you have Node.js installed (LTS version recommended).
-2. **Emscripten:** Install _Emscripten 4.0.12_. This is required to compile the WebAssembly logic used in the application.
+1. **Node.js Version:** Ensure you have Node.js 24 installed.
+2. **Emscripten:** Install _Emscripten 7.0.1_. This is required to compile the WebAssembly logic used in the application.
 3. **Clone the Repository:**
 
 ```bash
@@ -78,7 +78,6 @@ The following tasks are defined in `package.json` to assist with development:
 
 - `npm start`: Runs the application in development mode.
 - `npm run build`: Full production build. Compiles code, builds WebAssembly, builds documentation, and packages the Electron app.
-- `npm run build-linux`: Full production build for Linux. Runs an alternative version of Electron that works correctly on Wayland (to be fixed in the future).
 - `npm run fast-build`: Compiles and packages the application into a directory (unpacked) rather than an installer. Useful for quick local testing of the production build.
 - `npm run compile`: Runs Rollup to compile the TypeScript source bundles.
 - `npm run wasm:compile`: Compiles the C++ logic to WebAssembly (requires Emscripten).
@@ -162,7 +161,7 @@ AdvantageScope assets are stored in multiple locations:
 
 Please email software@team6328.org if you are interested in contributing to the set of built-in AdvantageScope assets, including the files stored in the `AdvantageScopeAssets` repository.
 
-## Coding Guidelines & Formatting
+## Formatting
 
 AdvantageScope enforces code formatting using **Prettier**.
 
@@ -183,6 +182,19 @@ npm run format
 ```
 
 It is highly recommended to run `npm run format` before every commit.
+
+## Localization
+
+AdvantageScope is used by teams around the world, so both the documentation and application are published in multiple languages. All features of AdvantageScope also support both a left-to-right and right-to-left application layout.
+
+Contributors are not expected to translate their work to multiple languages. However, please follow the guidelines below to streamline the translation process. If you aren't sure where to start, please ask us for help on GitHub or email software@team6328.org.
+
+- **English Reference:** All contributions should support English (US), as this serves as the reference language for all translations.
+- **Clear Writing:** Use language that is simple and clear, in line with Apple's [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/writing).
+- **Support Localization:** Design features with support for localization. The `t` function is provided for string localization in all contexts, and further information about best practices can be found in the [i18next documentation](https://www.i18next.com/translation-function/essentials). Utilize features like interpolation, list formatting, and pluralization whenever possible.
+- **Regional Formatting:** Utilize standard features (e.g. `toLocaleString`) to support region-specific formatting. Consider using formats that will be universally understood where possible (e.g. `YYYYMMDD` for date-formatting in filenames), as many region-specific nuances are not captured by AdvantageScope's language options (e.g. US vs UK formatting).
+- **Multiple Layouts:** Test changes using both left-to-right (LTR) and right-to-left (RTL) layouts. Set the language in the AdvantageScope preferences to Hebrew or Arabic to test the RTL layout, or any other language to test the LTR layout.
+- **New Languages:** If you wish to add support for a new language, please open an issue or email software@team6328.org before starting work.
 
 ## Submitting Changes
 

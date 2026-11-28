@@ -7,15 +7,17 @@
 
 import { getBabelOutputPlugin } from "@rollup/plugin-babel";
 import typescript from "@rollup/plugin-typescript";
+import yaml from "@rollup/plugin-yaml";
 import fs from "fs";
 import { replacePlugin } from "rolldown/plugins";
-import cleanup from "rollup-plugin-cleanup";
 
 const isWpilib = process.env.ASCOPE_DISTRIBUTION === "WPILIB";
 const isDS = process.env.ASCOPE_DISTRIBUTION === "LITEDS";
 const isLite = process.env.ASCOPE_DISTRIBUTION === "LITE" || isDS;
 const licenseHeader =
   "// Copyright (c) 2021-2026 Littleton Robotics\n// http://github.com/Mechanical-Advantage\n//\n// Use of this source code is governed by a BSD\n// license that can be found in the LICENSE file\n// at the resources directory of this application.\n";
+const liteI18nLoader =
+  "if (typeof window !== 'undefined' ) {window.t = window.parent.t; window.lang = window.parent.lang}";
 
 /**
  * @import { RolldownOptions } from "rolldown"
@@ -37,7 +39,8 @@ function bundle(input, isMain, isXRClient, external = []) {
       dir: (isLite ? "lite/static/" : "") + "bundles/",
       chunkFileNames: "chunk/[name].js",
       format: isMain ? "cjs" : "es",
-      banner: licenseHeader,
+      banner: licenseHeader + (isLite && !isMain ? liteI18nLoader : ""),
+      comments: false,
       minify: isXRClient || isLite || "dce-only",
       minifyInternalExports: isXRClient || isLite
     },
@@ -48,19 +51,24 @@ function bundle(input, isMain, isXRClient, external = []) {
     },
     plugins: [
       typescript(),
-      isXRClient
-        ? getBabelOutputPlugin({
-            presets: [["@babel/preset-env", { modules: false }]],
-            compact: true,
-            targets: "iOS 16" // AdvantageScope XR is built for iOS 16
-          })
+      yaml(),
+      ...(isXRClient
+        ? [
+            getBabelOutputPlugin({
+              presets: [["@babel/preset-env", { modules: false }]],
+              compact: true,
+              targets: "iOS 16" // AdvantageScope XR is built for iOS 16
+            })
+          ]
         : isLite
-        ? getBabelOutputPlugin({
-            presets: [["@babel/preset-env", { modules: false }]],
-            compact: true,
-            targets: "> 0.1%, not dead"
-          })
-        : cleanup(),
+          ? [
+              getBabelOutputPlugin({
+                presets: [["@babel/preset-env", { modules: false }]],
+                compact: true,
+                targets: "> 0.1%, not dead"
+              })
+            ]
+          : []),
       replacePlugin(
         {
           __distribution__: isWpilib ? "WPILib" : isDS ? "LiteDS" : isLite ? "Lite" : "FRC6328",
@@ -93,7 +101,6 @@ export default (cliArgs) => {
           format: "cjs"
         },
         context: "this",
-        external: ["download"],
         plugins: [typescript()],
         onwarn() {}
       }
@@ -115,10 +122,10 @@ export default (cliArgs) => {
             "http",
             "path",
             "ssh2",
-            "download",
             "youtube-dl-exec",
             "tesseract.js",
-            "lzma-native",
+            "@napi-rs/lzma",
+            "@napi-rs/lzma/xz",
             "@rev-robotics/revlog-converter"
           ]),
           bundle(["preload.ts"], true, false, ["electron"])
@@ -142,6 +149,7 @@ export default (cliArgs) => {
         ...(isLite && !isDS ? ["uploadAsset.ts"] : []),
 
         "hub/dataSources/wpilog/wpilogWorker.ts",
+        ...(isLite ? ["main/lite/xzWorker.ts"] : []),
         ...(!isLite ? ["hub/exportWorker.ts"] : []),
         ...(!isDS
           ? [

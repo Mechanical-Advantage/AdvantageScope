@@ -8,6 +8,7 @@
 */
 
 body {
+  direction: ltr;
   overflow-x: hidden;
   overflow-y: auto;
   white-space: break-spaces;
@@ -15,7 +16,7 @@ body {
   padding: 10px;
 }
 
-@media (prefers-color-scheme: dark) {
+:where(html.dark) {
   body {
     background-color: #222;
   }
