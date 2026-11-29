@@ -46,13 +46,15 @@ Open the preferences window by clicking `App` > `Show Preferences...` (Windows/L
 <img src="/img/prefs_en-US.webp" alt="Diagram of preferences" height="450" />
 </details>
 
-Click `File` > `Download Logs...` to open the download window. Log downloading is supported on Systemcore and the roboRIO. Once connected to the robot, available logs are shown with the newest at the top. Select one or more log files or folders to download (shift-click to select a range or **cmd/ctrl + A** to select all). Then click the ↓ symbol and select a save location.
+Click `File` > `Download Logs...` to open the download window. Log downloading is supported on Systemcore and the roboRIO. Once connected to the robot, available logs are shown with the newest at the top, and match logs are highlighted. Hover over or select a log to preview its parsed timestamp, event, and match details in the footer bar, or select multiple logs to view the total count and size.
+
+Select one or more log files or folders to download (shift-click to select a range, **cmd/ctrl + A** to select all, or **cmd/ctrl + shift + A** to select all match logs). Then click the ↓ symbol (or press **Enter**) and select a save location.
 
 :::tip
 When downloading multiple files, AdvantageScope skips any that already exist in the destination folder.
 :::
 
-<img src="/img/overview/log-files/open-file-2.webp" alt="Downloading log files" height="350" />
+<img src="/img/overview/log-files/open-file-2.webp" alt="Downloading log files" height="450" />
 
 ## CSV Formatting {#csv-formatting}
 

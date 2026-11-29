@@ -80,6 +80,14 @@ AdvantageScope, uygulamada daha hızlı gezinmenizi sağlayan pek çok klavye k�
 <tr><td>`Ctrl+\`</td><td>Zaman çizelgesini etkin aralığa yakınlaştır</td></tr>
 </table>
 
+### İndirme penceresi {#download-window}
+
+<table>
+<tr><td>`Ctrl+A`</td><td>Tüm logları seç veya seçimi kaldır</td></tr>
+<tr><td>`Ctrl+Shift+A`</td><td>Tüm maç loglarını seç veya seçimi kaldır</td></tr>
+<tr><td>`Enter`</td><td>Seçili logları indir</td></tr>
+</table>
+
 ### Touch Bar {#touch-bar}
 
 Desteklenen MacBook modellerinde Touch Bar'ı kullanarak log dosyasında ileri geri gezinebilir ve yeni sekmeler ekleyebilirsiniz.

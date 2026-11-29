@@ -80,6 +80,14 @@ AdvantageScope heeft allerlei sneltoetsen waarmee je sneller door de app navigee
 <tr><td>`Ctrl+\`</td><td>Tijdlijn inzoomen op de ingeschakelde periode</td></tr>
 </table>
 
+### Downloadvenster {#download-window}
+
+<table>
+<tr><td>`Ctrl+A`</td><td>Alle logs selecteren of deselecteren</td></tr>
+<tr><td>`Ctrl+Shift+A`</td><td>Alle wedstrijdlogs selecteren of deselecteren</td></tr>
+<tr><td>`Enter`</td><td>Geselecteerde logs downloaden</td></tr>
+</table>
+
 ### Touch Bar {#touch-bar}
 
 Op ondersteunde MacBook-modellen kun je de Touch Bar gebruiken om door het logbestand te spoelen en nieuwe tabbladen toe te voegen.

@@ -80,6 +80,14 @@ AdvantageScope 內建多種鍵盤快捷鍵，讓操作與導覽更快速。在 m
 <tr><td>`Ctrl+\`</td><td>縮放時間軸至已啟用範圍</td></tr>
 </table>
 
+### 下載視窗 {#download-window}
+
+<table>
+<tr><td>`Ctrl+A`</td><td>全選或取消全選所有日誌</td></tr>
+<tr><td>`Ctrl+Shift+A`</td><td>選取或取消選取所有比賽日誌</td></tr>
+<tr><td>`Enter`</td><td>下載選取的日誌</td></tr>
+</table>
+
 ### 觸控列 (Touch Bar) {#touch-bar}
 
 在支援的 MacBook 機型上，可使用觸控列 (Touch Bar) 來拖曳瀏覽日誌時間軸並新增分頁。

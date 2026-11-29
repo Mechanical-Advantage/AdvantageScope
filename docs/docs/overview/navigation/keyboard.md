@@ -80,6 +80,14 @@ AdvantageScope includes numerous keyboard shortcuts that allow for faster naviga
 <tr><td>`Ctrl+\`</td><td>Zoom timeline to enabled range</td></tr>
 </table>
 
+### Download Window {#download-window}
+
+<table>
+<tr><td>`Ctrl+A`</td><td>Select or deselect all logs</td></tr>
+<tr><td>`Ctrl+Shift+A`</td><td>Select or deselect all match logs</td></tr>
+<tr><td>`Enter`</td><td>Download selected logs</td></tr>
+</table>
+
 ### Touch Bar {#touch-bar}
 
 On supported MacBook models, the Touch Bar can be used to scrub through the log and add new tabs.

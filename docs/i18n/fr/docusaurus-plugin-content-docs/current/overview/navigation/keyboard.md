@@ -80,6 +80,14 @@ AdvantageScope propose de nombreux raccourcis clavier pour naviguer plus rapidem
 <tr><td>`Ctrl+\`</td><td>Zoomer la chronologie sur la plage activée</td></tr>
 </table>
 
+### Fenêtre de téléchargement {#download-window}
+
+<table>
+<tr><td>`Ctrl+A`</td><td>Tout sélectionner ou désélectionner dans la liste des journaux</td></tr>
+<tr><td>`Ctrl+Maj+A`</td><td>Sélectionner ou désélectionner tous les journaux de match</td></tr>
+<tr><td>`Entrée`</td><td>Télécharger les journaux sélectionnés</td></tr>
+</table>
+
 ### Touch Bar {#touch-bar}
 
 Sur les MacBook compatibles, la Touch Bar permet de parcourir le journal et d'ajouter de nouveaux onglets.

@@ -80,6 +80,14 @@ AdvantageScope 提供了丰富的键盘快捷键，助你更高效地浏览与�
 <tr><td>`Ctrl+\`</td><td>将时间轴缩放到启用状态范围</td></tr>
 </table>
 
+### 下载窗口 {#download-window}
+
+<table>
+<tr><td>`Ctrl+A`</td><td>全选或取消全选所有日志</td></tr>
+<tr><td>`Ctrl+Shift+A`</td><td>选中或取消选中所有比赛日志</td></tr>
+<tr><td>`Enter`</td><td>下载选中的日志</td></tr>
+</table>
+
 ### Touch Bar {#touch-bar}
 
 在支持 Touch Bar 的 MacBook 机型上，你可以直接通过 Touch Bar 拖动日志时间轴或新建选项卡。

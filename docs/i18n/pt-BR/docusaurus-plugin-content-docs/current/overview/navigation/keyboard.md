@@ -80,6 +80,14 @@ O AdvantageScope conta com vários atalhos de teclado para agilizar a navegaçã
 <tr><td>`Ctrl+\`</td><td>Dar zoom no período habilitado da linha do tempo</td></tr>
 </table>
 
+### Janela de download {#download-window}
+
+<table>
+<tr><td>`Ctrl+A`</td><td>Selecionar ou desmarcar todos os logs</td></tr>
+<tr><td>`Ctrl+Shift+A`</td><td>Selecionar ou desmarcar todos os logs de partidas</td></tr>
+<tr><td>`Enter`</td><td>Baixar os logs selecionados</td></tr>
+</table>
+
 ### Touch Bar {#touch-bar}
 
 Nos modelos de MacBook compatíveis, a Touch Bar pode ser usada para percorrer o log e adicionar novas guias.

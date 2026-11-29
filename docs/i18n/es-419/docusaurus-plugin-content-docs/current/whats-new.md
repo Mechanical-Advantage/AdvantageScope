@@ -120,6 +120,19 @@ El 📉 [Gráfico de líneas](/tab-reference/line-graph) y la línea de tiempo i
 
 _La imagen de arriba muestra la interfaz en inglés._
 
+## 📥 Mejoras en la descarga de registros {#log-downloading-improvements}
+
+La [ventana de descarga de registros](/overview/log-files#downloading-from-the-robot) se ha renovado para que encontrar y descargar registros de competencia sea más rápido:
+
+- Los registros de partidos se resaltan visualmente en la lista de archivos para que los partidos de competencia destaquen a simple vista.
+- Al pasar el cursor sobre un registro o seleccionarlo, se analiza su nombre de archivo para mostrar marcas de tiempo localizadas (incluido el formato de 12 horas), nombres de eventos y detalles del partido en la barra inferior y en las descripciones emergentes.
+- Al seleccionar varios registros, se muestra el total seleccionado y el tamaño combinado en la barra inferior.
+- Presiona `Ctrl+Shift+A` (`Cmd+Shift+A` en macOS) para seleccionar rápidamente todos los registros de partidos para descargar.
+
+<img src="/img/overview/log-files/open-file-2.webp" alt="Descarga de archivos de registro" height="450" />
+
+_La imagen de arriba muestra la interfaz en inglés._
+
 ## 🤝 Mejoras de accesibilidad {#accessibility-enhancements}
 
 AdvantageScope 2027 incluye varias actualizaciones para hacer la aplicación más accesible:

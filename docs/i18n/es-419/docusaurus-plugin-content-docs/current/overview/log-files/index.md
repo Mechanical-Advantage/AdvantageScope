@@ -48,13 +48,15 @@ Abre la ventana de preferencias haciendo clic en `App` > `Mostrar preferencias..
 <img src="/img/prefs_es-419.webp" alt="Diagrama de preferencias" height="450" />
 </details>
 
-Haz clic en `Archivo` > `Descargar registros...` para abrir la ventana de descarga. La descarga de registros funciona tanto con Systemcore como con el roboRIO. Al conectarse al robot, verás los registros disponibles ordenados del más reciente al más antiguo. Selecciona los archivos o carpetas que quieras bajar (usa Shift + clic para elegir un rango o **cmd/ctrl + A** para seleccionarlos todos), haz clic en el ícono ↓ y elige dónde guardarlos.
+Haz clic en `Archivo` > `Descargar registros...` para abrir la ventana de descarga. La descarga de registros funciona tanto con Systemcore como con el roboRIO. Al conectarse al robot, verás los registros disponibles ordenados del más reciente al más antiguo, y los registros de partidos se resaltan. Pasa el cursor sobre un registro o selecciónalo para previsualizar su marca de tiempo, evento y detalles del partido en la barra inferior, o selecciona varios registros para ver el total seleccionado y el tamaño combinado.
+
+Selecciona uno o más archivos o carpetas de registro para descargar (usa Shift + clic para elegir un rango, **cmd/ctrl + A** para seleccionarlos todos, o **cmd/ctrl + shift + A** para seleccionar todos los registros de partidos). Luego haz clic en el ícono ↓ (o presiona **Enter**) y elige dónde guardarlos.
 
 :::tip
 Cuando descargas varios archivos, AdvantageScope omite automáticamente los que ya existen en la carpeta de destino.
 :::
 
-<img src="/img/overview/log-files/open-file-2.webp" alt="Descarga de archivos de registro" height="350" />
+<img src="/img/overview/log-files/open-file-2.webp" alt="Descarga de archivos de registro" height="450" />
 
 _La imagen de arriba muestra la interfaz en inglés._
 
