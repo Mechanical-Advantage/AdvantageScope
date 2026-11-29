@@ -120,6 +120,19 @@ O 📉 [Gráfico de linha](/tab-reference/line-graph) e a linha do tempo incluem
 
 _A interface em inglês é exibida acima._
 
+## 📥 Melhorias no download de logs {#log-downloading-improvements}
+
+A [janela de download de logs](/overview/log-files#downloading-from-the-robot) foi renovada para tornar mais rápido encontrar e baixar logs de competição:
+
+- Os logs de partidas são destacados visualmente na lista de arquivos para que as partidas da competição se destaquem à primeira vista.
+- Passar o mouse sobre um log ou selecioná-lo interpreta o nome do arquivo para exibir timestamps localizados (incluindo o formato de 12 horas), nomes de eventos e detalhes da partida na barra inferior e nas dicas de ferramentas.
+- Selecionar vários logs exibe a contagem total selecionada e o tamanho combinado na barra inferior.
+- Pressione `Ctrl+Shift+A` (`Cmd+Shift+A` no macOS) para selecionar rapidamente todos os logs de partidas para download.
+
+<img src="/img/overview/log-files/open-file-2.webp" alt="Baixando arquivos de log" height="450" />
+
+_A interface em inglês é exibida acima._
+
 ## 🤝 Melhorias de acessibilidade {#accessibility-enhancements}
 
 O AdvantageScope 2027 inclui várias atualizações para tornar o aplicativo mais acessível:

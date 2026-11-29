@@ -48,13 +48,15 @@ Abra a janela de preferências clicando em `App` > `Mostrar preferências...` (W
 <img src="/img/prefs_pt-BR.webp" alt="Diagrama de preferências" height="450" />
 </details>
 
-Clique em `Arquivo` > `Baixar logs...` para abrir a janela de download. O download de logs funciona tanto no Systemcore quanto no roboRIO. Assim que a conexão com o robô for estabelecida, os logs disponíveis aparecem com o mais recente no topo. Selecione um ou mais arquivos ou pastas de log (segure Shift e clique para selecionar um intervalo, ou use **cmd/ctrl + A** para selecionar tudo). Depois, clique no ícone ↓ e escolha a pasta de destino.
+Clique em `Arquivo` > `Baixar logs...` para abrir a janela de download. O download de logs funciona tanto no Systemcore quanto no roboRIO. Assim que a conexão com o robô for estabelecida, os logs disponíveis aparecem com o mais recente no topo, e os logs de partidas são destacados. Passe o mouse sobre um log ou selecione-o para visualizar o timestamp interpretado, o evento e os detalhes da partida na barra inferior, ou selecione vários logs para ver a contagem total e o tamanho combinado.
+
+Selecione um ou mais arquivos ou pastas de log para baixar (segure Shift e clique para selecionar um intervalo, use **cmd/ctrl + A** para selecionar tudo ou **cmd/ctrl + shift + A** para selecionar todos os logs de partidas). Depois, clique no ícone ↓ (ou pressione **Enter**) e escolha a pasta de destino.
 
 :::tip
 Ao baixar vários arquivos, o AdvantageScope pula automaticamente aqueles que já existem na pasta de destino.
 :::
 
-<img src="/img/overview/log-files/open-file-2.webp" alt="Baixando arquivos de log" height="350" />
+<img src="/img/overview/log-files/open-file-2.webp" alt="Baixando arquivos de log" height="450" />
 
 _A interface em inglês é exibida acima._
 

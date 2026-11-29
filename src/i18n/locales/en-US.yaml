@@ -23,10 +23,10 @@ download:
   errorUnknown: "Unknown error: {{error}}" # Fallback error message with raw error detail
   statusPreparing: "Preparing" # Progress status when preparation is starting
   statusFinished: "Finished" # Progress status when download finishes successfully
-  progressSimple: "{{current}}MB / {{total}}MB" # Log download progress detail simple
-  progressSimpleGB: "{{current}}GB / {{total}}GB" # Log download progress detail simple in GB
-  progressDetailed: "{{current}}MB / {{total}}MB ({{speed}}Mb/s, {{minutes}}m{{seconds}}s)" # Log download progress details with speed and time remaining
-  progressDetailedGB: "{{current}}GB / {{total}}GB ({{speed}}Mb/s, {{minutes}}m{{seconds}}s)" # Log download progress details with speed and time remaining in GB
+  progressSimple: "{{current}} MB / {{total}} MB" # Log download progress detail simple
+  progressSimpleGB: "{{current}} GB / {{total}} GB" # Log download progress detail simple in GB
+  progressDetailed: "{{current}} MB / {{total}} MB ({{speed}} Mb/s, {{minutes}} m {{seconds}} s)" # Log download progress details with speed and time remaining
+  progressDetailedGB: "{{current}} GB / {{total}} GB ({{speed}} Mb/s, {{minutes}} m {{seconds}} s)" # Log download progress details with speed and time remaining in GB
   sizeLessThanMinimum: "(<0.1 MB)" # Size label for files under 0.1 MB
   sizeValue: "({{size}} MB)" # Size label for files with their size in MB
   sizeValueGB: "({{size}} GB)" # Size label for files with their size in GB

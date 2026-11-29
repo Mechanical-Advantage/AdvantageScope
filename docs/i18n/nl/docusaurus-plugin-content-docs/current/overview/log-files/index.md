@@ -48,13 +48,15 @@ Open het voorkeurenvenster via `App` > `Voorkeuren tonen...` (Windows/Linux) of 
 <img src="/img/prefs_nl.webp" alt="Overzicht van de voorkeuren" height="450" />
 </details>
 
-Klik op `Bestand` > `Logs downloaden...` om het downloadvenster te openen. Logs downloaden wordt ondersteund op Systemcore en de roboRIO. Zodra er verbinding is met de robot, verschijnen de beschikbare logs met de nieuwste bovenaan. Selecteer een of meer logbestanden of mappen (houd Shift ingedrukt voor een reeks of druk op **cmd/ctrl + A** om alles te selecteren). Klik daarna op het ↓-symbool en kies een opslaglocatie.
+Klik op `Bestand` > `Logs downloaden...` om het downloadvenster te openen. Logs downloaden wordt ondersteund op Systemcore en de roboRIO. Zodra er verbinding is met de robot, verschijnen de beschikbare logs met de nieuwste bovenaan, en worden wedstrijdlogs gemarkeerd. Beweeg de muis over een log of selecteer deze om het geparste tijdstempel, het evenement en de wedstrijddetails in de onderste balk te bekijken, of selecteer meerdere logs om het totale aantal en de gecombineerde grootte te zien.
+
+Selecteer een of meer logbestanden of mappen om te downloaden (houd Shift ingedrukt voor een reeks, druk op **cmd/ctrl + A** om alles te selecteren, of druk op **cmd/ctrl + shift + A** om alle wedstrijdlogs te selecteren). Klik daarna op het ↓-symbool (of druk op **Enter**) en kies een opslaglocatie.
 
 :::tip
 Download je meerdere bestanden tegelijk, dan slaat AdvantageScope bestanden over die al in de doelmap staan.
 :::
 
-<img src="/img/overview/log-files/open-file-2.webp" alt="Logbestanden downloaden" height="350" />
+<img src="/img/overview/log-files/open-file-2.webp" alt="Logbestanden downloaden" height="450" />
 
 _Hierboven zie je de Engelstalige interface._
 

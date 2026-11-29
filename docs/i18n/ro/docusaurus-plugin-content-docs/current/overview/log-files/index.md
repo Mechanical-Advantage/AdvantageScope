@@ -48,13 +48,15 @@ Deschide fereastra de preferințe dând clic pe `Aplicație` > `Afișează prefe
 <img src="/img/prefs_ro.webp" alt="Diagramă de preferințe" height="450" />
 </details>
 
-Dă clic pe `Fișier` > `Descarcă loguri...` pentru a deschide fereastra de descărcare. Descărcarea logurilor este suportată pe Systemcore și roboRIO. Odată conectat la robot, logurile disponibile sunt afișate cu cele mai noi în partea de sus. Selectează unul sau mai multe fișiere sau foldere de log de descărcat (shift-clic pentru a selecta un interval sau **cmd/ctrl + A** pentru a selecta tot). Apoi dă clic pe simbolul ↓ și selectează o locație de salvare.
+Dă clic pe `Fișier` > `Descarcă loguri...` pentru a deschide fereastra de descărcare. Descărcarea logurilor este suportată pe Systemcore și roboRIO. Odată conectat la robot, logurile disponibile sunt afișate cu cele mai noi în partea de sus, iar logurile de meci sunt evidențiate. Treci cu mouse-ul peste un log sau selectează-l pentru a previzualiza marcajul de timp, evenimentul și detaliile meciului în bara de jos, sau selectează mai multe loguri pentru a vedea numărul total și dimensiunea combinată.
+
+Selectează unul sau mai multe fișiere sau foldere de log de descărcat (shift-clic pentru a selecta un interval, **cmd/ctrl + A** pentru a selecta tot sau **cmd/ctrl + shift + A** pentru a selecta toate logurile de meci). Apoi dă clic pe simbolul ↓ (sau apasă **Enter**) și selectează o locație de salvare.
 
 :::tip
 La descărcarea mai multor fișiere, AdvantageScope omite fișierele care există deja în folderul de destinație.
 :::
 
-<img src="/img/overview/log-files/open-file-2.webp" alt="Descărcarea fișierelor log" height="350" />
+<img src="/img/overview/log-files/open-file-2.webp" alt="Descărcarea fișierelor log" height="450" />
 
 _Mai sus este prezentată interfața în limba engleză._
 

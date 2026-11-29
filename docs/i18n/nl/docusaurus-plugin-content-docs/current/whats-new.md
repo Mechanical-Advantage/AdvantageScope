@@ -120,6 +120,19 @@ De 📉 [Lijngrafiek](/tab-reference/line-graph) en tijdlijn bevatten verschille
 
 _Hierboven zie je de Engelstalige interface._
 
+## 📥 Verbeteringen aan het downloaden van logs {#log-downloading-improvements}
+
+Het [downloadvenster voor logs](/overview/log-files#downloading-from-the-robot) is vernieuwd om het vinden en downloaden van wedstrijdlogs sneller te maken:
+
+- Wedstrijdlogs worden visueel gemarkeerd in de bestandenlijst zodat competitiewedstrijden in één oogopslag opvallen.
+- Door over een log te bewegen of deze te selecteren wordt de bestandsnaam geparst om gelokaliseerde tijdstempels (inclusief 12-uursnotatie), evenementnamen en wedstrijddetails weer te geven in de onderste balk en tooltips.
+- Bij het selecteren van meerdere logs worden het totale aantal geselecteerde items en de gecombineerde grootte in de onderste balk weergegeven.
+- Druk op `Ctrl+Shift+A` (`Cmd+Shift+A` op macOS) om snel alle wedstrijdlogs te selecteren voor download.
+
+<img src="/img/overview/log-files/open-file-2.webp" alt="Logbestanden downloaden" height="450" />
+
+_Hierboven zie je de Engelstalige interface._
+
 ## 🤝 Toegankelijkheidsverbeteringen {#accessibility-enhancements}
 
 AdvantageScope 2027 bevat verschillende updates om de applicatie toegankelijker te maken:
