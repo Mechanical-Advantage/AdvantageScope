@@ -46,6 +46,15 @@ const WPILIB_REGEX =
 const AKIT_REGEX =
   /^(?:akit|Log)_(\d{2})-(\d{2})-(\d{2})_(\d{2})-(\d{2})-(\d{2})(?:_([^_]*)_([pqe])(\d+)(?=$|[^0-9a-zA-Z]))?.*?\.(?:wpilog|wpilogxz|rlog)$/;
 
+// Hoot
+// - Folder (plain): YYYY-MM-DD_HH-MM-SS
+// - Folder (match): <event>_<type><num>
+// - File (unified): [<event>_<type><num>_]YYYY-MM-DD_HH-MM-SS.hoot
+// - File (legacy): [<event>_<type><num>_]<bus>_YYYY-MM-DD_HH-MM-SS.hoot
+const HOOT_FOLDER_PLAIN_REGEX = /^(\d{4})-(\d{2})-(\d{2})_(\d{2})-(\d{2})-(\d{2})$/;
+const HOOT_FOLDER_MATCH_REGEX = /^(.+)_([PQE])(\d+)$/;
+const HOOT_FILE_REGEX = /^(?:(.*?)_([PQE])(\d+)_)?(?:.+_)?(\d{4})-(\d{2})-(\d{2})_(\d{2})-(\d{2})-(\d{2})\.hoot$/;
+
 function parseMatchType(char: string): MatchType | null {
   switch (char.toUpperCase()) {
     case "P":
@@ -89,7 +98,37 @@ function buildTimestamp(
  * Parses a known FRC log filename into structured timestamp, event, and match metadata.
  * Returns null if the filename does not match a recognized convention.
  */
-export function parseLogFilename(filename: string): ParsedLogFilename | null {
+export function parseLogFilename(filename: string, isFolder = false): ParsedLogFilename | null {
+  if (isFolder) {
+    // Hoot folder (plain)
+    let match = HOOT_FOLDER_PLAIN_REGEX.exec(filename);
+    if (match) {
+      const timestamp = buildTimestamp(
+        parseInt(match[1], 10),
+        parseInt(match[2], 10),
+        parseInt(match[3], 10),
+        parseInt(match[4], 10),
+        parseInt(match[5], 10),
+        parseInt(match[6], 10),
+        false
+      );
+      return timestamp ? { timestamp } : null;
+    }
+
+    // Hoot folder (match)
+    match = HOOT_FOLDER_MATCH_REGEX.exec(filename);
+    if (match) {
+      const matchType = parseMatchType(match[2]);
+      if (matchType === null) return null;
+      return {
+        event: match[1],
+        match: { type: matchType, number: parseInt(match[3], 10) }
+      };
+    }
+
+    return null;
+  }
+
   // FIRST Driver Station (plain)
   let match = FIRST_DS_PLAIN_REGEX.exec(filename);
   if (match) {
@@ -170,6 +209,30 @@ export function parseLogFilename(filename: string): ParsedLogFilename | null {
       const matchType = parseMatchType(match[8]);
       if (matchType !== null) {
         result.match = { type: matchType, number: parseInt(match[9], 10) };
+      }
+    }
+    return result;
+  }
+
+  // Hoot
+  match = HOOT_FILE_REGEX.exec(filename);
+  if (match) {
+    const timestamp = buildTimestamp(
+      parseInt(match[4], 10),
+      parseInt(match[5], 10),
+      parseInt(match[6], 10),
+      parseInt(match[7], 10),
+      parseInt(match[8], 10),
+      parseInt(match[9], 10),
+      false
+    );
+    if (!timestamp) return null;
+    const result: ParsedLogFilename = { timestamp };
+    if (match[1] !== undefined && match[1].length > 0) result.event = match[1];
+    if (match[2] !== undefined && match[3] !== undefined) {
+      const matchType = parseMatchType(match[2]);
+      if (matchType !== null) {
+        result.match = { type: matchType, number: parseInt(match[3], 10) };
       }
     }
     return result;

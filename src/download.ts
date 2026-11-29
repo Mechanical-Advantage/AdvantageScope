@@ -250,7 +250,7 @@ function handleMainMessage(message: NamedMessage) {
       parsedFiles.clear();
       fileData.forEach((file, index) => {
         fileSizes.set(file.name, file.size);
-        const parsed = file.isFolder ? null : parseLogFilename(file.name);
+        const parsed = parseLogFilename(file.name, file.isFolder);
         parsedFiles.set(file.name, parsed);
 
         let item = document.createElement("div");
