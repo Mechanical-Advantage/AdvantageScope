@@ -29,6 +29,16 @@ export interface ParsedLogFilename {
   match?: ParsedLogMatch;
 }
 
+// AdvantageKit
+// (akit|Log)_YY-MM-DD_HH-MM-SS[_<event>_<type><num>][<custom suffix>].(wpilog|wpilogxz|rlog)
+const AKIT_REGEX =
+  /^(?:akit|Log)_(\d{2})-(\d{2})-(\d{2})_(\d{2})-(\d{2})-(\d{2})(?:_([^_]*)_([pqe])(\d+)(?=$|[^0-9a-zA-Z]))?.*?\.(?:wpilog|wpilogxz|rlog)$/;
+
+// WPILib DataLogManager
+// (WPILIB|FRC)_YYYYMMDD_HHMMSS[_<event>_<type><num>][.<segment>].wpilog
+const WPILIB_REGEX =
+  /^(?:WPILIB|FRC)_(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})(\d{2})(?:_(.*?)_([PQET])(\d+))?(?:\.\d+)?\.wpilog$/;
+
 // FIRST Driver Station:
 // - Plain: FIRST_DS_YYYYMMDD_HHMMSS[.ffffff].wpilog
 // - Match: FIRST_DS_(FMS|TIMED)_<event>_<type>_<num>[(<replay>)]_YYYYMMDD_HHMMSS[.ffffff].wpilog
@@ -36,15 +46,9 @@ const FIRST_DS_PLAIN_REGEX = /^FIRST_DS_(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})(\d{
 const FIRST_DS_MATCH_REGEX =
   /^FIRST_DS_(?:FMS|TIMED)_(.*?)_([NPQET])_(\d+)(?:\(\d+\))?_(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})(\d{2})(?:\.\d+)?\.wpilog$/;
 
-// WPILib DataLogManager
-// (WPILIB|FRC)_YYYYMMDD_HHMMSS[_<event>_<type><num>][.<segment>].wpilog
-const WPILIB_REGEX =
-  /^(?:WPILIB|FRC)_(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})(\d{2})(?:_(.*?)_([PQET])(\d+))?(?:\.\d+)?\.wpilog$/;
-
-// AdvantageKit
-// (akit|Log)_YY-MM-DD_HH-MM-SS[_<event>_<type><num>][<custom suffix>].(wpilog|wpilogxz|rlog)
-const AKIT_REGEX =
-  /^(?:akit|Log)_(\d{2})-(\d{2})-(\d{2})_(\d{2})-(\d{2})-(\d{2})(?:_([^_]*)_([pqe])(\d+)(?=$|[^0-9a-zA-Z]))?.*?\.(?:wpilog|wpilogxz|rlog)$/;
+// REV StatusLogger
+// REV_YYYYMMDD_HHMMSS[_<event>_<type><num>].revlog
+const REVLOG_REGEX = /^REV_(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})(\d{2})(?:_(.*?)_([PQET])(\d+))?\.revlog$/;
 
 // Hoot
 // - Folder (plain): YYYY-MM-DD_HH-MM-SS
@@ -99,38 +103,56 @@ function buildTimestamp(
  * Returns null if the filename does not match a recognized convention.
  */
 export function parseLogFilename(filename: string, isFolder = false): ParsedLogFilename | null {
-  if (isFolder) {
-    // Hoot folder (plain)
-    let match = HOOT_FOLDER_PLAIN_REGEX.exec(filename);
-    if (match) {
-      const timestamp = buildTimestamp(
-        parseInt(match[1], 10),
-        parseInt(match[2], 10),
-        parseInt(match[3], 10),
-        parseInt(match[4], 10),
-        parseInt(match[5], 10),
-        parseInt(match[6], 10),
-        false
-      );
-      return timestamp ? { timestamp } : null;
+  // AdvantageKit
+  let match = AKIT_REGEX.exec(filename);
+  if (match) {
+    const timestamp = buildTimestamp(
+      2000 + parseInt(match[1], 10),
+      parseInt(match[2], 10),
+      parseInt(match[3], 10),
+      parseInt(match[4], 10),
+      parseInt(match[5], 10),
+      parseInt(match[6], 10),
+      false
+    );
+    if (!timestamp) return null;
+    const result: ParsedLogFilename = { timestamp };
+    if (match[7] !== undefined && match[7].length > 0) result.event = match[7];
+    if (match[8] !== undefined && match[9] !== undefined) {
+      const matchType = parseMatchType(match[8]);
+      if (matchType !== null) {
+        result.match = { type: matchType, number: parseInt(match[9], 10) };
+      }
     }
+    return result;
+  }
 
-    // Hoot folder (match)
-    match = HOOT_FOLDER_MATCH_REGEX.exec(filename);
-    if (match) {
-      const matchType = parseMatchType(match[2]);
-      if (matchType === null) return null;
-      return {
-        event: match[1],
-        match: { type: matchType, number: parseInt(match[3], 10) }
-      };
+  // WPILib DataLogManager / REV StatusLogger
+  match = WPILIB_REGEX.exec(filename) ?? REVLOG_REGEX.exec(filename);
+  if (match) {
+    const timestamp = buildTimestamp(
+      parseInt(match[1], 10),
+      parseInt(match[2], 10),
+      parseInt(match[3], 10),
+      parseInt(match[4], 10),
+      parseInt(match[5], 10),
+      parseInt(match[6], 10),
+      true
+    );
+    if (!timestamp) return null;
+    const result: ParsedLogFilename = { timestamp };
+    if (match[7] !== undefined && match[7].length > 0) result.event = match[7];
+    if (match[8] !== undefined && match[9] !== undefined) {
+      const matchType = parseMatchType(match[8]);
+      if (matchType !== null) {
+        result.match = { type: matchType, number: parseInt(match[9], 10) };
+      }
     }
-
-    return null;
+    return result;
   }
 
   // FIRST Driver Station (plain)
-  let match = FIRST_DS_PLAIN_REGEX.exec(filename);
+  match = FIRST_DS_PLAIN_REGEX.exec(filename);
   if (match) {
     const timestamp = buildTimestamp(
       parseInt(match[1], 10),
@@ -166,52 +188,34 @@ export function parseLogFilename(filename: string, isFolder = false): ParsedLogF
     return result;
   }
 
-  // WPILib DataLogManager
-  match = WPILIB_REGEX.exec(filename);
-  if (match) {
-    const timestamp = buildTimestamp(
-      parseInt(match[1], 10),
-      parseInt(match[2], 10),
-      parseInt(match[3], 10),
-      parseInt(match[4], 10),
-      parseInt(match[5], 10),
-      parseInt(match[6], 10),
-      true
-    );
-    if (!timestamp) return null;
-    const result: ParsedLogFilename = { timestamp };
-    if (match[7] !== undefined && match[7].length > 0) result.event = match[7];
-    if (match[8] !== undefined && match[9] !== undefined) {
-      const matchType = parseMatchType(match[8]);
-      if (matchType !== null) {
-        result.match = { type: matchType, number: parseInt(match[9], 10) };
-      }
+  if (isFolder) {
+    // Hoot folder (plain)
+    let match = HOOT_FOLDER_PLAIN_REGEX.exec(filename);
+    if (match) {
+      const timestamp = buildTimestamp(
+        parseInt(match[1], 10),
+        parseInt(match[2], 10),
+        parseInt(match[3], 10),
+        parseInt(match[4], 10),
+        parseInt(match[5], 10),
+        parseInt(match[6], 10),
+        false
+      );
+      return timestamp ? { timestamp } : null;
     }
-    return result;
-  }
 
-  // AdvantageKit
-  match = AKIT_REGEX.exec(filename);
-  if (match) {
-    const timestamp = buildTimestamp(
-      2000 + parseInt(match[1], 10),
-      parseInt(match[2], 10),
-      parseInt(match[3], 10),
-      parseInt(match[4], 10),
-      parseInt(match[5], 10),
-      parseInt(match[6], 10),
-      false
-    );
-    if (!timestamp) return null;
-    const result: ParsedLogFilename = { timestamp };
-    if (match[7] !== undefined && match[7].length > 0) result.event = match[7];
-    if (match[8] !== undefined && match[9] !== undefined) {
-      const matchType = parseMatchType(match[8]);
-      if (matchType !== null) {
-        result.match = { type: matchType, number: parseInt(match[9], 10) };
-      }
+    // Hoot folder (match)
+    match = HOOT_FOLDER_MATCH_REGEX.exec(filename);
+    if (match) {
+      const matchType = parseMatchType(match[2]);
+      if (matchType === null) return null;
+      return {
+        event: match[1],
+        match: { type: matchType, number: parseInt(match[3], 10) }
+      };
     }
-    return result;
+
+    return null;
   }
 
   // Hoot
