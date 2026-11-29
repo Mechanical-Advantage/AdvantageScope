@@ -12,6 +12,7 @@ on:
 
 env:
   VERSION_SUFFIX: ${{ case(startsWith(github.ref, 'refs/tags/v'), github.ref_name, 'dev') }}
+  ASCOPE_BUILD_TYPE: ${{ github.event_name == 'release' && 'release' || 'snapshot' }}
 
 jobs:
   check-formatting:

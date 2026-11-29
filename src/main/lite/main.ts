@@ -10,7 +10,14 @@ import TinyPopupMenu, { MenuItem, Submenu } from "tiny-popup-menu";
 import WorkerManager from "../../hub/WorkerManager";
 import { getBestLanguage, setupI18n, translateHTML } from "../../i18n/i18n";
 import { AdvantageScopeAssets } from "../../shared/AdvantageScopeAssets";
-import { BUILD_DATE, COPYRIGHT, Distribution, DISTRIBUTION, LITE_VERSION } from "../../shared/buildConstants";
+import {
+  BUILD_DATE,
+  COPYRIGHT,
+  Distribution,
+  DISTRIBUTION,
+  formatVersion,
+  LITE_VERSION
+} from "../../shared/buildConstants";
 import ButtonRect from "../../shared/ButtonRect";
 import { ensureThemeContrast } from "../../shared/Colors";
 import { Field2dCameraMode } from "../../shared/Field2dCameraMode";
@@ -731,7 +738,7 @@ async function handleHubMessage(message: NamedMessage) {
                   content: t("menu.app.aboutAppLite"),
                   callback() {
                     let detailLines: string[] = [];
-                    detailLines.push("Version: " + LITE_VERSION);
+                    detailLines.push("Version: " + formatVersion(LITE_VERSION));
                     detailLines.push(
                       "Distribution: " + (DISTRIBUTION === Distribution.Lite ? "Lite" : "Lite (Driver Station)")
                     );
