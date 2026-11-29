@@ -40,10 +40,11 @@ const WPILIB_REGEX =
   /^(?:WPILIB|FRC)_(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})(\d{2})(?:_(.*?)_([PQET])(\d+))?(?:\.\d+)?\.wpilog$/;
 
 // FIRST Driver Station:
-// - Plain: FIRST_DS_YYYYMMDD_HHMMSS[.ffffff].wpilog
-// - Match: FIRST_DS_(FMS|TIMED)_<event>_<type>_<num>[(<replay>)]_YYYYMMDD_HHMMSS[.ffffff].wpilog
-const FIRST_DS_PLAIN_REGEX = /^FIRST_DS_(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})(\d{2})(?:\.\d+)?\.wpilog$/;
-const FIRST_DS_MATCH_REGEX =
+// - Standard: FIRST_DS_YYYYMMDD_HHMMSS[.ffffff][_(FMS|TIMED)_<event>_<type>_<num>[(<replay>)]].wpilog
+// - Legacy match: FIRST_DS_(FMS|TIMED)_<event>_<type>_<num>[(<replay>)]_YYYYMMDD_HHMMSS[.ffffff].wpilog
+const FIRST_DS_REGEX =
+  /^FIRST_DS_(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})(\d{2})(?:\.\d+)?(?:_(?:FMS|TIMED)_(.*?)_([NPQET])_(\d+)(?:\(\d+\))?)?\.wpilog$/;
+const FIRST_DS_LEGACY_MATCH_REGEX =
   /^FIRST_DS_(?:FMS|TIMED)_(.*?)_([NPQET])_(\d+)(?:\(\d+\))?_(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})(\d{2})(?:\.\d+)?\.wpilog$/;
 
 // REV StatusLogger
@@ -127,8 +128,8 @@ export function parseLogFilename(filename: string, isFolder = false): ParsedLogF
     return result;
   }
 
-  // WPILib DataLogManager / REV StatusLogger
-  match = WPILIB_REGEX.exec(filename) ?? REVLOG_REGEX.exec(filename);
+  // WPILib DataLogManager / REV StatusLogger / FIRST Driver Station
+  match = WPILIB_REGEX.exec(filename) ?? REVLOG_REGEX.exec(filename) ?? FIRST_DS_REGEX.exec(filename);
   if (match) {
     const timestamp = buildTimestamp(
       parseInt(match[1], 10),
@@ -151,23 +152,8 @@ export function parseLogFilename(filename: string, isFolder = false): ParsedLogF
     return result;
   }
 
-  // FIRST Driver Station (plain)
-  match = FIRST_DS_PLAIN_REGEX.exec(filename);
-  if (match) {
-    const timestamp = buildTimestamp(
-      parseInt(match[1], 10),
-      parseInt(match[2], 10),
-      parseInt(match[3], 10),
-      parseInt(match[4], 10),
-      parseInt(match[5], 10),
-      parseInt(match[6], 10),
-      true
-    );
-    return timestamp ? { timestamp } : null;
-  }
-
-  // FIRST Driver Station (match)
-  match = FIRST_DS_MATCH_REGEX.exec(filename);
+  // FIRST Driver Station (legacy match)
+  match = FIRST_DS_LEGACY_MATCH_REGEX.exec(filename);
   if (match) {
     const timestamp = buildTimestamp(
       parseInt(match[4], 10),
