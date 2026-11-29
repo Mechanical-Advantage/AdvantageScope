@@ -30,21 +30,18 @@ export interface ParsedLogFilename {
 }
 
 // FIRST Driver Station:
-// - Plain (current & pre-alpha-7 with microseconds): FIRST_DS_YYYYMMDD_HHMMSS[.ffffff].wpilog[xz]
-// - Current beta timed/match: FIRST_DS_TIMED_<event>_<type>_<num>[(<replay>)]_YYYYMMDD_HHMMSS[.ffffff].wpilog[xz]
-// - Forward-compatible reordered timed/match: FIRST_DS_[TIMED_]YYYYMMDD_HHMMSS[.ffffff]_<event>_<type>[_]<num>[(<replay>)].wpilog[xz]
-const FIRST_DS_PLAIN_REGEX = /^FIRST_DS_(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})(\d{2})(?:\.\d+)?\.(?:wpilog|wpilogxz)$/;
-const FIRST_DS_TIMED_LEGACY_REGEX =
-  /^FIRST_DS_TIMED_(.*?)_([NPQE])_(\d+)(?:\(\d+\))?_(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})(\d{2})(?:\.\d+)?\.(?:wpilog|wpilogxz)$/;
-const FIRST_DS_TIMED_REORDERED_REGEX =
-  /^FIRST_DS_(?:TIMED_)?(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})(\d{2})(?:\.\d+)?_(.*?)_([NPQE])_?(\d+)(?:\(\d+\))?\.(?:wpilog|wpilogxz)$/;
+// - Plain: FIRST_DS_YYYYMMDD_HHMMSS[.ffffff].wpilog
+// - Match: FIRST_DS_(FMS|TIMED)_<event>_<type>_<num>[(<replay>)]_YYYYMMDD_HHMMSS[.ffffff].wpilog
+const FIRST_DS_PLAIN_REGEX = /^FIRST_DS_(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})(\d{2})(?:\.\d+)?\.wpilog$/;
+const FIRST_DS_MATCH_REGEX =
+  /^FIRST_DS_(?:FMS|TIMED)_(.*?)_([NPQET])_(\d+)(?:\(\d+\))?_(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})(\d{2})(?:\.\d+)?\.wpilog$/;
 
-// WPILib DataLogManager (2027 WPILIB_ and legacy FRC_, with optional rotated segment suffix):
-// (WPILIB|FRC)_YYYYMMDD_HHMMSS[_<event>_<type><num>][.<segment>].wpilog[xz]
+// WPILib DataLogManager
+// (WPILIB|FRC)_YYYYMMDD_HHMMSS[_<event>_<type><num>][.<segment>].wpilog
 const WPILIB_REGEX =
-  /^(?:WPILIB|FRC)_(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})(\d{2})(?:_(.*?)_([PQET])(\d+))?(?:\.\d+)?\.(?:wpilog|wpilogxz)$/;
+  /^(?:WPILIB|FRC)_(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})(\d{2})(?:_(.*?)_([PQET])(\d+))?(?:\.\d+)?\.wpilog$/;
 
-// AdvantageKit (akit_ and legacy Log_, local time, arbitrary user-customizable suffix):
+// AdvantageKit
 // (akit|Log)_YY-MM-DD_HH-MM-SS[_<event>_<type><num>][<custom suffix>].(wpilog|wpilogxz|rlog)
 const AKIT_REGEX =
   /^(?:akit|Log)_(\d{2})-(\d{2})-(\d{2})_(\d{2})-(\d{2})-(\d{2})(?:_([^_]*)_([pqe])(\d+)(?=$|[^0-9a-zA-Z]))?.*?\.(?:wpilog|wpilogxz|rlog)$/;
@@ -108,8 +105,8 @@ export function parseLogFilename(filename: string): ParsedLogFilename | null {
     return timestamp ? { timestamp } : null;
   }
 
-  // FIRST Driver Station (current beta timed/match order)
-  match = FIRST_DS_TIMED_LEGACY_REGEX.exec(filename);
+  // FIRST Driver Station (match)
+  match = FIRST_DS_MATCH_REGEX.exec(filename);
   if (match) {
     const timestamp = buildTimestamp(
       parseInt(match[4], 10),
@@ -126,28 +123,6 @@ export function parseLogFilename(filename: string): ParsedLogFilename | null {
     const matchType = parseMatchType(match[2]);
     if (matchType !== null) {
       result.match = { type: matchType, number: parseInt(match[3], 10) };
-    }
-    return result;
-  }
-
-  // FIRST Driver Station (forward-compatible timestamp-first timed/match order)
-  match = FIRST_DS_TIMED_REORDERED_REGEX.exec(filename);
-  if (match) {
-    const timestamp = buildTimestamp(
-      parseInt(match[1], 10),
-      parseInt(match[2], 10),
-      parseInt(match[3], 10),
-      parseInt(match[4], 10),
-      parseInt(match[5], 10),
-      parseInt(match[6], 10),
-      true
-    );
-    if (!timestamp) return null;
-    const result: ParsedLogFilename = { timestamp };
-    if (match[7].length > 0) result.event = match[7];
-    const matchType = parseMatchType(match[8]);
-    if (matchType !== null) {
-      result.match = { type: matchType, number: parseInt(match[9], 10) };
     }
     return result;
   }
@@ -204,9 +179,7 @@ export function parseLogFilename(filename: string): ParsedLogFilename | null {
 }
 
 /**
- * Formats a parsed log timestamp with weekday, short month, date, and 12/24-hour time.
- * UTC timestamps are converted to local time with the short timezone name appended;
- * local-time timestamps are formatted as-is without timezone conversion.
+ * Formats a parsed log timestamp for human-readable display.
  */
 export function formatParsedTimestamp(
   timestamp: ParsedLogTimestamp,
