@@ -381,6 +381,10 @@ export class CommandsV3Normalizer {
 
     const commands: V3LogCommand[] = [];
 
+    // When querying past the latest observation timestamp (e.g. during live streaming),
+    // clamp the query start to latestObsTime so active open-ended commands remain visible.
+    const effectiveStart = start > latestObsTime && start <= end ? latestObsTime : start;
+
     for (let s = 0; s < slotCount; s++) {
       const slotField = log.getField(`${schedulerKey}/${COMMANDS_V3_SUBTREE}/slots/${s}`);
       if (!slotField) continue;
@@ -392,7 +396,7 @@ export class CommandsV3Normalizer {
       if (n === 0) continue;
 
       // Locate the candidate start index
-      const lastLessOrEqual = findLastLessOrEqual(timestamps, start);
+      const lastLessOrEqual = findLastLessOrEqual(timestamps, effectiveStart);
       const startIndex = lastLessOrEqual === -1 ? 0 : Math.max(0, lastLessOrEqual - 1);
 
       for (let i = startIndex; i < n; i++) {
@@ -405,7 +409,7 @@ export class CommandsV3Normalizer {
         const val = values[i];
 
         // A non-empty string indicates an active command run descriptor
-        if (val && val.length > 0 && cmdEnd >= start && cmdStart <= end) {
+        if (val && val.length > 0 && cmdEnd >= effectiveStart && cmdStart <= end) {
           try {
             const desc = JSON.parse(val) as CommandV3Descriptor;
             commands.push({
