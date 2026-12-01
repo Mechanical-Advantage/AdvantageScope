@@ -9,8 +9,8 @@ import { ensureThemeContrast } from "../../shared/Colors";
 import LineGraphFilter from "../../shared/LineGraphFilter";
 import { SelectionMode } from "../../shared/Selection";
 import { SourceListState } from "../../shared/SourceListConfig";
-import { isChildLog } from "../../shared/log/LogKeyUtils";
 import { V3LogCommand } from "../../shared/log/LogCommandState";
+import { isChildLog } from "../../shared/log/LogKeyUtils";
 import { getLogValueText } from "../../shared/log/LogUtil";
 import { LogValueSetNumber } from "../../shared/log/LogValueSets";
 import { getAkitTimestampKeyForField, getRobotStateRanges } from "../../shared/log/RobotState";
@@ -730,7 +730,7 @@ export default class LineGraphController implements TabController {
     }
 
     this.discreteSourceList.getState().forEach((fieldItem) => {
-      if (!fieldItem.visible || fieldItem.type === "alerts" || fieldItem.type === "commands") return;
+      if (!fieldItem.visible || fieldItem.type === "alerts" || fieldItem.type === "commandsV3") return;
 
       let data = window.log.getRange(fieldItem.logKey, timeRange[0], timeRange[1]);
       if (data === undefined) return;
@@ -841,7 +841,7 @@ export default class LineGraphController implements TabController {
     let commandRowCount = 0;
     this.discreteSourceList
       .getState()
-      .filter((fieldItem) => fieldItem.visible && fieldItem.type === "commands")
+      .filter((fieldItem) => fieldItem.visible && fieldItem.type === "commandsV3")
       .forEach((fieldItem) => {
         let logCommands = window.log.getV3Commands(fieldItem.logKey, timeRange[0], timeRange[1]);
         if (logCommands.length === 0) {

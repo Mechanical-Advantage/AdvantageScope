@@ -116,7 +116,7 @@ export const LineGraphController_DiscreteConfig: SourceListConfig = {
       options: []
     },
     {
-      key: "commands",
+      key: "commandsV3",
       symbol: "menu",
       showInTypeName: false,
       color: "#3957dd",
