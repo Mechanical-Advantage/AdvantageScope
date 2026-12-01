@@ -120,6 +120,19 @@ Le 📉 [Graphique linéaire](/tab-reference/line-graph) et la chronologie bén�
 
 _L'interface en anglais est illustrée ci-dessus._
 
+## 📥 Améliorations du téléchargement de journaux {#log-downloading-improvements}
+
+La [fenêtre de téléchargement des journaux](/overview/log-files#downloading-from-the-robot) a été modernisée pour faciliter et accélérer la recherche et le téléchargement des journaux de compétition :
+
+- Les journaux de match sont mis en évidence visuellement dans la liste des fichiers afin que les matchs de compétition ressortent d'un seul coup d'œil.
+- Le survol ou la sélection d'un journal analyse son nom de fichier pour afficher les horodatages localisés (y compris le format 12 heures), le nom de l'événement et les détails du match dans la barre inférieure et les info-bulles.
+- La sélection de plusieurs journaux affiche le nombre total d'éléments sélectionnés et leur taille combinée dans la barre inférieure.
+- Appuyez sur `Ctrl+Maj+A` (`Cmd+Maj+A` sur macOS) pour sélectionner rapidement tous les journaux de match à télécharger.
+
+<img src="/img/overview/log-files/open-file-2.webp" alt="Téléchargement des fichiers journaux" height="450" />
+
+_L'interface en anglais est illustrée ci-dessus._
+
 ## 🤝 Améliorations d'accessibilité {#accessibility-enhancements}
 
 AdvantageScope 2027 inclut plusieurs mises à jour pour rendre l'application plus accessible :

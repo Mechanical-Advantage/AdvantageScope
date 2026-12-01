@@ -80,6 +80,14 @@ AdvantageScope incluye varios atajos de teclado para que puedas moverte más rá
 <tr><td>`Ctrl+\`</td><td>Ajustar el zoom de la línea de tiempo al rango habilitado</td></tr>
 </table>
 
+### Ventana de descarga {#download-window}
+
+<table>
+<tr><td>`Ctrl+A`</td><td>Seleccionar o deseleccionar todos los registros</td></tr>
+<tr><td>`Ctrl+Shift+A`</td><td>Seleccionar o deseleccionar todos los registros de partidos</td></tr>
+<tr><td>`Enter`</td><td>Descargar los registros seleccionados</td></tr>
+</table>
+
 ### Touch Bar {#touch-bar}
 
 En los modelos de MacBook compatibles, puedes usar la Touch Bar para recorrer el registro y agregar pestañas nuevas.

@@ -80,6 +80,14 @@ AdvantageScope include numeroase scurtături de tastatură care permit o navigar
 <tr><td>`Ctrl+\`</td><td>Zoom pe axa timpului la intervalul activ (enabled)</td></tr>
 </table>
 
+### Fereastra de descărcare {#download-window}
+
+<table>
+<tr><td>`Ctrl+A`</td><td>Selectează sau deselectează toate logurile</td></tr>
+<tr><td>`Ctrl+Shift+A`</td><td>Selectează sau deselectează toate logurile de meci</td></tr>
+<tr><td>`Enter`</td><td>Descarcă logurile selectate</td></tr>
+</table>
+
 ### Touch Bar {#touch-bar}
 
 Pe modelele de MacBook suportate, Touch Bar-ul poate fi utilizat pentru derularea prin log și adăugarea de file noi.

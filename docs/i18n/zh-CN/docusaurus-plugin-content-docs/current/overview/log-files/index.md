@@ -42,13 +42,15 @@ _上图所示为英文界面。_
 <img src="/img/prefs_zh-CN.webp" alt="首选项图解" height="450" />
 </details>
 
-点击 `文件` > `下载日志...` 打开下载窗口（支持 Systemcore 和 roboRIO）。连接机器人后，列表会按时间倒序列出可用日志，最新的排在最上方。勾选一个或多个日志文件或文件夹（按住 Shift 点击可连续多选，或按 **Cmd/Ctrl + A** 全选），然后点击 ↓ 图标并选择保存位置。
+点击 `文件` > `下载日志...` 打开下载窗口（支持 Systemcore 和 roboRIO）。连接机器人后，列表会按时间倒序列出可用日志，最新的排在最上方，并会高亮显示比赛日志。将鼠标悬停在日志上或选中日志，即可在底部栏预览解析出的时间戳、赛事和比赛详情；选中多个日志时，底部栏会显示总数量和总大小。
+
+选择一个或多个日志文件或文件夹进行下载（按住 Shift 点击可连续多选，按 **Cmd/Ctrl + A** 可全选，按 **Cmd/Ctrl + Shift + A** 可选中所有比赛日志）。然后点击 ↓ 图标（或按 **Enter** 键）并选择保存位置。
 
 :::tip
 批量下载多个文件时，AdvantageScope 会自动跳过目标文件夹中已存在的文件。
 :::
 
-<img src="/img/overview/log-files/open-file-2.webp" alt="下载日志文件" height="350" />
+<img src="/img/overview/log-files/open-file-2.webp" alt="下载日志文件" height="450" />
 
 _上图所示为英文界面。_
 

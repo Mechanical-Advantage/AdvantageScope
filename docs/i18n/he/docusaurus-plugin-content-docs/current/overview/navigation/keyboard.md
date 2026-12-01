@@ -80,6 +80,14 @@ AdvantageScope כוללת קיצורי מקלדת רבים שמאיצים את �
 <tr><td>`Ctrl+\`</td><td>התקרבות (Zoom) בציר הזמן לטווח שבו הרובוט מאופשר (Enabled)</td></tr>
 </table>
 
+### חלון ההורדה {#download-window}
+
+<table>
+<tr><td>`Ctrl+A`</td><td>בחירה או ביטול בחירה של כל היומנים</td></tr>
+<tr><td>`Ctrl+Shift+A`</td><td>בחירה או ביטול בחירה של כל יומני המשחק</td></tr>
+<tr><td>`Enter`</td><td>הורדת היומנים שנבחרו</td></tr>
+</table>
+
 ### Touch Bar {#touch-bar}
 
 בדגמי MacBook תומכים, אפשר להשתמש ב-Touch Bar כדי לדפדף לאורך היומן ולהוסיף כרטיסיות חדשות.

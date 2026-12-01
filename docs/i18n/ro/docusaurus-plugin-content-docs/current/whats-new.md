@@ -120,6 +120,19 @@ _Mai sus este prezentată interfața în limba engleză._
 
 _Mai sus este prezentată interfața în limba engleză._
 
+## 📥 Îmbunătățiri la descărcarea logurilor {#log-downloading-improvements}
+
+[Fereastra de descărcare a logurilor](/overview/log-files#downloading-from-the-robot) a fost actualizată pentru a face găsirea și descărcarea logurilor de competiție mai rapide:
+
+- Logurile de meci sunt evidențiate vizual în lista de fișiere, astfel încât meciurile de competiție să iasă în evidență dintr-o privire.
+- Trecerea cu mouse-ul peste un log sau selectarea acestuia analizează numele fișierului pentru a afișa marcaje de timp localizate (inclusiv formatul de 12 ore), numele evenimentelor și detaliile meciului în bara de jos și în sugestiile descriptive (tooltips).
+- Selectarea mai multor loguri afișează numărul total selectat și dimensiunea combinată în bara de jos.
+- Apasă `Ctrl+Shift+A` (`Cmd+Shift+A` pe macOS) pentru a selecta rapid toate logurile de meci pentru descărcare.
+
+<img src="/img/overview/log-files/open-file-2.webp" alt="Descărcarea fișierelor log" height="450" />
+
+_Mai sus este prezentată interfața în limba engleză._
+
 ## 🤝 Îmbunătățiri de accesibilitate {#accessibility-enhancements}
 
 AdvantageScope 2027 include câteva actualizări pentru a face aplicația mai accesibilă:

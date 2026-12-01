@@ -42,13 +42,15 @@ _上圖所示為英文介面。_
 <img src="/img/prefs_zh-TW.webp" alt="偏好設定圖解" height="450" />
 </details>
 
-點擊 `檔案` > `下載日誌...` 開啟下載視窗，Systemcore 與 roboRIO 皆支援此功能。連線到機器人後，可用的日誌會顯示在清單中，最新的排在最上方。選擇一個或多個要下載的日誌檔案或資料夾（按住 Shift 點擊可選取範圍，或按 **Cmd/Ctrl + A** 全選），接著點擊 ↓ 符號並選擇儲存位置。
+點擊 `檔案` > `下載日誌...` 開啟下載視窗，Systemcore 與 roboRIO 皆支援此功能。連線到機器人後，可用的日誌會顯示在清單中，最新的排在最上方，並會醒目提示比賽日誌。將滑鼠游標停留在日誌上或選取日誌，即可在底部列預覽解析後的時間戳記、賽事與比賽詳細資訊；選取多個日誌時，則可查看總數量與總大小。
+
+選擇一個或多個要下載的日誌檔案或資料夾（按住 Shift 點擊可選取範圍，按 **Cmd/Ctrl + A** 可全選，或按 **Cmd/Ctrl + Shift + A** 選取所有比賽日誌）。接著點擊 ↓ 符號（或按 **Enter** 鍵）並選擇儲存位置。
 
 :::tip
 下載多個檔案時，AdvantageScope 會跳過目的地資料夾中已存在的任何檔案。
 :::
 
-<img src="/img/overview/log-files/open-file-2.webp" alt="下載日誌檔案" height="350" />
+<img src="/img/overview/log-files/open-file-2.webp" alt="下載日誌檔案" height="450" />
 
 _上圖所示為英文介面。_
 

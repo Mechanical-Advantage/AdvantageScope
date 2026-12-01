@@ -56,7 +56,7 @@ import {
   tValue
 } from "../../shared/SourceListConfig";
 import TabType, { getAllTabTypes, getDefaultTabTitle, getTabAccelerator, getTabIcon } from "../../shared/TabType";
-import { BUILD_DATE, COPYRIGHT, DISTRIBUTION, Distribution } from "../../shared/buildConstants";
+import { BUILD_DATE, COPYRIGHT, DISTRIBUTION, Distribution, formatVersion } from "../../shared/buildConstants";
 import { Units } from "../../shared/units";
 import { createUUID, DS_LOG_HEADER_LENGTH, formatDate, getWpilibDocsUrl, isDsLogHeader } from "../../shared/util";
 import { GITHUB_REPOSITORY } from "../github";
@@ -2767,7 +2767,7 @@ function setupMenu() {
 /** Creates the "About AdvantageScope" window. */
 function createAboutWindow() {
   let detailLines: string[] = [];
-  detailLines.push("Version: " + (app.isPackaged ? app.getVersion() : "Development"));
+  detailLines.push("Version: " + (app.isPackaged ? formatVersion(app.getVersion()) : "Development"));
   detailLines.push("Distribution: " + (DISTRIBUTION === Distribution.WPILib ? "WPILib" : "FRC 6328"));
   detailLines.push("Platform: " + process.platform + "-" + process.arch);
   detailLines.push("Build Date: " + BUILD_DATE);
@@ -3668,6 +3668,7 @@ function openDownload(parentWindow: Electron.BrowserWindow) {
 
     // Init messages
     sendMessage(downloadWindow, "set-platform", process.platform);
+    sendMessage(downloadWindow, "set-system-locale", app.getSystemLocale());
     sendAllPreferences();
   });
   downloadWindow.on("blur", () => sendMessage(downloadWindow!, "set-focused", false));

@@ -8,12 +8,20 @@
 import { getBabelOutputPlugin } from "@rollup/plugin-babel";
 import typescript from "@rollup/plugin-typescript";
 import yaml from "@rollup/plugin-yaml";
+import { execSync } from "child_process";
 import fs from "fs";
 import { replacePlugin } from "rolldown/plugins";
 
 const isWpilib = process.env.ASCOPE_DISTRIBUTION === "WPILIB";
 const isDS = process.env.ASCOPE_DISTRIBUTION === "LITEDS";
 const isLite = process.env.ASCOPE_DISTRIBUTION === "LITE" || isDS;
+const buildType = process.env.ASCOPE_BUILD_TYPE ?? "local";
+let commitHash = "unknown";
+try {
+  commitHash = execSync("git rev-parse --short HEAD", { stdio: ["ignore", "pipe", "ignore"] })
+    .toString()
+    .trim();
+} catch {}
 const licenseHeader =
   "// Copyright (c) 2021-2026 Littleton Robotics\n// http://github.com/Mechanical-Advantage\n//\n// Use of this source code is governed by a BSD\n// license that can be found in the LICENSE file\n// at the resources directory of this application.\n";
 const liteI18nLoader =
@@ -74,6 +82,8 @@ function bundle(input, isMain, isXRClient, external = []) {
           __distribution__: isWpilib ? "WPILib" : isDS ? "LiteDS" : isLite ? "Lite" : "FRC6328",
           __version__: packageJson.version,
           __build_date__: new Date().toISOString(),
+          __build_type__: buildType,
+          __commit_hash__: commitHash,
           __copyright__: packageJson.build.copyright
         },
         {

@@ -108,6 +108,17 @@ The 📉 [Line Graph](/tab-reference/line-graph) and timeline include several vi
 
 <img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="Color-coded robot mode overlay on the line graph" />
 
+## 📥 Log Downloading Improvements {#log-downloading-improvements}
+
+The [log download window](/overview/log-files#downloading-from-the-robot) has been refreshed to make finding and downloading competition logs faster:
+
+- Match logs are visually highlighted in the file list so competition matches stand out at a glance.
+- Hovering over or selecting a log parses its filename to show localized timestamps (including 12-hour time), event names, and match details in the footer bar and tooltips.
+- Selecting multiple logs displays the total selected count and combined size in the footer.
+- Press `Ctrl+Shift+A` (`Cmd+Shift+A` on macOS) to quickly select all match logs for download.
+
+<img src="/img/overview/log-files/open-file-2.webp" alt="Downloading log files" height="450" />
+
 ## 🤝 Accessibility Enhancements {#accessibility-enhancements}
 
 AdvantageScope 2027 includes several updates to make the application more accessible:

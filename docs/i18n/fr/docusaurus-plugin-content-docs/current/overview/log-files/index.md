@@ -48,13 +48,15 @@ Ouvrez les préférences via `App` > `Afficher les préférences...` (Windows/Li
 <img src="/img/prefs_fr.webp" alt="Fenêtre des préférences" height="450" />
 </details>
 
-Cliquez sur `Fichier` > `Télécharger les journaux...` pour ouvrir la fenêtre de téléchargement (prise en charge sur Systemcore et roboRIO). Une fois la connexion établie, les fichiers disponibles s'affichent du plus récent au plus ancien. Sélectionnez un ou plusieurs fichiers ou dossiers (Maj-clic pour une plage, ou **cmd/ctrl + A** pour tout sélectionner), puis cliquez sur la flèche ↓ pour choisir où les enregistrer.
+Cliquez sur `Fichier` > `Télécharger les journaux...` pour ouvrir la fenêtre de téléchargement (prise en charge sur Systemcore et roboRIO). Une fois la connexion établie, les journaux disponibles s'affichent du plus récent au plus ancien, et les journaux de match sont mis en évidence. Survolez ou sélectionnez un journal pour prévisualiser son horodatage, son événement et les détails du match dans la barre inférieure, ou sélectionnez plusieurs journaux pour afficher le nombre total et la taille combinée.
+
+Sélectionnez un ou plusieurs fichiers journaux ou dossiers à télécharger (Maj-clic pour une plage, **cmd/ctrl + A** pour tout sélectionner, ou **cmd/ctrl + maj + A** pour sélectionner tous les journaux de match). Cliquez ensuite sur la flèche ↓ (ou appuyez sur **Entrée**) et choisissez où les enregistrer.
 
 :::tip
 Lors d'un téléchargement groupé, AdvantageScope ignore automatiquement les fichiers déjà présents dans le dossier de destination.
 :::
 
-<img src="/img/overview/log-files/open-file-2.webp" alt="Téléchargement des fichiers journaux" height="350" />
+<img src="/img/overview/log-files/open-file-2.webp" alt="Téléchargement des fichiers journaux" height="450" />
 
 _L'interface en anglais est illustrée ci-dessus._
 

@@ -48,13 +48,15 @@ Masaüstünde FIRST Driver Station tarafından oluşturulan bir WPILOG dosyasın
 <img src="/img/prefs_tr.webp" alt="Tercihler penceresi" height="450" />
 </details>
 
-`Dosya` > `Logları indir...` seçeneğine tıklayarak indirme penceresini açın. Log indirme özelliği Systemcore ve roboRIO'da desteklenir. Robota bağlandığınızda mevcut loglar en yenisi en üstte olacak şekilde listelenir. İndirmek istediğiniz bir veya daha fazla log dosyasını ya da klasörü seçin (aralık seçmek için Shift ile tıklayın veya tümünü seçmek için **cmd/ctrl + A** kullanın). Ardından ↓ simgesine tıklayıp kayıt konumunu seçin.
+`Dosya` > `Logları indir...` seçeneğine tıklayarak indirme penceresini açın. Log indirme özelliği Systemcore ve roboRIO'da desteklenir. Robota bağlandığınızda mevcut loglar en yenisi en üstte olacak şekilde listelenir ve maç logları vurgulanır. Alt çubukta ayrıştırılmış zaman damgasını, etkinlik ve maç ayrıntılarını önizlemek için bir logun üzerine gelin veya seçin; toplam sayıyı ve boyutu görmek için birden fazla log seçin.
+
+İndirmek istediğiniz bir veya daha fazla log dosyasını ya da klasörü seçin (aralık seçmek için Shift ile tıklayın, tümünü seçmek için **cmd/ctrl + A** veya tüm maç loglarını seçmek için **cmd/ctrl + shift + A** kullanın). Ardından ↓ simgesine tıklayın (veya **Enter** tuşuna basın) ve kayıt konumunu seçin.
 
 :::tip
 Birden fazla dosya indirirken AdvantageScope, hedef klasörde zaten bulunan dosyaları otomatik olarak atlar.
 :::
 
-<img src="/img/overview/log-files/open-file-2.webp" alt="Log dosyalarını indirme" height="350" />
+<img src="/img/overview/log-files/open-file-2.webp" alt="Log dosyalarını indirme" height="450" />
 
 _Yukarıda İngilizce arayüz gösteriliyor._
 

@@ -120,6 +120,19 @@ _上圖所示為英文介面。_
 
 _上圖所示為英文介面。_
 
+## 📥 日誌下載改進 {#log-downloading-improvements}
+
+[日誌下載視窗](/overview/log-files#downloading-from-the-robot)已重新設計，讓你更快找到並下載比賽日誌：
+
+- 比賽日誌會在檔案清單中以視覺方式醒目提示，讓正式比賽一目瞭然。
+- 將滑鼠游標停留在日誌上或選取日誌時，系統會解析檔名並在底部列與工具提示中顯示本地化時間戳記（含 12 小時制）、賽事名稱與比賽詳細資訊。
+- 選取多個日誌時，底部列會顯示已選取的總數量與合併大小。
+- 按下 `Ctrl+Shift+A`（macOS 為 `Cmd+Shift+A`）即可快速選取所有比賽日誌進行下載。
+
+<img src="/img/overview/log-files/open-file-2.webp" alt="下載日誌檔案" height="450" />
+
+_上圖所示為英文介面。_
+
 ## 🤝 無障礙功能強化 {#accessibility-enhancements}
 
 AdvantageScope 2027 包含多項更新，提升應用程式的無障礙體驗：

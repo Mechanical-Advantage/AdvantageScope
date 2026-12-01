@@ -120,6 +120,19 @@ _Yukarıda İngilizce arayüz gösteriliyor._
 
 _Yukarıda İngilizce arayüz gösteriliyor._
 
+## 📥 Log indirme iyileştirmeleri {#log-downloading-improvements}
+
+[Log indirme penceresi](/overview/log-files#downloading-from-the-robot), yarışma loglarını bulmayı ve indirmeyi hızlandırmak için yenilendi:
+
+- Yarışma maçlarının ilk bakışta öne çıkması için maç logları dosya listesinde görsel olarak vurgulanır.
+- Bir logun üzerine gelindiğinde veya seçildiğinde dosya adı ayrıştırılarak yerelleştirilmiş zaman damgaları (12 saatlik biçim dahil), etkinlik adları ve maç ayrıntıları alt çubukta ve araç ipuçlarında gösterilir.
+- Birden fazla log seçildiğinde alt çubukta toplam seçili sayı ve birleşik boyut görüntülenir.
+- İndirmek üzere tüm maç loglarını hızlıca seçmek için `Ctrl+Shift+A` (macOS'ta `Cmd+Shift+A`) tuşlarına basın.
+
+<img src="/img/overview/log-files/open-file-2.webp" alt="Log dosyalarını indirme" height="450" />
+
+_Yukarıda İngilizce arayüz gösteriliyor._
+
 ## 🤝 Erişilebilirlik iyileştirmeleri {#accessibility-enhancements}
 
 AdvantageScope 2027, uygulamayı daha erişilebilir kılmak için çeşitli güncellemeler içerir:
