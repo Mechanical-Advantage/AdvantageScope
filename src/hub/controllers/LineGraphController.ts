@@ -1050,7 +1050,8 @@ export default class LineGraphController implements TabController {
           (cmd) =>
             (cmd.parentId === undefined ||
               cmd.depth === 0 ||
-              filteredCommands.values().find((c) => c.id === cmd.parentId) === undefined) &&
+              !commandMap.has(cmd.parentId) ||
+              !filteredCommands.has(commandMap.get(cmd.parentId)!)) &&
             cmd.range[1] >= timeRange[0] &&
             cmd.range[0] <= timeRange[1]
         );

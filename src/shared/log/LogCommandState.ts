@@ -64,18 +64,18 @@ export type V3MechanismProto = {
 export type V3CommandProto = {
   name: string;
   id: number;
-  parent_id?: number;
+  parentId?: number;
   requirements: V3MechanismProto[];
-  last_time_ms: number;
-  total_time_ms: number;
-  is_default_command?: boolean;
+  lastTimeMs: number;
+  totalTimeMs: number;
+  isDefaultCommand?: boolean;
 };
 
 /**
  * 1-to-1 mapping to the v3 scheduler protobuf.
  */
 export type V3SchedulerProto = {
-  running_commands: V3CommandProto[];
-  queued_commands: V3CommandProto[];
-  last_time_ms: number;
+  runningCommands: V3CommandProto[];
+  queuedCommands: V3CommandProto[];
+  lastTimeMs?: number;
 };

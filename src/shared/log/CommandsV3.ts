@@ -192,7 +192,7 @@ export class CommandsV3Normalizer {
     state.lastObservationTimestamp = timestamp;
     log.putNumber(`${key}/${COMMANDS_V3_SUBTREE}/observations`, timestamp, state.observationCount);
 
-    const running = proto.running_commands ?? [];
+    const running = proto.runningCommands ?? [];
     const currentMap = new Map<number, V3CommandProto>();
     running.forEach((cmd) => currentMap.set(cmd.id, cmd));
 
@@ -231,11 +231,11 @@ export class CommandsV3Normalizer {
     const computeDepth = (cmd: V3CommandProto, visited = new Set<number>()): number => {
       if (visited.has(cmd.id)) return 0;
       visited.add(cmd.id);
-      if (cmd.parent_id === undefined) return 0;
-      if (activeDepths.has(cmd.parent_id)) {
-        return activeDepths.get(cmd.parent_id)! + 1;
+      if (cmd.parentId === undefined) return 0;
+      if (activeDepths.has(cmd.parentId)) {
+        return activeDepths.get(cmd.parentId)! + 1;
       }
-      const parentInSnapshot = currentMap.get(cmd.parent_id);
+      const parentInSnapshot = currentMap.get(cmd.parentId);
       if (parentInSnapshot) {
         return computeDepth(parentInSnapshot, visited) + 1;
       }
@@ -264,10 +264,10 @@ export class CommandsV3Normalizer {
         requirements: cmd.requirements ? cmd.requirements.map((r) => r.name) : [],
         depth
       };
-      if (cmd.parent_id !== undefined) {
-        descriptor.parentId = cmd.parent_id;
+      if (cmd.parentId !== undefined) {
+        descriptor.parentId = cmd.parentId;
       }
-      if (cmd.is_default_command) {
+      if (cmd.isDefaultCommand) {
         descriptor.isDefaultCommand = true;
       }
 
