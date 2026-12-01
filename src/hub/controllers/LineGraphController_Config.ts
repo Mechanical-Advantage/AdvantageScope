@@ -117,7 +117,6 @@ export const LineGraphController_DiscreteConfig: SourceListConfig = {
     },
     {
       key: "commands",
-      display: "Commands",
       symbol: "menu",
       showInTypeName: false,
       color: "#3957dd",
@@ -126,67 +125,33 @@ export const LineGraphController_DiscreteConfig: SourceListConfig = {
       options: [
         {
           key: "depth",
-          display: "Depth",
           showInTypeName: false,
-          values: [
-            { key: "all", display: "All" },
-            { key: "roots", display: "Roots Only" },
-            { key: "1", display: "Depth 1" },
-            { key: "2", display: "Depth 2" },
-            { key: "3", display: "Depth 3" }
-          ]
+          values: ["all", "roots", "1", "2", "3"]
         },
         {
           key: "minDuration",
-          display: "Min Duration",
           showInTypeName: false,
-          values: [
-            { key: "0", display: "None" },
-            { key: "20", display: "20 ms" },
-            { key: "50", display: "50 ms" },
-            { key: "100", display: "100 ms" },
-            { key: "250", display: "250 ms" },
-            { key: "500", display: "500 ms" },
-            { key: "1000", display: "1 s" }
-          ]
+          values: ["0", "20", "50", "100", "250", "500", "1000"]
         },
         {
           key: "requirements",
-          display: "Requirements",
           showInTypeName: false,
-          values: [
-            { key: "all", display: "All" },
-            { key: "required", display: "With Requirements" },
-            { key: "none", display: "Without Requirements" }
-          ]
+          values: ["all", "required", "none"]
         },
         {
           key: "colorScheme",
-          display: "Color Scheme",
           showInTypeName: false,
-          values: [
-            { key: "mechanism", display: "By Mechanism" },
-            { key: "depth", display: "By Depth" },
-            { key: "id", display: "By Run Order" }
-          ]
+          values: ["mechanism", "depth", "id"]
         },
         {
           key: "borders",
-          display: "Show Borders",
           showInTypeName: false,
-          values: [
-            { key: "true", display: "Yes" },
-            { key: "false", display: "No" }
-          ]
+          values: ["true", "false"]
         },
         {
           key: "defaultCommands",
-          display: "Default Commands",
           showInTypeName: false,
-          values: [
-            { key: "show", display: "Show" },
-            { key: "hide", display: "Hide" }
-          ]
+          values: ["show", "hide"]
         }
       ]
     }

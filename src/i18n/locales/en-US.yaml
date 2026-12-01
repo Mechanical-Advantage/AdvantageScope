@@ -246,6 +246,8 @@ sourceList:
   removeField: "Remove field" # Tooltip for source list item delete button
   noValues: "No values" # Fallback value description when no array values exist
   empty: "(empty)" # Fallback value description when a raw binary value is empty
+  commands_one: "{{count}} command" # Singular description for commands
+  commands_other: "{{count}} commands" # Plural description for commands
   segments_one: "{{count}} segment" # Singular description for mechanism segments
   segments_other: "{{count}} segments" # Plural description for mechanism segments
   errors_one: "{{count}} error" # Singular errors description
@@ -495,9 +497,40 @@ hub:
       stripes: "Stripes" # Stripes graph type
       graph: "Graph" # Graph type
       alerts: "Alerts" # Alerts graph type
+      commandsV3: "Commands" # Commands V3 graph type
     options:
       color: "Color" # Line color option label
       size: "Thickness" # Line thickness option label
+      depth: "Depth" # Commands V3 depth option label
+      minDuration: "Min Duration" # Commands V3 minimum duration option label
+      requirements: "Requirements" # Commands V3 requirements option label
+      colorScheme: "Color Scheme" # Commands V3 color scheme option label
+      borders: "Show Borders" # Commands V3 borders option label
+      defaultCommands: "Default Commands" # Commands V3 default commands option label
+    optionValues:
+      # Commands V3 options
+      commandsV3_depth_all: "All"
+      commandsV3_depth_roots: "Roots Only"
+      commandsV3_depth_1: "Depth 1"
+      commandsV3_depth_2: "Depth 2"
+      commandsV3_depth_3: "Depth 3"
+      commandsV3_minDuration_0: "None"
+      commandsV3_minDuration_20: "20 ms"
+      commandsV3_minDuration_50: "50 ms"
+      commandsV3_minDuration_100: "100 ms"
+      commandsV3_minDuration_250: "250 ms"
+      commandsV3_minDuration_500: "500 ms"
+      commandsV3_minDuration_1000: "1 s"
+      commandsV3_requirements_all: "All"
+      commandsV3_requirements_required: "With Requirements"
+      commandsV3_requirements_none: "Without Requirements"
+      commandsV3_colorScheme_mechanism: "By Mechanism"
+      commandsV3_colorScheme_depth: "By Depth"
+      commandsV3_colorScheme_id: "By Run Order"
+      commandsV3_borders_true: "Yes"
+      commandsV3_borders_false: "No"
+      commandsV3_defaultCommands_show: "Show"
+      commandsV3_defaultCommands_hide: "Hide"
 
   statistics:
     measurements: "Measurements" # Title for the measurements source list in statistics view

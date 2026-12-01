@@ -1255,17 +1255,12 @@ export default class SourceList {
               })
             );
           } else if (structuredType === "Scheduler") {
-            let commandCount: number = getOrDefault(
-              window.log,
-              state.logKey + "/running_commands/length",
-              LoggableType.Number,
-              time,
-              0
-            );
-            // Don't bother getting the number of queued commands, since it can only be shown if the scheduler
-            // is logged in the middle of a run call; ie just after commands are added to the queue and just before
-            // they get promoted to the running set.
-            text = `${commandCount.toString()} command${commandCount === 1 ? "" : "s"}`;
+            let commandCount = time === null ? 0 : window.log.getV3Commands(state.logKey, time, time).length;
+            if (commandCount === 1) {
+              text = t("sourceList.commands_one", { count: commandCount });
+            } else {
+              text = t("sourceList.commands_other", { count: commandCount });
+            }
           } else if (
             logType === LoggableType.BooleanArray ||
             logType === LoggableType.NumberArray ||
