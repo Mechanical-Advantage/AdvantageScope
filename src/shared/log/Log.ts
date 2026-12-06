@@ -9,6 +9,8 @@ import { Decoder } from "@msgpack/msgpack";
 import { Pose2d, Translation2d } from "../geometry";
 import { Units } from "../units";
 import { arraysEqual, checkArrayType, lowerBound } from "../util";
+import { CommandsV3Normalizer } from "./CommandsV3";
+import { V3LogCommand, V3SchedulerProto } from "./LogCommandState";
 import LogField from "./LogField";
 import LogFieldTree from "./LogFieldTree";
 import { PHOTON_PREFIX, STRUCT_PREFIX, applyKeyPrefix, getSchemaType, splitLogKey } from "./LogKeyUtils";
@@ -36,6 +38,7 @@ export default class Log {
   private structDecoder = new StructDecoder();
   private protoDecoder = new ProtoDecoder();
   private photonDecoder = new PhotonStructDecoder();
+  private commandsNormalizer = new CommandsV3Normalizer();
 
   private fields: { [id: string]: LogField } = {};
   private generatedParents: Set<string> = new Set(); // Children of these fields are generated
@@ -95,6 +98,7 @@ export default class Log {
       delete this.fieldUnitCache[key];
       this.generatedParents.delete(key);
       this.changedFields.delete(key);
+      this.commandsNormalizer.reset(key);
 
       // Update timestamp cache
       Object.entries(this.timestampSetCache).forEach(([uuid, cacheValues]) => {
@@ -135,6 +139,7 @@ export default class Log {
     Object.values(this.fields).forEach((field) => {
       field.clearBeforeTime(timestamp);
     });
+    this.commandsNormalizer.handleClearBeforeTime(this, timestamp);
   }
 
   /** Adjusts the timestamp range based on a known timestamp. */
@@ -197,6 +202,18 @@ export default class Log {
     } else {
       return null;
     }
+  }
+
+  /**
+   * Gets all commands for a scheduler key within the given timestamp window.
+   * Delegates to CommandsV3Normalizer to reconstruct intervals and hierarchies from standard slot fields.
+   *
+   * @param schedulerKey The key of the logged scheduler data
+   * @param start The start time of the range to search for commands
+   * @param end The end time of the range to search for commands
+   */
+  getV3Commands(schedulerKey: string, start: number, end: number): V3LogCommand[] {
+    return this.commandsNormalizer.getCommands(this, schedulerKey, start, end);
   }
 
   /** Adds an existing log field to this log. */
@@ -484,6 +501,7 @@ export default class Log {
     queuedStructArrays.forEach((item) => {
       this.putStruct(item.key, item.timestamp, item.value, item.schemaType, true);
     });
+    queuedProtos.sort((a, b) => a.timestamp - b.timestamp);
     queuedProtos.forEach((item) => {
       this.putProto(item.key, item.timestamp, item.value, item.schemaType);
     });
@@ -909,7 +927,6 @@ export default class Log {
       return;
     }
 
-    // Not a schema, continue normally
     this.putRaw(key, timestamp, value);
     if (this.fields[key].getType() === LoggableType.Raw) {
       this.setGeneratedParent(key);
@@ -919,21 +936,31 @@ export default class Log {
         decodedData = this.protoDecoder.decode(schemaType, value);
       } catch {}
       if (decodedData !== null) {
-        this.putUnknownStruct(key, timestamp, decodedData.data);
-        Object.entries(decodedData.schemaTypes).forEach(([childKey, schemaType]) => {
-          // Create the key so it can be dragged even though it doesn't have data
-          let fullChildKey = key + "/" + childKey;
-          this.createBlankField(fullChildKey, LoggableType.Empty);
-          this.processTimestamp(fullChildKey, timestamp);
-          this.setStructuredType(fullChildKey, schemaType);
-        });
+        if (schemaType === "wpi.proto.ProtobufScheduler") {
+          // Normalize Commands v3 scheduler data into compact standard slot fields
+          this.commandsNormalizer.processSnapshot(this, key, timestamp, decodedData.data as V3SchedulerProto);
+        } else {
+          this.putUnknownStruct(key, timestamp, decodedData.data);
+          Object.entries(decodedData.schemaTypes).forEach(([childKey, schemaType]) => {
+            // Create the key so it can be dragged even though it doesn't have data
+            let fullChildKey = key + "/" + childKey;
+            this.createBlankField(fullChildKey, LoggableType.Empty);
+            this.processTimestamp(fullChildKey, timestamp);
+            this.setStructuredType(fullChildKey, schemaType);
+          });
+        }
       } else {
-        this.queuedProtos.push({
-          key: key,
-          timestamp: timestamp,
-          value: value,
-          schemaType: schemaType
-        });
+        const alreadyQueued = this.queuedProtos.some(
+          (q) => q.key === key && q.timestamp === timestamp && q.schemaType === schemaType
+        );
+        if (!alreadyQueued) {
+          this.queuedProtos.push({
+            key: key,
+            timestamp: timestamp,
+            value: value,
+            schemaType: schemaType
+          });
+        }
       }
     }
   }
@@ -1052,6 +1079,7 @@ export default class Log {
       protoDescriptors.push(descriptor);
     });
     this.protoDecoder = ProtoDecoder.fromSerialized(protoDescriptors);
+
     return offset;
   }
 
