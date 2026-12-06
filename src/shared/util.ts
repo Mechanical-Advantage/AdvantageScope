@@ -162,7 +162,7 @@ export function formatTimeWithMS(time: number): string {
 /** Formats a number according to the current locale. */
 export function formatNumber(value: number, fractionDigits?: number): string {
   if (fractionDigits === undefined) {
-    return value.toLocaleString(undefined, { useGrouping: false });
+    return value.toLocaleString(undefined, { useGrouping: false, maximumFractionDigits: 20 });
   } else {
     return value.toLocaleString(undefined, {
       useGrouping: false,
@@ -296,6 +296,14 @@ export function calcAxisStepSize(dataRange: [number, number], pixelRange: number
   let roundBase = 10 ** Math.floor(Math.log10(stepValueApprox));
   let multiplierLookup = [0, 1, 2, 2, 5, 5, 5, 5, 5, 10, 10]; // Use friendly numbers if possible
   return roundBase * multiplierLookup[Math.round(stepValueApprox / roundBase)];
+}
+
+/** Calculates the number of decimal places needed to display axis labels for a given step size. */
+export function calcAxisFractionDigits(stepSize: number): number {
+  if (!Number.isFinite(stepSize) || stepSize <= 0) {
+    return 3;
+  }
+  return clampValue(-Math.floor(Math.log10(stepSize)), 0, 20);
 }
 
 export function getSpiralIndex(x: number, y: number): number {

@@ -12,6 +12,7 @@ import LineGraphFilter from "../LineGraphFilter";
 import { SelectionMode } from "../Selection";
 import { Units } from "../units";
 import {
+  calcAxisFractionDigits,
   calcAxisStepSize,
   clampValue,
   cleanFloat,
@@ -133,9 +134,20 @@ export default class LineGraphRenderer implements TabRenderer {
     return null;
   }
 
-  private getAxisValueText(value: number, units: Units.UnitConfig | null, filter: LineGraphFilter): string {
-    let valueClean = Math.abs(value) < this.MAX_DECIMAL_VALUE ? cleanFloat(value) : Math.round(value);
-    let output = valueClean.toLocaleString(undefined, { useGrouping: false });
+  private getAxisValueText(
+    value: number,
+    stepSize: number,
+    units: Units.UnitConfig | null,
+    filter: LineGraphFilter
+  ): string {
+    let fractionDigits = calcAxisFractionDigits(stepSize);
+    let valueClean =
+      Math.abs(value) < this.MAX_DECIMAL_VALUE ? Number(value.toFixed(fractionDigits)) : Math.round(value);
+    if (valueClean === 0) valueClean = 0; // Normalize -0 to 0
+    let output = valueClean.toLocaleString(undefined, {
+      useGrouping: false,
+      maximumFractionDigits: fractionDigits
+    });
     if (units !== null) {
       let unitKey = Object.keys(Units.ALL_UNITS).find((k) => Units.ALL_UNITS[k] === units) ?? null;
       if (unitKey !== null) {
@@ -236,7 +248,7 @@ export default class LineGraphRenderer implements TabRenderer {
       let length = 0;
       let value = Math.floor(range[1] / stepSize) * stepSize;
       while (value > range[0]) {
-        length = Math.max(length, context.measureText(this.getAxisValueText(value, units, filter)).width);
+        length = Math.max(length, context.measureText(this.getAxisValueText(value, stepSize, units, filter)).width);
         value -= stepSize;
       }
       return Math.ceil(length / 10) * 10;
@@ -689,7 +701,11 @@ export default class LineGraphRenderer implements TabRenderer {
 
         context.globalAlpha = 1;
         if (Math.abs(stepPos) < this.MAX_DECIMAL_VALUE || stepPos % 1 === 0) {
-          context.fillText(this.getAxisValueText(stepPos, command.leftUnits, command.leftFilter), graphLeft - 15, y);
+          context.fillText(
+            this.getAxisValueText(stepPos, leftStepSize, command.leftUnits, command.leftFilter),
+            graphLeft - 15,
+            y
+          );
           context.beginPath();
           context.moveTo(graphLeft, y);
           context.lineTo(graphLeft - 5, y);
@@ -719,7 +735,7 @@ export default class LineGraphRenderer implements TabRenderer {
         context.globalAlpha = 1;
         if (Math.abs(stepPos) < this.MAX_DECIMAL_VALUE || stepPos % 1 === 0) {
           context.fillText(
-            this.getAxisValueText(stepPos, command.rightUnits, command.rightFilter),
+            this.getAxisValueText(stepPos, rightStepSize, command.rightUnits, command.rightFilter),
             graphLeft + graphWidth + 15,
             y
           );
@@ -743,6 +759,7 @@ export default class LineGraphRenderer implements TabRenderer {
 
     // Render x axis
     context.textAlign = "center";
+    let timeFractionDigits = calcAxisFractionDigits(timeStepSize);
     let stepPos = Math.ceil(cleanFloat(displayTimeRange[0] / timeStepSize)) * timeStepSize;
     let iterCount = 0;
     while (iterCount++ < 100) {
@@ -756,7 +773,10 @@ export default class LineGraphRenderer implements TabRenderer {
       }
 
       let value = cleanFloat(stepPos);
-      let formattedValue = value.toLocaleString(undefined, { useGrouping: false });
+      let formattedValue = value.toLocaleString(undefined, {
+        useGrouping: false,
+        maximumFractionDigits: timeFractionDigits
+      });
       if (isStartAt0) {
         formattedValue = t("units.relativeValue", { value: formattedValue });
       }

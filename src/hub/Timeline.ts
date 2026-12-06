@@ -6,7 +6,14 @@
 // at the root directory of this project.
 import { isolateValue } from "../shared/bidi";
 import { getRobotStateRanges } from "../shared/log/RobotState";
-import { calcAxisStepSize, clampValue, cleanFloat, isDarkTheme, scaleValue } from "../shared/util";
+import {
+  calcAxisFractionDigits,
+  calcAxisStepSize,
+  clampValue,
+  cleanFloat,
+  isDarkTheme,
+  scaleValue
+} from "../shared/util";
 import ScrollSensor from "./ScrollSensor";
 
 export default class Timeline {
@@ -266,6 +273,7 @@ export default class Timeline {
     context.textAlign = "center";
     context.textBaseline = "middle";
     let isStartAt0 = window.preferences?.timestamps !== "original";
+    let fractionDigits = calcAxisFractionDigits(stepSize);
     let stepPos = Math.ceil(cleanFloat(displayTimeRange[0] / stepSize)) * stepSize;
     let iterCount = 0;
     while (iterCount++ < 100) {
@@ -275,7 +283,10 @@ export default class Timeline {
       }
 
       let value = cleanFloat(stepPos);
-      let formattedValue = value.toLocaleString(undefined, { useGrouping: false });
+      let formattedValue = value.toLocaleString(undefined, {
+        useGrouping: false,
+        maximumFractionDigits: fractionDigits
+      });
       if (isStartAt0) {
         formattedValue = t("units.relativeValue", { value: formattedValue });
       }
