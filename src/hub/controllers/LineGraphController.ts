@@ -691,6 +691,48 @@ export default class LineGraphController implements TabController {
     this.discreteSourceList.getState().forEach((fieldItem) => {
       if (!fieldItem.visible || fieldItem.type === "alerts") return;
 
+      if (fieldItem.type === "samples") {
+        let sampleData = window.log.getRange(fieldItem.logKey, timeRange[0], timeRange[1], {
+          includeDuplicates: true
+        });
+        if (sampleData === undefined) return;
+        let changeData = window.log.getRange(fieldItem.logKey, timeRange[0], timeRange[1]);
+        let logType = window.log.getType(fieldItem.logKey);
+        if (logType === null) return;
+
+        // Keep only actual samples strictly inside the visible range
+        let sampleStartIdx = 0;
+        while (sampleStartIdx < sampleData.timestamps.length && sampleData.timestamps[sampleStartIdx] < timeRange[0]) {
+          sampleStartIdx++;
+        }
+        let sampleEndIdx = sampleData.timestamps.length;
+        while (sampleEndIdx > sampleStartIdx && sampleData.timestamps[sampleEndIdx - 1] > timeRange[1]) {
+          sampleEndIdx--;
+        }
+        const sampleTimestamps =
+          sampleStartIdx === 0 && sampleEndIdx === sampleData.timestamps.length
+            ? sampleData.timestamps
+            : sampleData.timestamps.slice(sampleStartIdx, sampleEndIdx);
+
+        // Keep deduplicated changes (including the active value at timeRange[0] for text display)
+        let changeTimestamps = changeData !== undefined ? changeData.timestamps : [];
+        let changeValues = changeData !== undefined ? changeData.values : [];
+        if (changeTimestamps.length > 0 && changeTimestamps[changeTimestamps.length - 1] > timeRange[1]) {
+          changeTimestamps = changeTimestamps.slice(0, -1);
+          changeValues = changeValues.slice(0, -1);
+        }
+
+        discreteFieldsCommand.push({
+          timestamps: sampleTimestamps,
+          values: changeValues.map((value) => getLogValueText(value, logType!, true)),
+          changeTimestamps: changeTimestamps,
+          color: ensureThemeContrast(fieldItem.options.color),
+          type: "samples",
+          toggleReference: false
+        });
+        return;
+      }
+
       let data = window.log.getRange(fieldItem.logKey, timeRange[0], timeRange[1]);
       if (data === undefined) return;
 

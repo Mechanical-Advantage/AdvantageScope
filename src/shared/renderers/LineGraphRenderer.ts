@@ -194,6 +194,8 @@ export default class LineGraphRenderer implements TabRenderer {
       command.displayOffset,
       command.leftFields.map((field) => [field.values.length, field.color, field.type, field.size]),
       command.discreteFields.map((field) => [
+        field.timestamps.length,
+        field.changeTimestamps?.length ?? 0,
         field.values.length,
         field.color,
         field.type,
@@ -280,6 +282,13 @@ export default class LineGraphRenderer implements TabRenderer {
     context.lineWidth = 1;
     context.lineCap = "round";
     command.discreteFields.forEach((field, renderIndex) => {
+      let topY = graphTop + graphHeight - 20 - renderIndex * 20;
+      if (field.type === "samples") {
+        discreteBorders = discreteBorders.concat(field.changeTimestamps ?? field.timestamps);
+        this.drawDiscreteSamples(context, field, timeRange, graphLeft, graphWidth, topY, devicePixelRatio);
+        return;
+      }
+
       context.beginPath();
       let toggle = field.toggleReference;
       let skippedSamples = 0;
@@ -307,7 +316,6 @@ export default class LineGraphRenderer implements TabRenderer {
           endX = graphLeft + graphWidth;
         }
         if (endX > graphLeft + graphWidth) endX = graphLeft + graphWidth;
-        let topY = graphTop + graphHeight - 20 - renderIndex * 20;
 
         // Draw shape
         toggle = !toggle;
@@ -928,6 +936,76 @@ export default class LineGraphRenderer implements TabRenderer {
     context.fill();
   }
 
+  /**
+   * Renders a discrete "samples" row as vertical ticks along a subtle bottom
+   * baseline, with inline value text above the duplicate sample ticks.
+   * Duplicate samples render as short bottom ticks (deduplicated per physical
+   * X pixel column), while value changes render as full-height ticks with labels.
+   */
+  private drawDiscreteSamples(
+    context: CanvasRenderingContext2D,
+    field: LineGraphRendererCommand_DiscreteField,
+    timeRange: [number, number],
+    graphLeft: number,
+    graphWidth: number,
+    topY: number,
+    devicePixelRatio: number
+  ) {
+    const xScaler = new ValueScaler(timeRange, [graphLeft, graphLeft + graphWidth]);
+    const bottomY = topY + 15;
+
+    // Subtle baseline along the bottom edge so gaps/dropouts stand out clearly
+    context.strokeStyle = field.color;
+    context.globalAlpha = 0.2;
+    context.lineWidth = 1;
+    context.beginPath();
+    context.moveTo(graphLeft, bottomY);
+    context.lineTo(graphLeft + graphWidth, bottomY);
+    context.stroke();
+
+    const drawTicks = (timestamps: number[], y0: number, y1: number, alpha: number, lineWidth: number) => {
+      if (timestamps.length === 0) return;
+      context.globalAlpha = alpha;
+      context.lineWidth = lineWidth;
+      context.beginPath();
+      let lastPx = NaN;
+      for (let i = 0; i < timestamps.length; i++) {
+        const x = xScaler.calculate(timestamps[i]);
+        if (x < graphLeft || x > graphLeft + graphWidth) continue;
+        const px = Math.floor(x * devicePixelRatio);
+        if (px === lastPx) continue;
+        lastPx = px;
+        context.moveTo(x, y0);
+        context.lineTo(x, y1);
+      }
+      context.stroke();
+    };
+
+    // Draw short bottom ticks for all samples, and full-height ticks for value changes
+    drawTicks(field.timestamps, bottomY - 3.5, bottomY, 0.7, 1.5);
+    const changeTimestamps = field.changeTimestamps ?? [];
+    drawTicks(changeTimestamps, topY, bottomY, 1, 1.5);
+
+    // Draw inline text labels for each value-change span (above the bottom sample ticks)
+    if (field.values.length > 0 && changeTimestamps.length > 0) {
+      context.globalAlpha = 1;
+      context.fillStyle = field.color;
+      for (let i = 0; i < changeTimestamps.length; i++) {
+        const startX = Math.max(graphLeft, xScaler.calculate(changeTimestamps[i]));
+        const endX =
+          i + 1 < changeTimestamps.length
+            ? Math.min(graphLeft + graphWidth, xScaler.calculate(changeTimestamps[i + 1]))
+            : graphLeft + graphWidth;
+        if (endX - startX > 10) {
+          context.fillText(field.values[i], startX + 5, topY + 5.5, endX - startX - 10);
+        }
+      }
+    }
+
+    context.globalAlpha = 1;
+    context.lineWidth = 1;
+  }
+
   saveState(): unknown {
     return null;
   }
@@ -969,9 +1047,10 @@ export type LineGraphRendererCommand_NumericField = {
 export type LineGraphRendererCommand_DiscreteField = {
   timestamps: number[];
   values: string[];
+  changeTimestamps?: number[];
   color: string;
   colorMap?: { [key: string]: string };
-  type: "stripes" | "graph";
+  type: "stripes" | "graph" | "samples";
   toggleReference: boolean;
 };
 

@@ -502,6 +502,7 @@ hub:
       points: "Points" # Points graph type
       stripes: "Stripes" # Stripes graph type
       graph: "Graph" # Graph type
+      samples: "Samples" # Samples discrete graph type
       alerts: "Alerts" # Alerts graph type
     options:
       color: "Color" # Line color option label
