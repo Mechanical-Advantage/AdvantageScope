@@ -15,8 +15,11 @@ To get started, drag a field to the "Measurements" section. Delete a field using
 To analyze the difference between fields, switch a field to "Reference" mode and add other fields as children. Children can be switched between "Relative Error" and "Absolute Error" modes.
 
 :::info
-The color of each field can be customized by clicking the colored icon or right-clicking on the field name.
-:::
+The color and sampling mode of each field can be customized by clicking the colored icon or right-clicking on the field name:
+
+- **Time-Weighted (Default):** Weights each value by the exact duration it was held within the selected time range. Best for physical signals (voltage, current, velocity, tracking error), where averages and percentiles should reflect time spent at each value.
+- **Per-Sample:** Weights each recorded sample equally (including duplicate values, and all loop cycles for AdvantageKit logs). Best for per-cycle or per-packet metrics (such as loop cycle time or network latency) where each sample should count once regardless of how long it lasted.
+  :::
 
 ### Configuration {#configuration}
 
@@ -38,7 +41,7 @@ The **Step Size** option selects the size of each histogram bin. Smaller values 
 
 ### Histogram {#histogram}
 
-The histogram shows the number of samples that fall in each bin, within the specific range. Note that data outside the specified range is discarded (rather than being grouped into a separate bin).
+The histogram shows the total duration (in seconds for **Time-Weighted** fields) or number of samples (for **Per-Sample** fields) that fall in each bin, within the specific range. Note that data outside the specified range is discarded (rather than being grouped into a separate bin).
 
 ### Statistical Measures {#statistical-measures}
 
@@ -46,7 +49,8 @@ The table of statistical measures shows the calculated values of each measure fo
 
 #### Summary {#summary}
 
-- **Count:** The number of discrete samples generated.
+- **Count:** The number of discrete samples analyzed (for **Per-Sample** fields).
+- **Duration (s):** The total duration of data analyzed in seconds (for **Time-Weighted** fields).
 - **Min:** The smallest value in the data.
 - **Max:** The largest value in the data.
 

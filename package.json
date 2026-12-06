@@ -62,7 +62,6 @@
     "protobufjs": "^8.8.1",
     "qr-code-styling": "^1.9.2",
     "rolldown": "1.0.2",
-    "simple-statistics": "^7.12.1",
     "three": "^0.168.0",
     "tiny-popup-menu": "github:jwbonner/tiny-popup-menu#bce7cabccbf35a8e6b21a1f4e7eae635efd389d4",
     "tslib": "^2.9.1",

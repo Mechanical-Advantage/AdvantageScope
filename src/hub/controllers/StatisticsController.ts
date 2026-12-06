@@ -5,10 +5,10 @@
 // license that can be found in the LICENSE file
 // at the root directory of this project.
 
-import * as stats from "simple-statistics";
 import { SourceListItemState, SourceListState } from "../../shared/SourceListConfig";
-import { getAkitTimestampKeyForField, getRobotStateRanges } from "../../shared/log/RobotState";
-import { StatisticsRendererCommand, StatisticsRendererCommand_Stats } from "../../shared/renderers/StatisticsRenderer";
+import { collectPerSample, collectTimeWeighted, computeWeightedStatistics } from "../../shared/StatisticsUtil";
+import { getRobotStateRanges } from "../../shared/log/RobotState";
+import { StatisticsRendererCommand } from "../../shared/renderers/StatisticsRenderer";
 import { arraysEqual, cleanFloat, createUUID } from "../../shared/util";
 import SourceList from "../SourceList";
 import StatisticsController_Config from "./StatisticsController_Config";
@@ -18,7 +18,6 @@ export default class StatisticsController implements TabController {
   UUID = createUUID();
 
   private UPDATE_PERIOD_MS = 100;
-  private DEFAULT_DT = 0.02;
   private MAX_BINS = 1000;
 
   private TIME_RANGE: HTMLSelectElement;
@@ -158,63 +157,49 @@ export default class StatisticsController implements TabController {
         bins.push(i);
       }
 
-      // Get sample timestamps
-      let stateRanges = getRobotStateRanges(window.log);
-      let isValid = (timestamp: number): boolean => {
-        let liveTime = window.selection.getCurrentLiveTime();
-        if (liveTime === null) liveTime = window.log.getTimestampRange()[1];
-        let timelineRange = window.selection.getTimelineRange();
-        switch (this.TIME_RANGE.value) {
-          case "full":
-            return true;
-          case "visible":
-            return timestamp >= timelineRange[0] && timestamp <= timelineRange[1];
-          case "live-30":
-            return timestamp >= liveTime - 30;
-          case "live-10":
-            return timestamp >= liveTime - 10;
+      // Compute valid time intervals for the selected time range
+      const [logStart, logEnd] = window.log.getTimestampRange();
+      const liveTime = window.selection.getCurrentLiveTime() ?? logEnd;
+      const timelineRange = window.selection.getTimelineRange();
+      let validRanges: [number, number][] = [];
+      const addRange = (start: number, end: number) => {
+        const clampedStart = Math.max(logStart, start);
+        const clampedEnd = Math.min(logEnd, end);
+        if (clampedEnd > clampedStart) {
+          validRanges.push([clampedStart, clampedEnd]);
         }
-
-        if (stateRanges === null) return false;
-        let currentRange = stateRanges.findLast((range) => range.start <= timestamp);
-        switch (this.TIME_RANGE.value) {
-          case "enabled":
-            return currentRange?.mode !== "disabled";
-          case "auto":
-            return currentRange?.mode === "auto";
-          case "teleop":
-            return currentRange?.mode === "teleop";
-        }
-        return false;
       };
-
-      const akitSampleTimesCache = new Map<string, number[]>();
-      let defaultSampleTimes: number[] | null = null;
-      const getSampleTimesForField = (key: string): number[] => {
-        const akitTimestampKey = getAkitTimestampKeyForField(window.log, key);
-        if (akitTimestampKey !== undefined) {
-          let cached = akitSampleTimesCache.get(akitTimestampKey);
-          if (cached === undefined) {
-            const akitTimestamps = window.log.getNumber(akitTimestampKey, -Infinity, Infinity);
-            cached = akitTimestamps !== undefined ? akitTimestamps.timestamps.filter(isValid) : [];
-            akitSampleTimesCache.set(akitTimestampKey, cached);
+      switch (this.TIME_RANGE.value) {
+        case "full":
+          addRange(logStart, logEnd);
+          break;
+        case "visible":
+          addRange(timelineRange[0], timelineRange[1]);
+          break;
+        case "live-30":
+          addRange(liveTime - 30, liveTime);
+          break;
+        case "live-10":
+          addRange(liveTime - 10, liveTime);
+          break;
+        case "enabled":
+        case "auto":
+        case "teleop": {
+          const stateRanges = getRobotStateRanges(window.log);
+          if (stateRanges !== null) {
+            stateRanges.forEach((range) => {
+              const matches =
+                (this.TIME_RANGE.value === "enabled" && range.mode !== "disabled") ||
+                (this.TIME_RANGE.value === "auto" && range.mode === "auto") ||
+                (this.TIME_RANGE.value === "teleop" && range.mode === "teleop");
+              if (matches) {
+                addRange(range.start, range.end ?? logEnd);
+              }
+            });
           }
-          return cached;
+          break;
         }
-        if (defaultSampleTimes === null) {
-          defaultSampleTimes = [];
-          for (
-            let sampleTime = window.log.getTimestampRange()[0];
-            sampleTime < window.log.getTimestampRange()[1];
-            sampleTime += this.DEFAULT_DT
-          ) {
-            if (isValid(sampleTime)) {
-              defaultSampleTimes.push(sampleTime);
-            }
-          }
-        }
-        return defaultSampleTimes;
-      };
+      }
 
       // Get fields
       let fields: StatisticsRendererCommand["fields"] = [];
@@ -237,89 +222,49 @@ export default class StatisticsController implements TabController {
 
         // Add field from source
         let addField = (source: SourceListItemState, refSource?: SourceListItemState) => {
-          let data = window.log.getNumber(source.logKey, -Infinity, Infinity);
-          let refData =
-            refSource === undefined ? undefined : window.log.getNumber(refSource.logKey, -Infinity, Infinity);
-          if (data === undefined) return;
-          let sampleTimes = getSampleTimesForField(source.logKey);
-
-          // Get samples
-          let index = 0;
-          let samples: number[] = sampleTimes.map((sampleTime) => {
-            while (index < data!.timestamps.length && data!.timestamps[index + 1] < sampleTime) {
-              index++;
-            }
-            return data!.values[index];
+          const isPerSample = source.options.sampling === "samples";
+          const data = window.log.getNumber(source.logKey, -Infinity, Infinity, {
+            includeDuplicates: isPerSample
           });
-          index = 0;
-          let refSamples: number[] | undefined =
-            refData === undefined
-              ? undefined
-              : sampleTimes.map((sampleTime) => {
-                  while (index < refData!.timestamps.length && refData!.timestamps[index + 1] < sampleTime) {
-                    index++;
-                  }
-                  return refData!.values[index];
-                });
+          const refData =
+            refSource === undefined ? undefined : window.log.getNumber(refSource.logKey, -Infinity, Infinity);
+          if (data === undefined || data.timestamps.length === 0) return;
 
-          // Apply reference
-          if (refSamples !== undefined) {
+          const applyReference = (value: number, refValue: number): number => {
             switch (source.type) {
               case "relativeError":
-                samples = samples.map((x, index) => x - refSamples![index]);
-                break;
+                return value - refValue;
               case "absoluteError":
-                samples = samples.map((x, index) => Math.abs(x - refSamples![index]));
-                break;
+                return Math.abs(value - refValue);
+              default:
+                return value;
             }
-          }
+          };
 
-          // Sort samples (required for some statistic calculations)
-          samples.sort((a, b) => a - b);
+          const weightedSamples = isPerSample
+            ? collectPerSample(data, refData, validRanges, applyReference)
+            : collectTimeWeighted(data, refData, validRanges, applyReference);
 
-          // Get histogram counts
+          // Accumulate histogram weights (duration in seconds for time-weighted, sample count for per-sample)
           let histogramCounts: number[] = bins.map(() => 0);
-          samples.forEach((value) => {
-            if (value !== null) {
-              let binIndex = Math.floor((value - min) / step);
-              if (binIndex >= 0 && binIndex < bins.length) {
-                histogramCounts[binIndex]++;
-              }
+          weightedSamples.forEach(({ value, weight }) => {
+            let binIndex = Math.floor((value - min) / step);
+            if (binIndex >= 0 && binIndex < bins.length) {
+              histogramCounts[binIndex] += weight;
             }
           });
+          if (!isPerSample) {
+            histogramCounts = histogramCounts.map((count) => cleanFloat(count));
+          }
 
-          // Get statistics
-          let samplesNonNegative = samples.filter((x) => x >= 0);
-          let samplesPositive = samples.filter((x) => x > 0);
-          let statistics: StatisticsRendererCommand_Stats = {
-            count: samples.length,
-            min: samples.length === 0 ? NaN : stats.minSorted(samples),
-            max: samples.length === 0 ? NaN : stats.maxSorted(samples),
-            mean: samples.length === 0 ? NaN : stats.mean(samples),
-            median: samples.length === 0 ? NaN : stats.medianSorted(samples),
-            mode: samples.length === 0 ? NaN : stats.modeSorted(samples),
-            geometricMean: samplesNonNegative.length === 0 ? NaN : logAverage(samplesNonNegative),
-            harmonicMean: samplesPositive.length === 0 ? NaN : stats.harmonicMean(samplesPositive),
-            quadraticMean: samples.length === 0 ? NaN : stats.rootMeanSquare(samples),
-            standardDeviation: samples.length < 2 ? NaN : stats.sampleStandardDeviation(samples),
-            medianAbsoluteDeviation: samples.length === 0 ? NaN : stats.medianAbsoluteDeviation(samples),
-            interquartileRange: samples.length === 0 ? NaN : stats.interquartileRange(samples),
-            skewness: samples.length < 3 ? NaN : stats.sampleSkewness(samples),
-            percentile01: samples.length === 0 ? NaN : stats.quantileSorted(samples, 0.01),
-            percentile05: samples.length === 0 ? NaN : stats.quantileSorted(samples, 0.05),
-            percentile10: samples.length === 0 ? NaN : stats.quantileSorted(samples, 0.1),
-            percentile25: samples.length === 0 ? NaN : stats.quantileSorted(samples, 0.25),
-            percentile50: samples.length === 0 ? NaN : stats.quantileSorted(samples, 0.5),
-            percentile75: samples.length === 0 ? NaN : stats.quantileSorted(samples, 0.75),
-            percentile90: samples.length === 0 ? NaN : stats.quantileSorted(samples, 0.9),
-            percentile95: samples.length === 0 ? NaN : stats.quantileSorted(samples, 0.95),
-            percentile99: samples.length === 0 ? NaN : stats.quantileSorted(samples, 0.99)
-          };
+          // Compute statistics
+          const statistics = computeWeightedStatistics(weightedSamples, isPerSample);
 
           // Add field
           fields.push({
             title: source.logKey,
             color: source.options.color,
+            sampling: isPerSample ? "samples" : "time",
             histogramCounts: histogramCounts,
             stats: statistics
           });
@@ -346,33 +291,4 @@ export default class StatisticsController implements TabController {
 
     return this.command;
   }
-}
-
-/**
- * --- Copied from "https://github.com/simple-statistics/simple-statistics/blob/master/src/log_average.js" ---
- *
- * The [log average](https://en.wikipedia.org/wiki/https://en.wikipedia.org/wiki/Geometric_mean#Relationship_with_logarithms)
- * is an equivalent way of computing the geometric mean of an array suitable for large or small products.
- *
- * It's found by calculating the average logarithm of the elements and exponentiating.
- *
- * @param {Array<number>} x sample of one or more data points
- * @returns {number} geometric mean
- * @throws {Error} if x is empty
- * @throws {Error} if x contains a negative number
- */
-function logAverage(x: number[]): number {
-  if (x.length === 0) {
-    throw new Error("logAverage requires at least one data point");
-  }
-
-  let value = 0;
-  for (let i = 0; i < x.length; i++) {
-    if (x[i] < 0) {
-      throw new Error("logAverage requires only non-negative numbers as input");
-    }
-    value += Math.log(x[i]);
-  }
-
-  return Math.exp(value / x.length);
 }

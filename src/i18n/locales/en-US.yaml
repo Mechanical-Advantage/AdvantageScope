@@ -517,6 +517,7 @@ hub:
       percentiles: "Percentiles" # Statistics Percentiles section header
     metrics:
       count: "Count" # Count metric name
+      duration: "Duration (s)" # Total analyzed duration metric name
       min: "Min" # Minimum metric name
       max: "Max" # Maximum metric name
       mean: "Mean" # Mean metric name
@@ -543,6 +544,12 @@ hub:
       reference: "Reference" # Reference statistics type
       relativeError: "Relative Error" # Relative error statistics type
       absoluteError: "Absolute Error" # Absolute error statistics type
+    options:
+      color: "Color" # Field color option label
+      sampling: "Sampling" # Field sampling mode option label
+    optionValues:
+      time: "Time-Weighted" # Time-weighted sampling mode
+      samples: "Per-Sample" # Per-sample sampling mode
     timeRange: "Time Range" # Label for statistics time range dropdown
     timeRangeSelectTitle: "Select time range" # Tooltip for statistics time range dropdown
     timeRangeVisible: "Visible Range" # Dropdown option for visible time range
@@ -558,6 +565,7 @@ hub:
     stepSize: "Step Size" # Label for statistics step size input
     stepSizeTitle: "Histogram step size" # Tooltip for histogram step size input
     histogramRange: "{{min}} to {{max}}" # Range label in histogram tooltip
+    histogramLabel: "{{label}}: {{value}}" # Dataset value label in histogram tooltip
 
   video:
     local: "Open local video file" # Tooltip for open local video file button

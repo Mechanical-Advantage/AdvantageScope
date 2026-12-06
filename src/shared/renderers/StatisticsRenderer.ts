@@ -49,6 +49,10 @@ export default class StatisticsRenderer implements TabRenderer {
         animation: {
           duration: 0
         },
+        interaction: {
+          mode: "index",
+          intersect: false
+        },
         plugins: {
           legend: {
             onClick: () => {}
@@ -66,9 +70,33 @@ export default class StatisticsRenderer implements TabRenderer {
               stepSize: 1
             }
           },
-          y: {
-            stacked: true,
-            grace: 0.1
+          yTime: {
+            type: "linear",
+            position: "left",
+            stacked: false,
+            grace: 0.1,
+            display: true,
+            title: {
+              display: true,
+              text: t("hub.statistics.metrics.duration")
+            },
+            ticks: {
+              callback: (value) => t("units.values.seconds", { value: formatNumber(cleanFloat(Number(value))) })
+            }
+          },
+          ySamples: {
+            type: "linear",
+            position: "right",
+            stacked: false,
+            grace: 0.1,
+            display: false,
+            title: {
+              display: true,
+              text: t("hub.statistics.metrics.count")
+            },
+            grid: {
+              drawOnChartArea: false
+            }
           }
         }
       }
@@ -100,15 +128,18 @@ export default class StatisticsRenderer implements TabRenderer {
     const isLight = !isDarkTheme();
     if (isLight !== this.lastIsLight) {
       this.lastIsLight = isLight;
-      (this.histogram.options.plugins!.legend as LegendOptions<"bar">).labels.color = isLight ? "#222" : "#eee";
-      let xAxisOptions = this.histogram.options.scales!.x as LinearScaleOptions;
-      let yAxisOptions = this.histogram.options.scales!.y as LinearScaleOptions;
-      xAxisOptions.ticks.color = isLight ? "#222" : "#eee";
-      yAxisOptions.ticks.color = isLight ? "#222" : "#eee";
-      xAxisOptions.border.color = isLight ? "#222" : "#eee";
-      yAxisOptions.border.color = isLight ? "#222" : "#eee";
-      xAxisOptions.grid.color = isLight ? "#eee" : "#333";
-      yAxisOptions.grid.color = isLight ? "#eee" : "#333";
+      const fgColor = isLight ? "#222" : "#eee";
+      const gridColor = isLight ? "#eee" : "#333";
+      (this.histogram.options.plugins!.legend as LegendOptions<"bar">).labels.color = fgColor;
+      const xAxisOptions = this.histogram.options.scales!.x as LinearScaleOptions;
+      const yTimeOptions = this.histogram.options.scales!.yTime as LinearScaleOptions;
+      const ySamplesOptions = this.histogram.options.scales!.ySamples as LinearScaleOptions;
+      [xAxisOptions, yTimeOptions, ySamplesOptions].forEach((axis) => {
+        axis.ticks.color = fgColor;
+        axis.border.color = fgColor;
+        axis.grid.color = gridColor;
+        if (axis.title) axis.title.color = fgColor;
+      });
       this.histogram.update();
     }
 
@@ -165,8 +196,11 @@ export default class StatisticsRenderer implements TabRenderer {
       };
 
       // Add all rows
+      const hasCount = command.fields.some((field) => !isNaN(field.stats.count));
+      const hasDuration = command.fields.some((field) => !isNaN(field.stats.duration));
       addSection("summary");
-      addValues("count", 0, (x) => x.count);
+      if (hasCount) addValues("count", 0, (x) => x.count);
+      if (hasDuration || !hasCount) addValues("duration", 3, (x) => x.duration);
       addValues("min", 3, (x) => x.min);
       addValues("max", 3, (x) => x.max);
       addSection("center");
@@ -192,20 +226,38 @@ export default class StatisticsRenderer implements TabRenderer {
       addValues("percentile95", 3, (x) => x.percentile95);
       addValues("percentile99", 3, (x) => x.percentile99);
 
-      // Update histogram data
+      // Update histogram data and Y axes (time-weighted on left, per-sample on left or right)
+      const hasTime = command.fields.some((field) => field.sampling === "time");
+      const hasSamples = command.fields.some((field) => field.sampling === "samples");
+      const yTimeOptions = this.histogram.options.scales!.yTime as LinearScaleOptions;
+      const ySamplesOptions = this.histogram.options.scales!.ySamples as LinearScaleOptions;
+      yTimeOptions.display = hasTime || !hasSamples;
+      yTimeOptions.title.text = t("hub.statistics.metrics.duration");
+      ySamplesOptions.display = hasSamples;
+      ySamplesOptions.position = hasTime ? "right" : "left";
+      ySamplesOptions.grid.drawOnChartArea = !hasTime;
+      ySamplesOptions.title.text = t("hub.statistics.metrics.count");
+
+      const isMultiField = command.fields.length > 1;
       this.histogram.data.labels = command.bins.map((value) => value + command.stepSize / 2);
       this.histogram.data.datasets = command.fields.map((field) => {
-        const dataset: ChartDataset = {
+        const baseColor = ensureThemeContrast(field.color);
+        const dataset: ChartDataset<"bar"> = {
           label: field.title.length > 20 ? "..." + field.title.slice(-20) : field.title,
           data: field.histogramCounts,
-          backgroundColor: ensureThemeContrast(field.color),
+          backgroundColor: isMultiField ? baseColor + "80" : baseColor,
+          borderColor: baseColor,
+          borderWidth: isMultiField ? 1.5 : 0,
           barPercentage: 1,
-          categoryPercentage: 1
+          categoryPercentage: 1,
+          grouped: false,
+          yAxisID: field.sampling === "samples" ? "ySamples" : "yTime"
         };
         return dataset;
       });
       (this.histogram.options.scales!.x as LinearScaleOptions).ticks.stepSize = command.stepSize;
-      (this.histogram.options.plugins!.tooltip!.callbacks as TooltipCallbacks<"bar">).title = (items) => {
+      const tooltipCallbacks = this.histogram.options.plugins!.tooltip!.callbacks as TooltipCallbacks<"bar">;
+      tooltipCallbacks.title = (items) => {
         if (items.length < 1) {
           return "";
         }
@@ -217,6 +269,15 @@ export default class StatisticsRenderer implements TabRenderer {
           min: formatNumber(cleanFloat(min)),
           max: formatNumber(cleanFloat(max))
         });
+      };
+      tooltipCallbacks.label = (item) => {
+        const label = item.dataset.label ?? "";
+        const value = item.parsed.y ?? 0;
+        const isTime = (item.dataset as ChartDataset<"bar">).yAxisID === "yTime";
+        const formattedValue = isTime
+          ? t("units.values.seconds", { value: formatNumber(value, 3) })
+          : formatNumber(value, 0);
+        return t("hub.statistics.histogramLabel", { label: label, value: formattedValue });
       };
       this.histogram.update();
     }
@@ -230,6 +291,7 @@ export type StatisticsRendererCommand = {
   fields: {
     title: string;
     color: string;
+    sampling: "time" | "samples";
     histogramCounts: number[];
     stats: StatisticsRendererCommand_Stats;
   }[];
@@ -237,6 +299,7 @@ export type StatisticsRendererCommand = {
 
 export type StatisticsRendererCommand_Stats = {
   count: number;
+  duration: number;
   min: number;
   max: number;
   mean: number;
