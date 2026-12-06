@@ -258,8 +258,9 @@ export class HistoricalDataSource {
           if (this.logIsPartial) {
             message.fields.forEach((field) => {
               let key = applyKeyPrefix(this.keyPrefix, field.key);
-              field.data.timestamps = (field.data.timestamps as number[]).map((timestamp) => timestamp + offset);
-              this.log?.setField(key, LogField.fromSerialized(field.data));
+              let logField = LogField.fromSerialized(field.data);
+              logField.shiftTimestamps(offset);
+              this.log?.setField(key, logField);
               if (field.generatedParent) this.log?.setGeneratedParent(key);
               this.requestedFields.delete(key);
               this.finishedFields.add(key);
@@ -270,7 +271,7 @@ export class HistoricalDataSource {
               if (extension !== null) {
                 if (!this.childSources.has(key) && this.log) {
                   let capturedLog = this.log;
-                  let rawData = capturedLog.getField(key)?.getRaw(-Infinity, Infinity);
+                  let rawData = capturedLog.getRaw(key, -Infinity, Infinity, { includeDuplicates: true });
                   if (rawData) {
                     setTimeout(async () => {
                       let totalLength = rawData.values.reduce((sum, arr) => sum + arr.length, 0);
@@ -442,20 +443,33 @@ export class HistoricalDataSource {
           childSource.updateFieldRequest(loadEverything, localChildRequests);
         }
 
-        // Decode schemas and URCL metadata first
+        // Decode schemas, AdvantageKit timestamps, URCL metadata, and child logs first
+        const isAkitTimestampField = (field: string) => {
+          const localKey = field.slice(this.keyPrefix.length);
+          return AKIT_TIMESTAMP_KEYS.includes(localKey);
+        };
         let requestFieldsArray = Array.from(requestFields);
         requestFieldsArray = [
           ...requestFieldsArray.filter(
             (field) =>
               isSchema(field) ||
+              isAkitTimestampField(field) ||
               // A bit of a hack but it works
               field.includes("URCL/Raw/Aliases") ||
-              field.includes("URCL/Raw/Persistent") ||
+              field.includes("URCL/Raw/Persistent")
+          ),
+          ...requestFieldsArray.filter(
+            (field) =>
+              !isSchema(field) &&
+              !isAkitTimestampField(field) &&
+              !field.includes("URCL/Raw/Aliases") &&
+              !field.includes("URCL/Raw/Persistent") &&
               isChildLog(this.log?.getWpilibType(field), this.log?.getStructuredType(field))
           ),
           ...requestFieldsArray.filter(
             (field) =>
               !isSchema(field) &&
+              !isAkitTimestampField(field) &&
               !field.includes("URCL/Raw/Aliases") &&
               !field.includes("URCL/Raw/Persistent") &&
               !isChildLog(this.log?.getWpilibType(field), this.log?.getStructuredType(field))

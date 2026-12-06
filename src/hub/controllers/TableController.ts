@@ -241,7 +241,7 @@ export default class TableController implements TabController {
       } else {
         let data: LogValueSetAny = { timestamps: [], values: [] };
         mergedRanges.forEach((range) => {
-          let newData = window.log.getRange(key, range[0], range[1], this.UUID);
+          let newData = window.log.getRange(key, range[0], range[1], { uuid: this.UUID });
           if (newData !== undefined) {
             data.timestamps = data.timestamps.concat(newData.timestamps);
             data.values = data.values.concat(newData.values);

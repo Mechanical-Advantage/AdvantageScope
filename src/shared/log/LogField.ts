@@ -7,7 +7,6 @@
 
 import { lowerBound, upperBound } from "../util";
 import LoggableType from "./LoggableType";
-import { isChildLog } from "./LogKeyUtils";
 import { logValuesEqual } from "./LogUtil";
 import {
   LogValueSetAny,
@@ -20,10 +19,72 @@ import {
   LogValueSetStringArray
 } from "./LogValueSets";
 
+/** Options for reading ranges of values from a log or log field. */
+export interface LogReadOptions {
+  /**
+   * Optional caller UUID. For single-timestamp queries (`start === end`),
+   * caches the last matched index to speed up sequential chronological lookups.
+   */
+  uuid?: string;
+
+  /**
+   * Sample index offset applied to the start of the returned slice (clamped to index 0).
+   * For example, `-1` includes one extra sample before `start`.
+   */
+  startOffset?: number;
+
+  /**
+   * Whether to include duplicate sample timestamps rather than only value changes.
+   */
+  includeDuplicates?: boolean;
+}
+
+/**
+ * Computes `[startIndex, endIndexExclusive]` for slicing a sorted `timestamps` array
+ * over `[start, end]`, optionally constrained to indices `>= minIndex`.
+ */
+export function getTimestampRangeIndices(
+  timestamps: number[],
+  start: number,
+  end: number,
+  minIndex = 0,
+  startSearchIndex = minIndex,
+  startOffset?: number
+): [number, number] {
+  if (timestamps.length === 0 || minIndex >= timestamps.length) {
+    return [0, 0];
+  }
+
+  const startUpper = upperBound(timestamps, start, startSearchIndex);
+  let startIndex = Math.max(minIndex, startUpper > 0 ? startUpper - 1 : 0);
+  if (startOffset !== undefined) {
+    startIndex = Math.max(minIndex, startIndex + startOffset);
+  }
+
+  let endIndex: number;
+  if (start === end) {
+    if (startUpper === 0 || timestamps[startUpper - 1] < end) {
+      endIndex = startUpper;
+    } else if (startUpper === 1 || timestamps[startUpper - 2] < end) {
+      endIndex = startUpper - 1;
+    } else {
+      endIndex = lowerBound(timestamps, end, minIndex);
+    }
+  } else if (end > start) {
+    endIndex = lowerBound(timestamps, end, startUpper);
+  } else {
+    endIndex = lowerBound(timestamps, end, minIndex);
+  }
+
+  const endIndexExclusive = endIndex >= timestamps.length - 1 ? timestamps.length : endIndex + 1;
+  return [startIndex, endIndexExclusive];
+}
+
 /** A full log field that contains data. */
 export default class LogField {
   private type: LoggableType;
   private data: LogValueSetAny = { timestamps: [], values: [] };
+  private sampleTimestamps: number[] | null = null;
   public structuredType: string | null = null;
   public wpilibType: string | null = null; // Original type from WPILOG & NT4
   public metadataString = "";
@@ -48,9 +109,28 @@ export default class LogField {
     return this.stripingReference;
   }
 
-  /** Returns the full set of ordered timestamps. */
+  /** Returns the full set of ordered timestamps where the value changed. */
   getTimestamps(): number[] {
     return this.data.timestamps;
+  }
+
+  /** Returns the full set of ordered sample timestamps, including duplicates if recorded. */
+  getSampleTimestamps(): number[] {
+    return this.sampleTimestamps !== null ? this.sampleTimestamps : this.data.timestamps;
+  }
+
+  /** Shifts all timestamps in this field by the provided offset. */
+  shiftTimestamps(offset: number) {
+    if (offset === 0) return;
+    for (let i = 0; i < this.data.timestamps.length; i++) {
+      this.data.timestamps[i] += offset;
+    }
+    if (this.sampleTimestamps !== null) {
+      for (let i = 0; i < this.sampleTimestamps.length; i++) {
+        this.sampleTimestamps[i] += offset;
+      }
+    }
+    this.getRangeCache = {};
   }
 
   /** Clears all data before the provided timestamp. */
@@ -71,103 +151,142 @@ export default class LogField {
     if (this.data.timestamps.length > 0 && this.data.timestamps[0] < clearTimestamp) {
       this.data.timestamps[0] = clearTimestamp;
     }
+
+    // Trim sampleTimestamps in lockstep
+    if (this.sampleTimestamps !== null) {
+      for (let i = 0; i < this.sampleTimestamps.length; i++) {
+        if (this.sampleTimestamps.length >= 2 && this.sampleTimestamps[i + 1] < clearTimestamp) {
+          continue;
+        }
+        this.sampleTimestamps.splice(0, i);
+        break;
+      }
+      if (this.sampleTimestamps.length > 0 && this.sampleTimestamps[0] < clearTimestamp) {
+        this.sampleTimestamps[0] = clearTimestamp;
+      }
+      if (this.sampleTimestamps.length === this.data.timestamps.length) {
+        this.sampleTimestamps = null;
+      }
+    }
   }
 
-  /** Returns the values in the specified timestamp range.
-   *
-   * If a UUID is provided, requests for single timestamps will cache
-   * the timestamp index to make searches of chronological data faster.
-   */
-  getRange(start: number, end: number, uuid?: string, startOffset?: number): LogValueSetAny {
-    let timestamps: number[];
-    let values: any[];
+  /** Evaluates this field's deduplicated values at each timestamp in a sorted timestamp array. */
+  sampleAtTimestamps(timestamps: number[]): LogValueSetAny {
+    if (timestamps.length === 0 || this.data.timestamps.length === 0) {
+      return { timestamps: [], values: [] };
+    }
+    const dataTimestamps = this.data.timestamps;
+    const dataValues = this.data.values;
+    let dataIndex = upperBound(dataTimestamps, timestamps[0]);
+    if (dataIndex > 0) dataIndex--;
+    const values = new Array(timestamps.length);
+    for (let i = 0; i < timestamps.length; i++) {
+      const t = timestamps[i];
+      while (dataIndex < dataTimestamps.length - 1 && dataTimestamps[dataIndex + 1] <= t) {
+        dataIndex++;
+      }
+      values[i] = dataValues[dataIndex];
+    }
+    return { timestamps: timestamps, values: values };
+  }
 
+  /** Returns the values in the specified timestamp range. */
+  getRange(start: number, end: number, options?: LogReadOptions): LogValueSetAny {
+    if (options?.includeDuplicates && this.sampleTimestamps !== null) {
+      const [startIndex, endIndexExclusive] = getTimestampRangeIndices(
+        this.sampleTimestamps,
+        start,
+        end,
+        0,
+        0,
+        options.startOffset
+      );
+      return this.sampleAtTimestamps(this.sampleTimestamps.slice(startIndex, endIndexExclusive));
+    }
+
+    const uuid = options?.uuid;
     let cacheIndex: number | null = null;
     if (start === end && uuid !== undefined && uuid in this.getRangeCache) {
       cacheIndex = this.getRangeCache[uuid];
     }
 
-    let startSearchIndex =
+    const startSearchIndex =
       cacheIndex !== null &&
       cacheIndex >= 0 &&
       cacheIndex < this.data.timestamps.length &&
       !(this.data.timestamps[cacheIndex] > start)
         ? cacheIndex + 1
         : 0;
-    let startUpper = upperBound(this.data.timestamps, start, startSearchIndex);
-    let startValueIndex = startUpper > 0 ? startUpper - 1 : 0;
-    if (startOffset !== undefined && startOffset >= -startValueIndex) {
-      startValueIndex += startOffset;
-    }
 
-    let endValueIndex: number;
-    if (start === end) {
-      if (startUpper === 0 || this.data.timestamps[startUpper - 1] < end) {
-        endValueIndex = startUpper;
-      } else if (startUpper === 1 || this.data.timestamps[startUpper - 2] < end) {
-        endValueIndex = startUpper - 1;
-      } else {
-        endValueIndex = lowerBound(this.data.timestamps, end);
-      }
-    } else if (end > start) {
-      endValueIndex = lowerBound(this.data.timestamps, end, startUpper);
-    } else {
-      endValueIndex = lowerBound(this.data.timestamps, end);
-    }
-    if (endValueIndex >= this.data.timestamps.length - 1) {
-      // Extend to end of timestamps
-      timestamps = this.data.timestamps.slice(startValueIndex);
-      values = this.data.values.slice(startValueIndex);
-    } else {
-      timestamps = this.data.timestamps.slice(startValueIndex, endValueIndex + 1);
-      values = this.data.values.slice(startValueIndex, endValueIndex + 1);
-    }
+    const [startIndex, endIndexExclusive] = getTimestampRangeIndices(
+      this.data.timestamps,
+      start,
+      end,
+      0,
+      startSearchIndex,
+      options?.startOffset
+    );
 
     if (start === end && uuid !== undefined) {
-      this.getRangeCache[uuid] = startValueIndex;
+      this.getRangeCache[uuid] = startIndex;
     }
 
-    return { timestamps: timestamps, values: values };
+    return {
+      timestamps: this.data.timestamps.slice(startIndex, endIndexExclusive),
+      values: this.data.values.slice(startIndex, endIndexExclusive)
+    };
   }
 
   /** Reads a set of Raw values from the field. */
-  getRaw(start: number, end: number, uuid?: string, startOffset?: number): LogValueSetRaw | undefined {
-    if (this.type === LoggableType.Raw) return this.getRange(start, end, uuid, startOffset);
+  getRaw(start: number, end: number, options?: LogReadOptions): LogValueSetRaw | undefined {
+    if (this.type === LoggableType.Raw) return this.getRange(start, end, options);
   }
 
   /** Reads a set of Boolean values from the field. */
-  getBoolean(start: number, end: number, uuid?: string, startOffset?: number): LogValueSetBoolean | undefined {
-    if (this.type === LoggableType.Boolean) return this.getRange(start, end, uuid, startOffset);
+  getBoolean(start: number, end: number, options?: LogReadOptions): LogValueSetBoolean | undefined {
+    if (this.type === LoggableType.Boolean) return this.getRange(start, end, options);
   }
 
   /** Reads a set of Number values from the field. */
-  getNumber(start: number, end: number, uuid?: string, startOffset?: number): LogValueSetNumber | undefined {
-    if (this.type === LoggableType.Number) return this.getRange(start, end, uuid, startOffset);
+  getNumber(start: number, end: number, options?: LogReadOptions): LogValueSetNumber | undefined {
+    if (this.type === LoggableType.Number) return this.getRange(start, end, options);
   }
 
   /** Reads a set of String values from the field. */
-  getString(start: number, end: number, uuid?: string, startOffset?: number): LogValueSetString | undefined {
-    if (this.type === LoggableType.String) return this.getRange(start, end, uuid, startOffset);
+  getString(start: number, end: number, options?: LogReadOptions): LogValueSetString | undefined {
+    if (this.type === LoggableType.String) return this.getRange(start, end, options);
   }
 
   /** Reads a set of BooleanArray values from the field. */
-  getBooleanArray(
-    start: number,
-    end: number,
-    uuid?: string,
-    startOffset?: number
-  ): LogValueSetBooleanArray | undefined {
-    if (this.type === LoggableType.BooleanArray) return this.getRange(start, end, uuid, startOffset);
+  getBooleanArray(start: number, end: number, options?: LogReadOptions): LogValueSetBooleanArray | undefined {
+    if (this.type === LoggableType.BooleanArray) return this.getRange(start, end, options);
   }
 
   /** Reads a set of NumberArray values from the field. */
-  getNumberArray(start: number, end: number, uuid?: string, startOffset?: number): LogValueSetNumberArray | undefined {
-    if (this.type === LoggableType.NumberArray) return this.getRange(start, end, uuid, startOffset);
+  getNumberArray(start: number, end: number, options?: LogReadOptions): LogValueSetNumberArray | undefined {
+    if (this.type === LoggableType.NumberArray) return this.getRange(start, end, options);
   }
 
   /** Reads a set of StringArray values from the field. */
-  getStringArray(start: number, end: number, uuid?: string, startOffset?: number): LogValueSetStringArray | undefined {
-    if (this.type === LoggableType.StringArray) return this.getRange(start, end, uuid, startOffset);
+  getStringArray(start: number, end: number, options?: LogReadOptions): LogValueSetStringArray | undefined {
+    if (this.type === LoggableType.StringArray) return this.getRange(start, end, options);
+  }
+
+  /** Inserts a timestamp into the ordered sampleTimestamps array (without duplicates). */
+  private insertSampleTimestamp(timestamp: number) {
+    if (this.sampleTimestamps === null) {
+      this.sampleTimestamps = this.data.timestamps.slice();
+    }
+    let sampleTimestamps = this.sampleTimestamps;
+    let sampleLength = sampleTimestamps.length;
+    if (sampleLength === 0 || timestamp > sampleTimestamps[sampleLength - 1]) {
+      sampleTimestamps.push(timestamp);
+    } else if (timestamp < sampleTimestamps[sampleLength - 1]) {
+      let idx = lowerBound(sampleTimestamps, timestamp);
+      if (idx === sampleLength || sampleTimestamps[idx] !== timestamp) {
+        sampleTimestamps.splice(idx, 0, timestamp);
+      }
+    }
   }
 
   /** Inserts a new value at the correct index. */
@@ -189,20 +308,27 @@ export default class LogField {
     }
 
     // Compare to adjacent values
-    let childLog = this.type === LoggableType.Raw && isChildLog(this.wpilibType, this.structuredType);
-    if (!childLog && insertIndex > 0 && logValuesEqual(this.type, value, values[insertIndex - 1])) {
-      // Same as the previous value
-    } else if (!childLog && insertIndex < values.length && logValuesEqual(this.type, value, values[insertIndex])) {
-      // Same as the next value
+    if (insertIndex > 0 && logValuesEqual(this.type, value, values[insertIndex - 1])) {
+      // Same as the previous value: keep deduplicated data, record sample timestamp
+      this.insertSampleTimestamp(timestamp);
+    } else if (insertIndex < values.length && logValuesEqual(this.type, value, values[insertIndex])) {
+      // Same as the next value: record sample timestamp before shifting deduplicated start timestamp
+      this.insertSampleTimestamp(timestamp);
       timestamps[insertIndex] = timestamp;
     } else if (insertIndex === length) {
       // New value at the end
       timestamps.push(timestamp);
       values.push(value);
+      if (this.sampleTimestamps !== null) {
+        this.insertSampleTimestamp(timestamp);
+      }
     } else {
       // New value in the middle
       timestamps.splice(insertIndex, 0, timestamp);
       values.splice(insertIndex, 0, value);
+      if (this.sampleTimestamps !== null) {
+        this.insertSampleTimestamp(timestamp);
+      }
     }
   }
 
@@ -261,6 +387,7 @@ export default class LogField {
       type: this.type,
       timestamps: this.data.timestamps,
       values: this.data.values,
+      sampleTimestamps: this.sampleTimestamps,
       structuredType: this.structuredType,
       wpilibType: this.wpilibType,
       metadataString: this.metadataString,
@@ -276,6 +403,7 @@ export default class LogField {
       timestamps: serializedData.timestamps,
       values: serializedData.values
     };
+    field.sampleTimestamps = serializedData.sampleTimestamps ?? null;
     field.structuredType = serializedData.structuredType;
     field.wpilibType = serializedData.wpilibType;
     field.metadataString = serializedData.metadataString;

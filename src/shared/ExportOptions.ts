@@ -7,7 +7,7 @@
 
 export default interface ExportOptions {
   format: "csv-table" | "csv-list" | "wpilog" | "mcap";
-  samplingMode: "changes" | "fixed" | "akit";
+  samplingMode: "changes" | "samples" | "fixed";
   samplingPeriod: number;
   prefixes: string;
   includeGenerated: boolean;

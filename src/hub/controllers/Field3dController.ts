@@ -320,7 +320,7 @@ export default class Field3dController implements TabController {
       // Get time since update and fade opacity for ghost
       let fadeFactor: number = 1;
       if (time !== null && source.type === "ghost" && source.options.fadeOut === "on") {
-        const values = window.log.getRange(source.logKey, time, time, this.UUID);
+        const values = window.log.getRange(source.logKey, time, time, { uuid: this.UUID });
 
         if (values !== undefined && values.timestamps.length > 0) {
           const ageSeconds = time - values.timestamps[0];

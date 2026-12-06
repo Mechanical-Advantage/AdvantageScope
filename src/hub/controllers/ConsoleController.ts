@@ -7,8 +7,9 @@
 
 import { LogFieldIterator } from "../../shared/log/LogUtil";
 import LoggableType from "../../shared/log/LoggableType";
+import { getAkitTimestampKeyForField } from "../../shared/log/RobotState";
 import { ConsoleRendererCommand } from "../../shared/renderers/ConsoleRenderer";
-import { createUUID } from "../../shared/util";
+import { createUUID, lowerBound } from "../../shared/util";
 import TabController from "./TabController";
 
 export default class ConsoleController implements TabController {
@@ -97,17 +98,87 @@ export default class ConsoleController implements TabController {
       let type = window.log.getType(this.field);
 
       if (type === LoggableType.String) {
-        let fieldData = window.log.getField(this.field)?.getString(-Infinity, Infinity);
-        if (fieldData) {
-          for (let i = 0; i < fieldData.timestamps.length; i++) {
-            let value = fieldData.values[i];
-            let valueLower = value.toLowerCase();
-            lines.push({
-              timestamp: fieldData.timestamps[i],
-              value: value,
-              isError: valueLower.includes("error"),
-              isWarning: valueLower.includes("warning")
-            });
+        const akitTimestampKey = getAkitTimestampKeyForField(window.log, this.field);
+        const akitTimestamps =
+          akitTimestampKey !== undefined && akitTimestampKey !== this.field
+            ? window.log.getField(akitTimestampKey)?.getTimestamps()
+            : undefined;
+
+        if (akitTimestamps !== undefined && akitTimestamps.length > 0) {
+          const fieldData = window.log.getString(this.field, -Infinity, Infinity);
+          if (fieldData) {
+            // Only expand AdvantageKit cycles for console fields that clear to "" on quiet cycles.
+            // Older AdvantageKit logs (and non-console state strings) hold the last value across cycles.
+            const isAkitConsoleKey =
+              this.field.endsWith("/RealOutputs/Console") || this.field.endsWith("/ReplayOutputs/Console");
+            let emptyCount = 0;
+            for (let i = 0; i < fieldData.values.length; i++) {
+              if (fieldData.values[i].length === 0) emptyCount++;
+            }
+            const usesEmptyClearing =
+              isAkitConsoleKey &&
+              emptyCount > 0 &&
+              (fieldData.values[0].length === 0 ||
+                fieldData.values[fieldData.values.length - 1].length === 0 ||
+                emptyCount * 2 >= fieldData.values.length - emptyCount);
+
+            if (usesEmptyClearing) {
+              for (let i = 0; i < fieldData.timestamps.length; i++) {
+                const value = fieldData.values[i];
+                if (value.length === 0) continue;
+                const valueLower = value.toLowerCase();
+                const isError = valueLower.includes("error");
+                const isWarning = valueLower.includes("warning");
+                const spanStart = fieldData.timestamps[i];
+                const spanEnd = i + 1 < fieldData.timestamps.length ? fieldData.timestamps[i + 1] : Infinity;
+                let akitIndex = lowerBound(akitTimestamps, spanStart);
+                if (akitIndex >= akitTimestamps.length || akitTimestamps[akitIndex] >= spanEnd) {
+                  lines.push({
+                    timestamp: spanStart,
+                    value: value,
+                    isError: isError,
+                    isWarning: isWarning
+                  });
+                } else {
+                  while (akitIndex < akitTimestamps.length && akitTimestamps[akitIndex] < spanEnd) {
+                    lines.push({
+                      timestamp: akitTimestamps[akitIndex],
+                      value: value,
+                      isError: isError,
+                      isWarning: isWarning
+                    });
+                    akitIndex++;
+                  }
+                }
+              }
+            } else {
+              for (let i = 0; i < fieldData.timestamps.length; i++) {
+                const value = fieldData.values[i];
+                if (value.length === 0) continue;
+                const valueLower = value.toLowerCase();
+                lines.push({
+                  timestamp: fieldData.timestamps[i],
+                  value: value,
+                  isError: valueLower.includes("error"),
+                  isWarning: valueLower.includes("warning")
+                });
+              }
+            }
+          }
+        } else {
+          let fieldData = window.log.getString(this.field, -Infinity, Infinity, { includeDuplicates: true });
+          if (fieldData) {
+            for (let i = 0; i < fieldData.timestamps.length; i++) {
+              let value = fieldData.values[i];
+              if (value.length === 0) continue;
+              let valueLower = value.toLowerCase();
+              lines.push({
+                timestamp: fieldData.timestamps[i],
+                value: value,
+                isError: valueLower.includes("error"),
+                isWarning: valueLower.includes("warning")
+              });
+            }
           }
         }
       } else {
@@ -122,7 +193,7 @@ export default class ConsoleController implements TabController {
 
         for (let key of keysToProcess) {
           let type = window.log.getStructuredType(key);
-          let rawData = window.log.getField(key)?.getRaw(-Infinity, Infinity);
+          let rawData = window.log.getRaw(key, -Infinity, Infinity, { includeDuplicates: true });
           if (!rawData) continue;
 
           if (type === "ConsoleLineTimestamp") {

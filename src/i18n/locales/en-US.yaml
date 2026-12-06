@@ -70,8 +70,8 @@ export:
   timestamps: "Timestamps" # Field label for timestamps sampling mode
   samplingSelectTitle: "Select timestamp sampling mode" # Dropdown tooltip for timestamps sampling
   samplingAllChanges: "All Changes" # Dropdown option for timestamp sampling on all changes
+  samplingAllSamples: "All Samples" # Dropdown option for timestamp sampling on all recorded samples (including duplicates)
   samplingFixedPeriod: "Fixed Period" # Dropdown option for timestamp sampling on fixed period
-  samplingAkit: "AdvantageKit Cycles" # Dropdown option for timestamp sampling matching AdvantageKit cycles
   period: "Period (ms)" # Field label for sampling period in milliseconds
   periodInputTitle: "Enter sampling period in milliseconds" # Input tooltip for sampling period
   prefixes: "Prefixes" # Field label for prefixes input

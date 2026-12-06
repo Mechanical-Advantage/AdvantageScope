@@ -14,8 +14,8 @@ import Selection from "../shared/Selection";
 import { SourceListItemState, SourceListTypeMemory } from "../shared/SourceListConfig";
 import { Distribution, DISTRIBUTION, IS_LITE } from "../shared/buildConstants";
 import Log from "../shared/log/Log";
-import { findKey, MERGE_PREFIX } from "../shared/log/LogKeyUtils";
-import { AKIT_TIMESTAMP_KEYS, getEnabledData } from "../shared/log/RobotState";
+import { MERGE_PREFIX } from "../shared/log/LogKeyUtils";
+import { getEnabledData } from "../shared/log/RobotState";
 import { calcMockProgress, clampValue, htmlEncode, scaleValue } from "../shared/util";
 import SelectionImpl from "./SelectionImpl";
 import Sidebar from "./Sidebar";
@@ -959,11 +959,9 @@ async function handleMainMessage(message: NamedMessage) {
         const incompleteWarning =
           liveConnected &&
           (window.preferences?.liveSubscribeMode === "low-bandwidth" || window.preferences?.liveMode === "phoenix");
-        const supportsAkit = findKey(window.log, AKIT_TIMESTAMP_KEYS) !== undefined;
         window.sendMainMessage("prompt-export", {
           path: logPath,
-          incompleteWarning: incompleteWarning,
-          supportsAkit: supportsAkit
+          incompleteWarning: incompleteWarning
         });
       }
       break;
@@ -1020,7 +1018,7 @@ async function handleMainMessage(message: NamedMessage) {
       {
         let key: string = message.data.key;
         let path: string = message.data.path;
-        let rawData = window.log.getField(key)?.getRaw(-Infinity, Infinity);
+        let rawData = window.log.getRaw(key, -Infinity, Infinity, { includeDuplicates: true });
         if (!rawData || rawData.values.length === 0) {
           window.sendMainMessage("error", {
             title: t("hub.export.cannotExportOriginalTitle"),

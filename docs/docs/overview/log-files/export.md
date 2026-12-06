@@ -14,12 +14,8 @@ To view options for exporting, click `File` > `Export Data...`.
 In addition to the full-log export described here, the 💬 [Console](/tab-reference/console) tab allows console data to be exported to a text file.
 :::
 
-:::warning
-**Exporting Data for SysId**
-
-We do not recommend using this feature to export log data **generated in simulation** for use in [SysId](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/system-identification/introduction.html), as SysId requires additional timestamp data inconsistent with AdvantageScope's default export options. Note that log data **generated _outside_ of simulation** may be exported for use in SysId with minimal data loss (though maximum accuracy can be achieved by using the _original_ data log directly in SysId).
-
-_This warning **does not apply** to logs produced by AdvantageKit, which can be exported with no data loss by selecting the "AdvantageKit Cycles" option. See [this page](https://docs.advantagekit.org/data-flow/sysid-compatibility) for details._
+:::tip
+When exporting data for [SysId](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/system-identification/introduction.html), select **All Samples** so that repeated sample timestamps are preserved. See [this page](https://docs.advantagekit.org/data-flow/sysid-compatibility) for AdvantageKit details.
 :::
 
 ## Options {#options}
@@ -31,10 +27,10 @@ The following options are provided when exporting:
   - _CSV (List):_ Comma separated values, where each row represents a value in a single field with columns for timestamp, key, and value.
   - _WPILOG:_ Standard WPILOG file that can be opened again in AdvantageScope.
   - _MCAP:_ Standard [MCAP](https://mcap.dev) file that can be opened in [Foxglove](https://foxglove.dev).
-- **Timestamps:** Only for "CSV (Table)". Sets the method for creating new rows. See options below.
+- **Timestamps:** Sets the method for creating new rows/entries. See options below.
   - _All Changes:_ Create new rows/entries only when the values of the fields are updated. Minimizes the file size of the export.
+  - _All Samples:_ Include every recorded sample with its original timestamp, including duplicate values (and all loop cycles for AdvantageKit logs). Useful for lossless conversion and external analysis tools like SysId.
   - _Fixed Period:_ Create new rows/entries at a fixed interval, useful for logs without timestamp synchronization (when many fields are being logged with similar, but not identical, timestamps). Note that all values are included, regardless of whether there was a change between sample points.
-  - _AdvantageKit Cycles:_ Create a new row/entry for each AdvantageKit synchronized loop cycle. Note that all values are included, regardless of whether there was a change between loop cycles.
 - **Period:** Only when "Fixed Period" is selected. Sets the period in milliseconds between each sample. Typically, this should match the loop cycle period of the robot code.
 - **Prefixes:** If blank, include all fields. Otherwise, only include fields that match the prefixes provided (separated with commas). See examples below.
   - "_/DriverStation/Joystick0_": Include all fields starting with "/DriverStation/Joystick0" (data from the first joystick).

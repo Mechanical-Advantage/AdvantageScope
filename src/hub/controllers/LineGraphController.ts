@@ -9,10 +9,8 @@ import { ensureThemeContrast } from "../../shared/Colors";
 import LineGraphFilter from "../../shared/LineGraphFilter";
 import { SelectionMode } from "../../shared/Selection";
 import { SourceListState } from "../../shared/SourceListConfig";
-import { isChildLog } from "../../shared/log/LogKeyUtils";
 import { getLogValueText } from "../../shared/log/LogUtil";
-import { LogValueSetNumber } from "../../shared/log/LogValueSets";
-import { getAkitTimestampKeyForField, getRobotStateRanges } from "../../shared/log/RobotState";
+import { getRobotStateRanges } from "../../shared/log/RobotState";
 import {
   LineGraphRendererCommand,
   LineGraphRendererCommand_Alert,
@@ -21,7 +19,7 @@ import {
   LineGraphRendererCommand_NumericField
 } from "../../shared/renderers/LineGraphRenderer";
 import { Units } from "../../shared/units";
-import { clampValue, createUUID, isDarkTheme, lowerBound, scaleValueClamped, upperBound } from "../../shared/util";
+import { clampValue, createUUID, isDarkTheme, scaleValueClamped, upperBound } from "../../shared/util";
 import SourceList from "../SourceList";
 import { LineGraphController_DiscreteConfig, LineGraphController_NumericConfig } from "./LineGraphController_Config";
 import TabController from "./TabController";
@@ -447,10 +445,6 @@ export default class LineGraphController implements TabController {
     this.rightNumericCommandCache = {};
     this.leftUnitCache = null;
     this.rightUnitCache = null;
-    const childLogKeys = window.log
-      .getFieldKeys()
-      .filter((key) => isChildLog(window.log.getWpilibType(key), window.log.getStructuredType(key)));
-    const akitTimestampsCache = new Map<string, number[] | undefined>();
     let addNumeric = (
       source: SourceListState,
       dataRange: [number, number],
@@ -470,50 +464,17 @@ export default class LineGraphController implements TabController {
 
       // Process fields
       source.forEach((fieldItem) => {
+        const includeDuplicates = fieldItem.type !== "stepped" || filter !== LineGraphFilter.None;
         let data = window.log.getNumber(
           fieldItem.logKey,
           filter === LineGraphFilter.Integrate ? -Infinity : timeRange[0],
           timeRange[1],
-          undefined,
-          filter === LineGraphFilter.Differentiate ? -1 : 0
+          {
+            startOffset: filter === LineGraphFilter.Differentiate ? -1 : 0,
+            includeDuplicates
+          }
         );
         if (data === undefined) return;
-
-        // Add AdvantageKit samples
-        // Only if it's needed for rendering intermediate points, or for a filter.
-        if (data.timestamps.length > 0 && (fieldItem.type !== "stepped" || filter !== LineGraphFilter.None)) {
-          const akitTimestampField = getAkitTimestampKeyForField(window.log, fieldItem.logKey, childLogKeys);
-          let akitTimestamps: number[] | undefined = undefined;
-          if (akitTimestampField !== undefined) {
-            if (!akitTimestampsCache.has(akitTimestampField)) {
-              akitTimestampsCache.set(
-                akitTimestampField,
-                window.log.getNumber(akitTimestampField, -Infinity, Infinity)?.timestamps
-              );
-            }
-            akitTimestamps = akitTimestampsCache.get(akitTimestampField);
-          }
-          if (akitTimestamps !== undefined && akitTimestamps.length > 0) {
-            let newData: LogValueSetNumber = { timestamps: [], values: [] };
-            let sourceIndex = 0;
-            let akitIndex = lowerBound(akitTimestamps, data!.timestamps[0]);
-            while (
-              akitIndex < akitTimestamps.length &&
-              akitTimestamps[akitIndex] <= data!.timestamps[data!.timestamps.length - 1]
-            ) {
-              while (
-                sourceIndex < data!.timestamps.length - 1 &&
-                akitTimestamps[akitIndex] >= data!.timestamps[sourceIndex + 1]
-              ) {
-                sourceIndex++;
-              }
-              newData.timestamps.push(akitTimestamps[akitIndex]);
-              newData.values.push(data!.values[sourceIndex]);
-              akitIndex++;
-            }
-            data = newData;
-          }
-        }
 
         // Apply filter
         switch (filter) {

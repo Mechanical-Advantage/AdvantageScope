@@ -7,8 +7,7 @@
 
 import * as stats from "simple-statistics";
 import { SourceListItemState, SourceListState } from "../../shared/SourceListConfig";
-import { findKey } from "../../shared/log/LogKeyUtils";
-import { AKIT_TIMESTAMP_KEYS, getRobotStateRanges } from "../../shared/log/RobotState";
+import { getAkitTimestampKeyForField, getRobotStateRanges } from "../../shared/log/RobotState";
 import { StatisticsRendererCommand, StatisticsRendererCommand_Stats } from "../../shared/renderers/StatisticsRenderer";
 import { arraysEqual, cleanFloat, createUUID } from "../../shared/util";
 import SourceList from "../SourceList";
@@ -189,24 +188,33 @@ export default class StatisticsController implements TabController {
         return false;
       };
 
-      const akitTimestampKey = findKey(window.log, AKIT_TIMESTAMP_KEYS);
-      let sampleTimes: number[] = [];
-      if (akitTimestampKey !== undefined) {
-        // Use synced AdvantageKit timestamps :)
-        const akitTimestamps = window.log.getNumber(akitTimestampKey, -Infinity, Infinity);
-        if (akitTimestamps !== undefined) sampleTimes = akitTimestamps.timestamps.filter(isValid);
-      } else {
-        // No synced timestamps, use fixed period :(
-        for (
-          let sampleTime = window.log.getTimestampRange()[0];
-          sampleTime < window.log.getTimestampRange()[1];
-          sampleTime += this.DEFAULT_DT
-        ) {
-          if (isValid(sampleTime)) {
-            sampleTimes.push(sampleTime);
+      const akitSampleTimesCache = new Map<string, number[]>();
+      let defaultSampleTimes: number[] | null = null;
+      const getSampleTimesForField = (key: string): number[] => {
+        const akitTimestampKey = getAkitTimestampKeyForField(window.log, key);
+        if (akitTimestampKey !== undefined) {
+          let cached = akitSampleTimesCache.get(akitTimestampKey);
+          if (cached === undefined) {
+            const akitTimestamps = window.log.getNumber(akitTimestampKey, -Infinity, Infinity);
+            cached = akitTimestamps !== undefined ? akitTimestamps.timestamps.filter(isValid) : [];
+            akitSampleTimesCache.set(akitTimestampKey, cached);
+          }
+          return cached;
+        }
+        if (defaultSampleTimes === null) {
+          defaultSampleTimes = [];
+          for (
+            let sampleTime = window.log.getTimestampRange()[0];
+            sampleTime < window.log.getTimestampRange()[1];
+            sampleTime += this.DEFAULT_DT
+          ) {
+            if (isValid(sampleTime)) {
+              defaultSampleTimes.push(sampleTime);
+            }
           }
         }
-      }
+        return defaultSampleTimes;
+      };
 
       // Get fields
       let fields: StatisticsRendererCommand["fields"] = [];
@@ -232,7 +240,8 @@ export default class StatisticsController implements TabController {
           let data = window.log.getNumber(source.logKey, -Infinity, Infinity);
           let refData =
             refSource === undefined ? undefined : window.log.getNumber(refSource.logKey, -Infinity, Infinity);
-          if (data === null) return;
+          if (data === undefined) return;
+          let sampleTimes = getSampleTimesForField(source.logKey);
 
           // Get samples
           let index = 0;
