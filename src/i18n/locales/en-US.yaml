@@ -242,9 +242,35 @@ tabs:
   metadata: "Metadata" # Metadata tab name, displayed in the tab bar
 
   # Default layout for Driver Station distribution
+  overview: "Overview" # Overview tab name, showing a high-level summary of robot power, CPU, and connection status
   communication: "Communication" # Communication tab name, with information on the connection between the robot and Driver Station
-  power: "Power" # Power tab name, with information on the battery and power draw of the robot
-  cpu: "CPU" # CPU tab name, with information on the CPU usage of the robot and Driver Station
+  system: "System" # System tab name, with information on robot and Driver Station CPU, memory, and battery
+  can: "CAN" # CAN tab name, showing CAN bus utilization for each bus
+  batteryStats: "Battery Stats" # Battery Stats tab name, showing battery voltage distribution and statistics
+  utilizationStats: "Utilization Stats" # Utilization Stats tab name, showing CPU and CAN bus utilization distribution and statistics
+
+dsLayout:
+  batteryVoltage: "Battery Voltage" # Display alias for robot battery voltage in the default DS layout
+  robotCpu: "Robot CPU" # Display alias for robot CPU utilization in the default DS layout
+  robotConnected: "Robot Connected" # Display alias for TCP robot connection status in the default DS layout
+  robotCodeReady: "Robot Code Ready" # Display alias for robot code ready status in the default DS layout
+  watchdogFault: "Watchdog Fault" # Display alias for robot watchdog not fed status in the default DS layout
+  eStop: "E-Stop" # Display alias for emergency stop status in the default DS layout
+  fmsConnected: "FMS Connected" # Display alias for FMS connection status in the default DS layout
+  tripTime: "Trip Time" # Display alias for round-trip communication time in the default DS layout
+  packetTime: "Packet Time (50 Hz)" # Display alias for per-packet communication time in the default DS layout
+  averagePacketTime: "Average Packet Time" # Display alias for average communication packet time in the default DS layout
+  lostPackets: "Lost Packets" # Display alias for lost communication packets in the default DS layout
+  userCodeRunning: "User Code Running" # Display alias for robot user code running status in the default DS layout
+  controlDataStale: "Control Data Stale" # Display alias for control data not updating status in the default DS layout
+  usbConnected: "USB Connected" # Display alias for USB robot connection status in the default DS layout
+  dsCpu: "DS CPU" # Display alias for Driver Station computer CPU utilization in the default DS layout
+  dsMemory: "DS Memory" # Display alias for Driver Station computer memory utilization in the default DS layout
+  dsBattery: "DS Battery" # Display alias for Driver Station computer battery level in the default DS layout
+  robotFreeMemory: "Robot Free Memory" # Display alias for robot free memory in the default DS layout
+  robotFreeStorage: "Robot Free Storage" # Display alias for robot free storage in the default DS layout
+  highVoltageBattery: "High-Voltage Battery" # Display alias for high-voltage battery warning in the default DS layout
+  canBus: "CAN Bus {{index}}" # Display alias for a CAN bus utilization field in the default DS layout
 
 sourceList:
   editSettings: "Edit settings" # Tooltip for sidebar source list edit settings button

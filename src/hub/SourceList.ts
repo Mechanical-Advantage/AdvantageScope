@@ -1009,7 +1009,7 @@ export default class SourceList {
     // Update log key
     let keyContainer = item.getElementsByClassName("key-container")[0] as HTMLElement;
     let keySpan = keyContainer.firstElementChild as HTMLElement;
-    keySpan.innerText = state.logKey;
+    keySpan.innerText = state.alias ?? state.logKey;
     keySpan.style.textDecoration = this.isFieldAvailable(state) ? "" : "line-through";
     keyContainer.title = state.logKey;
 

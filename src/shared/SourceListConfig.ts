@@ -97,6 +97,7 @@ export type SourceListItemState = {
   logType: string;
   visible: boolean;
   options: { [key: string]: string };
+  alias?: string;
 };
 
 export type SourceListTypeMemory = {

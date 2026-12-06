@@ -777,6 +777,30 @@ export namespace Units {
     }
   };
 
+  export const DS_FIELD_UNITS: { [key: string]: string } = {
+    "DS:/Dscomm/Status/Power/Battery": "volts",
+    "DS:/Dscomm/Status/Resources/CPU": "percent",
+    "DS:/Dscomm/Status/Resources/FreeMemory": "bytes",
+    "DS:/Dscomm/Status/Resources/FreeStorage": "bytes",
+    "DS:/Dscomm/Status/Resources/CanBusUtilizations": "percent",
+    "DS:/Dscomm/Status/DriverStation/DsCpuUtilization": "percent",
+    "DS:/Dscomm/Status/DriverStation/DsMemoryUtilization": "percent",
+    "DS:/Dscomm/Status/DriverStation/DsBattery": "percent",
+    "DS:/Dscomm/Status/DriverStation/GarbageCollection/GcDeltaTimeUs": "microseconds",
+    "DS:/Dscomm/Status/Timing/AveragePacketTime": "microseconds",
+    "DS:/Dscomm/Status/Timing/ComputedDelay": "microseconds",
+    "DS:/Dscomm/Status/Timing/DirectRtt": "microseconds",
+    "DS:/Dscomm/Status/Timing/LoopDelta": "microseconds",
+    "DS:/Dscomm/Status/Timing/LoopTime": "microseconds",
+    "DS:/Dscomm/Status/Timing/PacketTime": "microseconds",
+    "DS:/Dscomm/Status/Timing/Rtt": "microseconds",
+    "DS:/Dscomm/Status/Timing/UiLoopDelta": "microseconds",
+    "DS:/Dscomm/Status/Timing/UiLoopTime": "microseconds",
+    "DS:/Dscomm/Status/Robot/RobotUpTime": "seconds",
+    "DS:/Dscomm/Status/Robot/RobotCodeUpTime": "seconds",
+    "DS:/Dscomm/Control/Robot/ControlData/MatchTime": "seconds"
+  };
+
   export const ALL_UNITS: UnitCollection = Object.assign({}, ...Object.values(UNIT_GROUPS));
 
   export function convert(value: number, from: string, to: string): number {

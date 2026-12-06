@@ -322,6 +322,15 @@ export default class Log {
         if (unit !== null) return unit;
       }
 
+      // Parse from known DS field units (supports merged logs with prefix before "DS:/Dscomm/")
+      let dsKeyIndex = key.indexOf("DS:/Dscomm/");
+      if (dsKeyIndex === 0 || (dsKeyIndex > 0 && key[dsKeyIndex - 1] === "/")) {
+        let dsKey = key.slice(dsKeyIndex);
+        if (dsKey in Units.DS_FIELD_UNITS) {
+          return Units.DS_FIELD_UNITS[dsKey];
+        }
+      }
+
       // Parse from field key
       let unit = Units.getUnitForField(key);
       if (unit !== null) return unit;
