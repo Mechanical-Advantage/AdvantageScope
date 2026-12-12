@@ -304,11 +304,26 @@ export default class Log {
       // Parse from metadata JSON
       try {
         let metadataParsed = JSON.parse(this.fields[key].metadataString);
-        if (typeof metadataParsed === "object") {
-          let unitValue = "";
-          ["unit", "units", "Unit", "Units"].forEach((key) => {
-            if (key in metadataParsed) unitValue = metadataParsed[key].toLowerCase();
-          });
+        if (typeof metadataParsed === "object" && metadataParsed !== null && !Array.isArray(metadataParsed)) {
+          let getUnitFromObj = (obj: Record<string, unknown>): string => {
+            let unitValue = "";
+            ["unit", "units", "Unit", "Units"].forEach((unitKey) => {
+              if (unitKey in obj && typeof obj[unitKey] === "string") {
+                unitValue = obj[unitKey].toLowerCase();
+              }
+            });
+            return unitValue;
+          };
+          let unitValue = getUnitFromObj(metadataParsed);
+          if (
+            unitValue === "" &&
+            "properties" in metadataParsed &&
+            typeof metadataParsed.properties === "object" &&
+            metadataParsed.properties !== null &&
+            !Array.isArray(metadataParsed.properties)
+          ) {
+            unitValue = getUnitFromObj(metadataParsed.properties);
+          }
           if (unitValue !== "" && unitValue in Units.UNIT_SUFFIXES) return Units.UNIT_SUFFIXES[unitValue];
         }
       } catch {}
