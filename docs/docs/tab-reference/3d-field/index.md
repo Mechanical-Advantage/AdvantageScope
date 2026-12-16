@@ -191,7 +191,7 @@ Each robot model is configured with a set of fixed cameras, like vision and driv
 
 <img src="/img/tab-reference/3d-field/3d-field-5.webp" alt="Fixed camera" />
 
-You can also add one or more **Camera** objects to the "Poses" list using `Pose3d` or `Transform3d` fields (such as cameras mounted on a turret, shooter hood, or multiple vision cameras). Each camera object is rendered as a 3D camera model on the field, appears as a selectable camera view in the right-click menu with configurable horizontal FOV and aspect ratio, and can have **Vision Target** items added as children so vision lines originate directly from that camera's pose.
+"Camera" objects can also be added to the "Poses" list using `Pose3d` or `Transform3d` fields (such as moving cameras mounted to a turret or shooter hood, or multiple vision cameras). Each camera appears in the right-click camera menu with configurable FOV and aspect ratio, and accepts "Vision Target" children.
 
 :::info
 Consistent with other pose data, "Camera" poses must be _field relative_, not robot relative.
