@@ -17,6 +17,8 @@ export default class CameraManager extends ObjectManager<Field3dRendererCommand_
   private instances: ResizableInstancedMesh;
   private bodyMaterial: THREE.MeshPhongMaterial;
   private visionLines: Line2[] = [];
+  private visionSpheres: THREE.Mesh[] = [];
+  private sphereGeometry: THREE.SphereGeometry;
 
   private lastColor = "";
   private hidePrimaryMesh = false;
@@ -61,11 +63,14 @@ export default class CameraManager extends ObjectManager<Field3dRendererCommand_
       { geometry: lensGeometry, material: lensMaterial },
       { geometry: topGeometry, material: topMaterial }
     ]);
+    this.sphereGeometry = new THREE.SphereGeometry(1, 16, 12);
   }
 
   dispose(): void {
     this.instances.dispose();
     this.trimVisionLines(0);
+    this.trimVisionSpheres(0);
+    this.sphereGeometry.dispose();
   }
 
   setResolution(resolution: THREE.Vector2): void {
@@ -86,10 +91,13 @@ export default class CameraManager extends ObjectManager<Field3dRendererCommand_
     let visiblePoses = this.hidePrimaryMesh ? object.poses.slice(1) : object.poses;
     this.instances.setPoses(visiblePoses.map((x) => x.pose));
 
-    // Update vision lines
-    let targetCount = object.poses.length === 0 ? 0 : object.visionTargets.length;
-    this.trimVisionLines(targetCount);
-    while (this.visionLines.length < targetCount) {
+    // Update vision lines (external view) and target spheres (camera view)
+    let hasPose = object.poses.length > 0;
+    let lineCount = hasPose && !this.hidePrimaryMesh ? object.visionTargets.length : 0;
+    let sphereCount = hasPose && this.hidePrimaryMesh ? object.visionTargets.length : 0;
+
+    this.trimVisionLines(lineCount);
+    while (this.visionLines.length < lineCount) {
       let line = new Line2(
         new LineGeometry(),
         new LineMaterial({
@@ -100,9 +108,9 @@ export default class CameraManager extends ObjectManager<Field3dRendererCommand_
       this.visionLines.push(line);
       this.root.add(line);
     }
-    if (targetCount > 0) {
+    if (lineCount > 0) {
       let origin = object.poses[0].pose.translation;
-      for (let i = 0; i < targetCount; i++) {
+      for (let i = 0; i < lineCount; i++) {
         let target = object.visionTargets[i];
         let translation = target.pose.translation;
         this.visionLines[i].geometry.setPositions([
@@ -122,6 +130,27 @@ export default class CameraManager extends ObjectManager<Field3dRendererCommand_
         }
       }
     }
+
+    this.trimVisionSpheres(sphereCount);
+    while (this.visionSpheres.length < sphereCount) {
+      let sphere = new THREE.Mesh(this.sphereGeometry, new THREE.MeshBasicMaterial());
+      this.visionSpheres.push(sphere);
+      this.root.add(sphere);
+    }
+    for (let i = 0; i < sphereCount; i++) {
+      let target = object.visionTargets[i];
+      let translation = target.pose.translation;
+      let radius = target.annotation.visionSize === "bold" ? 0.09 : 0.06;
+      this.visionSpheres[i].position.set(
+        translation[0],
+        translation[1],
+        target.annotation.is2DSource ? 0.5 : translation[2]
+      );
+      this.visionSpheres[i].scale.setScalar(radius);
+      if (target.annotation.visionColor !== undefined) {
+        (this.visionSpheres[i].material as THREE.MeshBasicMaterial).color.set(target.annotation.visionColor);
+      }
+    }
   }
 
   private trimVisionLines(count: number): void {
@@ -130,6 +159,14 @@ export default class CameraManager extends ObjectManager<Field3dRendererCommand_
       this.visionLines[0].material.dispose();
       this.root.remove(this.visionLines[0]);
       this.visionLines.shift();
+    }
+  }
+
+  private trimVisionSpheres(count: number): void {
+    while (this.visionSpheres.length > count) {
+      (this.visionSpheres[0].material as THREE.Material).dispose();
+      this.root.remove(this.visionSpheres[0]);
+      this.visionSpheres.shift();
     }
   }
 }
