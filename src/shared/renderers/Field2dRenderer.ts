@@ -671,12 +671,12 @@ export default class Field2dRenderer implements TabRenderer {
               // Lens hood
               context.fillStyle = "#222";
               context.strokeStyle = "white";
-              context.lineWidth = 0.75 * scale * pixelsPerInch;
+              context.lineWidth = 0.6 * scale * pixelsPerInch;
               context.beginPath();
-              context.moveTo(...p(0, 1.4));
-              context.lineTo(...p(2.6, 2.6));
-              context.lineTo(...p(2.6, -2.6));
-              context.lineTo(...p(0, -1.4));
+              context.moveTo(...p(0, 0.8));
+              context.lineTo(...p(1.4, 1.4));
+              context.lineTo(...p(1.4, -1.4));
+              context.lineTo(...p(0, -0.8));
               context.closePath();
               context.fill();
               context.stroke();
@@ -684,12 +684,12 @@ export default class Field2dRenderer implements TabRenderer {
               // Camera body
               context.fillStyle = object.color;
               context.strokeStyle = "#222";
-              context.lineWidth = 1 * scale * pixelsPerInch;
+              context.lineWidth = 0.8 * scale * pixelsPerInch;
               context.beginPath();
-              context.moveTo(...p(0, 3));
-              context.lineTo(...p(-4, 3));
-              context.lineTo(...p(-4, -3));
-              context.lineTo(...p(0, -3));
+              context.moveTo(...p(0, 1.6));
+              context.lineTo(...p(-1.5, 1.6));
+              context.lineTo(...p(-1.5, -1.6));
+              context.lineTo(...p(0, -1.6));
               context.closePath();
               context.fill();
               context.stroke();
