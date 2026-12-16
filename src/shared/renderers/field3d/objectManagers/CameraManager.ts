@@ -1,0 +1,135 @@
+// Copyright (c) 2021-2026 Littleton Robotics
+// http://github.com/Mechanical-Advantage
+//
+// Use of this source code is governed by a BSD
+// license that can be found in the LICENSE file
+// at the root directory of this project.
+
+import * as THREE from "three";
+import { Line2 } from "three/examples/jsm/lines/Line2.js";
+import { LineGeometry } from "three/examples/jsm/lines/LineGeometry.js";
+import { LineMaterial } from "three/examples/jsm/lines/LineMaterial.js";
+import { Field3dRendererCommand_CameraObj } from "../../Field3dRenderer";
+import ObjectManager from "../ObjectManager";
+import ResizableInstancedMesh from "../ResizableInstancedMesh";
+
+export default class CameraManager extends ObjectManager<Field3dRendererCommand_CameraObj> {
+  private instances: ResizableInstancedMesh;
+  private bodyMaterial: THREE.MeshPhongMaterial;
+  private visionLines: Line2[] = [];
+
+  private lastColor = "";
+  private hidePrimaryMesh = false;
+
+  constructor(
+    root: THREE.Object3D,
+    materialSpecular: THREE.Color,
+    materialShininess: number,
+    mode: "low-power" | "standard" | "cinematic",
+    isXR: boolean,
+    requestRender: () => void
+  ) {
+    super(root, materialSpecular, materialShininess, mode, isXR, requestRender);
+
+    let bodyGeometry = new THREE.BoxGeometry(0.08, 0.12, 0.08);
+    bodyGeometry.translate(-0.04, 0, 0);
+    this.bodyMaterial = new THREE.MeshPhongMaterial({
+      color: 0xffffff,
+      specular: materialSpecular,
+      shininess: materialShininess
+    });
+
+    let lensGeometry = new THREE.CylinderGeometry(0.032, 0.022, 0.035, 16);
+    lensGeometry.rotateZ(-Math.PI / 2);
+    lensGeometry.translate(0.0175, 0, 0);
+    let lensMaterial = new THREE.MeshPhongMaterial({
+      color: 0x222222,
+      specular: materialSpecular,
+      shininess: materialShininess
+    });
+
+    let topGeometry = new THREE.BoxGeometry(0.04, 0.05, 0.02);
+    topGeometry.translate(-0.035, 0, 0.05);
+    let topMaterial = new THREE.MeshPhongMaterial({
+      color: 0x222222,
+      specular: materialSpecular,
+      shininess: materialShininess
+    });
+
+    this.instances = new ResizableInstancedMesh(root, [
+      { geometry: bodyGeometry, material: this.bodyMaterial },
+      { geometry: lensGeometry, material: lensMaterial },
+      { geometry: topGeometry, material: topMaterial }
+    ]);
+  }
+
+  dispose(): void {
+    this.instances.dispose();
+    this.trimVisionLines(0);
+  }
+
+  setResolution(resolution: THREE.Vector2): void {
+    super.setResolution(resolution);
+    this.visionLines.forEach((line) => (line.material.resolution = resolution));
+  }
+
+  setHidePrimaryMesh(hide: boolean): void {
+    this.hidePrimaryMesh = hide;
+  }
+
+  setObjectData(object: Field3dRendererCommand_CameraObj): void {
+    if (object.color !== this.lastColor) {
+      this.bodyMaterial.color.set(object.color);
+      this.lastColor = object.color;
+    }
+
+    let visiblePoses = this.hidePrimaryMesh ? object.poses.slice(1) : object.poses;
+    this.instances.setPoses(visiblePoses.map((x) => x.pose));
+
+    // Update vision lines
+    let targetCount = object.poses.length === 0 ? 0 : object.visionTargets.length;
+    this.trimVisionLines(targetCount);
+    while (this.visionLines.length < targetCount) {
+      let line = new Line2(
+        new LineGeometry(),
+        new LineMaterial({
+          linewidth: 1,
+          resolution: this.resolution
+        })
+      );
+      this.visionLines.push(line);
+      this.root.add(line);
+    }
+    if (targetCount > 0) {
+      let origin = object.poses[0].pose.translation;
+      for (let i = 0; i < targetCount; i++) {
+        let target = object.visionTargets[i];
+        let translation = target.pose.translation;
+        this.visionLines[i].geometry.setPositions([
+          origin[0],
+          origin[1],
+          origin[2],
+          translation[0],
+          translation[1],
+          target.annotation.is2DSource ? 0.5 : translation[2]
+        ]);
+        this.visionLines[i].geometry.attributes.position.needsUpdate = true;
+        if (target.annotation.visionColor !== undefined) {
+          this.visionLines[i].material.color = new THREE.Color(target.annotation.visionColor);
+        }
+        if (target.annotation.visionSize !== undefined) {
+          this.visionLines[i].material.linewidth = target.annotation.visionSize === "bold" ? 3 : 1;
+        }
+      }
+    }
+  }
+
+  private trimVisionLines(count: number): void {
+    while (this.visionLines.length > count) {
+      this.visionLines[0].geometry.dispose();
+      this.visionLines[0].material.dispose();
+      this.root.remove(this.visionLines[0]);
+      this.visionLines.shift();
+    }
+  }
+}

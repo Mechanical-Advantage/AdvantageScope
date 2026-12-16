@@ -26,8 +26,8 @@ export type SourceListTypeConfig = {
   sourceTypes: string[];
   /** Identifies parents with shared children types */
   parentKey?: string;
-  /** Parent key this child is attached to */
-  childOf?: string;
+  /** Parent key(s) this child is attached to */
+  childOf?: string | string[];
   previewType?:
     | "Rotation2d"
     | "Translation2d"
@@ -51,6 +51,16 @@ export type SourceListOptionConfig = {
   values: string[];
   titles?: (string | null)[];
 };
+
+export function isChildOf(typeConfig: SourceListTypeConfig, parentKey: string | undefined): boolean {
+  if (typeConfig.childOf === undefined || parentKey === undefined) {
+    return false;
+  }
+  if (Array.isArray(typeConfig.childOf)) {
+    return typeConfig.childOf.includes(parentKey);
+  }
+  return typeConfig.childOf === parentKey;
+}
 
 export function getSourceListPrefix(titleKey: string): string {
   let parts = titleKey.split(".");

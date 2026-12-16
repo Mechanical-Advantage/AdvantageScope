@@ -48,6 +48,7 @@ import NamedMessage from "../../shared/NamedMessage";
 import Preferences, { DEFAULT_PREFS, getLiveModeName, LiveMode, mergePreferences } from "../../shared/Preferences";
 import {
   getSourceListPrefix,
+  isChildOf,
   SourceListConfig,
   SourceListItemState,
   SourceListTypeMemory,
@@ -852,6 +853,7 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
         let uuid: string = message.data.uuid;
         let config: SourceListConfig = message.data.config;
         let state: SourceListItemState = message.data.state;
+        let parentKey: string | undefined = message.data.parentKey;
         let rect: ButtonRect = message.data.rect;
         const menu = new Menu();
 
@@ -936,7 +938,10 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
         // Add type options
         let validTypes = config.types.filter(
           (typeConfig) =>
-            typeConfig.sourceTypes.includes(state.logType) && typeConfig.childOf === currentTypeConfig.childOf
+            typeConfig.sourceTypes.includes(state.logType) &&
+            (currentTypeConfig.childOf === undefined
+              ? typeConfig.childOf === undefined
+              : isChildOf(typeConfig, parentKey))
         );
         if (validTypes.length > 1) {
           if (menu.items.length > 0) {

@@ -7,7 +7,7 @@
 
 import { ensureThemeContrast } from "./shared/Colors";
 import NamedMessage from "./shared/NamedMessage";
-import { SourceListConfig, getSourceListPrefix, tOption, tType, tValue } from "./shared/SourceListConfig";
+import { SourceListConfig, getSourceListPrefix, isChildOf, tOption, tType, tValue } from "./shared/SourceListConfig";
 import LoggableType from "./shared/log/LoggableType";
 import { isDarkTheme } from "./shared/util";
 
@@ -76,7 +76,7 @@ window.addEventListener("message", (event) => {
         let parentTypes: string[] = [];
         if (typeConfig.childOf !== undefined) {
           config.types.forEach((extraTypeConfig) => {
-            if (extraTypeConfig.parentKey === typeConfig.childOf) {
+            if (isChildOf(typeConfig, extraTypeConfig.parentKey)) {
               let extraTitle = tType(prefix, extraTypeConfig.key);
               if (!parentTypes.includes(extraTitle)) {
                 parentTypes.push(extraTitle);

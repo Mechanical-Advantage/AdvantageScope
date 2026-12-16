@@ -191,10 +191,10 @@ Each robot model is configured with a set of fixed cameras, like vision and driv
 
 <img src="/img/tab-reference/3d-field/3d-field-5.webp" alt="Fixed camera" />
 
-If a "Camera Override" pose is provided, it replaces the default poses of all fixed cameras while retaining their configured FOVs and aspect ratios. This allows the robot code to provide the position of a moving camera, like one mounted to a turret or shooter hood.
+You can also add one or more **Camera** objects to the "Poses" list using `Pose3d` or `Transform3d` fields (such as cameras mounted on a turret, shooter hood, or multiple vision cameras). Each camera object is rendered as a 3D camera model on the field, appears as a selectable camera view in the right-click menu with configurable horizontal FOV and aspect ratio, and can have **Vision Target** items added as children so vision lines originate directly from that camera's pose.
 
 :::info
-Consistent with other pose data, the "Camera Override" pose must be _field relative_, not robot relative.
+Consistent with other pose data, "Camera" poses must be _field relative_, not robot relative.
 :::
 
 ## Configuration {#configuration}

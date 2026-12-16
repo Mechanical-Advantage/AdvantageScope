@@ -122,7 +122,6 @@ export type Field3dRendererCommand = {
   isRedAlliance: boolean;
   coordinateSystem: CoordinateSystem;
   objects: Field3dRendererCommand_AnyObj[];
-  cameraOverride: AnnotatedPose3d | null;
   autoDriverStation: number;
   allRobotModels: string[];
 };
@@ -136,7 +135,8 @@ export type Field3dRendererCommand_AnyObj =
   | Field3dRendererCommand_AprilTagObj
   | Field3dRendererCommand_AprilTagBuiltInObj
   | Field3dRendererCommand_AxesObj
-  | Field3dRendererCommand_ConeObj;
+  | Field3dRendererCommand_ConeObj
+  | Field3dRendererCommand_CameraObj;
 
 export type Field3dRendererCommand_GenericRobotObj = {
   model: string;
@@ -206,4 +206,14 @@ export type Field3dRendererCommand_ConeObj = {
   color: string;
   position: "center" | "back" | "front";
   poses: AnnotatedPose3d[];
+};
+
+export type Field3dRendererCommand_CameraObj = {
+  type: "camera";
+  name: string;
+  color: string;
+  fov: number | null;
+  aspectRatio: number | null;
+  poses: AnnotatedPose3d[];
+  visionTargets: AnnotatedPose3d[];
 };
