@@ -1255,7 +1255,13 @@ export default class SourceList {
               })
             );
           } else if (structuredType === "Scheduler") {
-            let commandCount = time === null ? 0 : window.log.getV3Commands(state.logKey, time, time).length;
+            let commandCount: number = getOrDefault(
+              window.log,
+              state.logKey + "/runningCount",
+              LoggableType.Number,
+              time,
+              0
+            );
             text = t("sourceList.commands", { count: commandCount });
           } else if (
             logType === LoggableType.BooleanArray ||

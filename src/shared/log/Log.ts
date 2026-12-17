@@ -937,8 +937,14 @@ export default class Log {
       } catch {}
       if (decodedData !== null) {
         if (schemaType === "wpi.proto.ProtobufScheduler") {
-          // Normalize Commands v3 scheduler data into compact standard slot fields
-          this.commandsNormalizer.processSnapshot(this, key, timestamp, decodedData.data as V3SchedulerProto);
+          // Normalize Commands v3 scheduler data into slot fields
+          this.commandsNormalizer.processSnapshot(
+            this,
+            key,
+            timestamp,
+            decodedData.data as V3SchedulerProto,
+            this.protoDecoder
+          );
         } else {
           this.putUnknownStruct(key, timestamp, decodedData.data);
           Object.entries(decodedData.schemaTypes).forEach(([childKey, schemaType]) => {
