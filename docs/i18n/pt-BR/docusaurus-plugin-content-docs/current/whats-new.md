@@ -111,6 +111,7 @@ _A interface em inglês é exibida acima._
 
 O 📉 [Gráfico de linha](/tab-reference/line-graph) e a linha do tempo incluem vários refinamentos visuais para uma análise mais clara:
 
+- Visualize linhas do tempo do `Scheduler` do WPILib Commands v3 como campos discretos, com hierarquias de comandos aninhados, filtros e esquemas de cores personalizáveis ([documentação](/tab-reference/line-graph#commands)).
 - Ativar "Mostrar modo do robô" agora exibe uma barra codificada por cores para os períodos autônomo, teleoperado, utility e desabilitado.
 - Gráficos no estilo de pontos dimensionam automaticamente o tamanho dos pontos para melhor visibilidade em qualquer nível de zoom.
 - Dicas úteis aparecem no gráfico de linha e na linha do tempo para orientar novos usuários sobre gestos de rolagem e zoom.

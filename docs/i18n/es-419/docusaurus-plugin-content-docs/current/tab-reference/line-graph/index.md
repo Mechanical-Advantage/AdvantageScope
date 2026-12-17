@@ -1,3 +1,6 @@
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 # 📉 Gráfico de líneas {#line-graph}
 
 El gráfico de líneas es la vista predeterminada de AdvantageScope y funciona tanto con campos continuos (numéricos) como discretos.
@@ -22,10 +25,6 @@ Para empezar, arrastra un campo hacia una de las tres secciones (izquierda, dere
 
 Puedes reordenar los campos en la lista arrastrándolos. Para personalizar el color y el estilo de línea de cada campo, haz clic en su ícono de color o haz clic derecho sobre su nombre.
 
-También puedes visualizar los datos de la API de [alertas persistentes](https://docs.wpilib.org/es/latest/docs/software/telemetry/persistent-alerts.html) de WPILib agregando el grupo de alertas como campo discreto. Abajo tienes un ejemplo de cómo se ve.
-
-<img src="/img/tab-reference/line-graph/line-graph-4.webp" alt="Visualización de alertas" />
-
 :::tip
 Para superponer el modo del robot (autónomo, teleoperado o utilidad), haz clic en los tres puntos junto a "Campos discretos" y selecciona "Mostrar modo del robot".
 
@@ -49,3 +48,51 @@ AdvantageScope puede integrar o diferenciar valores automáticamente (el delta d
 :::info
 Las derivadas se calculan mediante la [diferencia finita](https://es.wikipedia.org/wiki/Diferencia_finita) entre muestras adyacentes, y las integrales mediante la [regla del trapecio](https://es.wikipedia.org/wiki/Regla_del_trapecio).
 :::
+
+## Alertas {#alerts}
+
+Puedes visualizar los datos de la API de [alertas](https://docs.wpilib.org/es/latest/docs/software/telemetry/persistent-alerts.html) de WPILib arrastrando el grupo de alertas a la sección "Campos discretos". Abajo se muestra un ejemplo de visualización.
+
+<img src="/img/tab-reference/line-graph/line-graph-4.webp" alt="Visualización de alertas" />
+
+_En la imagen de arriba se muestra la interfaz en inglés._
+
+## Comandos {#commands}
+
+Puedes visualizar los datos del `Scheduler` de WPILib Commands v3 arrastrando el campo `Scheduler` registrado a la sección "Campos discretos". Los comandos en ejecución se muestran como bloques en la línea de tiempo, con los comandos secundarios anidados dentro de su comando principal y etiquetados con el nombre de cada comando y los mecanismos que requiere. La leyenda muestra la cantidad de comandos activos en el instante seleccionado o bajo el cursor.
+
+<img src="/img/tab-reference/line-graph/line-graph-5.webp" alt="Visualización de comandos" />
+
+_En la imagen de arriba se muestra la interfaz en inglés._
+
+Haz clic en el ícono de color o haz clic derecho sobre el nombre del campo para personalizar la visualización:
+
+- **Profundidad:** Filtra los comandos según su nivel de anidamiento (`Todos`, `Solo raíces`, `Profundidad 1`, `Profundidad 2` o `Profundidad 3`).
+- **Duración mínima:** Oculta los comandos más cortos que el umbral seleccionado (`Ninguna`, `20 ms`, `50 ms`, `100 ms`, `250 ms`, `500 ms` o `1 s`).
+- **Requisitos:** Filtra por `Todos`, `Con requisitos` o `Sin requisitos`.
+- **Esquema de colores:** Colorea los comandos `Por mecanismo` (los comandos de un solo mecanismo reciben un color uniforme por mecanismo, mientras que los que no tienen requisitos o tienen varios usan un color neutro), `Por profundidad` o `Por orden de ejecución`.
+- **Mostrar bordes:** Activa o desactiva los bordes alrededor de los bloques de comandos (`Sí` o `No`).
+- **Comandos predeterminados:** `Mostrar` u `Ocultar` los comandos predeterminados (ocultarlos también excluye a los comandos derivados de ellos).
+
+Para publicar los datos del `Scheduler`, registra `Scheduler.getDefault()` periódicamente como protobuf:
+
+<Tabs groupId="library">
+<TabItem value="wpilib-java" label="WPILib (Java)" default>
+
+```java
+periodic() {
+  Telemetry.log("Scheduler", Scheduler.getDefault());
+}
+```
+
+</TabItem>
+<TabItem value="advantagekit" label="AdvantageKit">
+
+```java
+periodic() {
+  Logger.recordOutput("Scheduler", Scheduler.getDefault());
+}
+```
+
+</TabItem>
+</Tabs>

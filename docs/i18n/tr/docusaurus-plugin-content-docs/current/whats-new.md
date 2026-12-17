@@ -111,6 +111,7 @@ _Yukarıda İngilizce arayüz gösteriliyor._
 
 📉 [Çizgi grafik](/tab-reference/line-graph) ve zaman çizelgesi, daha net analiz için çeşitli görsel iyileştirmeler içerir:
 
+- WPILib Commands v3 `Scheduler` zaman çizelgelerini, iç içe komut hiyerarşileri, filtreleme ve özelleştirilebilir renk düzenleriyle ayrık alan olarak görselleştirin ([belgeler](/tab-reference/line-graph#commands)).
 - “Robot modunu göster” etkinleştirildiğinde artık otonom, teleop, test ve devre dışı dönemler için renk kodlu bir çubuk görüntülenir.
 - Nokta stilindeki grafikler, her yakınlaştırma düzeyinde daha iyi görünürlük için nokta boyutlarını otomatik olarak ölçekler.
 - Yeni kullanıcılara kaydırma ve yakınlaştırma hareketlerinde rehberlik etmek için çizgi grafikte ve zaman çizelgesinde faydalı ipuçları görünür.

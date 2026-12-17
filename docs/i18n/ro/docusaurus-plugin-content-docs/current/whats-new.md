@@ -111,6 +111,7 @@ _Mai sus este prezentată interfața în limba engleză._
 
 📉 [Graficul liniar](/tab-reference/line-graph) și axa timpului includ câteva rafinări vizuale pentru o analiză mai clară:
 
+- Vizualizează axele timpului pentru `Scheduler`-ul WPILib Commands v3 drept câmpuri discrete, cu ierarhii imbricate de comenzi, filtrare și scheme de culori personalizabile ([documentație](/tab-reference/line-graph#commands)).
 - Activarea „Afișează modul robotului” afișează acum o bară codificată pe culori pentru perioadele autonom, teleoperat, utilitar și dezactivat.
 - Graficele de tip puncte scalează automat dimensiunea punctelor pentru o vizibilitate mai bună la orice nivel de zoom.
 - Sugestii utile apar pe graficul liniar și pe axa timpului pentru a ghida utilizatorii noi privind gesturile de derulare și zoom.

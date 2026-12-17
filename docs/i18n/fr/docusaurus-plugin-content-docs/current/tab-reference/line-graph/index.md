@@ -1,3 +1,6 @@
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 # 📉 Graphique linéaire {#line-graph}
 
 Le graphique linéaire est la vue par défaut dans AdvantageScope. Il prend en charge à la fois les champs continus (numériques) et les champs discrets.
@@ -20,9 +23,7 @@ L'écart entre l'instant sélectionné et celui survolé s'affiche en superposit
 
 Pour commencer, faites glisser un champ vers l'une des trois sections (axe gauche, axe droit ou champs discrets). Vous pouvez supprimer un champ avec le bouton X, ou le masquer temporairement en cliquant sur l'icône d'œil ou en double-cliquant sur son nom. Pour tout retirer, cliquez sur les trois points à côté du titre de l'axe, puis sur `Tout effacer`. Vous pouvez également réorganiser les champs dans la liste par glisser-déposer.
 
-Personnalisez la couleur et le style de ligne de chaque champ en cliquant sur l'icône colorée ou en faisant un clic droit sur son nom. Pour visualiser les données de l'API d'alertes persistantes de WPILib ([persistent alerts](https://docs.wpilib.org/fr/latest/docs/software/telemetry/persistent-alerts.html)), ajoutez le groupe d'alertes en tant que champ discret. Voici un exemple d'affichage ci-dessous.
-
-<img src="/img/tab-reference/line-graph/line-graph-4.webp" alt="Visualisation des alertes" />
+Personnalisez la couleur et le style de ligne de chaque champ en cliquant sur l'icône colorée ou en faisant un clic droit sur son nom.
 
 :::tip
 Pour superposer le mode du robot (autonome, téléopéré ou utilitaire), cliquez sur les trois points à côté de « Champs discrets », puis sur `Afficher le mode du robot`.
@@ -47,3 +48,51 @@ AdvantageScope peut calculer automatiquement l'intégrale ou la dérivée de vos
 :::info
 Les dérivées sont calculées par [différence finie](https://fr.wikipedia.org/wiki/Diff%C3%A9rence_finie) entre échantillons adjacents, et les intégrales par la [méthode des trapèzes](https://fr.wikipedia.org/wiki/M%C3%A9thode_des_trap%C3%A8zes).
 :::
+
+## Alertes {#alerts}
+
+Les données de l'API d'[alertes](https://docs.wpilib.org/fr/latest/docs/software/telemetry/persistent-alerts.html) de WPILib peuvent être visualisées en faisant glisser le groupe d'alertes dans la section « Champs discrets ». Voici un exemple d'affichage ci-dessous.
+
+<img src="/img/tab-reference/line-graph/line-graph-4.webp" alt="Visualisation des alertes" />
+
+_L'interface en anglais est illustrée ci-dessus._
+
+## Commandes {#commands}
+
+Les données du `Scheduler` de WPILib Commands v3 peuvent être visualisées en faisant glisser le champ `Scheduler` enregistré dans la section « Champs discrets ». Les commandes en cours d'exécution s'affichent sous forme de blocs chronologiques, avec les commandes enfants imbriquées dans leur commande parente et étiquetées avec le nom et les exigences de mécanisme de chaque commande. La légende indique le nombre de commandes actives à l'instant sélectionné ou survolé.
+
+<img src="/img/tab-reference/line-graph/line-graph-5.webp" alt="Visualisation des commandes" />
+
+_L'interface en anglais est illustrée ci-dessus._
+
+Cliquez sur l'icône colorée ou faites un clic droit sur le nom du champ pour personnaliser l'affichage :
+
+- **Profondeur :** Filtre les commandes selon leur profondeur d'imbrication (`Toutes`, `Racines uniquement`, `Profondeur 1`, `Profondeur 2` ou `Profondeur 3`).
+- **Durée minimale :** Masque les commandes plus courtes que le seuil sélectionné (`Aucune`, `20 ms`, `50 ms`, `100 ms`, `250 ms`, `500 ms` ou `1 s`).
+- **Exigences :** Filtre selon `Toutes`, `Avec exigences` ou `Sans exigences`.
+- **Palette de couleurs :** Colore les commandes `Par mécanisme` (les commandes n'exigeant qu'un seul mécanisme reçoivent une couleur constante par mécanisme, tandis que celles sans exigence ou avec plusieurs exigences utilisent une couleur neutre), `Par profondeur` ou `Par ordre d'exécution`.
+- **Afficher les bordures :** Active ou désactive les bordures autour des blocs de commande (`Oui` ou `Non`).
+- **Commandes par défaut :** Choisissez `Afficher` ou `Masquer` pour les commandes par défaut (les masquer exclut également leurs commandes descendantes).
+
+Pour publier les données de l'ordonnanceur, enregistrez périodiquement `Scheduler.getDefault()` au format protobuf :
+
+<Tabs groupId="library">
+<TabItem value="wpilib-java" label="WPILib (Java)" default>
+
+```java
+periodic() {
+  Telemetry.log("Scheduler", Scheduler.getDefault());
+}
+```
+
+</TabItem>
+<TabItem value="advantagekit" label="AdvantageKit">
+
+```java
+periodic() {
+  Logger.recordOutput("Scheduler", Scheduler.getDefault());
+}
+```
+
+</TabItem>
+</Tabs>
