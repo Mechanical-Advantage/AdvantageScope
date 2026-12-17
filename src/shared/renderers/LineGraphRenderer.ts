@@ -493,13 +493,17 @@ export default class LineGraphRenderer implements TabRenderer {
 
       // Draw text label
       let indent = (cmd.level ?? 0) * 2;
-      context.fillStyle = textColor;
-      context.fillText(
-        formatCommandLineGraphLabel(cmd.name, cmd.requirements),
-        startX + 5 + indent,
-        topY + 15 / 2,
-        endX - startX - 5 - indent
-      );
+      let adjustedStartX = startX < graphLeft ? graphLeft : startX;
+      let adjustedEndX = endX > graphLeft + graphWidth ? graphLeft + graphWidth : endX;
+      if (adjustedEndX - adjustedStartX > 10 + indent) {
+        context.fillStyle = textColor;
+        context.fillText(
+          formatCommandLineGraphLabel(cmd.name, cmd.requirements),
+          adjustedStartX + 5 + indent,
+          topY + 15 / 2,
+          adjustedEndX - adjustedStartX - 10 - indent
+        );
+      }
     });
 
     // Render continuous data
