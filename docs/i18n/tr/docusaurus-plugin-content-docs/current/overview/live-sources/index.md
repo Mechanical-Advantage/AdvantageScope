@@ -10,7 +10,7 @@ AdvantageScope'taki tüm görselleştirmeler, log dosyalarının yanı sıra bir
 - **FTC Dashboard:** [FTC Dashboard](https://acmerobotics.github.io/ftc-dashboard) üzerine veri yayınlayan FTC robotlarıyla entegre çalışır.
 
 :::info
-AdvantageScope, Sürücü İstasyonu (DS) uygulamasıyla aynı bilgisayarda çalışırken tanılama verilerini görmek için FIRST Sürücü İstasyonu'na bağlanabilir. Bunun için herhangi bir ek ayar gerekmez (aşağıdaki adımları izlemeniz yeterlidir).
+AdvantageScope, Driver Station (DS) uygulamasıyla aynı bilgisayarda çalışırken tanılama verilerini görmek için FIRST Driver Station'a bağlanabilir. Bunun için herhangi bir ek ayar gerekmez (aşağıdaki adımları izlemeniz yeterlidir).
 :::
 
 ## Bağlantıyı başlatma {#starting-the-connection}
@@ -19,7 +19,7 @@ Canlı bağlantıyı başlatmak için:
 
 - **Robot:** `Dosya` > `Robota bağlan` > `Varsayılan` yolunu izleyin veya listeden belirli bir canlı kaynak seçin.
 - **Simülatör:** `Dosya` > `Simülatöre bağlan` > `Varsayılan` yolunu izleyin veya listeden belirli bir canlı kaynak seçin.
-- **Sürücü İstasyonu:** `Dosya` > `Sürücü İstasyonuna bağlan` seçeneğine tıklayın.
+- **Driver Station:** `Dosya` > `Driver Station'a bağlan` seçeneğine tıklayın.
 
 Hedefe bağlanana kadar pencere başlığında IP adresi ve “Aranıyor” yazısı görünür. Bağlantı koparsa AdvantageScope aynı ayarlarla otomatik olarak yeniden bağlanmayı dener.
 

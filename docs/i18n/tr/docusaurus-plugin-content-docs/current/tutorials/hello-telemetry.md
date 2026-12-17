@@ -36,7 +36,7 @@ _Yukarıda İngilizce arayüz gösteriliyor._
 
 ## 2. Veri loglamayı başlatın
 
-WPILib, `DataLogManager` aracılığıyla yerleşik veri loglama sağlar. Başlatıldığında tüm telemetriyi, NetworkTables girişlerini ve Sürücü İstasyonu girişlerini otomatik olarak `.wpilog` dosyalarına kaydeder.
+WPILib, `DataLogManager` aracılığıyla yerleşik veri loglama sağlar. Başlatıldığında tüm telemetriyi, NetworkTables girişlerini ve Driver Station girişlerini otomatik olarak `.wpilog` dosyalarına kaydeder.
 
 :::info Öneri
 Loglar Systemcore'un dahili depolamasına kaydedilebilse de dahili flash bellek sınırlıdır. Systemcore üzerindeki USB bağlantı noktalarından birine standart **FAT32 biçimli bir USB flash sürücü** takmanızı önemle öneririz. `DataLogManager` sürücüyü algılayacak ve tüm logları otomatik olarak doğrudan USB sürücüye yazacaktır.
@@ -52,7 +52,7 @@ public class Robot extends OpModeRobot {
     // Tüm telemetriyi USB bellekteki bir .wpilog dosyasına kaydetmek için DataLogManager'ı başlatın
     DataLogManager.start();
 
-    // Sürücü İstasyonu verilerini de kaydedin (joystickler, OpMode, etkinleştirme durumu)
+    // Driver Station verilerini de kaydedin (joystickler, OpMode, etkinleştirme durumu)
     DriverStation.startDataLog(DataLogManager.getLog());
   }
 
@@ -65,7 +65,7 @@ public class Robot extends OpModeRobot {
 WPILib'in `Telemetry` sınıfı, alanları hiyerarşik tablolarda düzenleyerek tek bir kod satırıyla veri yayınlamanızı sağlar. Bu API; sayısal değerler, booleanlar, metinler, diziler ve WPILib [geometri türleri](https://docs.wpilib.org/tr/stable/docs/software/advanced-controls/geometry/index.html) dahil çok çeşitli veri türlerini destekler.
 
 :::info
-WPILib'deki `Telemetry` sınıfı, FTC SDK'daki `Telemetry` sınıfından farklıdır. WPILib'in `Telemetry` sınıfı, robot programından dashboardlara, hata ayıklama araçlarına veya log dosyalarına bilgi gönderir. Yerleşik Sürücü İstasyonu ekranını güncellemek için WPILib'in `DriverStationDisplay` sınıfını kullanın.
+WPILib'deki `Telemetry` sınıfı, FTC SDK'daki `Telemetry` sınıfından farklıdır. WPILib'in `Telemetry` sınıfı, robot programından dashboardlara, hata ayıklama araçlarına veya log dosyalarına bilgi gönderir. Yerleşik Driver Station ekranını güncellemek için WPILib'in `DriverStationDisplay` sınıfını kullanın.
 :::
 
 `src/main/java/first/robot/ExampleTeleop.java` dosyasını güncelleyin:

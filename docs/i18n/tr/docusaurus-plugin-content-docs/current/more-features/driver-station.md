@@ -23,7 +23,7 @@ FIRST Driver Station üzerinden başlatıldığında:
 
 AdvantageScope masaüstü uygulaması hem canlı Driver Station verilerini hem de kayıtlı Driver Station loglarını tam olarak destekler:
 
-- FIRST Driver Station ile aynı bilgisayarda çalışırken, herhangi bir yapılandırma yapmadan canlı DS tanılama verilerini almak için `Dosya` > `Sürücü İstasyonuna bağlan` seçeneğine tıklayın (veya macOS'ta `Ctrl+Option+Shift+K` / Windows ve Linux'ta `Ctrl+Alt+Shift+K` tuşlarına basın).
+- FIRST Driver Station ile aynı bilgisayarda çalışırken, herhangi bir yapılandırma yapmadan canlı DS tanılama verilerini almak için `Dosya` > `Driver Station'a bağlan` seçeneğine tıklayın (veya macOS'ta `Ctrl+Option+Shift+K` / Windows ve Linux'ta `Ctrl+Alt+Shift+K` tuşlarına basın).
 - FIRST Driver Station'ın kaydettiği bir `.wpilog` dosyasını açtığınızda AdvantageScope, dosyayı varsayılan Driver Station düzenini kullanan ayrı bir pencerede açmayı (veya mevcut bir DS düzeni penceresini yeniden kullanmayı) otomatik olarak önerir.
 - Herhangi bir masaüstü penceresini `Dosya` > `DS düzenine sıfırla` seçeneğiyle manuel olarak Driver Station düzenine geçirebilirsiniz.
 - Driver Station loglarını `Dosya` > `Yeni log ekle...` üzerinden otomatik zaman damgası hizalamasıyla robot `.wpilog` dosyalarıyla birleştirebilir, böylece robot telemetrisini ağ metrikleri, akü voltajı veya FMS olaylarıyla doğrudan karşılaştırabilirsiniz. Adım adım anlatım için 🕹️ [Kontrolü ele alma](/tutorials/taking-control) rehberine göz atın.

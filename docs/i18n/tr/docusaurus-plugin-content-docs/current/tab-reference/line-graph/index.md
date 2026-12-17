@@ -26,7 +26,7 @@ Başlamak için bir alanı üç bölümden birine (sol, sağ veya ayrık) sürü
 Her alanın rengini ve çizgi stilini renkli simgeye tıklayarak veya alan adına sağ tıklayarak özelleştirebilirsiniz.
 
 :::tip
-Robot modunu (otonom, teleop veya test) grafiğin üzerinde göstermek için “Ayrık alanlar”ın yanındaki üç noktaya tıklayıp “Robot modunu göster”i seçin.
+Robot modunu (otonom, teleop veya yardımcı) grafiğin üzerinde göstermek için “Ayrık alanlar”ın yanındaki üç noktaya tıklayıp “Robot modunu göster”i seçin.
 
 <img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="Robot modu katmanı" />
 

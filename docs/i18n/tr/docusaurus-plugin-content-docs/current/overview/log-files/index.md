@@ -7,7 +7,7 @@
 - **REVLOG (.revlog)** - REV Robotics'in [`StatusLogger`](https://codedocs.revrobotics.com/java/com/revrobotics/util/statuslogger) aracı bu formatta kayıt alır.
 - **Road Runner (.log)** - FTC için geliştirilen [Road Runner](https://github.com/acmerobotics/road-runner) kütüphanesi bu formatta kayıt alır.
 - **CSV (.csv)** - AdvantageScope'un “CSV (Tablo)” veya “CSV (Liste)” modlarında [dışa aktardığı](/overview/log-files/export) formatla uyumlu, virgülle ayrılmış değerler dosyasıdır. Ayrıntılar için [buraya](#csv-formatting) göz atın.
-- **NI Sürücü İstasyonu logları (.dslog ve .dsevents)** - NI [FRC Sürücü İstasyonu](https://docs.wpilib.org/tr/stable/docs/software/driverstation/driver-station.html) (2010–2026) ile kaydedilen eski formattır. İki log türünden birini açtığınızda AdvantageScope karşılık gelen diğer dosyayı otomatik olarak bulur.
+- **NI Driver Station logları (.dslog ve .dsevents)** - NI [FRC Driver Station](https://docs.wpilib.org/tr/stable/docs/software/driverstation/driver-station.html) (2010–2026) ile kaydedilen eski formattır. İki log türünden birini açtığınızda AdvantageScope karşılık gelen diğer dosyayı otomatik olarak bulur.
 - **RLOG (.rlog)** - AdvantageKit 2022'nin ürettiği eski formattır.
 
 :::info
@@ -32,11 +32,11 @@ Bir log dosyası açıkken mevcut görselleştirmeye kolayca başka loglar da ek
 
 Menü çubuğundan `Dosya` > `Yeni log ekle...` seçeneğine tıklayıp eklemek istediğiniz bir veya daha fazla log dosyasını seçin. Eklenen her logdaki alanlar `Log0`, `Log1` vb. tabloların altında listelenir.
 
-## Sürücü İstasyonu düzeni {#driver-station-layout}
+## Driver Station düzeni {#driver-station-layout}
 
 AdvantageScope, genel bakış metrikleri, konsol çıktısı, güç, iletişim, sistem kaynakları, CAN veri yolu kullanımı, joystickler ve istatistikler için önceden yapılandırılmış sekmelerle FIRST Driver Station'dan gelen logları ve canlı verileri görüntülemek üzere tasarlanmış yerleşik bir düzen içerir. Her sekmenin ayrıntılı açıklaması için [FIRST Driver Station](/more-features/driver-station) sayfasına bakın.
 
-Masaüstünde FIRST Driver Station tarafından oluşturulan bir WPILOG dosyasını açtığınızda, AdvantageScope logu Sürücü İstasyonu düzenini kullanarak ayrı bir pencerede açmak isteyip istemediğinizi sorar. Herhangi bir pencere `Dosya` > `DS düzenine sıfırla` seçeneğine tıklanarak da manuel olarak bu düzene geçirilebilir. FIRST Driver Station için [AdvantageScope Lite](/more-features/advantagescope-lite)'ta bu düzen varsayılan olarak kullanılır (ve `Sekmeler` > `Varsayılan düzene sıfırla` seçeneğine tıklanarak geri yüklenebilir).
+Masaüstünde FIRST Driver Station tarafından oluşturulan bir WPILOG dosyasını açtığınızda, AdvantageScope logu Driver Station düzenini kullanarak ayrı bir pencerede açmak isteyip istemediğinizi sorar. Herhangi bir pencere `Dosya` > `DS düzenine sıfırla` seçeneğine tıklanarak da manuel olarak bu düzene geçirilebilir. FIRST Driver Station için [AdvantageScope Lite](/more-features/advantagescope-lite)'ta bu düzen varsayılan olarak kullanılır (ve `Sekmeler` > `Varsayılan düzene sıfırla` seçeneğine tıklanarak geri yüklenebilir).
 
 ## Robottan indirme {#downloading-from-the-robot}
 
