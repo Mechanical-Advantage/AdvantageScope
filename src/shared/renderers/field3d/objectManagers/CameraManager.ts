@@ -34,27 +34,42 @@ export default class CameraManager extends ObjectManager<Field3dRendererCommand_
     super(root, materialSpecular, materialShininess, mode, isXR, requestRender);
 
     let bodyGeometry = new THREE.BoxGeometry(0.0295, 0.0801, 0.0481);
-    bodyGeometry.translate(-0.01475, 0, 0);
+    bodyGeometry.translate(-0.03075, 0, 0);
     this.bodyMaterial = new THREE.MeshPhongMaterial({
       color: 0xffffff,
       specular: materialSpecular,
       shininess: materialShininess
     });
 
-    let lensGeometry = new THREE.CylinderGeometry(0.016, 0.014, 0.016, 16);
-    lensGeometry.rotateZ(-Math.PI / 2);
-    lensGeometry.translate(0.008, 0, 0);
-    let lensMaterial = new THREE.MeshPhongMaterial({
+    let darkMaterial = new THREE.MeshPhongMaterial({
       color: 0x222222,
       specular: materialSpecular,
       shininess: materialShininess
     });
 
+    let lensGeometry = new THREE.CylinderGeometry(0.016, 0.014, 0.016, 16);
+    lensGeometry.rotateZ(-Math.PI / 2);
+    lensGeometry.translate(-0.008, 0, 0);
+
+    let glassGeometry = new THREE.SphereGeometry(0.0125, 12, 6);
+    glassGeometry.scale(0.15, 1, 1);
+    let glassMaterial = new THREE.MeshPhongMaterial({
+      color: 0x68727c,
+      specular: materialSpecular,
+      shininess: materialShininess
+    });
+
+    let buttonGeometry = new THREE.CylinderGeometry(0.007, 0.007, 0.004, 12);
+    buttonGeometry.rotateX(Math.PI / 2);
+    buttonGeometry.translate(-0.03075, -0.025, 0.02605);
+
     this.instances = new ResizableInstancedMesh(root, [
       { geometry: bodyGeometry, material: this.bodyMaterial },
-      { geometry: lensGeometry, material: lensMaterial }
+      { geometry: lensGeometry, material: darkMaterial },
+      { geometry: glassGeometry, material: glassMaterial },
+      { geometry: buttonGeometry, material: darkMaterial }
     ]);
-    this.sphereGeometry = new THREE.SphereGeometry(1, 16, 12);
+    this.sphereGeometry = new THREE.SphereGeometry(1, 10, 8);
   }
 
   dispose(): void {

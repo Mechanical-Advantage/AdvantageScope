@@ -19,6 +19,7 @@ import {
   grabPosesAuto,
   rotationSequenceToQuaternion
 } from "../../shared/geometry";
+import { splitLogKey } from "../../shared/log/LogKeyUtils";
 import { MechanismState, getMechanismState, mergeMechanismStates } from "../../shared/log/LogMechanismState";
 import { getOrDefault } from "../../shared/log/LogUtil";
 import LoggableType from "../../shared/log/LoggableType";
@@ -585,12 +586,7 @@ export default class Field3dController implements TabController {
   }
 
   private getCameraDisplayNames(logKeys: string[]): string[] {
-    let parts = logKeys.map((key) =>
-      key
-        .replace(/^[^/]*\//, "")
-        .split("/")
-        .filter((part) => part.length > 0)
-    );
+    let parts = logKeys.map((key) => splitLogKey(key).filter((part) => part.length > 0));
     let depths = parts.map(() => 1);
     let candidate = (i: number) => (parts[i].length > 0 ? parts[i].slice(-depths[i]).join("/") : logKeys[i]);
 
