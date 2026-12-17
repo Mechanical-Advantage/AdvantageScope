@@ -22,12 +22,12 @@ Başlamak için bir alanı üç bölümden birine (sol, sağ veya ayrık) sürü
 
 Her alanın rengini ve çizgi stilini renkli simgeye tıklayarak veya alan adına sağ tıklayarak özelleştirebilirsiniz. WPILib [kalıcı uyarılar](https://docs.wpilib.org/tr/latest/docs/software/telemetry/persistent-alerts.html) API'sinden gelen verileri, uyarı grubunu ayrık bir alan olarak ekleyerek görselleştirebilirsiniz. Aşağıda örnek bir görselleştirme görebilirsiniz.
 
-<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="Uyarılar görselleştirmesi" />
+<img src="/img/tab-reference/line-graph/line-graph-4.webp" alt="Uyarılar görselleştirmesi" />
 
 :::tip
 Robot modunu (otonom, teleop veya test) grafiğin üzerinde göstermek için “Ayrık alanlar”ın yanındaki üç noktaya tıklayıp “Robot modunu göster”i seçin.
 
-<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="Robot modu katmanı" />
+<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="Robot modu katmanı" />
 
 _Yukarıda İngilizce arayüz gösteriliyor._
 :::
@@ -36,7 +36,7 @@ _Yukarıda İngilizce arayüz gösteriliyor._
 
 Varsayılan olarak her eksen, aralığını görünür verilere göre ayarlar. Otomatik aralık belirlemeyi kapatıp aralığı mevcut minimum ve maksimum değerlerine kilitlemek için eksen başlığının yanındaki üç noktaya ve ardından `Ekseni kilitle` seçeneğine tıklayın. Aralığı manuel olarak ayarlamak için `Aralığı düzenle...` seçeneğini seçip istediğiniz değerleri girin.
 
-<img src="/img/tab-reference/line-graph/line-graph-4.webp" alt="Eksen aralığını düzenleme" height="250" />
+<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="Eksen aralığını düzenleme" height="250" />
 
 _Yukarıda İngilizce arayüz gösteriliyor._
 

@@ -116,7 +116,7 @@ _Mai sus este prezentată interfața în limba engleză._
 - Sugestii utile apar pe graficul liniar și pe axa timpului pentru a ghida utilizatorii noi privind gesturile de derulare și zoom.
 - S-au îmbunătățit randarea și lizibilitatea valorilor mari ale marcajelor de timp pe axa timpului și pe axele graficului liniar.
 
-<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="Suprapunerea modului robotului codificată pe culori pe graficul liniar" />
+<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="Suprapunerea modului robotului codificată pe culori pe graficul liniar" />
 
 _Mai sus este prezentată interfața în limba engleză._
 

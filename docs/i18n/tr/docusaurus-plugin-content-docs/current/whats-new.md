@@ -116,7 +116,7 @@ _Yukarıda İngilizce arayüz gösteriliyor._
 - Yeni kullanıcılara kaydırma ve yakınlaştırma hareketlerinde rehberlik etmek için çizgi grafikte ve zaman çizelgesinde faydalı ipuçları görünür.
 - Zaman çizelgesi ve çizgi grafik eksenlerindeki büyük zaman damgası değerlerinin işlenmesi ve okunabilirliği iyileştirildi.
 
-<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="Çizgi grafik üzerinde renk kodlu robot modu katmanı" />
+<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="Çizgi grafik üzerinde renk kodlu robot modu katmanı" />
 
 _Yukarıda İngilizce arayüz gösteriliyor._
 

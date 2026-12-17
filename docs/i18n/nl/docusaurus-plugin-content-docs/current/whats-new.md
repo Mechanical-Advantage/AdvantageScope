@@ -116,7 +116,7 @@ De 📉 [Lijngrafiek](/tab-reference/line-graph) en tijdlijn bevatten verschille
 - Handige hints verschijnen op de lijngrafiek en tijdlijn om nieuwe gebruikers te begeleiden bij scroll- en zoomgebaren.
 - De weergave en leesbaarheid van grote tijdstempelwaarden op de tijdlijn en lijngrafiekassen zijn verbeterd.
 
-<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="Kleurgecodeerde robotmodus-overlay op de lijngrafiek" />
+<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="Kleurgecodeerde robotmodus-overlay op de lijngrafiek" />
 
 _Hierboven zie je de Engelstalige interface._
 

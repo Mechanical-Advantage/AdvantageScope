@@ -116,7 +116,7 @@ El 📉 [Gráfico de líneas](/tab-reference/line-graph) y la línea de tiempo i
 - Aparecen sugerencias útiles en el gráfico de líneas y la línea de tiempo para guiar a los nuevos usuarios sobre los gestos de desplazamiento y zoom.
 - Se mejoró el renderizado y la legibilidad de valores grandes de marcas de tiempo en los ejes de la línea de tiempo y del gráfico de líneas.
 
-<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="Superposición del modo del robot codificado por colores en el gráfico de líneas" />
+<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="Superposición del modo del robot codificado por colores en el gráfico de líneas" />
 
 _La imagen de arriba muestra la interfaz en inglés._
 

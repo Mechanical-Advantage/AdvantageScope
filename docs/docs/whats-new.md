@@ -101,12 +101,13 @@ Several usability improvements have been added to the 🗺️ [2D Field](/tab-re
 
 The 📉 [Line Graph](/tab-reference/line-graph) and timeline include several visual refinements for clearer analysis:
 
+- Visualize WPILib Commands v3 `Scheduler` timelines as discrete fields, with nested command hierarchies, filtering, and customizable color schemes ([docs](/tab-reference/line-graph#commands)).
 - Enabling "Show Robot Mode" now renders a color-coded bar for autonomous, teleoperated, utility, and disabled periods.
 - Point-style graphs automatically scale point sizes for better visibility at any level of zoom.
 - Helpful hints appear on the line graph and timeline to guide new users on scrolling and zooming gestures.
 - Improved the rendering and legibility of large timestamp values on the timeline and line graph axes.
 
-<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="Color-coded robot mode overlay on the line graph" />
+<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="Color-coded robot mode overlay on the line graph" />
 
 ## 📥 Log Downloading Improvements {#log-downloading-improvements}
 

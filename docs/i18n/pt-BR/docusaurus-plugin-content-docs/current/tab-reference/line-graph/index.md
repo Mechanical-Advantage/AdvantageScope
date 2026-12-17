@@ -22,12 +22,12 @@ Para começar, arraste um campo para uma das três seções (eixo esquerdo, eixo
 
 Personalize a cor e o estilo da linha de cada campo clicando no ícone colorido ou clicando com o botão direito no nome do campo. Também é possível visualizar dados da API de [alertas persistentes](https://docs.wpilib.org/pt/latest/docs/software/telemetry/persistent-alerts.html) da WPILib adicionando o grupo de alertas como um campo discreto, como no exemplo abaixo.
 
-<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="Visualização de alertas" />
+<img src="/img/tab-reference/line-graph/line-graph-4.webp" alt="Visualização de alertas" />
 
 :::tip
 Para sobrepor o modo do robô (autônomo, teleoperado ou utility), clique nos três pontinhos ao lado de "Campos discretos" e selecione `Mostrar modo do robô`.
 
-<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="Sobreposição do modo do robô" />
+<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="Sobreposição do modo do robô" />
 
 _A interface em inglês é exibida acima._
 :::
@@ -36,7 +36,7 @@ _A interface em inglês é exibida acima._
 
 Por padrão, cada eixo ajusta sua escala automaticamente com base nos dados visíveis. Para desativar o ajuste automático e travar a escala nos valores mínimo e máximo atuais, clique nos três pontinhos ao lado do título do eixo e selecione `Bloquear eixo`. Para definir os limites manualmente, escolha `Editar intervalo...` e digite os valores desejados.
 
-<img src="/img/tab-reference/line-graph/line-graph-4.webp" alt="Editando o intervalo do eixo" height="250" />
+<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="Editando o intervalo do eixo" height="250" />
 
 _A interface em inglês é exibida acima._
 

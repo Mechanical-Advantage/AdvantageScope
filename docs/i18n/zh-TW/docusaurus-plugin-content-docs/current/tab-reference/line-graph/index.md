@@ -22,12 +22,12 @@ _上圖所示為英文介面。_
 
 點擊彩色圖示或在欄位名稱上按右鍵，就能自訂各欄位的顏色與線條樣式。將 WPILib [持久性警示 (Persistent Alerts)](https://docs.wpilib.org/en/latest/docs/software/telemetry/persistent-alerts.html) API 的警示群組作為離散欄位加入後，即可將其視覺化，範例如下所示。
 
-<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="警示視覺化" />
+<img src="/img/tab-reference/line-graph/line-graph-4.webp" alt="警示視覺化" />
 
 :::tip
 要疊加機器人模式（自動、遙控或測試模式），請點擊「離散欄位」旁的三個點，再點擊「顯示機器人模式」。
 
-<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="機器人模式疊加顯示" />
+<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="機器人模式疊加顯示" />
 
 _上圖所示為英文介面。_
 :::
@@ -36,7 +36,7 @@ _上圖所示為英文介面。_
 
 預設情況下，每個軸會根據可見資料自動調整範圍。若要停用自動調整並將範圍鎖定在目前的最小值與最大值，請點擊軸標題旁的三個點，再選擇 `鎖定軸`。若要手動調整範圍，請選擇 `編輯範圍...` 並輸入所需數值。
 
-<img src="/img/tab-reference/line-graph/line-graph-4.webp" alt="編輯軸範圍" height="250" />
+<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="編輯軸範圍" height="250" />
 
 _上圖所示為英文介面。_
 

@@ -22,12 +22,12 @@ Pour commencer, faites glisser un champ vers l'une des trois sections (axe gauch
 
 Personnalisez la couleur et le style de ligne de chaque champ en cliquant sur l'icône colorée ou en faisant un clic droit sur son nom. Pour visualiser les données de l'API d'alertes persistantes de WPILib ([persistent alerts](https://docs.wpilib.org/fr/latest/docs/software/telemetry/persistent-alerts.html)), ajoutez le groupe d'alertes en tant que champ discret. Voici un exemple d'affichage ci-dessous.
 
-<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="Visualisation des alertes" />
+<img src="/img/tab-reference/line-graph/line-graph-4.webp" alt="Visualisation des alertes" />
 
 :::tip
 Pour superposer le mode du robot (autonome, téléopéré ou utilitaire), cliquez sur les trois points à côté de « Champs discrets », puis sur `Afficher le mode du robot`.
 
-<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="Superposition du mode robot" />
+<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="Superposition du mode robot" />
 
 _L'interface en anglais est illustrée ci-dessus._
 :::
@@ -36,7 +36,7 @@ _L'interface en anglais est illustrée ci-dessus._
 
 Par défaut, chaque axe adapte son échelle aux données visibles. Pour désactiver cette mise à l'échelle automatique et figer l'axe sur ses bornes minimale et maximale actuelles, cliquez sur les trois points à côté du titre de l'axe, puis sur `Verrouiller l'axe`. Pour définir l'échelle manuellement, choisissez `Modifier la plage` et saisissez les valeurs souhaitées.
 
-<img src="/img/tab-reference/line-graph/line-graph-4.webp" alt="Édition de la plage de l'axe" height="250" />
+<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="Édition de la plage de l'axe" height="250" />
 
 _L'interface en anglais est illustrée ci-dessus._
 

@@ -22,12 +22,12 @@ _ממשק באנגלית מוצג למעלה._
 
 אפשר להתאים אישית את הצבע ואת סגנון הקו של כל שדה בלחיצה על הסמל הצבעוני או בלחיצה ימנית על שם השדה. כדי להציג נתונים מה-API של [התראות מתמשכות (persistent alerts)](https://docs.wpilib.org/en/latest/docs/software/telemetry/persistent-alerts.html) ב-WPILib, מוסיפים את קבוצת ההתראות כשדה בדיד, כמו בדוגמה למטה.
 
-<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="הצגת התראות בגרף" />
+<img src="/img/tab-reference/line-graph/line-graph-4.webp" alt="הצגת התראות בגרף" />
 
 :::tip
 כדי להציג ברקע את מצב הרובוט (אוטונומי, טלאופ, או שירות), לוחצים על שלוש הנקודות ליד "שדות בדידים" ובוחרים "הצגת מצב רובוט".
 
-<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="הצגת מצב הרובוט ברקע" />
+<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="הצגת מצב הרובוט ברקע" />
 
 _ממשק באנגלית מוצג למעלה._
 :::
@@ -36,7 +36,7 @@ _ממשק באנגלית מוצג למעלה._
 
 כברירת מחדל, כל ציר מתאים את הטווח שלו אוטומטית לפי הנתונים שמוצגים כרגע. כדי לבטל את ההתאמה האוטומטית ולנעול את הטווח על ערכי המינימום והמקסימום הנוכחיים, לוחצים על שלוש הנקודות ליד כותרת הציר ובוחרים `נעילת ציר`. כדי להגדיר טווח ידנית, בוחרים `עריכת טווח...` ומזינים את הערכים הרצויים.
 
-<img src="/img/tab-reference/line-graph/line-graph-4.webp" alt="עריכת טווח הציר" height="250" />
+<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="עריכת טווח הציר" height="250" />
 
 _ממשק באנגלית מוצג למעלה._
 

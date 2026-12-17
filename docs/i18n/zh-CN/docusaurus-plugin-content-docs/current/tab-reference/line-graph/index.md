@@ -22,12 +22,12 @@ _上图所示为英文界面。_
 
 点击彩色图标或右键点击字段名称，即可自定义每个字段的颜色和线条样式。将警告组作为离散字段添加后，还可以可视化来自 WPILib [持久警告](https://docs.wpilib.org/zh-cn/latest/docs/software/telemetry/persistent-alerts.html) API 的数据，效果如下图所示。
 
-<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="警告可视化" />
+<img src="/img/tab-reference/line-graph/line-graph-4.webp" alt="警告可视化" />
 
 :::tip
 要叠加显示机器人模式（自动阶段、遥控阶段或测试模式），请点击“离散字段”旁的三个点，然后选择“显示机器人模式”。
 
-<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="机器人模式覆盖层" />
+<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="机器人模式覆盖层" />
 
 _上图所示为英文界面。_
 :::
@@ -36,7 +36,7 @@ _上图所示为英文界面。_
 
 默认情况下，每个坐标轴都会根据可见数据自动调整范围。如需禁用自动调整范围并将范围锁定为当前的最大值与最小值，请点击坐标轴标题旁的三个点，然后选择 `锁定轴`。如需手动调整范围，请选择 `编辑范围...` 并输入目标数值。
 
-<img src="/img/tab-reference/line-graph/line-graph-4.webp" alt="编辑轴范围" height="250" />
+<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="编辑轴范围" height="250" />
 
 _上图所示为英文界面。_
 

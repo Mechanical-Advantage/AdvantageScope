@@ -116,7 +116,7 @@ _上圖所示為英文介面。_
 - 折線圖與時間軸上會顯示實用提示，引導新使用者操作捲動與縮放手勢。
 - 改進了時間軸與折線圖座標軸上較大時間戳記數值的渲染與可讀性。
 
-<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="折線圖上色彩編碼的機器人模式疊加顯示" />
+<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="折線圖上色彩編碼的機器人模式疊加顯示" />
 
 _上圖所示為英文介面。_
 

@@ -116,7 +116,7 @@ O 📉 [Gráfico de linha](/tab-reference/line-graph) e a linha do tempo incluem
 - Dicas úteis aparecem no gráfico de linha e na linha do tempo para orientar novos usuários sobre gestos de rolagem e zoom.
 - Melhorada a renderização e legibilidade de valores grandes de timestamp na linha do tempo e nos eixos do gráfico de linha.
 
-<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="Sobreposição do modo do robô codificada por cores no gráfico de linha" />
+<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="Sobreposição do modo do robô codificada por cores no gráfico de linha" />
 
 _A interface em inglês é exibida acima._
 

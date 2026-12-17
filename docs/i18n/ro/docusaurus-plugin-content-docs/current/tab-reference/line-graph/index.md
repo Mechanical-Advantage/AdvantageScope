@@ -22,12 +22,12 @@ Pentru a începe, trage un câmp într-una dintre cele trei secțiuni (axa stân
 
 Poți personaliza culoarea și stilul liniei fiecărui câmp dând clic pe pictograma colorată sau clic dreapta pe numele câmpului. De asemenea, poți vizualiza datele din API-ul WPILib pentru [alerte persistente](https://docs.wpilib.org/en/latest/docs/software/telemetry/persistent-alerts.html) adăugând grupul de alerte drept câmp discret. Mai jos este prezentat un exemplu de vizualizare.
 
-<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="Vizualizare alerte" />
+<img src="/img/tab-reference/line-graph/line-graph-4.webp" alt="Vizualizare alerte" />
 
 :::tip
 Pentru a suprapune modul robotului (autonom, teleoperat sau utilitar), dă clic pe cele trei puncte de lângă „Câmpuri discrete” și selectează `Afișează modul robotului`.
 
-<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="Suprapunere mod robot" />
+<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="Suprapunere mod robot" />
 
 _Mai sus este prezentată interfața în limba engleză._
 :::
@@ -36,7 +36,7 @@ _Mai sus este prezentată interfața în limba engleză._
 
 În mod implicit, fiecare axă își ajustează intervalul în funcție de datele vizibile. Pentru a dezactiva ajustarea automată și a bloca intervalul la valorile curente minimă și maximă, dă clic pe cele trei puncte de lângă titlul axei și apoi pe `Blochează axa`. Pentru a ajusta manual intervalul, alege `Editează intervalul` și introdu valorile dorite.
 
-<img src="/img/tab-reference/line-graph/line-graph-4.webp" alt="Editarea intervalului axei" height="250" />
+<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="Editarea intervalului axei" height="250" />
 
 _Mai sus este prezentată interfața în limba engleză._
 

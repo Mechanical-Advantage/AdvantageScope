@@ -116,7 +116,7 @@ _上图所示为英文界面。_
 - 折线图和时间轴上新增实用提示，引导新用户掌握滚动和缩放手势。
 - 改进了时间轴和折线图坐标轴上较大时间戳数值的渲染和可读性。
 
-<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="折线图上带颜色编码的机器人模式叠加显示" />
+<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="折线图上带颜色编码的机器人模式叠加显示" />
 
 _上图所示为英文界面。_
 

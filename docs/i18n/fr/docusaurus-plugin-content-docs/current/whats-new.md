@@ -116,7 +116,7 @@ Le 📉 [Graphique linéaire](/tab-reference/line-graph) et la chronologie bén�
 - Des info-bulles utiles apparaissent sur le graphique linéaire et la chronologie pour guider les nouveaux utilisateurs sur les gestes de défilement et de zoom.
 - Amélioration du rendu et de la lisibilité des grandes valeurs d'horodatage sur les axes de la chronologie et du graphique linéaire.
 
-<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="Superposition du mode du robot codée par couleur sur le graphique linéaire" />
+<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="Superposition du mode du robot codée par couleur sur le graphique linéaire" />
 
 _L'interface en anglais est illustrée ci-dessus._
 

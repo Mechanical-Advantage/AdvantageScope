@@ -24,12 +24,12 @@ Puedes reordenar los campos en la lista arrastrándolos. Para personalizar el co
 
 También puedes visualizar los datos de la API de [alertas persistentes](https://docs.wpilib.org/es/latest/docs/software/telemetry/persistent-alerts.html) de WPILib agregando el grupo de alertas como campo discreto. Abajo tienes un ejemplo de cómo se ve.
 
-<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="Visualización de alertas" />
+<img src="/img/tab-reference/line-graph/line-graph-4.webp" alt="Visualización de alertas" />
 
 :::tip
 Para superponer el modo del robot (autónomo, teleoperado o utilidad), haz clic en los tres puntos junto a "Campos discretos" y selecciona "Mostrar modo del robot".
 
-<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="Superposición del modo del robot" />
+<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="Superposición del modo del robot" />
 
 _En la imagen de arriba se muestra la interfaz en inglés._
 :::
@@ -38,7 +38,7 @@ _En la imagen de arriba se muestra la interfaz en inglés._
 
 Por defecto, cada eje ajusta su escala automáticamente según los datos visibles. Si quieres desactivar el ajuste automático y fijar el rango mínimo y máximo actual, haz clic en los tres puntos junto al título del eje y elige `Bloquear eje`. Para definir el rango manualmente, selecciona `Editar rango...` e ingresa los valores que necesites.
 
-<img src="/img/tab-reference/line-graph/line-graph-4.webp" alt="Edición del rango del eje" height="250" />
+<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="Edición del rango del eje" height="250" />
 
 _En la imagen de arriba se muestra la interfaz en inglés._
 

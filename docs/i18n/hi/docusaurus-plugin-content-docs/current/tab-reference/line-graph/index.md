@@ -22,12 +22,12 @@ _ऊपर अंग्रेजी इंटरफ़ेस दिखाया 
 
 प्रत्येक फील्ड का रंग और लाइन स्टाइल बदलने के लिए रंगीन आइकन पर क्लिक करें या फील्ड के नाम पर राइट-क्लिक करें। WPILib [persistent alerts](https://docs.wpilib.org/en/latest/docs/software/telemetry/persistent-alerts.html) API के डेटा को देखने के लिए अलर्ट समूह को डिस्क्रीट फील्ड के रूप में जोड़ें। इसका एक उदाहरण नीचे दिखाया गया है।
 
-<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="Alerts visualization" />
+<img src="/img/tab-reference/line-graph/line-graph-4.webp" alt="Alerts visualization" />
 
 :::tip
 रोबोट मोड (ऑटोनोमस, टेलीऑपरेटेड, या यूटिलिटी) को ओवरले करने के लिए, "डिस्क्रीट फील्ड्स" के बगल में स्थित तीन बिंदुओं पर क्लिक करें और "रोबोट मोड दिखाएँ" चुनें।
 
-<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="Robot mode overlay" />
+<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="Robot mode overlay" />
 
 _ऊपर अंग्रेजी इंटरफ़ेस दिखाया गया है।_
 :::
@@ -36,7 +36,7 @@ _ऊपर अंग्रेजी इंटरफ़ेस दिखाया 
 
 डिफ़ॉल्ट रूप से, प्रत्येक एक्सिस दिख रहे डेटा के अनुसार अपनी रेंज खुद समायोजित करता है। ऑटो-रेंजिंग बंद करने और रेंज को उसके वर्तमान न्यूनतम व अधिकतम मान पर लॉक करने के लिए, एक्सिस शीर्षक के पास तीन बिंदुओं पर क्लिक करें और फिर `एक्सिस लॉक करें` चुनें। रेंज को मैन्युअल रूप से सेट करने के लिए, `रेंज संपादित करें` चुनें और अपने मनचाहे मान दर्ज करें।
 
-<img src="/img/tab-reference/line-graph/line-graph-4.webp" alt="Editing axis range" height="250" />
+<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="Editing axis range" height="250" />
 
 _ऊपर अंग्रेजी इंटरफ़ेस दिखाया गया है।_
 
