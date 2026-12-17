@@ -14,7 +14,7 @@ _ממשק באנגלית מוצג למעלה._
 
 ציר הזמן שולט בניגון ובתצוגת הנתונים. לחיצה עליו בוחרת נקודת זמן, ולחיצה ימנית מבטלת את הבחירה. הזמן שנבחר מסונכרן בין כל הכרטיסיות, כך שקל למצוא את אותה נקודה במהירות גם בשאר התצוגות.
 
-מקטעים צהובים מסמנים שהרובוט במצב Auto, מקטעים כחולים מסמנים מצב Teleop, ומקטעים אפורים מסמנים מצב שירות (Utility).
+מקטעים צהובים מציינים שהרובוט באוטונומי, מקטעים כחולים מציינים שהוא בטלאופ, ומקטעים אפורים מציינים שהוא במצב שירות.
 
 כדי להתקרב או להתרחק (Zoom), מקמו את הסמן מעל ציר הזמן וגללו למעלה או למטה. אפשר גם לבחור טווח זמן על ידי לחיצה וגרירה תוך כדי החזקת `Shift`. כדי לזוז שמאלה וימינה, גללו אופקית (במכשירים תומכים) או לחצו וגררו על ציר הזמן. בחיבור חי, גלילה שמאלה משחררת את הנעילה מהזמן הנוכחי, וגלילה עד הסוף ימינה נועלת אליו שוב. לחיצה על `Ctrl+\` ממקדת את התצוגה לפרק הזמן שבו הרובוט מאופשר (Enabled).
 
@@ -143,7 +143,7 @@ packet.put("Pose heading (deg)", 180.0); // מעלות
 
 כל מגרש כולל סט של אובייקטי אביזר משחק, שמאפשר לרנדר אביזרי משחק בכל מיקום במגרש לפי הנתונים שקוד הרובוט מפרסם. יש לזה מגוון שימושים, כולל:
 
-- הצגת פעולות של מסלולי Auto בסימולציה בעזרת אנימציות פשוטות
+- הצגת פעולות של מסלולים אוטונומיים בסימולציה בעזרת אנימציות פשוטות
 - הצגת מיקומים של אביזרי משחק שזוהו על המגרש
 - סימון המיקום של אביזרי משחק בתוך הרובוט
 - צפייה במסלולי ירי מתוכננים לפי חישובי פיזיקה
@@ -153,7 +153,7 @@ packet.put("Pose heading (deg)", 180.0); // מעלות
 <details>
 <summary>דוגמת קוד</summary>
 
-פרויקט הדוגמה KitBot 2024 של AdvantageKit כולל דוגמה פשוטה של [פקודה](https://github.com/Mechanical-Advantage/AdvantageKit/blob/18a0219f60108e3dc1e8512d59fcba0e657770af/example_projects/kitbot_2024/src/main/java/frc/robot/util/NoteVisualizer.java) שמנפישה טבעת (Note) שנעה מהרובוט אל ה-Speaker. פקודה זו משולבת ב[רצף הירי](https://github.com/Mechanical-Advantage/AdvantageKit/blob/18a0219f60108e3dc1e8512d59fcba0e657770af/example_projects/kitbot_2024/src/main/java/frc/robot/subsystems/launcher/Launcher.java#L73) הסטנדרטי, ומפעילה את האנימציה בכל פעם שטבעת נורית. [הסרטון הזה](https://youtube.com/shorts/-HxfDo9f19U?feature=share) מראה איך אפשר להשתמש באנימציות של אביזרי משחק כדי להמחיש מסלולי Auto במשחקים שונים.
+פרויקט הדוגמה KitBot 2024 של AdvantageKit כולל דוגמה פשוטה של [פקודה](https://github.com/Mechanical-Advantage/AdvantageKit/blob/18a0219f60108e3dc1e8512d59fcba0e657770af/example_projects/kitbot_2024/src/main/java/frc/robot/util/NoteVisualizer.java) שמנפישה טבעת (Note) שנעה מהרובוט אל ה-Speaker. פקודה זו משולבת ב[רצף הירי](https://github.com/Mechanical-Advantage/AdvantageKit/blob/18a0219f60108e3dc1e8512d59fcba0e657770af/example_projects/kitbot_2024/src/main/java/frc/robot/subsystems/launcher/Launcher.java#L73) הסטנדרטי, ומפעילה את האנימציה בכל פעם שטבעת נורית. [הסרטון הזה](https://youtube.com/shorts/-HxfDo9f19U?feature=share) מראה איך אפשר להשתמש באנימציות של אביזרי משחק כדי להמחיש מסלולים אוטונומיים במשחקים שונים.
 
 </details>
 

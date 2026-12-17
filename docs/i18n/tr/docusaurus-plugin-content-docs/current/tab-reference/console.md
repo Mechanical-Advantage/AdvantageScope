@@ -6,7 +6,7 @@ sidebar_position: 5
 
 Konsol sekmesi, konsol verilerini içeren tek bir metin alanını görüntülemek için tasarlanmıştır. Önerilen başlıca alanlar aşağıdadır:
 
-- **DS:/Dscomm/Console** - FIRST Sürücü İstasyonu'nun kaydettiği konsol çıktısı.
+- **DS:/Dscomm/Console** - FIRST Driver Station'ın kaydettiği konsol çıktısı.
 - **messages** - WPILib'in `DataLogManager` sınıfı tarafından otomatik olarak kaydedilir.
 - **/RealOutputs/Console** - Robot çalışırken AdvantageKit tarafından otomatik olarak kaydedilir.
 - **/ReplayOutputs/Console** - Log tekrar oynatılırken AdvantageKit tarafından otomatik olarak kaydedilir.

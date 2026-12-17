@@ -43,4 +43,4 @@ Takımlar yarışma sırasında R704 kuralına uymaya dikkat etmelidir. Yarışm
 
 AdvantageScope Lite'ın FTC için optimize edilmiş resmi olmayan bir dağıtımı vardır: [**AdvantageScope Lite for REV Control System**](https://github.com/j5155/AdvantageScope-Lite-FTC). Bu dağıtım resmi değildir ve AdvantageScope geliştiricileri bu dağıtıma destek vermez.
 
-Standart [AdvantageScope Lite](/more-features/advantagescope-lite), Systemcore ve FIRST Sürücü İstasyonu'nda kullanılmak üzere tasarlanmış bir web uygulamasıyken; bu resmi olmayan FTC dağıtımı doğrudan mevcut FTC kontrol sisteminde çalışacak şekilde uyarlanmıştır. Ek bir yazılıma ihtiyaç duymadan FTC Dashboard protokolü üzerinden canlı veri görüntülemeyi doğrudan destekler.
+Standart [AdvantageScope Lite](/more-features/advantagescope-lite), Systemcore ve FIRST Driver Station'da kullanılmak üzere tasarlanmış bir web uygulamasıyken; bu resmi olmayan FTC dağıtımı doğrudan mevcut FTC kontrol sisteminde çalışacak şekilde uyarlanmıştır. Ek bir yazılıma ihtiyaç duymadan FTC Dashboard protokolü üzerinden canlı veri görüntülemeyi doğrudan destekler.
