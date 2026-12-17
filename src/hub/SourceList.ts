@@ -1256,11 +1256,7 @@ export default class SourceList {
             );
           } else if (structuredType === "Scheduler") {
             let commandCount = time === null ? 0 : window.log.getV3Commands(state.logKey, time, time).length;
-            if (commandCount === 1) {
-              text = t("sourceList.commands_one", { count: commandCount });
-            } else {
-              text = t("sourceList.commands_other", { count: commandCount });
-            }
+            text = t("sourceList.commands", { count: commandCount });
           } else if (
             logType === LoggableType.BooleanArray ||
             logType === LoggableType.NumberArray ||
