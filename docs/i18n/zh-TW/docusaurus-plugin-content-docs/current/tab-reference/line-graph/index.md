@@ -1,3 +1,6 @@
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 # 📉 折線圖 {#line-graph}
 
 折線圖是 AdvantageScope 的預設檢視畫面，同時支援連續（數值）與離散欄位。
@@ -20,14 +23,12 @@ _上圖所示為英文介面。_
 
 將欄位拖曳到左側、右側或離散三個區段之一即可開始使用。點擊 X 按鈕可移除欄位，點擊眼睛圖示或雙擊欄位名稱則可暫時隱藏。若要移除所有欄位，請點擊軸標題旁的三個點，再選擇 `全部清除`。在清單中拖曳欄位即可重新排序。
 
-點擊彩色圖示或在欄位名稱上按右鍵，就能自訂各欄位的顏色與線條樣式。將 WPILib [持久性警示 (Persistent Alerts)](https://docs.wpilib.org/en/latest/docs/software/telemetry/persistent-alerts.html) API 的警示群組作為離散欄位加入後，即可將其視覺化，範例如下所示。
-
-<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="警示視覺化" />
+點擊彩色圖示或在欄位名稱上按右鍵，就能自訂各欄位的顏色與線條樣式。
 
 :::tip
 要疊加機器人模式（自動、遙控或測試模式），請點擊「離散欄位」旁的三個點，再點擊「顯示機器人模式」。
 
-<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="機器人模式疊加顯示" />
+<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="機器人模式疊加顯示" />
 
 _上圖所示為英文介面。_
 :::
@@ -36,7 +37,7 @@ _上圖所示為英文介面。_
 
 預設情況下，每個軸會根據可見資料自動調整範圍。若要停用自動調整並將範圍鎖定在目前的最小值與最大值，請點擊軸標題旁的三個點，再選擇 `鎖定軸`。若要手動調整範圍，請選擇 `編輯範圍...` 並輸入所需數值。
 
-<img src="/img/tab-reference/line-graph/line-graph-4.webp" alt="編輯軸範圍" height="250" />
+<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="編輯軸範圍" height="250" />
 
 _上圖所示為英文介面。_
 
@@ -47,3 +48,49 @@ AdvantageScope 可自動對數值進行積分或微分，時間差一律以秒�
 :::info
 導數是利用相鄰取樣的[有限差分](https://zh.wikipedia.org/wiki/%E5%B7%AE%E5%88%86)計算；積分則是使用[梯形積分](https://zh.wikipedia.org/wiki/%E6%A2%AF%E5%BD%A2%E5%85%AC%E5%BC%8F)計算。
 :::
+
+## 警示 {#alerts}
+
+將警示群組拖曳到「離散欄位」區段，即可將 WPILib [警示 (Alerts)](https://docs.wpilib.org/en/latest/docs/software/telemetry/persistent-alerts.html) API 的資料視覺化，範例如下所示。
+
+<img src="/img/tab-reference/line-graph/line-graph-4.webp" alt="警示視覺化" />
+
+## 指令 {#commands}
+
+將已記錄的 `Scheduler` 欄位拖曳到「離散欄位」區段，即可將 WPILib Commands v3 `Scheduler` 的資料視覺化。執行中的指令會以時間軸區塊呈現，巢狀子指令會分組顯示在父指令內部，並標註每個指令的名稱與機構需求。圖例會顯示在選取時間或游標懸停時間下作用中的指令數量。
+
+<img src="/img/tab-reference/line-graph/line-graph-5.webp" alt="指令視覺化" />
+
+_上圖所示為英文介面。_
+
+點擊彩色圖示或在欄位名稱上按右鍵，即可自訂視覺化呈現方式：
+
+- **深度：** 依巢狀深度篩選指令（`全部`、`僅限根指令`、`深度 1`、`深度 2` 或 `深度 3`）。
+- **最短持續時間：** 隱藏短於所選門檻的指令（`無`、`20 毫秒`、`50 毫秒`、`100 毫秒`、`250 毫秒`、`500 毫秒` 或 `1 秒`）。
+- **需求：** 篩選為 `全部`、`有需求` 或 `無需求`。
+- **配色方案：** 可選擇 `依機構`（單一機構的指令會依各自機構套用固定顏色，無需求或有多個需求的指令則使用中性色）、`依深度` 或 `依執行順序` 為指令著色。
+- **顯示邊框：** 切換是否顯示指令區塊周圍的邊框（`是` 或 `否`）。
+- **預設指令：** `顯示` 或 `隱藏` 預設指令（隱藏時也會一併排除預設指令的子指令）。
+
+若要發布排程器資料，請定期將 `Scheduler.getDefault()` 以 protobuf 格式記錄下來：
+
+<Tabs groupId="library">
+<TabItem value="wpilib-java" label="WPILib (Java)" default>
+
+```java
+periodic() {
+  Telemetry.log("Scheduler", Scheduler.getDefault());
+}
+```
+
+</TabItem>
+<TabItem value="advantagekit" label="AdvantageKit">
+
+```java
+periodic() {
+  Logger.recordOutput("Scheduler", Scheduler.getDefault());
+}
+```
+
+</TabItem>
+</Tabs>
