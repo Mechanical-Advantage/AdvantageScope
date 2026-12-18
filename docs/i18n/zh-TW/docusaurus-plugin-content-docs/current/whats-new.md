@@ -99,6 +99,7 @@ _上圖所示為英文介面。_
 🗺️ [2D 場地](/tab-reference/2d-field)與 👀 [3D 場地](/tab-reference/3d-field)分頁新增了多項實用改進：
 
 - 在 2D 場地上平移與縮放，或按右鍵鎖定攝影機以跟隨機器人的位置與旋轉（[文件](/tab-reference/2d-field#camera-controls)）。
+- 新增「攝影機」物件類型（取代「攝影機覆寫」），用於在 2D 與 3D 場地上視覺化動態攝影機或多個攝影機，支援設定 FOV 與長寬比以及獨立視覺化視覺目標（[文件](/tab-reference/3d-field#fixed-camera)）。
 - 新增選項，可在欄位近期未更新時淡出 2D 與 3D 殘影（適用於視覺姿態渲染）。
 - 在 2D 與 3D FTC 場地上新增地墊格線，方便空間參考。
 - 開啟新的 2D 或 3D 場地分頁時，AdvantageScope 現在會記住上次使用的是 FRC 還是 FTC 場地。

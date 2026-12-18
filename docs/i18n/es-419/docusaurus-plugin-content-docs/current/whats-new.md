@@ -99,6 +99,7 @@ _La imagen de arriba muestra la interfaz en inglés._
 Se han agregado varias mejoras de usabilidad a las pestañas 🗺️ [Campo 2D](/tab-reference/2d-field) y 👀 [Campo 3D](/tab-reference/3d-field):
 
 - Desplázate y haz zoom por el campo 2D, o haz clic derecho para fijar la cámara y seguir la posición y rotación del robot ([documentación](/tab-reference/2d-field#camera-controls)).
+- Se agregó el tipo de objeto "Cámara" (que reemplaza a "Anulación de cámara") para visualizar cámaras móviles o múltiples cámaras en los campos 2D y 3D, con soporte para configurar el FOV y la relación de aspecto, además de visualización independiente de objetivos de visión ([documentación](/tab-reference/3d-field#fixed-camera)).
 - Se agregó una opción para desvanecer los fantasmas 2D y 3D cuando los campos no se han actualizado recientemente (útil para renderizar poses de visión).
 - Se agregaron líneas de cuadrícula de losetas en los campos FTC 2D y 3D para facilitar la referencia espacial.
 - AdvantageScope ahora recuerda si se usó por última vez un campo FRC o FTC al abrir nuevas pestañas de campo 2D o 3D.

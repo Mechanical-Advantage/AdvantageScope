@@ -99,6 +99,7 @@ _L'interface en anglais est illustrée ci-dessus._
 Plusieurs améliorations ergonomiques ont été ajoutées aux onglets 🗺️ [Terrain 2D](/tab-reference/2d-field) et 👀 [Terrain 3D](/tab-reference/3d-field) :
 
 - Déplacez et zoomez sur le terrain 2D, ou faites un clic droit pour verrouiller la caméra afin qu'elle suive la position et la rotation du robot ([documentation](/tab-reference/2d-field#camera-controls)).
+- Ajout d'un type d'objet « Caméra » (remplaçant « Remplacement de la caméra ») pour visualiser des caméras mobiles ou multiples sur les terrains 2D et 3D, avec prise en charge de la configuration du champ de vision et du format d'image ainsi que la visualisation indépendante des cibles de vision ([documentation](/tab-reference/3d-field#fixed-camera)).
 - Ajout d'une option permettant d'estomper les fantômes 2D et 3D lorsque les champs n'ont pas été mis à jour récemment (utile pour le rendu des poses de vision).
 - Ajout de lignes de grille de dalles sur les terrains FTC 2D et 3D pour faciliter le repérage spatial.
 - AdvantageScope mémorise désormais si un terrain FRC ou FTC a été utilisé en dernier lors de l'ouverture de nouveaux onglets de terrain 2D ou 3D.

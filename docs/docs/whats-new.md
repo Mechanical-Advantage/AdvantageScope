@@ -91,6 +91,7 @@ With [universal logging](/more-features/universal-logging), a single WPILOG file
 Several usability improvements have been added to the 🗺️ [2D Field](/tab-reference/2d-field) and 👀 [3D Field](/tab-reference/3d-field) tabs:
 
 - Pan and zoom across the 2D field, or right-click to lock the camera to follow the robot's position and rotation ([docs](/tab-reference/2d-field#camera-controls)).
+- Added a "Camera" object type (replacing "Camera Override") for visualizing moving or multiple cameras on 2D and 3D fields, with support for FOV/aspect ratio configuration and independent vision target visualization ([docs](/tab-reference/3d-field#fixed-camera)).
 - Added an option to fade out 2D and 3D ghosts when the fields have not updated recently (useful for vision pose rendering).
 - Added tile grid lines on 2D and 3D FTC fields for easier spatial reference.
 - AdvantageScope now remembers whether an FRC or FTC field was last used when opening new 2D or 3D field tabs.

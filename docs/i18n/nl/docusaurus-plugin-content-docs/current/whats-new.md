@@ -99,6 +99,7 @@ _Hierboven zie je de Engelstalige interface._
 Er zijn verschillende gebruiksvriendelijkheidsverbeteringen toegevoegd aan de tabbladen 🗺️ [2D-veld](/tab-reference/2d-field) en 👀 [3D-veld](/tab-reference/3d-field):
 
 - Pan en zoom over het 2D-veld, of klik met de rechtermuisknop om de camera te vergrendelen zodat deze de positie en rotatie van de robot volgt ([documentatie](/tab-reference/2d-field#camera-controls)).
+- Objecttype "Camera" toegevoegd (ter vervanging van "Camera-override") voor het visualiseren van bewegende of meerdere camera's op 2D- en 3D-velden, met ondersteuning voor het configureren van FOV/beeldverhouding en onafhankelijke visualisatie van vision-targets ([documentatie](/tab-reference/3d-field#fixed-camera)).
 - Optie toegevoegd om 2D- en 3D-ghosts te laten vervagen wanneer de velden recentelijk niet zijn bijgewerkt (handig voor het weergeven van vision-poses).
 - Tegelrasterlijnen toegevoegd op 2D- en 3D-FTC-velden voor eenvoudigere ruimtelijke oriëntatie.
 - AdvantageScope onthoudt nu of het laatst een FRC- of FTC-veld is gebruikt bij het openen van nieuwe 2D- of 3D-veldtabbladen.

@@ -99,6 +99,7 @@ _Yukarıda İngilizce arayüz gösteriliyor._
 🗺️ [2B saha](/tab-reference/2d-field) ve 👀 [3B saha](/tab-reference/3d-field) sekmelerine çeşitli kullanılabilirlik iyileştirmeleri eklendi:
 
 - 2B sahada kaydırın ve yakınlaştırın veya kamerayı robotun konumunu ve rotasyonunu takip edecek şekilde kilitlemek için sağ tıklayın ([belgeler](/tab-reference/2d-field#camera-controls)).
+- 2B ve 3B sahalarda hareketli veya birden fazla kamerayı görselleştirmek için FOV/en boy oranı yapılandırmasını ve bağımsız kamera hedefi görselleştirmesini destekleyen “Kamera” nesne türü eklendi (“Özel kamera konumu” yerine) ([belgeler](/tab-reference/3d-field#fixed-camera)).
 - Alanlar yakın zamanda güncellenmediğinde 2B ve 3B hayaletlerin soluklaşmasını sağlayan bir seçenek eklendi (görüntü işleme pozlarını görselleştirmek için kullanışlıdır).
 - Daha kolay uzamsal referans için 2B ve 3B FTC sahalarına karo ızgara çizgileri eklendi.
 - AdvantageScope artık yeni 2B veya 3B saha sekmeleri açarken en son FRC mi yoksa FTC sahasının mı kullanıldığını hatırlar.
