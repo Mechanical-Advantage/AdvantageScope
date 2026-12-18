@@ -9,6 +9,7 @@ import { ensureThemeContrast } from "../../shared/Colors";
 import LineGraphFilter from "../../shared/LineGraphFilter";
 import { SelectionMode } from "../../shared/Selection";
 import { SourceListState } from "../../shared/SourceListConfig";
+import { getDSAlertSpans } from "../../shared/log/LogAlertState";
 import { V3LogCommand } from "../../shared/log/LogCommandState";
 import { isChildLog } from "../../shared/log/LogKeyUtils";
 import { getLogValueText } from "../../shared/log/LogUtil";
@@ -772,45 +773,48 @@ export default class LineGraphController implements TabController {
       this.discreteSourceList.getState().forEach((fieldItem) => {
         if (!fieldItem.visible || fieldItem.type !== "alerts") return;
 
-        let valueSet = window.log.getStringArray(fieldItem.logKey + "/" + alertType + "s", -Infinity, Infinity);
-        if (valueSet === undefined) return;
-
         let allAlerts: LineGraphRendererCommand_Alert[] = [];
-        for (let i = 0; i < valueSet.values.length; i++) {
-          // Add new alerts
-          new Set(valueSet.values[i]).forEach((alertText) => {
-            let currentCount = valueSet!.values[i].filter((x) => x === alertText).length;
-            let activeCount = allAlerts.filter((x) => x.text === alertText && !isFinite(x.range[1])).length;
-            if (currentCount > activeCount) {
-              for (let count = 0; count < currentCount - activeCount; count++) {
-                allAlerts.push({
-                  type: alertType,
-                  text: alertText,
-                  range: [valueSet!.timestamps[i], Infinity]
-                });
+        let valueSet = window.log.getStringArray(fieldItem.logKey + "/" + alertType + "s", -Infinity, Infinity);
+        if (valueSet !== undefined) {
+          for (let i = 0; i < valueSet.values.length; i++) {
+            // Add new alerts
+            new Set(valueSet.values[i]).forEach((alertText) => {
+              let currentCount = valueSet!.values[i].filter((x) => x === alertText).length;
+              let activeCount = allAlerts.filter((x) => x.text === alertText && !isFinite(x.range[1])).length;
+              if (currentCount > activeCount) {
+                for (let count = 0; count < currentCount - activeCount; count++) {
+                  allAlerts.push({
+                    type: alertType,
+                    text: alertText,
+                    range: [valueSet!.timestamps[i], Infinity]
+                  });
+                }
               }
-            }
-          });
+            });
 
-          // Clear inactive alerts
-          new Set(allAlerts.map((x) => x.text)).forEach((alertText) => {
-            let currentCount = valueSet!.values[i].filter((x) => x === alertText).length;
-            let activeCount = allAlerts.filter((x) => x.text === alertText && !isFinite(x.range[1])).length;
-            if (activeCount > currentCount) {
-              for (let count = 0; count < activeCount - currentCount; count++) {
-                allAlerts.find((alert) => alert.text === alertText && !isFinite(alert.range[1]))!.range[1] =
-                  valueSet!.timestamps[i];
+            // Clear inactive alerts
+            new Set(allAlerts.map((x) => x.text)).forEach((alertText) => {
+              let currentCount = valueSet!.values[i].filter((x) => x === alertText).length;
+              let activeCount = allAlerts.filter((x) => x.text === alertText && !isFinite(x.range[1])).length;
+              if (activeCount > currentCount) {
+                for (let count = 0; count < activeCount - currentCount; count++) {
+                  allAlerts.find((alert) => alert.text === alertText && !isFinite(alert.range[1]))!.range[1] =
+                    valueSet!.timestamps[i];
+                }
               }
+            });
+          }
+
+          // Clear all remaining active alerts
+          allAlerts.forEach((alert) => {
+            if (alert.range[1] === Infinity) {
+              alert.range[1] = timeRange[1];
             }
           });
         }
 
-        // Clear all remaining active alerts
-        allAlerts.forEach((alert) => {
-          if (alert.range[1] === Infinity) {
-            alert.range[1] = timeRange[1];
-          }
-        });
+        // Add DS alerts (if present under this key)
+        allAlerts.push(...getDSAlertSpans(window.log, fieldItem.logKey, alertType, timeRange[1]));
 
         // Add alerts to main set
         allAlerts.forEach((alert) => {

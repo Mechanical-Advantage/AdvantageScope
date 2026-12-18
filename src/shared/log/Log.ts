@@ -63,6 +63,7 @@ export default class Log {
     this.fields[key] = new LogField(type);
     this.changedFields.add(key);
     this.checkDSConsoleField(key);
+    this.checkDSAlertsField(key);
   }
 
   /** Special case for DS console info so that the top-level console table can be dragged to the console tab. */
@@ -88,6 +89,22 @@ export default class Log {
         this.createBlankField(consoleKey, LoggableType.Empty);
         this.setStructuredType(consoleKey, "Console");
       }
+    }
+  }
+
+  /** Special case for DS alerts so that the alerts root and group tables can be dragged to the line graph. */
+  private checkDSAlertsField(key: string) {
+    const match = key.match(/^((?:.*\/)?DS:\/Dscomm\/Alerts)\/([^/]+)\/([012])\/.+\/(active|text)$/);
+    if (match === null) return;
+    const alertsRootKey = match[1];
+    const groupKey = alertsRootKey + "/" + match[2];
+    if (!(alertsRootKey in this.fields)) {
+      this.createBlankField(alertsRootKey, LoggableType.Empty);
+      this.setStructuredType(alertsRootKey, "Alerts");
+    }
+    if (!(groupKey in this.fields)) {
+      this.createBlankField(groupKey, LoggableType.Empty);
+      this.setStructuredType(groupKey, "Alerts");
     }
   }
 

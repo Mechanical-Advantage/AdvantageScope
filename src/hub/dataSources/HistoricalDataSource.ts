@@ -415,6 +415,7 @@ export class HistoricalDataSource {
             this.requestedFields.has(field) ||
             this.finishedFields.has(field) ||
             this.log?.getField(field) === null ||
+            this.log?.getType(field) === LoggableType.Empty ||
             this.log?.isGenerated(field) ||
             !matchesPrefix ||
             isMergePrefixLocal

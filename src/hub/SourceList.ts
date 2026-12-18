@@ -26,8 +26,9 @@ import {
   rotation3dTo2d,
   rotation3dToRPY
 } from "../shared/geometry";
+import { getDSAlertCounts } from "../shared/log/LogAlertState";
 import { getMechanismState } from "../shared/log/LogMechanismState";
-import { getLogValueText, getOrDefault } from "../shared/log/LogUtil";
+import { formatMetadataString, getFieldMetadataWithParent, getLogValueText, getOrDefault } from "../shared/log/LogUtil";
 import LoggableType from "../shared/log/LoggableType";
 import { Units } from "../shared/units";
 import { createUUID, formatNumber, isDarkTheme, jsonCopy } from "../shared/util";
@@ -63,6 +64,7 @@ export default class SourceList {
 
   private refreshLastFields: Set<string> = new Set();
   private refreshLastStructTypes: { [key: string]: string | null } = {};
+  private refreshLastMetadata: { [key: string]: string } = {};
 
   /**
    * Creates a new source list controller
@@ -347,8 +349,10 @@ export default class SourceList {
     let displayedFields = this.state.map((item) => item.logKey);
     let currentFields = new Set(window.log.getFieldKeys().filter((field) => displayedFields.includes(field)));
     let structTypes: { [key: string]: string | null } = {};
+    let metadataStrings: { [key: string]: string } = {};
     currentFields.forEach((field) => {
       structTypes[field] = window.log.getStructuredType(field);
+      metadataStrings[field] = getFieldMetadataWithParent(window.log, field);
     });
 
     let shouldUpdate = false;
@@ -375,10 +379,20 @@ export default class SourceList {
           }
         });
       }
+
+      if (!shouldUpdate) {
+        Object.entries(metadataStrings).forEach(([key, metadata]) => {
+          if (this.refreshLastMetadata[key] !== metadata) {
+            // Metadata changed
+            shouldUpdate = true;
+          }
+        });
+      }
     }
 
     this.refreshLastFields = currentFields;
     this.refreshLastStructTypes = structTypes;
+    this.refreshLastMetadata = metadataStrings;
     if (shouldUpdate) {
       this.updateAllItems();
     }
@@ -1030,9 +1044,10 @@ export default class SourceList {
     // Update log key
     let keyContainer = item.getElementsByClassName("key-container")[0] as HTMLElement;
     let keySpan = keyContainer.firstElementChild as HTMLElement;
-    keySpan.innerText = state.logKey;
+    keySpan.innerText = state.alias ?? state.logKey;
     keySpan.style.textDecoration = this.isFieldAvailable(state) ? "" : "line-through";
-    keyContainer.title = state.logKey;
+    let metadata = formatMetadataString(getFieldMetadataWithParent(window.log, state.logKey));
+    keyContainer.title = metadata.length > 0 ? state.logKey + "\n\n" + metadata : state.logKey;
 
     // Update type width, cloning to a new node in case the controls aren't visible
     let mockTypeName = typeNameElement.cloneNode(true) as HTMLElement;
@@ -1236,35 +1251,24 @@ export default class SourceList {
               text = t("sourceList.segments", { count: count });
             }
           } else if (structuredType === "Alerts") {
-            let errorCount: number = getOrDefault(
-              window.log,
-              state.logKey + "/errors",
-              LoggableType.StringArray,
-              time,
-              []
-            ).length;
-            let warningCount: number = getOrDefault(
-              window.log,
-              state.logKey + "/warnings",
-              LoggableType.StringArray,
-              time,
-              []
-            ).length;
-            let infoCount: number = getOrDefault(
-              window.log,
-              state.logKey + "/infos",
-              LoggableType.StringArray,
-              time,
-              []
-            ).length;
-            let errorsText = t("sourceList.errors", { count: errorCount });
-            let warningsText = t("sourceList.warnings", { count: warningCount });
-            let infosText = t("sourceList.infos", { count: infoCount });
+            let dsCounts = getDSAlertCounts(window.log, state.logKey, time);
+            let errorCount: number =
+              getOrDefault(window.log, state.logKey + "/errors", LoggableType.StringArray, time, []).length +
+              dsCounts.error;
+            let warningCount: number =
+              getOrDefault(window.log, state.logKey + "/warnings", LoggableType.StringArray, time, []).length +
+              dsCounts.warning;
+            let infoCount: number =
+              getOrDefault(window.log, state.logKey + "/infos", LoggableType.StringArray, time, []).length +
+              dsCounts.info;
+            let highText = t("sourceList.alertsHigh", { count: errorCount });
+            let mediumText = t("sourceList.alertsMedium", { count: warningCount });
+            let lowText = t("sourceList.alertsLow", { count: infoCount });
             text = isolateListComponents(
               t("sourceList.alerts", {
-                errors: errorsText,
-                warnings: warningsText,
-                infos: infosText
+                high: highText,
+                medium: mediumText,
+                low: lowText
               })
             );
           } else if (structuredType === "Scheduler") {

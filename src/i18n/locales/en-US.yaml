@@ -242,9 +242,40 @@ tabs:
   metadata: "Metadata" # Metadata tab name, displayed in the tab bar
 
   # Default layout for Driver Station distribution
+  overview: "Overview" # Overview tab name, showing a high-level summary of robot power, CPU, and connection status
+  power: "Power" # Power tab name, with information on the battery voltage and power distribution channel currents
   communication: "Communication" # Communication tab name, with information on the connection between the robot and Driver Station
-  power: "Power" # Power tab name, with information on the battery and power draw of the robot
-  cpu: "CPU" # CPU tab name, with information on the CPU usage of the robot and Driver Station
+  system: "System" # System tab name, with information on robot and Driver Station CPU, memory, and battery
+  can: "CAN" # CAN tab name, showing CAN bus utilization for each bus
+  batteryStats: "Battery Stats" # Battery Stats tab name, showing battery voltage distribution and statistics
+  utilizationStats: "Utilization Stats" # Utilization Stats tab name, showing CPU and CAN bus utilization distribution and statistics
+
+dsLayout:
+  batteryVoltage: "Battery Voltage" # Display alias for robot battery voltage in the default DS layout
+  robotCpu: "Robot CPU" # Display alias for robot CPU utilization in the default DS layout
+  robotState: "Robot State" # Display alias for Driver Station robot state in the default DS layout
+  robotConnected: "Robot Connected" # Display alias for TCP robot connection status in the default DS layout
+  robotCodeReady: "Robot Code Ready" # Display alias for robot code ready status in the default DS layout
+  brownout: "Brownout" # Display alias for robot brownout status in the default DS layout
+  watchdogFault: "Watchdog Fault" # Display alias for robot watchdog not fed status in the default DS layout
+  eStop: "E-Stop" # Display alias for emergency stop status in the default DS layout
+  fmsConnected: "FMS Connected" # Display alias for FMS connection status in the default DS layout
+  alerts: "Alerts" # Display alias for Driver Station alerts overlay in the default DS layout
+  channelCurrent: "Channel {{index}}" # Display alias for a power distribution channel current field in the default DS layout
+  tripTime: "Trip Time" # Display alias for round-trip communication time in the default DS layout
+  fmsTripTime: "FMS Trip Time" # Display alias for FMS round-trip communication time in the default DS layout
+  lostPackets: "Lost Packets" # Display alias for lost communication packets in the default DS layout
+  fmsLostPackets: "FMS Lost Packets" # Display alias for lost FMS communication packets in the default DS layout
+  pingRobot: "Ping Robot" # Display alias for robot ping reachability in the default DS layout
+  pingRadio: "Ping Radio" # Display alias for radio ping reachability in the default DS layout
+  pingFms: "Ping FMS" # Display alias for FMS ping reachability in the default DS layout
+  dsCpu: "DS CPU" # Display alias for Driver Station computer CPU utilization in the default DS layout
+  dsMemory: "DS Memory" # Display alias for Driver Station computer memory utilization in the default DS layout
+  dsBattery: "DS Battery" # Display alias for Driver Station computer battery level in the default DS layout
+  robotFreeMemory: "Robot Free Memory" # Display alias for robot free memory in the default DS layout
+  robotFreeStorage: "Robot Free Storage" # Display alias for robot free storage in the default DS layout
+  highVoltageBattery: "High-Voltage Battery" # Display alias for high-voltage battery warning in the default DS layout
+  canBus: "CAN Bus {{index}}" # Display alias for a CAN bus utilization field in the default DS layout
 
 sourceList:
   editSettings: "Edit settings" # Tooltip for sidebar source list edit settings button
@@ -258,13 +289,10 @@ sourceList:
   commands_other: "{{count}} commands" # Plural description for commands
   segments_one: "{{count}} segment" # Singular description for mechanism segments
   segments_other: "{{count}} segments" # Plural description for mechanism segments
-  errors_one: "{{count}} error" # Singular errors description
-  errors_other: "{{count}} errors" # Plural errors description
-  warnings_one: "{{count}} warning" # Singular warnings description
-  warnings_other: "{{count}} warnings" # Plural warnings description
-  infos_one: "{{count}} info" # Singular infos description
-  infos_other: "{{count}} infos" # Plural infos description
-  alerts: "{{errors}}, {{warnings}}, {{infos}}" # Combined alerts list description
+  alertsHigh: "{{count}} high" # High-priority alerts count description
+  alertsMedium: "{{count}} medium" # Medium-priority alerts count description
+  alertsLow: "{{count}} low" # Low-priority alerts count description
+  alerts: "{{high}}, {{medium}}, {{low}}" # Combined alerts list description
   values_one: "{{count}} value" # Singular description for array values
   values_other: "{{count}} values" # Plural description for array values
   arrayListSeparator: ", " # Separator between elements in an array preview
