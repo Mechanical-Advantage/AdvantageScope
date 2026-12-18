@@ -63,6 +63,7 @@ import {
 import { GITHUB_REPOSITORY } from "../github";
 import { loadAssets } from "./assetLoader";
 import { isAlpha, isBeta, isBetaExpired, isBetaWelcomeComplete, saveBetaWelcomeComplete } from "./betaUtil";
+import { fetchDsForceEnglish, watchDsForceEnglish } from "./dsInterface";
 import { getDefaultDsLayout } from "./dsLayout";
 import { LocalStorageKeys } from "./localStorageKeys";
 
@@ -73,9 +74,12 @@ let TOO_SMALL_WARNING: HTMLElement;
 let MOBILE_WARNING: HTMLElement;
 let MENU_ANCHOR: HTMLElement;
 
-let lang = getLocale();
+let lang = "en-US";
 let isRtl = false;
+let dsForceEnglish = false;
+let isLanguagePromptOpen = false;
 let hubPort: MessagePort | null = null;
+const dsForceEnglishPromise = DISTRIBUTION === Distribution.LiteDS ? fetchDsForceEnglish() : Promise.resolve(false);
 
 // Global variables
 declare global {
@@ -94,8 +98,11 @@ let localFiles: Map<string, File> = new Map();
 
 // Set up locale
 function getLocale(prefs: Preferences | null = null): string {
+  if (DISTRIBUTION === Distribution.LiteDS && dsForceEnglish) {
+    return "en-US";
+  }
   if (prefs === null) {
-    prefs = DISTRIBUTION === Distribution.LiteDS ? DEFAULT_PREFS_LITEDS : DEFAULT_PREFS;
+    prefs = Object.assign({}, DISTRIBUTION === Distribution.LiteDS ? DEFAULT_PREFS_LITEDS : DEFAULT_PREFS);
     let prefsRaw = localStorage.getItem(LocalStorageKeys.PREFS);
     if (prefsRaw !== null) mergePreferences(prefs, JSON.parse(prefsRaw));
   }
@@ -105,25 +112,37 @@ function getLocale(prefs: Preferences | null = null): string {
   return getBestLanguage(navigator.languages || (navigator.language ? [navigator.language] : []));
 }
 
-window.t = setupI18n(lang);
-window.lang = lang;
-document.documentElement.lang = lang;
-translateHTML(document, t);
-
-// Set up RTL layout
-try {
-  const locale = new Intl.Locale(lang) as any;
-  const direction = locale.textInfo
-    ? locale.textInfo.direction
-    : locale.getTextInfo
-      ? locale.getTextInfo().direction
-      : undefined;
-  if (direction === "rtl") {
-    isRtl = true;
+function initLocale() {
+  lang = getLocale();
+  if (DISTRIBUTION === Distribution.LiteDS) {
+    let lastLang = localStorage.getItem(LocalStorageKeys.LAST_LANG);
+    if (lastLang !== null && lastLang !== lang) {
+      // Reset layout so default DS tab names are updated for the new language
+      localStorage.removeItem(LocalStorageKeys.STATE);
+    }
+    localStorage.setItem(LocalStorageKeys.LAST_LANG, lang);
   }
-} catch (e) {}
-document.documentElement.dir = isRtl ? "rtl" : "ltr";
-localStorage.setItem(LocalStorageKeys.DIRECTION, document.documentElement.dir);
+  isRtl = false;
+  window.t = setupI18n(lang);
+  window.lang = lang;
+  document.documentElement.lang = lang;
+  translateHTML(document, t);
+
+  // Set up RTL layout
+  try {
+    const locale = new Intl.Locale(lang) as any;
+    const direction = locale.textInfo
+      ? locale.textInfo.direction
+      : locale.getTextInfo
+        ? locale.getTextInfo().direction
+        : undefined;
+    if (direction === "rtl") {
+      isRtl = true;
+    }
+  } catch (e) {}
+  document.documentElement.dir = isRtl ? "rtl" : "ltr";
+  localStorage.setItem(LocalStorageKeys.DIRECTION, document.documentElement.dir);
+}
 
 // Set up theme
 function getTheme(prefs: Preferences | null = null): "light" | "dark" | "system" {
@@ -424,6 +443,7 @@ async function initHub() {
   // Set up locale
   if (HUB_FRAME.contentWindow) {
     (HUB_FRAME.contentWindow as any).t = window.t;
+    (HUB_FRAME.contentWindow as any).lang = window.lang;
     translateHTML(HUB_FRAME.contentWindow.document, window.t);
   }
 
@@ -754,55 +774,62 @@ async function handleHubMessage(message: NamedMessage) {
                   ? [
                       {
                         content: t("menu.app.setLanguage"),
-                        items: [
-                          { name: t("preferences.languageSystemDefault"), value: "" },
-                          { name: "English (US)", value: "en-US" },
-                          { name: "Español (Latinoamérica)", value: "es-419" },
-                          { name: "Français", value: "fr" },
-                          { name: "Nederlands", value: "nl" },
-                          { name: "Português (Brasil)", value: "pt-BR" },
-                          { name: "Românǎ", value: "ro" },
-                          { name: "Türkçe", value: "tr" },
-                          { name: "Русский", value: "ru" },
-                          { name: "Қазақ тілі", value: "kk" },
-                          { name: "עִברִית", value: "he" },
-                          { name: "العربية", value: "ar" },
-                          { name: "हिन्दी", value: "hi" },
-                          { name: "简体中文", value: "zh-CN" },
-                          { name: "繁體中文", value: "zh-TW" }
-                        ].map((langOpt) => {
-                          let isSelected = prefs.language === langOpt.value;
-                          return {
-                            content: (isSelected ? "\u2714 " : "") + langOpt.name,
-                            callback() {
-                              let newPrefs = Object.assign({}, prefs);
-                              newPrefs.language = langOpt.value;
-                              let newLang = getLocale(newPrefs);
-                              let reload = false;
-                              if (newLang !== lang) {
-                                if (
-                                  confirm(
-                                    t("main.language.reloadResetLite", { lng: newLang }) +
-                                      "\n\n" +
-                                      t("main.language.reloadResetLite")
-                                  )
-                                ) {
-                                  reload = true;
-                                } else {
-                                  return;
+                        items: dsForceEnglish
+                          ? [
+                              {
+                                content: t("menu.app.forceEnglishNote"),
+                                className: "disabled"
+                              }
+                            ]
+                          : [
+                              { name: t("preferences.languageSystemDefault"), value: "" },
+                              { name: "English (US)", value: "en-US" },
+                              { name: "Español (Latinoamérica)", value: "es-419" },
+                              { name: "Français", value: "fr" },
+                              { name: "Nederlands", value: "nl" },
+                              { name: "Português (Brasil)", value: "pt-BR" },
+                              { name: "Românǎ", value: "ro" },
+                              { name: "Türkçe", value: "tr" },
+                              { name: "Русский", value: "ru" },
+                              { name: "Қазақ тілі", value: "kk" },
+                              { name: "עִברִית", value: "he" },
+                              { name: "العربية", value: "ar" },
+                              { name: "हिन्दी", value: "hi" },
+                              { name: "简体中文", value: "zh-CN" },
+                              { name: "繁體中文", value: "zh-TW" }
+                            ].map((langOpt) => {
+                              let isSelected = prefs.language === langOpt.value;
+                              return {
+                                content: (isSelected ? "\u2714 " : "") + langOpt.name,
+                                callback() {
+                                  let newPrefs = Object.assign({}, prefs);
+                                  newPrefs.language = langOpt.value;
+                                  let newLang = getLocale(newPrefs);
+                                  let reload = false;
+                                  if (newLang !== lang) {
+                                    if (
+                                      confirm(
+                                        t("main.language.reloadResetLite", { lng: newLang }) +
+                                          "\n\n" +
+                                          t("main.language.reloadResetLite")
+                                      )
+                                    ) {
+                                      reload = true;
+                                    } else {
+                                      return;
+                                    }
+                                  }
+                                  localStorage.setItem(LocalStorageKeys.PREFS, JSON.stringify(newPrefs));
+                                  sendMessage(hubPort, "set-preferences", newPrefs);
+                                  if (reload) {
+                                    // Reset layout so the tab names are updated for the new language
+                                    isReloading = true;
+                                    localStorage.removeItem(LocalStorageKeys.STATE);
+                                    location.reload();
+                                  }
                                 }
-                              }
-                              localStorage.setItem(LocalStorageKeys.PREFS, JSON.stringify(newPrefs));
-                              sendMessage(hubPort, "set-preferences", newPrefs);
-                              if (reload) {
-                                // Reset layout so the tab names are updated for the new language
-                                isReloading = true;
-                                localStorage.removeItem(LocalStorageKeys.STATE);
-                                location.reload();
-                              }
-                            }
-                          };
-                        })
+                              };
+                            })
                       }
                     ]
                   : [
@@ -1736,7 +1763,32 @@ function processKeydown(event: KeyboardEvent): boolean {
 }
 
 // Get elements on page load
-window.addEventListener("load", () => {
+window.addEventListener("load", async () => {
+  // Initialize locale (awaiting DS force English preference in Lite DS)
+  dsForceEnglish = await dsForceEnglishPromise;
+  initLocale();
+
+  // Watch for live force English updates from Driver Station
+  if (DISTRIBUTION === Distribution.LiteDS) {
+    watchDsForceEnglish((newForceEnglish) => {
+      if (newForceEnglish === dsForceEnglish) return;
+      dsForceEnglish = newForceEnglish;
+      let newLang = getLocale();
+      if (newLang !== lang && !isReloading && !isLanguagePromptOpen) {
+        isLanguagePromptOpen = true;
+        let shouldReload = confirm(
+          t("main.language.reloadResetLite", { lng: newLang }) + "\n\n" + t("main.language.reloadResetLite")
+        );
+        isLanguagePromptOpen = false;
+        if (shouldReload) {
+          isReloading = true;
+          localStorage.removeItem(LocalStorageKeys.STATE);
+          location.reload();
+        }
+      }
+    });
+  }
+
   // Set tab title
   if (DISTRIBUTION === Distribution.LiteDS) {
     document.title = t("hub.titleLiteDs");
@@ -1811,14 +1863,11 @@ window.addEventListener("load", () => {
     { capture: true }
   );
 
-  // Handle hub loading
-  if (HUB_FRAME.contentWindow?.document.readyState === "complete") {
+  // Load hub after locale is initialized
+  HUB_FRAME.addEventListener("load", () => {
     initHub();
-  } else {
-    HUB_FRAME.addEventListener("load", () => {
-      initHub();
-    });
-  }
+  });
+  HUB_FRAME.src = "www/hub.html";
 
   // Beta init
   let allowLocalizationPopup = true;

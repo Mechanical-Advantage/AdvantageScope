@@ -753,6 +753,7 @@ menu:
     owletDownloadStatus: "Owlet 下载状态..."
     settings: "设置..."
     setLanguage: "设置语言 🌐"
+    forceEnglishNote: "由操控站覆盖（强制英文）"
     setLiveMode: "设置实时模式"
     services: "服务"
     hide: "隐藏 AdvantageScope"

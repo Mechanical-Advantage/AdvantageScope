@@ -761,6 +761,7 @@ menu:
     owletDownloadStatus: "Owlet жүктеп алу күйі..."
     settings: "Параметрлер..."
     setLanguage: "Тілді орнату 🌐"
+    forceEnglishNote: "Driver Station арқылы қайта анықталған (Ағылшын тілін мәжбүрлеу)"
     setLiveMode: "Тікелей режимді орнату"
     services: "Қызметтер"
     hide: "AdvantageScope қолданбасын жасыру"

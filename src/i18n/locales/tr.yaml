@@ -749,6 +749,7 @@ menu:
     owletDownloadStatus: "Owlet indirme durumu..."
     settings: "Ayarlar..."
     setLanguage: "Dili ayarla 🌐"
+    forceEnglishNote: "Driver Station tarafından geçersiz kılındı (İngilizceyi zorla)"
     setLiveMode: "Canlı modu ayarla"
     services: "Servisler"
     hide: "AdvantageScope'u gizle"

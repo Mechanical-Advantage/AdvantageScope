@@ -780,6 +780,7 @@ menu:
     owletDownloadStatus: "Stare descărcare Owlet..."
     settings: "Setări..."
     setLanguage: "Setare limbă 🌐"
+    forceEnglishNote: "Suprascrisă de Driver Station (Forțare engleză)"
     setLiveMode: "Setare mod live"
     services: "Servicii"
     hide: "Ascunde AdvantageScope"

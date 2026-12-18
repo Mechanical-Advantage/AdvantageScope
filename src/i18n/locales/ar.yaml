@@ -830,6 +830,7 @@ menu:
     owletDownloadStatus: "حالة تنزيل Owlet..."
     settings: "الإعدادات..."
     setLanguage: "تعيين اللغة 🌐"
+    forceEnglishNote: "تجاوزتها محطة السائق (فرض الإنجليزية)"
     setLiveMode: "تعيين الوضع المباشر"
     services: "الخدمات"
     hide: "إخفاء AdvantageScope"

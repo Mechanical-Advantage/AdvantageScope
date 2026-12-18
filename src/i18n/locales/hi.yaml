@@ -731,6 +731,7 @@ menu:
     owletDownloadStatus: "Owlet डाउनलोड स्थिति..."
     settings: "सेटिंग्स..."
     setLanguage: "भाषा सेट करें 🌐"
+    forceEnglishNote: "ड्राइवर स्टेशन द्वारा ओवरराइड किया गया (अंग्रेज़ी लागू करें)"
     setLiveMode: "लाइव मोड सेट करें"
     services: "सेवाएँ"
     hide: "AdvantageScope छिपाएँ"

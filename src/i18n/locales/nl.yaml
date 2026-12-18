@@ -731,6 +731,7 @@ menu:
     owletDownloadStatus: "Downloadstatus van Owlet..."
     settings: "Instellingen..."
     setLanguage: "Taal instellen 🌐"
+    forceEnglishNote: "Overschreven door Driver Station (Engels forceren)"
     setLiveMode: "Live-modus instellen"
     services: "Voorzieningen"
     hide: "AdvantageScope verbergen"

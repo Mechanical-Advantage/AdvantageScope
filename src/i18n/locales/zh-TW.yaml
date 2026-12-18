@@ -747,6 +747,7 @@ menu:
     owletDownloadStatus: "Owlet 下載狀態..."
     settings: "設定..."
     setLanguage: "設定語言 🌐"
+    forceEnglishNote: "由駕駛站覆寫（強制英文）"
     setLiveMode: "設定即時模式"
     services: "服務"
     hide: "隱藏 AdvantageScope"

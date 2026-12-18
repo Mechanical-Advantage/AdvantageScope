@@ -780,6 +780,7 @@ menu:
     owletDownloadStatus: "סטטוס הורדת Owlet..."
     settings: "הגדרות..."
     setLanguage: "הגדרת שפה 🌐"
+    forceEnglishNote: "נדרס על ידי Driver Station (אילוץ אנגלית)"
     setLiveMode: "הגדרת מצב חי"
     services: "שירותים"
     hide: "הסתרת AdvantageScope"

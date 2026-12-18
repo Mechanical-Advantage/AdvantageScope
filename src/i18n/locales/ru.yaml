@@ -797,6 +797,7 @@ menu:
     owletDownloadStatus: "Статус загрузки Owlet..."
     settings: "Настройки..."
     setLanguage: "Установить язык 🌐"
+    forceEnglishNote: "Переопределено в Driver Station (Принудительный английский)"
     setLiveMode: "Установить режим реального времени"
     services: "Службы"
     hide: "Скрыть AdvantageScope"

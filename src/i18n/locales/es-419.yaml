@@ -763,6 +763,7 @@ menu:
     owletDownloadStatus: "Estado de descarga de Owlet..."
     settings: "Configuración..."
     setLanguage: "Establecer idioma 🌐"
+    forceEnglishNote: "Anulado por la Driver Station (Forzar inglés)"
     setLiveMode: "Establecer modo en vivo"
     services: "Servicios"
     hide: "Ocultar AdvantageScope"
