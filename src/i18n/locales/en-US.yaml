@@ -243,6 +243,7 @@ tabs:
 
   # Default layout for Driver Station distribution
   overview: "Overview" # Overview tab name, showing a high-level summary of robot power, CPU, and connection status
+  power: "Power" # Power tab name, with information on the battery voltage and power distribution channel currents
   communication: "Communication" # Communication tab name, with information on the connection between the robot and Driver Station
   system: "System" # System tab name, with information on robot and Driver Station CPU, memory, and battery
   can: "CAN" # CAN tab name, showing CAN bus utilization for each bus
@@ -252,18 +253,21 @@ tabs:
 dsLayout:
   batteryVoltage: "Battery Voltage" # Display alias for robot battery voltage in the default DS layout
   robotCpu: "Robot CPU" # Display alias for robot CPU utilization in the default DS layout
+  robotState: "Robot State" # Display alias for Driver Station robot state in the default DS layout
   robotConnected: "Robot Connected" # Display alias for TCP robot connection status in the default DS layout
   robotCodeReady: "Robot Code Ready" # Display alias for robot code ready status in the default DS layout
+  brownout: "Brownout" # Display alias for robot brownout status in the default DS layout
   watchdogFault: "Watchdog Fault" # Display alias for robot watchdog not fed status in the default DS layout
   eStop: "E-Stop" # Display alias for emergency stop status in the default DS layout
   fmsConnected: "FMS Connected" # Display alias for FMS connection status in the default DS layout
+  channelCurrent: "Channel {{index}}" # Display alias for a power distribution channel current field in the default DS layout
   tripTime: "Trip Time" # Display alias for round-trip communication time in the default DS layout
-  packetTime: "Packet Time (50 Hz)" # Display alias for per-packet communication time in the default DS layout
-  averagePacketTime: "Average Packet Time" # Display alias for average communication packet time in the default DS layout
+  fmsTripTime: "FMS Trip Time" # Display alias for FMS round-trip communication time in the default DS layout
   lostPackets: "Lost Packets" # Display alias for lost communication packets in the default DS layout
-  userCodeRunning: "User Code Running" # Display alias for robot user code running status in the default DS layout
-  controlDataStale: "Control Data Stale" # Display alias for control data not updating status in the default DS layout
-  usbConnected: "USB Connected" # Display alias for USB robot connection status in the default DS layout
+  fmsLostPackets: "FMS Lost Packets" # Display alias for lost FMS communication packets in the default DS layout
+  pingRobot: "Ping Robot" # Display alias for robot ping reachability in the default DS layout
+  pingRadio: "Ping Radio" # Display alias for radio ping reachability in the default DS layout
+  pingFms: "Ping FMS" # Display alias for FMS ping reachability in the default DS layout
   dsCpu: "DS CPU" # Display alias for Driver Station computer CPU utilization in the default DS layout
   dsMemory: "DS Memory" # Display alias for Driver Station computer memory utilization in the default DS layout
   dsBattery: "DS Battery" # Display alias for Driver Station computer battery level in the default DS layout

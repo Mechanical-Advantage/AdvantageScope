@@ -8,7 +8,7 @@
 import { LogValueSetAny } from "../../shared/log/LogValueSets";
 import LoggableType from "../../shared/log/LoggableType";
 import { TableRendererCommand } from "../../shared/renderers/TableRenderer";
-import { createUUID } from "../../shared/util";
+import { checkArrayType, createUUID } from "../../shared/util";
 import TabController from "./TabController";
 
 export default class TableController implements TabController {
@@ -23,7 +23,7 @@ export default class TableController implements TabController {
   private DRAG_HIGHLIGHT: HTMLElement;
   private DRAG_ITEM = document.getElementById("dragItem") as HTMLElement;
 
-  private fields: { key: string; alias?: string }[] = [];
+  private fields: string[] = [];
   private ranges: { [key: string]: [number, number] } = {};
 
   constructor(root: HTMLElement) {
@@ -116,31 +116,13 @@ export default class TableController implements TabController {
   }
 
   saveState(): unknown {
-    return this.fields.map((field) => (field.alias !== undefined ? field : field.key));
+    return this.fields;
   }
 
   restoreState(state: unknown): void {
-    if (!Array.isArray(state)) return;
-    let parsed: { key: string; alias?: string }[] = [];
-    for (const item of state) {
-      if (typeof item === "string") {
-        parsed.push({ key: item });
-      } else if (
-        typeof item === "object" &&
-        item !== null &&
-        "key" in item &&
-        typeof (item as { key: unknown }).key === "string"
-      ) {
-        let entry: { key: string; alias?: string } = { key: (item as { key: string }).key };
-        if ("alias" in item && typeof (item as { alias: unknown }).alias === "string") {
-          entry.alias = (item as { alias: string }).alias;
-        }
-        parsed.push(entry);
-      } else {
-        return;
-      }
+    if (checkArrayType(state, "string")) {
+      this.fields = state as string[];
     }
-    this.fields = parsed;
   }
 
   /** Processes a drag event, including adding a field if necessary. */
@@ -194,7 +176,7 @@ export default class TableController implements TabController {
       this.DRAG_HIGHLIGHT.hidden = true;
       if (selected !== null) {
         if (isField) {
-          this.fields.splice(selected, 0, ...dragFields.map((key) => ({ key })));
+          this.fields.splice(selected, 0, ...dragFields);
         } else if (isColumn) {
           let sourceIndex = dragData.data.tableIndex;
           let fields = this.fields.splice(sourceIndex, 1)[0];
@@ -218,7 +200,7 @@ export default class TableController implements TabController {
   newAssets(): void {}
 
   getActiveFields(): string[] {
-    return this.fields.map((field) => field.key);
+    return this.fields;
   }
 
   showTimeline(): boolean {
@@ -247,13 +229,11 @@ export default class TableController implements TabController {
       }
     }
 
-    let fieldData: TableRendererCommand["fields"] = this.fields.map((field) => {
-      const key = field.key;
+    let fieldData: TableRendererCommand["fields"] = this.fields.map((key) => {
       const isAvailable = availableKeys.includes(key);
       if (!isAvailable) {
         return {
           key: key,
-          alias: field.alias,
           isAvailable: false,
           data: null,
           type: null
@@ -269,7 +249,6 @@ export default class TableController implements TabController {
         });
         return {
           key: key,
-          alias: field.alias,
           isAvailable: true,
           data: data,
           type: window.log.getType(key)
@@ -278,10 +257,7 @@ export default class TableController implements TabController {
     });
 
     return {
-      timestamps: window.log.getTimestamps(
-        this.fields.map((field) => field.key),
-        this.UUID
-      ),
+      timestamps: window.log.getTimestamps(this.fields, this.UUID),
       displayOffset: window.log.getTimestampDisplayOffset(),
       fields: fieldData,
       selectionMode: window.selection.getMode(),

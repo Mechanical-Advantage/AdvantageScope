@@ -6,6 +6,7 @@
 // at the root directory of this project.
 
 import { Distribution, DISTRIBUTION } from "../../shared/buildConstants";
+import { GraphColors } from "../../shared/Colors";
 import { HubState } from "../../shared/HubState";
 import TabType from "../../shared/TabType";
 
@@ -54,19 +55,19 @@ export function getDefaultDsLayout(): HubState {
             discreteSources: [
               {
                 type: "stripes",
-                logKey: "DS:/Dscomm/Status/Connection/HasTcpConn",
-                logType: "Boolean",
+                logKey: "DS:/Dscomm/Status/DriverStation/RobotState/state",
+                logType: "String",
                 visible: true,
-                options: { color: "#2b66a2" },
-                alias: t("dsLayout.robotConnected")
+                options: { color: "#858584" },
+                alias: t("dsLayout.robotState")
               },
               {
-                type: "stripes",
-                logKey: "DS:/Dscomm/Status/Robot/HasUserCodeReady",
+                type: "graph",
+                logKey: "DS:/Dscomm/Status/Robot/StatusWord/brownout",
                 logType: "Boolean",
                 visible: true,
-                options: { color: "#80588e" },
-                alias: t("dsLayout.robotCodeReady")
+                options: { color: "#e5b31b" },
+                alias: t("dsLayout.brownout")
               },
               {
                 type: "graph",
@@ -92,11 +93,9 @@ export function getDefaultDsLayout(): HubState {
                 options: { color: "#3b875a" },
                 alias: t("dsLayout.fmsConnected")
               }
-              // TODO (FirstDriverStation-Public#104): Add DS:/Dscomm/Status/Robot/StatusWord/brownout (graph)
-              // and DS:/Dscomm/Status/DriverStation/RobotState/state (stripes) once logged as structs.
               // TODO: Add DS alerts overlay (DS:/Dscomm/Alerts/...) once bridged to LineGraph alerts.
             ],
-            leftLockedRange: [0, 15],
+            leftLockedRange: [0, 20],
             rightLockedRange: [0, 100],
             leftUnitConversion: { autoTarget: null, preset: null },
             rightUnitConversion: { autoTarget: null, preset: null },
@@ -118,12 +117,64 @@ export function getDefaultDsLayout(): HubState {
         },
         {
           type: TabType.LineGraph,
+          title: t("tabs.power"),
+          controller: {
+            leftSources: [
+              {
+                type: "stepped",
+                logKey: "DS:/Dscomm/Status/Power/Battery",
+                logType: "Number",
+                visible: true,
+                options: { color: "#e5b31b", size: "bold" },
+                alias: t("dsLayout.batteryVoltage")
+              }
+            ],
+            rightSources: Array.from({ length: 24 }, (_, index) => ({
+              type: "stepped",
+              logKey: `DS:/Dscomm/Status/Power/ChannelCurrents/${index}`,
+              logType: "Number",
+              visible: true,
+              options: { color: GraphColors[index % GraphColors.length], size: "normal" },
+              alias: t("dsLayout.channelCurrent", { index })
+            })),
+            discreteSources: [
+              {
+                type: "graph",
+                logKey: "DS:/Dscomm/Status/Robot/StatusWord/brownout",
+                logType: "Boolean",
+                visible: true,
+                options: { color: "#af2437" },
+                alias: t("dsLayout.brownout")
+              },
+              {
+                type: "graph",
+                logKey: "DS:/Dscomm/Status/Power/HighVoltageBattery",
+                logType: "Boolean",
+                visible: true,
+                options: { color: "#e5b31b" },
+                alias: t("dsLayout.highVoltageBattery")
+              }
+            ],
+            leftLockedRange: [0, 20],
+            rightLockedRange: [0, 80],
+            leftUnitConversion: { autoTarget: null, preset: null },
+            rightUnitConversion: { autoTarget: null, preset: null },
+            leftFilter: 0,
+            rightFilter: 0,
+            showRobotMode: true
+          },
+          controllerUUID: "3",
+          renderer: null,
+          controlsHeight: 255
+        },
+        {
+          type: TabType.LineGraph,
           title: t("tabs.communication"),
           controller: {
             leftSources: [
               {
                 type: "stepped",
-                logKey: "DS:/Dscomm/Status/Timing/DirectRtt",
+                logKey: "DS:/Dscomm/Status/Timing/PacketTime",
                 logType: "Number",
                 visible: true,
                 options: { color: "#3b875a", size: "normal" },
@@ -131,22 +182,12 @@ export function getDefaultDsLayout(): HubState {
               },
               {
                 type: "stepped",
-                logKey: "DS:/Dscomm/Status/Timing/PacketTime",
+                logKey: "DS:/Dscomm/Status/Connection/FmsTimes/tripTimeMs",
                 logType: "Number",
                 visible: false,
-                options: { color: "#2b66a2", size: "normal" },
-                alias: t("dsLayout.packetTime")
-              },
-              {
-                type: "stepped",
-                logKey: "DS:/Dscomm/Status/Timing/AveragePacketTime",
-                logType: "Number",
-                visible: false,
-                options: { color: "#80588e", size: "normal" },
-                alias: t("dsLayout.averagePacketTime")
+                options: { color: "#e48b32", size: "normal" },
+                alias: t("dsLayout.fmsTripTime")
               }
-              // TODO (FirstDriverStation-Public#104): Add DS:/Dscomm/Status/Connection/FmsTimes/tripTimeMs
-              // once FmsTimes is logged as a struct.
             ],
             rightSources: [
               {
@@ -156,9 +197,15 @@ export function getDefaultDsLayout(): HubState {
                 visible: true,
                 options: { color: "#e5b31b", size: "normal" },
                 alias: t("dsLayout.lostPackets")
+              },
+              {
+                type: "stepped",
+                logKey: "DS:/Dscomm/Status/Connection/FmsTimes/lostPackets",
+                logType: "Number",
+                visible: false,
+                options: { color: "#d993aa", size: "normal" },
+                alias: t("dsLayout.fmsLostPackets")
               }
-              // TODO (FirstDriverStation-Public#104): Add DS:/Dscomm/Status/Connection/FmsTimes/lostPackets
-              // once FmsTimes is logged as a struct.
             ],
             discreteSources: [
               {
@@ -168,14 +215,6 @@ export function getDefaultDsLayout(): HubState {
                 visible: true,
                 options: { color: "#2b66a2" },
                 alias: t("dsLayout.robotConnected")
-              },
-              {
-                type: "stripes",
-                logKey: "DS:/Dscomm/Status/Robot/HasUserCode",
-                logType: "Boolean",
-                visible: true,
-                options: { color: "#80588e" },
-                alias: t("dsLayout.userCodeRunning")
               },
               {
                 type: "stripes",
@@ -195,19 +234,27 @@ export function getDefaultDsLayout(): HubState {
               },
               {
                 type: "graph",
-                logKey: "DS:/Dscomm/Status/Robot/ControlDataNotUpdating",
+                logKey: "DS:/Dscomm/Status/DriverStation/Ping/Robot",
                 logType: "Boolean",
-                visible: true,
-                options: { color: "#af2437" },
-                alias: t("dsLayout.controlDataStale")
+                visible: false,
+                options: { color: "#2b66a2" },
+                alias: t("dsLayout.pingRobot")
               },
               {
                 type: "graph",
-                logKey: "DS:/Dscomm/Status/Robot/IsUsb",
+                logKey: "DS:/Dscomm/Status/DriverStation/Ping/Radio",
                 logType: "Boolean",
-                visible: true,
-                options: { color: "#858584" },
-                alias: t("dsLayout.usbConnected")
+                visible: false,
+                options: { color: "#c0b487" },
+                alias: t("dsLayout.pingRadio")
+              },
+              {
+                type: "graph",
+                logKey: "DS:/Dscomm/Status/DriverStation/Ping/Fms",
+                logType: "Boolean",
+                visible: false,
+                options: { color: "#3b875a" },
+                alias: t("dsLayout.pingFms")
               }
             ],
             leftLockedRange: null,
@@ -218,7 +265,7 @@ export function getDefaultDsLayout(): HubState {
             rightFilter: 0,
             showRobotMode: true
           },
-          controllerUUID: "3",
+          controllerUUID: "4",
           renderer: null,
           controlsHeight: 235
         },
@@ -278,16 +325,7 @@ export function getDefaultDsLayout(): HubState {
                 alias: t("dsLayout.robotFreeStorage")
               }
             ],
-            discreteSources: [
-              {
-                type: "graph",
-                logKey: "DS:/Dscomm/Status/Power/HighVoltageBattery",
-                logType: "Boolean",
-                visible: true,
-                options: { color: "#e5b31b" },
-                alias: t("dsLayout.highVoltageBattery")
-              }
-            ],
+            discreteSources: [],
             leftLockedRange: [0, 100],
             rightLockedRange: null,
             leftUnitConversion: { autoTarget: null, preset: null },
@@ -296,9 +334,9 @@ export function getDefaultDsLayout(): HubState {
             rightFilter: 0,
             showRobotMode: true
           },
-          controllerUUID: "4",
+          controllerUUID: "5",
           renderer: null,
-          controlsHeight: 255
+          controlsHeight: 235
         },
         {
           type: TabType.LineGraph,
@@ -356,7 +394,7 @@ export function getDefaultDsLayout(): HubState {
             rightFilter: 0,
             showRobotMode: true
           },
-          controllerUUID: "5",
+          controllerUUID: "6",
           renderer: null,
           controlsHeight: 305
         },
@@ -364,7 +402,7 @@ export function getDefaultDsLayout(): HubState {
           type: TabType.Joysticks,
           title: "",
           controller: ["Generic Joystick", "Generic Joystick", "None", "None", "None", "None"],
-          controllerUUID: "6",
+          controllerUUID: "7",
           renderer: null,
           controlsHeight: 85
         },
@@ -383,11 +421,11 @@ export function getDefaultDsLayout(): HubState {
               }
             ],
             timeRange: "enabled",
-            rangeMin: 6,
-            rangeMax: 14,
-            stepSize: 0.2
+            rangeMin: 0,
+            rangeMax: 20,
+            stepSize: 0.5
           },
-          controllerUUID: "7",
+          controllerUUID: "8",
           renderer: null,
           controlsHeight: 160
         },
@@ -458,7 +496,7 @@ export function getDefaultDsLayout(): HubState {
             rangeMax: 100,
             stepSize: 5
           },
-          controllerUUID: "8",
+          controllerUUID: "9",
           renderer: null,
           controlsHeight: 265
         }

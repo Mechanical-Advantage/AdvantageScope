@@ -153,7 +153,7 @@ export default class TableRenderer implements TabRenderer {
         textElement.style.textDecoration = "line-through";
       }
       cell.title = field.key;
-      textElement.innerText = field.alias ?? field.key;
+      textElement.innerText = field.key;
 
       let closeButton = cell.lastElementChild as HTMLElement;
       closeButton.title = "";
@@ -219,7 +219,7 @@ export default class TableRenderer implements TabRenderer {
 
     // Check if fields have changed
     {
-      let fields = command.fields.map((field) => field.key + "\0" + (field.alias ?? ""));
+      let fields = command.fields.map((field) => field.key);
       let fieldsAvailable = command.fields.map((field) => field.isAvailable);
       if (!arraysEqual(fields, this.lastFields) || !arraysEqual(fieldsAvailable, this.lastFieldsAvailable)) {
         this.updateFields(command.fields);
@@ -411,7 +411,6 @@ export type TableRendererCommand = {
   displayOffset: number;
   fields: {
     key: string;
-    alias?: string;
     isAvailable: boolean;
     data: LogValueSetAny | null;
     type: LoggableType | null;
