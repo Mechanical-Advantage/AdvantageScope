@@ -43,7 +43,7 @@ export default class CameraManager extends ObjectManager<Field3dRendererCommand_
       shininess: materialShininess
     });
     this.bottomContext.canvas.width = 1;
-    this.bottomContext.canvas.height = 9;
+    this.bottomContext.canvas.height = 5;
     this.bottomTexture.colorSpace = THREE.SRGBColorSpace;
     this.bottomTexture.magFilter = THREE.NearestFilter;
     this.bottomTexture.minFilter = THREE.NearestFilter;
