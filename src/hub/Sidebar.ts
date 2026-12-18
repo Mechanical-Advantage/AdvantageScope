@@ -10,7 +10,7 @@ import { SidebarState } from "../shared/HubState";
 import LogFieldTree from "../shared/log/LogFieldTree";
 import LoggableType from "../shared/log/LoggableType";
 import { getChildLogExtension, isChildLog } from "../shared/log/LogKeyUtils";
-import { getOrDefault, searchFields, TYPE_KEY } from "../shared/log/LogUtil";
+import { formatMetadataString, getOrDefault, searchFields, TYPE_KEY } from "../shared/log/LogUtil";
 import { SelectionMode } from "../shared/Selection";
 import { arraysEqual, formatNumberAuto, htmlEncode, isDarkTheme, setsEqual } from "../shared/util";
 import CustomSchemas from "./dataSources/schema/CustomSchemas";
@@ -978,36 +978,7 @@ export default class Sidebar {
         let metadata = window.log.getMetadataString(field.fullKey!);
         if (metadata === lastMetadata) return;
         lastMetadata = metadata;
-        try {
-          let metadataParsed = JSON.parse(metadata);
-          if (typeof metadataParsed === "object" && metadataParsed !== null && !Array.isArray(metadataParsed)) {
-            let formatObject = (obj: Record<string, unknown>, indent = ""): string[] => {
-              let lines: string[] = [];
-              Object.keys(obj)
-                .sort()
-                .forEach((key) => {
-                  let value = obj[key];
-                  if (typeof value === "object" && value !== null && !Array.isArray(value)) {
-                    let childLines = formatObject(value as Record<string, unknown>, indent + "  ");
-                    if (childLines.length > 0) {
-                      lines.push(indent + key + ":");
-                      lines.push(...childLines);
-                    }
-                  } else if (Array.isArray(value)) {
-                    lines.push(indent + key + ": " + JSON.stringify(value));
-                  } else {
-                    lines.push(indent + key + ": " + String(value));
-                  }
-                });
-              return lines;
-            };
-            label.title = formatObject(metadataParsed).join("\n");
-          } else {
-            label.title = metadata;
-          }
-        } catch {
-          label.title = metadata;
-        }
+        label.title = formatMetadataString(metadata);
       };
       this.updateMetadataCallbacks.push(updateMetadata);
       updateMetadata();
