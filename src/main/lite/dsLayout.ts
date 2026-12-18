@@ -92,8 +92,15 @@ export function getDefaultDsLayout(): HubState {
                 visible: true,
                 options: { color: "#3b875a" },
                 alias: t("dsLayout.fmsConnected")
+              },
+              {
+                type: "alerts",
+                logKey: "DS:/Dscomm/Alerts",
+                logType: "Alerts",
+                visible: true,
+                options: {},
+                alias: t("dsLayout.alerts")
               }
-              // TODO: Add DS alerts overlay (DS:/Dscomm/Alerts/...) once bridged to LineGraph alerts.
             ],
             leftLockedRange: [0, 20],
             rightLockedRange: [0, 100],
@@ -105,7 +112,7 @@ export function getDefaultDsLayout(): HubState {
           },
           controllerUUID: "1",
           renderer: null,
-          controlsHeight: 205
+          controlsHeight: 235
         },
         {
           type: TabType.Console,

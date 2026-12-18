@@ -26,6 +26,7 @@ import {
   rotation3dTo2d,
   rotation3dToRPY
 } from "../shared/geometry";
+import { getDSAlertCounts } from "../shared/log/LogAlertState";
 import { getMechanismState } from "../shared/log/LogMechanismState";
 import { formatMetadataString, getFieldMetadataWithParent, getLogValueText, getOrDefault } from "../shared/log/LogUtil";
 import LoggableType from "../shared/log/LoggableType";
@@ -1250,35 +1251,24 @@ export default class SourceList {
               text = t("sourceList.segments", { count: count });
             }
           } else if (structuredType === "Alerts") {
-            let errorCount: number = getOrDefault(
-              window.log,
-              state.logKey + "/errors",
-              LoggableType.StringArray,
-              time,
-              []
-            ).length;
-            let warningCount: number = getOrDefault(
-              window.log,
-              state.logKey + "/warnings",
-              LoggableType.StringArray,
-              time,
-              []
-            ).length;
-            let infoCount: number = getOrDefault(
-              window.log,
-              state.logKey + "/infos",
-              LoggableType.StringArray,
-              time,
-              []
-            ).length;
-            let errorsText = t("sourceList.errors", { count: errorCount });
-            let warningsText = t("sourceList.warnings", { count: warningCount });
-            let infosText = t("sourceList.infos", { count: infoCount });
+            let dsCounts = getDSAlertCounts(window.log, state.logKey, time);
+            let errorCount: number =
+              getOrDefault(window.log, state.logKey + "/errors", LoggableType.StringArray, time, []).length +
+              dsCounts.error;
+            let warningCount: number =
+              getOrDefault(window.log, state.logKey + "/warnings", LoggableType.StringArray, time, []).length +
+              dsCounts.warning;
+            let infoCount: number =
+              getOrDefault(window.log, state.logKey + "/infos", LoggableType.StringArray, time, []).length +
+              dsCounts.info;
+            let highText = t("sourceList.alertsHigh", { count: errorCount });
+            let mediumText = t("sourceList.alertsMedium", { count: warningCount });
+            let lowText = t("sourceList.alertsLow", { count: infoCount });
             text = isolateListComponents(
               t("sourceList.alerts", {
-                errors: errorsText,
-                warnings: warningsText,
-                infos: infosText
+                high: highText,
+                medium: mediumText,
+                low: lowText
               })
             );
           } else if (structuredType === "Scheduler") {

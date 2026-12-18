@@ -260,6 +260,7 @@ dsLayout:
   watchdogFault: "Watchdog Fault" # Display alias for robot watchdog not fed status in the default DS layout
   eStop: "E-Stop" # Display alias for emergency stop status in the default DS layout
   fmsConnected: "FMS Connected" # Display alias for FMS connection status in the default DS layout
+  alerts: "Alerts" # Display alias for Driver Station alerts overlay in the default DS layout
   channelCurrent: "Channel {{index}}" # Display alias for a power distribution channel current field in the default DS layout
   tripTime: "Trip Time" # Display alias for round-trip communication time in the default DS layout
   fmsTripTime: "FMS Trip Time" # Display alias for FMS round-trip communication time in the default DS layout
@@ -288,13 +289,10 @@ sourceList:
   commands_other: "{{count}} commands" # Plural description for commands
   segments_one: "{{count}} segment" # Singular description for mechanism segments
   segments_other: "{{count}} segments" # Plural description for mechanism segments
-  errors_one: "{{count}} error" # Singular errors description
-  errors_other: "{{count}} errors" # Plural errors description
-  warnings_one: "{{count}} warning" # Singular warnings description
-  warnings_other: "{{count}} warnings" # Plural warnings description
-  infos_one: "{{count}} info" # Singular infos description
-  infos_other: "{{count}} infos" # Plural infos description
-  alerts: "{{errors}}, {{warnings}}, {{infos}}" # Combined alerts list description
+  alertsHigh: "{{count}} high" # High-priority alerts count description
+  alertsMedium: "{{count}} medium" # Medium-priority alerts count description
+  alertsLow: "{{count}} low" # Low-priority alerts count description
+  alerts: "{{high}}, {{medium}}, {{low}}" # Combined alerts list description
   values_one: "{{count}} value" # Singular description for array values
   values_other: "{{count}} values" # Plural description for array values
   arrayListSeparator: ", " # Separator between elements in an array preview
