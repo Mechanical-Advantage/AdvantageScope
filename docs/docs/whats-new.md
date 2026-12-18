@@ -91,6 +91,7 @@ With [universal logging](/more-features/universal-logging), a single WPILOG file
 Several usability improvements have been added to the 🗺️ [2D Field](/tab-reference/2d-field) and 👀 [3D Field](/tab-reference/3d-field) tabs:
 
 - Pan and zoom across the 2D field, or right-click to lock the camera to follow the robot's position and rotation ([docs](/tab-reference/2d-field#camera-controls)).
+- Added a "Camera" object type (replacing "Camera Override") for visualizing moving or multiple cameras on 2D and 3D fields, with support for FOV/aspect ratio configuration and independent vision target visualization ([docs](/tab-reference/3d-field#fixed-camera)).
 - Added an option to fade out 2D and 3D ghosts when the fields have not updated recently (useful for vision pose rendering).
 - Added tile grid lines on 2D and 3D FTC fields for easier spatial reference.
 - AdvantageScope now remembers whether an FRC or FTC field was last used when opening new 2D or 3D field tabs.
@@ -101,12 +102,13 @@ Several usability improvements have been added to the 🗺️ [2D Field](/tab-re
 
 The 📉 [Line Graph](/tab-reference/line-graph) and timeline include several visual refinements for clearer analysis:
 
+- Visualize WPILib Commands v3 `Scheduler` timelines as discrete fields, with nested command hierarchies, filtering, and customizable color schemes ([docs](/tab-reference/line-graph#commands)).
 - Enabling "Show Robot Mode" now renders a color-coded bar for autonomous, teleoperated, utility, and disabled periods.
 - Point-style graphs automatically scale point sizes for better visibility at any level of zoom.
 - Helpful hints appear on the line graph and timeline to guide new users on scrolling and zooming gestures.
 - Improved the rendering and legibility of large timestamp values on the timeline and line graph axes.
 
-<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="Color-coded robot mode overlay on the line graph" />
+<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="Color-coded robot mode overlay on the line graph" />
 
 ## 📥 Log Downloading Improvements {#log-downloading-improvements}
 

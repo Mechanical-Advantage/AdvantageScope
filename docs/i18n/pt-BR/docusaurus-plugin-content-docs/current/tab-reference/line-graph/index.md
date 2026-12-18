@@ -1,3 +1,6 @@
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 # 📉 Gráfico de linha {#line-graph}
 
 O gráfico de linha é a visualização padrão do AdvantageScope e funciona tanto com campos contínuos (numéricos) quanto com campos discretos.
@@ -20,14 +23,12 @@ O gráfico mostra a diferença (delta) entre o instante selecionado e o ponto so
 
 Para começar, arraste um campo para uma das três seções (eixo esquerdo, eixo direito ou campos discretos). Para excluir um campo, clique no botão X; se quiser apenas ocultá-lo temporariamente, clique no ícone de olho ou dê um duplo clique no nome dele. Para remover todos os campos de uma vez, clique nos três pontinhos ao lado do título do eixo e selecione `Limpar tudo`. Você também pode reorganizar a lista clicando e arrastando os campos.
 
-Personalize a cor e o estilo da linha de cada campo clicando no ícone colorido ou clicando com o botão direito no nome do campo. Também é possível visualizar dados da API de [alertas persistentes](https://docs.wpilib.org/pt/latest/docs/software/telemetry/persistent-alerts.html) da WPILib adicionando o grupo de alertas como um campo discreto, como no exemplo abaixo.
-
-<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="Visualização de alertas" />
+Personalize a cor e o estilo da linha de cada campo clicando no ícone colorido ou clicando com o botão direito no nome do campo.
 
 :::tip
 Para sobrepor o modo do robô (autônomo, teleoperado ou utility), clique nos três pontinhos ao lado de "Campos discretos" e selecione `Mostrar modo do robô`.
 
-<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="Sobreposição do modo do robô" />
+<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="Sobreposição do modo do robô" />
 
 _A interface em inglês é exibida acima._
 :::
@@ -36,7 +37,7 @@ _A interface em inglês é exibida acima._
 
 Por padrão, cada eixo ajusta sua escala automaticamente com base nos dados visíveis. Para desativar o ajuste automático e travar a escala nos valores mínimo e máximo atuais, clique nos três pontinhos ao lado do título do eixo e selecione `Bloquear eixo`. Para definir os limites manualmente, escolha `Editar intervalo...` e digite os valores desejados.
 
-<img src="/img/tab-reference/line-graph/line-graph-4.webp" alt="Editando o intervalo do eixo" height="250" />
+<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="Editando o intervalo do eixo" height="250" />
 
 _A interface em inglês é exibida acima._
 
@@ -47,3 +48,51 @@ O AdvantageScope também calcula integrais e derivadas automaticamente, sempre m
 :::info
 As derivadas são calculadas pela [diferença finita](https://pt.wikipedia.org/wiki/Operador_de_diferen%C3%A7a) entre amostras adjacentes, e as integrais usam a [regra dos trapézios](https://en.wikipedia.org/wiki/Trapezoidal_rule).
 :::
+
+## Alertas {#alerts}
+
+Os dados da API de [alertas](https://docs.wpilib.org/pt/latest/docs/software/telemetry/persistent-alerts.html) da WPILib podem ser visualizados arrastando o grupo de alertas para a seção "Campos discretos". Um exemplo de visualização é exibido abaixo.
+
+<img src="/img/tab-reference/line-graph/line-graph-4.webp" alt="Visualização de alertas" />
+
+_A interface em inglês é exibida acima._
+
+## Comandos {#commands}
+
+Os dados do `Scheduler` do WPILib Commands v3 podem ser visualizados arrastando o campo `Scheduler` registrado no log para a seção "Campos discretos". Os comandos em execução são renderizados como blocos na linha do tempo, com comandos filhos aninhados agrupados dentro de seu comando pai, identificados pelo nome de cada comando e pelos requisitos de mecanismo. A legenda exibe a quantidade de comandos ativos no instante selecionado ou sob o cursor.
+
+<img src="/img/tab-reference/line-graph/line-graph-5.webp" alt="Visualização de comandos" />
+
+_A interface em inglês é exibida acima._
+
+Clique no ícone colorido ou clique com o botão direito no nome do campo para personalizar a visualização:
+
+- **Profundidade:** Filtrar comandos pela profundidade de aninhamento (`Todos`, `Apenas raízes`, `Profundidade 1`, `Profundidade 2` ou `Profundidade 3`).
+- **Duração mínima:** Ocultar comandos mais curtos que o limite selecionado (`Nenhuma`, `20 ms`, `50 ms`, `100 ms`, `250 ms`, `500 ms` ou `1 s`).
+- **Requisitos:** Filtrar por `Todos`, `Com requisitos` ou `Sem requisitos`.
+- **Esquema de cores:** Colorir comandos `Por mecanismo` (comandos de um único mecanismo recebem uma cor consistente por mecanismo, enquanto comandos sem requisitos ou com vários requisitos usam uma cor neutra), `Por profundidade` ou `Por ordem de execução`.
+- **Mostrar bordas:** Ativar ou desativar as bordas ao redor dos blocos de comando (`Sim` ou `Não`).
+- **Comandos padrão:** `Mostrar` ou `Ocultar` comandos padrão (ocultá-los também exclui seus descendentes).
+
+Para publicar os dados do `Scheduler`, registre `Scheduler.getDefault()` periodicamente como um protobuf:
+
+<Tabs groupId="library">
+<TabItem value="wpilib-java" label="WPILib (Java)" default>
+
+```java
+periodic() {
+  Telemetry.log("Scheduler", Scheduler.getDefault());
+}
+```
+
+</TabItem>
+<TabItem value="advantagekit" label="AdvantageKit">
+
+```java
+periodic() {
+  Logger.recordOutput("Scheduler", Scheduler.getDefault());
+}
+```
+
+</TabItem>
+</Tabs>

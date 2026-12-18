@@ -99,6 +99,7 @@ _Mai sus este prezentată interfața în limba engleză._
 Câteva îmbunătățiri de utilizare au fost adăugate filelor 🗺️ [Teren 2D](/tab-reference/2d-field) și 👀 [Teren 3D](/tab-reference/3d-field):
 
 - Deplasează și fă zoom pe terenul 2D sau dă clic dreapta pentru a bloca camera să urmărească poziția și rotația robotului ([documentație](/tab-reference/2d-field#camera-controls)).
+- A fost adăugat tipul de obiect „Cameră” (care înlocuiește „Suprascriere cameră”) pentru vizualizarea camerelor mobile sau a mai multor camere pe terenurile 2D și 3D, cu suport pentru configurarea FOV/raportului de aspect și vizualizare independentă a țintelor vizuale ([documentație](/tab-reference/3d-field#fixed-camera)).
 - A fost adăugată o opțiune pentru estomparea fantomelor 2D și 3D atunci când câmpurile nu s-au actualizat recent (util pentru randarea pose-urilor de viziune).
 - Au fost adăugate linii de grilă pentru plăcile terenurilor FTC 2D și 3D pentru o referință spațială mai ușoară.
 - AdvantageScope reține acum dacă a fost folosit ultima dată un teren FRC sau FTC la deschiderea de noi file de teren 2D sau 3D.
@@ -111,12 +112,13 @@ _Mai sus este prezentată interfața în limba engleză._
 
 📉 [Graficul liniar](/tab-reference/line-graph) și axa timpului includ câteva rafinări vizuale pentru o analiză mai clară:
 
+- Vizualizează axele timpului pentru `Scheduler`-ul WPILib Commands v3 drept câmpuri discrete, cu ierarhii imbricate de comenzi, filtrare și scheme de culori personalizabile ([documentație](/tab-reference/line-graph#commands)).
 - Activarea „Afișează modul robotului” afișează acum o bară codificată pe culori pentru perioadele autonom, teleoperat, utilitar și dezactivat.
 - Graficele de tip puncte scalează automat dimensiunea punctelor pentru o vizibilitate mai bună la orice nivel de zoom.
 - Sugestii utile apar pe graficul liniar și pe axa timpului pentru a ghida utilizatorii noi privind gesturile de derulare și zoom.
 - S-au îmbunătățit randarea și lizibilitatea valorilor mari ale marcajelor de timp pe axa timpului și pe axele graficului liniar.
 
-<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="Suprapunerea modului robotului codificată pe culori pe graficul liniar" />
+<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="Suprapunerea modului robotului codificată pe culori pe graficul liniar" />
 
 _Mai sus este prezentată interfața în limba engleză._
 

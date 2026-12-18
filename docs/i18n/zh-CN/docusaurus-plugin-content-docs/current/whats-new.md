@@ -99,6 +99,7 @@ _上图所示为英文界面。_
 🗺️ [2D 场地](/tab-reference/2d-field)和 👀 [3D 场地](/tab-reference/3d-field)选项卡新增了多项实用改进：
 
 - 支持在 2D 场地上平移和缩放，或右键点击锁定相机以跟随机器人的位置和旋转（[文档](/tab-reference/2d-field#camera-controls)）。
+- 新增“相机”对象类型（取代“相机覆盖”），用于在 2D 和 3D 场地上可视化可动相机或多个相机，支持配置 FOV/宽高比以及独立可视化视觉目标（[文档](/tab-reference/3d-field#fixed-camera)）。
 - 新增选项，可在字段近期未更新时淡出 2D 和 3D 虚影（适用于视觉位姿渲染）。
 - 在 2D 和 3D FTC 场地上新增地垫网格线，方便空间参考。
 - 新建 2D 或 3D 场地选项卡时，AdvantageScope 现在会记住上次使用的是 FRC 还是 FTC 场地。
@@ -111,12 +112,13 @@ _上图所示为英文界面。_
 
 📉 [折线图](/tab-reference/line-graph)和时间轴包含多项视觉优化，让分析更加清晰：
 
+- 支持将 WPILib Commands v3 `Scheduler` 时间轴作为离散字段进行可视化，包含嵌套命令层级、筛选功能和自定义配色方案（[文档](/tab-reference/line-graph#commands)）。
 - 启用“显示机器人模式”时，现在会为自动、遥控、测试和禁用阶段渲染带颜色编码的横条。
 - 点状图表会根据任意缩放级别自动调整点的大小，以保持良好的可见性。
 - 折线图和时间轴上新增实用提示，引导新用户掌握滚动和缩放手势。
 - 改进了时间轴和折线图坐标轴上较大时间戳数值的渲染和可读性。
 
-<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="折线图上带颜色编码的机器人模式叠加显示" />
+<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="折线图上带颜色编码的机器人模式叠加显示" />
 
 _上图所示为英文界面。_
 

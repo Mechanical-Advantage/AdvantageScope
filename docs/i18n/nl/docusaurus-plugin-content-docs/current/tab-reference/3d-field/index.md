@@ -193,10 +193,10 @@ Elk robotmodel heeft een aantal vaste camera's, zoals vision- en bestuurderscame
 
 <img src="/img/tab-reference/3d-field/3d-field-5.webp" alt="Vaste camera" />
 
-Als je een pose voor "Camera-override" opgeeft, vervangt die de standaardpositie van alle vaste camera's, terwijl hun ingestelde FOV en beeldverhouding gelijk blijven. Zo kan je robotcode de positie van een bewegende camera doorgeven, bijvoorbeeld op een koepel (_turret_) of een verstelbare shooterkap.
+Je kunt ook "Camera"-objecten toevoegen aan de lijst "Poses" met behulp van `Pose3d`- of `Transform3d`-velden (zoals bewegende camera's op een koepel (_turret_) of verstelbare shooterkap, of meerdere vision-camera's). Elke camera verschijnt in het rechtermuisknop-cameramenu met instelbare FOV en beeldverhouding, en accepteert onderliggende "Vision-target"-objecten.
 
 :::info
-Net als andere posedata moet de pose voor "Camera-override" _veldrelatief_ zijn, en dus niet robotrelatief.
+Net als andere posedata moeten "Camera"-poses _veldrelatief_ zijn, en dus niet robotrelatief.
 :::
 
 ## Configuratie {#configuration}

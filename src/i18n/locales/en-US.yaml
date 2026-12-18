@@ -280,6 +280,8 @@ sourceList:
   removeField: "Remove field" # Tooltip for source list item delete button
   noValues: "No values" # Fallback value description when no array values exist
   empty: "(empty)" # Fallback value description when a raw binary value is empty
+  commands_one: "{{count}} command" # Singular description for commands
+  commands_other: "{{count}} commands" # Plural description for commands
   segments_one: "{{count}} segment" # Singular description for mechanism segments
   segments_other: "{{count}} segments" # Plural description for mechanism segments
   errors_one: "{{count}} error" # Singular errors description
@@ -429,6 +431,7 @@ hub:
     selectTitle3d: "Select field model" # Tooltip for 3D field selector dropdown
     dsAlert: "Driver Station position<br>not available." # Alert shown in 3D view when driver station position is not available
     cameraAlert: 'Robot pose not available<br>for camera "{{name}}".' # Alert shown in 3D view when robot/camera pose is missing
+    cameraPoseAlert: 'Pose not available<br>for camera "{{name}}".' # Alert shown in 3D view when a camera object pose is missing
     cameraUnknown: "???" # Fallback camera name when robot config is unavailable
     frc: "FRC Fields" # Optgroup label for FRC fields
     ftc: "FTC Fields" # Optgroup label for FTC fields
@@ -460,7 +463,7 @@ hub:
       aprilTagIDs: "AprilTag IDs" # 3D field AprilTag IDs object type
       axes: "Axes" # 3D field axes object type
       cone: "Cone" # 3D field cone object type
-      cameraOverride: "Camera Override" # 3D field camera override object type
+      camera: "Camera" # 3D field camera object type
     options:
       bumpers: "Bumpers" # Bumpers option label for field robot
       color: "Color" # Color option label
@@ -473,9 +476,24 @@ hub:
       plane: "Plane" # Plane option label for 3D mechanism
       variant: "Variant" # Variant option label for 3D game piece or AprilTag
       fadeOut: "Fade When Stale" # Fade when stale option label for ghost robot
+      fov: "FOV" # Horizontal field of view option label for 3D camera
+      aspectRatio: "Aspect Ratio" # Aspect ratio option label for 3D camera
     optionValues:
       off: "Off" # Off option value for fade when stale
       on: "On" # On option value for fade when stale
+      fov_default: "Default" # Default FOV option value (uses viewport FOV)
+      fov_50: "50°" # 50 degree horizontal FOV option value
+      fov_60: "60°" # 60 degree horizontal FOV option value
+      fov_70: "70°" # 70 degree horizontal FOV option value
+      fov_80: "80°" # 80 degree horizontal FOV option value
+      fov_90: "90°" # 90 degree horizontal FOV option value
+      fov_100: "100°" # 100 degree horizontal FOV option value
+      fov_110: "110°" # 110 degree horizontal FOV option value
+      fov_120: "120°" # 120 degree horizontal FOV option value
+      aspectRatio_fill: "Fill" # Fill viewport aspect ratio option value
+      aspectRatio_4x3: "4:3" # 4:3 aspect ratio option value
+      aspectRatio_16x9: "16:9" # 16:9 aspect ratio option value
+      aspectRatio_16x10: "16:10" # 16:10 aspect ratio option value
       gamePiece_variant_None: "None" # Option value when a 3D field has no game pieces
       robot_bumpers_: "Alliance Color" # Default alliance color option for bumpers
       radians: "Radians" # Radians unit option value
@@ -529,9 +547,40 @@ hub:
       stripes: "Stripes" # Stripes graph type
       graph: "Graph" # Graph type
       alerts: "Alerts" # Alerts graph type
+      commandsV3: "Commands" # Commands V3 graph type
     options:
       color: "Color" # Line color option label
       size: "Thickness" # Line thickness option label
+      depth: "Depth" # Commands V3 depth option label
+      minDuration: "Min Duration" # Commands V3 minimum duration option label
+      requirements: "Requirements" # Commands V3 requirements option label
+      colorScheme: "Color Scheme" # Commands V3 color scheme option label
+      borders: "Show Borders" # Commands V3 borders option label
+      defaultCommands: "Default Commands" # Commands V3 default commands option label
+    optionValues:
+      # Commands V3 options
+      commandsV3_depth_all: "All"
+      commandsV3_depth_roots: "Roots Only"
+      commandsV3_depth_1: "Depth 1"
+      commandsV3_depth_2: "Depth 2"
+      commandsV3_depth_3: "Depth 3"
+      commandsV3_minDuration_0: "None"
+      commandsV3_minDuration_20: "20 ms"
+      commandsV3_minDuration_50: "50 ms"
+      commandsV3_minDuration_100: "100 ms"
+      commandsV3_minDuration_250: "250 ms"
+      commandsV3_minDuration_500: "500 ms"
+      commandsV3_minDuration_1000: "1 s"
+      commandsV3_requirements_all: "All"
+      commandsV3_requirements_required: "With Requirements"
+      commandsV3_requirements_none: "Without Requirements"
+      commandsV3_colorScheme_mechanism: "By Mechanism"
+      commandsV3_colorScheme_depth: "By Depth"
+      commandsV3_colorScheme_id: "By Run Order"
+      commandsV3_borders_true: "Yes"
+      commandsV3_borders_false: "No"
+      commandsV3_defaultCommands_show: "Show"
+      commandsV3_defaultCommands_hide: "Hide"
 
   statistics:
     measurements: "Measurements" # Title for the measurements source list in statistics view
@@ -751,6 +800,7 @@ menu:
     owletDownloadStatus: "Owlet Download Status..." # Menu option for Owlet download status (Owlet is a specific software package)
     settings: "Settings..." # Menu option for application settings
     setLanguage: "Set Language 🌐" # Set language menu option in Lite
+    forceEnglishNote: "Overridden by Driver Station (Force English)" # Disabled note shown in Set Language submenu in Lite DS when Driver Station Force English is enabled
     setLiveMode: "Set Live Mode" # Set live mode menu option in Lite
     services: "Services" # Menu option for macOS system services submenu
     hide: "Hide AdvantageScope" # Menu option to hide AdvantageScope on macOS

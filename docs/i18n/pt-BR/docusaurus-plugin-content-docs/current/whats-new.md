@@ -99,6 +99,7 @@ _A interface em inglês é exibida acima._
 Várias melhorias de usabilidade foram adicionadas às guias 🗺️ [Campo 2D](/tab-reference/2d-field) e 👀 [Campo 3D](/tab-reference/3d-field):
 
 - Mova e dê zoom pelo campo 2D, ou clique com o botão direito para travar a câmera seguindo a posição e a rotação do robô ([documentação](/tab-reference/2d-field#camera-controls)).
+- Adicionado o tipo de objeto "Câmera" (substituindo "Substituição de câmera") para visualizar câmeras móveis ou múltiplas câmeras nos campos 2D e 3D, com suporte à configuração de FOV/proporção de tela e visualização independente de alvos de visão ([documentação](/tab-reference/3d-field#fixed-camera)).
 - Adicionada uma opção para esmaecer fantasmas 2D e 3D quando os campos não forem atualizados recentemente (útil para renderização de poses de visão).
 - Adicionadas linhas de grade de placas nos campos FTC 2D e 3D para facilitar a referência espacial.
 - O AdvantageScope agora lembra se um campo FRC ou FTC foi usado por último ao abrir novas guias de campo 2D ou 3D.
@@ -111,12 +112,13 @@ _A interface em inglês é exibida acima._
 
 O 📉 [Gráfico de linha](/tab-reference/line-graph) e a linha do tempo incluem vários refinamentos visuais para uma análise mais clara:
 
+- Visualize linhas do tempo do `Scheduler` do WPILib Commands v3 como campos discretos, com hierarquias de comandos aninhados, filtros e esquemas de cores personalizáveis ([documentação](/tab-reference/line-graph#commands)).
 - Ativar "Mostrar modo do robô" agora exibe uma barra codificada por cores para os períodos autônomo, teleoperado, utility e desabilitado.
 - Gráficos no estilo de pontos dimensionam automaticamente o tamanho dos pontos para melhor visibilidade em qualquer nível de zoom.
 - Dicas úteis aparecem no gráfico de linha e na linha do tempo para orientar novos usuários sobre gestos de rolagem e zoom.
 - Melhorada a renderização e legibilidade de valores grandes de timestamp na linha do tempo e nos eixos do gráfico de linha.
 
-<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="Sobreposição do modo do robô codificada por cores no gráfico de linha" />
+<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="Sobreposição do modo do robô codificada por cores no gráfico de linha" />
 
 _A interface em inglês é exibida acima._
 

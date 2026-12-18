@@ -193,10 +193,10 @@ Chaque modèle de robot intègre des caméras fixes (caméras de vision ou de pi
 
 <img src="/img/tab-reference/3d-field/3d-field-5.webp" alt="Caméra fixe" />
 
-Si vous fournissez une pose de type « Remplacement de la caméra », elle remplace la position par défaut de toutes les caméras fixes tout en conservant leur champ de vision et leur format d'image. Votre code peut ainsi animer une caméra mobile, par exemple montée sur une tourelle ou un capot de lanceur.
+Vous pouvez également ajouter des objets de type « Caméra » à la liste « Poses » à l'aide de champs `Pose3d` ou `Transform3d` (par exemple pour des caméras mobiles montées sur une tourelle ou un capot de lanceur, ou pour plusieurs caméras de vision). Chaque caméra apparaît dans le menu contextuel de la caméra (clic droit) avec un champ de vision et un format d'image configurables, et accepte des éléments enfants de type « Cible de vision ».
 
 :::info
-Comme pour les autres données de pose, la pose de type « Remplacement de la caméra » doit être _relative au terrain_, et non relative au robot.
+Comme pour les autres données de pose, les poses de type « Caméra » doivent être _relatives au terrain_, et non relatives au robot.
 :::
 
 ## Configuration {#configuration}

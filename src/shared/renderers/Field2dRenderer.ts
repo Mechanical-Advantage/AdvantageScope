@@ -561,7 +561,7 @@ export default class Field2dRenderer implements TabRenderer {
     }
 
     // Draw objects
-    const renderingOrder = ["trajectory", "robot", "ghost", "arrow"];
+    const renderingOrder = ["trajectory", "robot", "ghost", "camera", "arrow"];
     command.objects
       .toSorted((objA, objB) => renderingOrder.indexOf(objA.type) - renderingOrder.indexOf(objB.type))
       .forEach((object) => {
@@ -647,6 +647,54 @@ export default class Field2dRenderer implements TabRenderer {
               drawRobot(pose.pose, object.swerveModuleVelocities, undefined, object.color, object.fadeFactor);
             });
             break;
+          case "camera":
+            object.poses.forEach((pose) => {
+              let cameraPos = calcCoordinates(pose.pose.translation);
+              let rotation = pose.pose.rotation;
+
+              // Draw vision targets
+              object.visionTargets.forEach((target: AnnotatedPose2d) => {
+                context.strokeStyle =
+                  target.annotation.visionColor === undefined ? "#00ff00" : target.annotation.visionColor;
+                context.lineWidth = 1 * pixelsPerInch * (target.annotation.visionSize === "bold" ? 3 : 1);
+                context.beginPath();
+                context.moveTo(cameraPos[0], cameraPos[1]);
+                context.lineTo(...calcCoordinates(target.pose.translation));
+                context.stroke();
+              });
+
+              // Draw camera icon
+              let scale = fieldData.isFTC ? 0.6 : 1;
+              let p = (x: number, y: number) =>
+                transformPx(cameraPos, rotation, [x * scale * pixelsPerInch, y * scale * pixelsPerInch]);
+
+              // Lens hood
+              context.fillStyle = "#222";
+              context.strokeStyle = "white";
+              context.lineWidth = 0.6 * scale * pixelsPerInch;
+              context.beginPath();
+              context.moveTo(...p(-1.4, 0.8));
+              context.lineTo(...p(0, 1.4));
+              context.lineTo(...p(0, -1.4));
+              context.lineTo(...p(-1.4, -0.8));
+              context.closePath();
+              context.fill();
+              context.stroke();
+
+              // Camera body
+              context.fillStyle = object.color;
+              context.strokeStyle = "#222";
+              context.lineWidth = 0.8 * scale * pixelsPerInch;
+              context.beginPath();
+              context.moveTo(...p(-1.4, 1.6));
+              context.lineTo(...p(-2.9, 1.6));
+              context.lineTo(...p(-2.9, -1.6));
+              context.lineTo(...p(-1.4, -1.6));
+              context.closePath();
+              context.fill();
+              context.stroke();
+            });
+            break;
           case "arrow":
             let offsetIndex = ["front", "center", "back"].indexOf(object.position);
             object.poses.forEach((pose) => {
@@ -713,7 +761,8 @@ export type Field2dRendererCommand_AnyObj =
   | Field2dRendererCommand_GhostObj
   | Field2dRendererCommand_TrajectoryObj
   | Field2dRendererCommand_HeatmapObj
-  | Field2dRendererCommand_ArrowObj;
+  | Field2dRendererCommand_ArrowObj
+  | Field2dRendererCommand_CameraObj;
 
 export type Field2dRendererCommand_RobotObj = {
   type: "robot";
@@ -755,4 +804,11 @@ export type Field2dRendererCommand_ArrowObj = {
   type: "arrow";
   poses: AnnotatedPose2d[];
   position: "center" | "back" | "front";
+};
+
+export type Field2dRendererCommand_CameraObj = {
+  type: "camera";
+  color: string;
+  poses: AnnotatedPose2d[];
+  visionTargets: AnnotatedPose2d[];
 };

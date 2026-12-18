@@ -980,10 +980,31 @@ export default class Sidebar {
         lastMetadata = metadata;
         try {
           let metadataParsed = JSON.parse(metadata);
-          label.title = Object.keys(metadataParsed)
-            .sort()
-            .map((key) => key + ": " + metadataParsed[key])
-            .join("\n");
+          if (typeof metadataParsed === "object" && metadataParsed !== null && !Array.isArray(metadataParsed)) {
+            let formatObject = (obj: Record<string, unknown>, indent = ""): string[] => {
+              let lines: string[] = [];
+              Object.keys(obj)
+                .sort()
+                .forEach((key) => {
+                  let value = obj[key];
+                  if (typeof value === "object" && value !== null && !Array.isArray(value)) {
+                    let childLines = formatObject(value as Record<string, unknown>, indent + "  ");
+                    if (childLines.length > 0) {
+                      lines.push(indent + key + ":");
+                      lines.push(...childLines);
+                    }
+                  } else if (Array.isArray(value)) {
+                    lines.push(indent + key + ": " + JSON.stringify(value));
+                  } else {
+                    lines.push(indent + key + ": " + String(value));
+                  }
+                });
+              return lines;
+            };
+            label.title = formatObject(metadataParsed).join("\n");
+          } else {
+            label.title = metadata;
+          }
         } catch {
           label.title = metadata;
         }

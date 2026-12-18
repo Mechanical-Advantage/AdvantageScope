@@ -1,3 +1,6 @@
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 # 📉 Çizgi grafik {#line-graph}
 
 Çizgi grafik, AdvantageScope'un varsayılan görünümüdür. Hem sürekli (sayısal) hem de ayrık alanları destekler.
@@ -20,14 +23,12 @@ Seçilen zaman ile imlecin üzerinde durduğu zaman arasındaki fark grafiğin �
 
 Başlamak için bir alanı üç bölümden birine (sol, sağ veya ayrık) sürükleyin. X düğmesine tıklayarak bir alanı silebilir, göz simgesine tıklayarak veya alan adına çift tıklayarak geçici olarak gizleyebilirsiniz. Tüm alanları kaldırmak için eksen başlığının yanındaki üç noktaya ve ardından `Tümünü temizle` seçeneğine tıklayın. Alanların listedeki sırasını tıklayıp sürükleyerek değiştirebilirsiniz.
 
-Her alanın rengini ve çizgi stilini renkli simgeye tıklayarak veya alan adına sağ tıklayarak özelleştirebilirsiniz. WPILib [kalıcı uyarılar](https://docs.wpilib.org/tr/latest/docs/software/telemetry/persistent-alerts.html) API'sinden gelen verileri, uyarı grubunu ayrık bir alan olarak ekleyerek görselleştirebilirsiniz. Aşağıda örnek bir görselleştirme görebilirsiniz.
-
-<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="Uyarılar görselleştirmesi" />
+Her alanın rengini ve çizgi stilini renkli simgeye tıklayarak veya alan adına sağ tıklayarak özelleştirebilirsiniz.
 
 :::tip
 Robot modunu (otonom, teleop veya test) grafiğin üzerinde göstermek için “Ayrık alanlar”ın yanındaki üç noktaya tıklayıp “Robot modunu göster”i seçin.
 
-<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="Robot modu katmanı" />
+<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="Robot modu katmanı" />
 
 _Yukarıda İngilizce arayüz gösteriliyor._
 :::
@@ -36,7 +37,7 @@ _Yukarıda İngilizce arayüz gösteriliyor._
 
 Varsayılan olarak her eksen, aralığını görünür verilere göre ayarlar. Otomatik aralık belirlemeyi kapatıp aralığı mevcut minimum ve maksimum değerlerine kilitlemek için eksen başlığının yanındaki üç noktaya ve ardından `Ekseni kilitle` seçeneğine tıklayın. Aralığı manuel olarak ayarlamak için `Aralığı düzenle...` seçeneğini seçip istediğiniz değerleri girin.
 
-<img src="/img/tab-reference/line-graph/line-graph-4.webp" alt="Eksen aralığını düzenleme" height="250" />
+<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="Eksen aralığını düzenleme" height="250" />
 
 _Yukarıda İngilizce arayüz gösteriliyor._
 
@@ -47,3 +48,51 @@ AdvantageScope, değerlerin integralini veya türevini otomatik olarak alabilir.
 :::info
 Türevler bitişik örneklerin [sonlu farkı](https://tr.wikipedia.org/wiki/Sonlu_fark) kullanılarak, integraller ise [yamuk integrali](https://en.wikipedia.org/wiki/Trapezoidal_rule) yöntemiyle hesaplanır.
 :::
+
+## Uyarılar {#alerts}
+
+WPILib [uyarılar](https://docs.wpilib.org/tr/latest/docs/software/telemetry/persistent-alerts.html) API'sinden gelen verileri, uyarı grubunu “Ayrık alanlar” bölümüne sürükleyerek görselleştirebilirsiniz. Aşağıda örnek bir görselleştirme görebilirsiniz.
+
+<img src="/img/tab-reference/line-graph/line-graph-4.webp" alt="Uyarılar görselleştirmesi" />
+
+_Yukarıda İngilizce arayüz gösteriliyor._
+
+## Komutlar {#commands}
+
+WPILib Commands v3 `Scheduler` verilerini, loglanan `Scheduler` alanını “Ayrık alanlar” bölümüne sürükleyerek görselleştirebilirsiniz. Çalışan komutlar zaman çizelgesi blokları olarak çizilir; iç içe alt komutlar üst komutlarının içinde gruplanır ve her blok komutun adı ile mekanizma gereksinimleriyle etiketlenir. Gösterge, seçilen veya imlecin üzerinde durduğu andaki etkin komut sayısını gösterir.
+
+<img src="/img/tab-reference/line-graph/line-graph-5.webp" alt="Komutlar görselleştirmesi" />
+
+_Yukarıda İngilizce arayüz gösteriliyor._
+
+Görselleştirmeyi özelleştirmek için renkli simgeye tıklayın veya alan adına sağ tıklayın:
+
+- **Derinlik:** Komutları iç içe derinliğe göre filtreleyin (`Tümü`, `Yalnızca kökler`, `Derinlik 1`, `Derinlik 2` veya `Derinlik 3`).
+- **Min. süre:** Seçilen eşikten daha kısa süren komutları gizleyin (`Yok`, `20 ms`, `50 ms`, `100 ms`, `250 ms`, `500 ms` veya `1 s`).
+- **Gereksinimler:** Komutları `Tümü`, `Gereksinimli` veya `Gereksinimsiz` olarak filtreleyin.
+- **Renk düzeni:** Komutları `Mekanizmaya göre` (tek mekanizmalı komutlar mekanizma başına tutarlı bir renk alırken, gereksinimi olmayan veya birden fazla gereksinimi olan komutlar nötr bir renk kullanır), `Derinliğe göre` veya `Çalışma sırasına göre` renklendirin.
+- **Kenarlıkları göster:** Komut bloklarının etrafındaki kenarlıkları açıp kapatın (`Evet` veya `Hayır`).
+- **Varsayılan komutlar:** Varsayılan komutları `Göster` veya `Gizle` olarak ayarlayın (gizlemek, varsayılan komutların alt komutlarını da hariç tutar).
+
+Scheduler verilerini yayınlamak için `Scheduler.getDefault()` değerini periyodik olarak protobuf biçiminde loglayın:
+
+<Tabs groupId="library">
+<TabItem value="wpilib-java" label="WPILib (Java)" default>
+
+```java
+periodic() {
+  Telemetry.log("Scheduler", Scheduler.getDefault());
+}
+```
+
+</TabItem>
+<TabItem value="advantagekit" label="AdvantageKit">
+
+```java
+periodic() {
+  Logger.recordOutput("Scheduler", Scheduler.getDefault());
+}
+```
+
+</TabItem>
+</Tabs>

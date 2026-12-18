@@ -99,6 +99,7 @@ _L'interface en anglais est illustrée ci-dessus._
 Plusieurs améliorations ergonomiques ont été ajoutées aux onglets 🗺️ [Terrain 2D](/tab-reference/2d-field) et 👀 [Terrain 3D](/tab-reference/3d-field) :
 
 - Déplacez et zoomez sur le terrain 2D, ou faites un clic droit pour verrouiller la caméra afin qu'elle suive la position et la rotation du robot ([documentation](/tab-reference/2d-field#camera-controls)).
+- Ajout d'un type d'objet « Caméra » (remplaçant « Remplacement de la caméra ») pour visualiser des caméras mobiles ou multiples sur les terrains 2D et 3D, avec prise en charge de la configuration du champ de vision et du format d'image ainsi que la visualisation indépendante des cibles de vision ([documentation](/tab-reference/3d-field#fixed-camera)).
 - Ajout d'une option permettant d'estomper les fantômes 2D et 3D lorsque les champs n'ont pas été mis à jour récemment (utile pour le rendu des poses de vision).
 - Ajout de lignes de grille de dalles sur les terrains FTC 2D et 3D pour faciliter le repérage spatial.
 - AdvantageScope mémorise désormais si un terrain FRC ou FTC a été utilisé en dernier lors de l'ouverture de nouveaux onglets de terrain 2D ou 3D.
@@ -111,12 +112,13 @@ _L'interface en anglais est illustrée ci-dessus._
 
 Le 📉 [Graphique linéaire](/tab-reference/line-graph) et la chronologie bénéficient de plusieurs améliorations visuelles pour une analyse plus claire :
 
+- Visualisez les chronologies du `Scheduler` de WPILib Commands v3 sous forme de champs discrets, avec hiérarchies de commandes imbriquées, filtrage et palettes de couleurs personnalisables ([documentation](/tab-reference/line-graph#commands)).
 - L'activation de « Afficher le mode du robot » affiche désormais une barre codée par couleur pour les périodes autonome, téléopérée, utilitaire et désactivée.
 - Les graphiques en points adaptent automatiquement la taille des points pour une meilleure visibilité à tout niveau de zoom.
 - Des info-bulles utiles apparaissent sur le graphique linéaire et la chronologie pour guider les nouveaux utilisateurs sur les gestes de défilement et de zoom.
 - Amélioration du rendu et de la lisibilité des grandes valeurs d'horodatage sur les axes de la chronologie et du graphique linéaire.
 
-<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="Superposition du mode du robot codée par couleur sur le graphique linéaire" />
+<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="Superposition du mode du robot codée par couleur sur le graphique linéaire" />
 
 _L'interface en anglais est illustrée ci-dessus._
 

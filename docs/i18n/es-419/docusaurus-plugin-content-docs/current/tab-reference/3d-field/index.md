@@ -193,10 +193,10 @@ Cada modelo de robot incluye cámaras fijas preconfiguradas, como cámaras de vi
 
 <img src="/img/tab-reference/3d-field/3d-field-5.webp" alt="Cámara fija" />
 
-Si agregas una pose con el tipo **Anulación de cámara**, esta reemplazará la posición predeterminada de todas las cámaras fijas, manteniendo sus FOV y relaciones de aspecto. Así tu código puede enviar la ubicación de una cámara móvil, como una montada en una torreta o en la capucha de un disparador.
+También puedes agregar objetos de tipo "Cámara" a la lista "Poses" usando campos `Pose3d` o `Transform3d` (por ejemplo, cámaras móviles montadas en una torreta o en la capucha de un disparador, o varias cámaras de visión). Cada cámara aparece en el menú contextual de cámara (clic derecho) con FOV y relación de aspecto configurables, y acepta elementos secundarios de tipo "Objetivo de visión".
 
 :::info
-Al igual que el resto de las poses, la pose de **Anulación de cámara** debe ser _relativa al campo_, no relativa al robot.
+Al igual que el resto de las poses, las poses de "Cámara" deben ser _relativas al campo_, no relativas al robot.
 :::
 
 ## Configuración {#configuration}

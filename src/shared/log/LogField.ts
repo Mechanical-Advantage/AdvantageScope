@@ -178,18 +178,32 @@ export default class LogField {
     let timestamps = this.data.timestamps;
     let values = this.data.values;
     let length = timestamps.length;
+    let childLog = this.type === LoggableType.Raw && isChildLog(this.wpilibType, this.structuredType);
     if (length > 0 && timestamps[length - 1] === timestamp) {
       values[length - 1] = value;
+      if (!childLog && length > 1 && logValuesEqual(this.type, value, values[length - 2])) {
+        timestamps.pop();
+        values.pop();
+      }
       return;
     }
     let insertIndex = lowerBound(timestamps, timestamp);
     if (insertIndex < length && timestamps[insertIndex] === timestamp) {
       values[insertIndex] = value;
+      if (!childLog) {
+        if (insertIndex + 1 < values.length && logValuesEqual(this.type, value, values[insertIndex + 1])) {
+          timestamps.splice(insertIndex + 1, 1);
+          values.splice(insertIndex + 1, 1);
+        }
+        if (insertIndex > 0 && logValuesEqual(this.type, value, values[insertIndex - 1])) {
+          timestamps.splice(insertIndex, 1);
+          values.splice(insertIndex, 1);
+        }
+      }
       return;
     }
 
     // Compare to adjacent values
-    let childLog = this.type === LoggableType.Raw && isChildLog(this.wpilibType, this.structuredType);
     if (!childLog && insertIndex > 0 && logValuesEqual(this.type, value, values[insertIndex - 1])) {
       // Same as the previous value
     } else if (!childLog && insertIndex < values.length && logValuesEqual(this.type, value, values[insertIndex])) {

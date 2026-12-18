@@ -114,6 +114,46 @@ export const LineGraphController_DiscreteConfig: SourceListConfig = {
       sourceTypes: ["Alerts"],
       showDocs: true,
       options: []
+    },
+    {
+      key: "commandsV3",
+      symbol: "menu",
+      showInTypeName: false,
+      color: "#3957dd",
+      sourceTypes: ["Scheduler"],
+      showDocs: true,
+      options: [
+        {
+          key: "depth",
+          showInTypeName: false,
+          values: ["all", "roots", "1", "2", "3"]
+        },
+        {
+          key: "minDuration",
+          showInTypeName: false,
+          values: ["0", "20", "50", "100", "250", "500", "1000"]
+        },
+        {
+          key: "requirements",
+          showInTypeName: false,
+          values: ["all", "required", "none"]
+        },
+        {
+          key: "colorScheme",
+          showInTypeName: false,
+          values: ["mechanism", "depth", "id"]
+        },
+        {
+          key: "borders",
+          showInTypeName: false,
+          values: ["true", "false"]
+        },
+        {
+          key: "defaultCommands",
+          showInTypeName: false,
+          values: ["show", "hide"]
+        }
+      ]
     }
   ]
 };
