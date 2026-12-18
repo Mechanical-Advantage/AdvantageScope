@@ -34,7 +34,7 @@ Menü çubuğundan `Dosya` > `Yeni log ekle...` seçeneğine tıklayıp eklemek 
 
 ## Sürücü İstasyonu düzeni {#driver-station-layout}
 
-AdvantageScope, konsol çıktısı, iletişim metrikleri, akü voltajı, CPU kullanımı ve joystick girişleri için önceden yapılandırılmış sekmelerle FIRST Driver Station'dan gelen logları ve canlı verileri görüntülemek üzere tasarlanmış yerleşik bir düzen içerir.
+AdvantageScope, genel bakış metrikleri, konsol çıktısı, güç, iletişim, sistem kaynakları, CAN veri yolu kullanımı, joystickler ve istatistikler için önceden yapılandırılmış sekmelerle FIRST Driver Station'dan gelen logları ve canlı verileri görüntülemek üzere tasarlanmış yerleşik bir düzen içerir. Her sekmenin ayrıntılı açıklaması için [FIRST Driver Station](/more-features/driver-station) sayfasına bakın.
 
 Masaüstünde FIRST Driver Station tarafından oluşturulan bir WPILOG dosyasını açtığınızda, AdvantageScope logu Sürücü İstasyonu düzenini kullanarak ayrı bir pencerede açmak isteyip istemediğinizi sorar. Herhangi bir pencere `Dosya` > `DS düzenine sıfırla` seçeneğine tıklanarak da manuel olarak bu düzene geçirilebilir. FIRST Driver Station için [AdvantageScope Lite](/more-features/advantagescope-lite)'ta bu düzen varsayılan olarak kullanılır (ve `Sekmeler` > `Varsayılan düzene sıfırla` seçeneğine tıklanarak geri yüklenebilir).
 

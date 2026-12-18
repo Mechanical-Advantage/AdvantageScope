@@ -32,6 +32,12 @@ _上圖所示為英文介面。_
 
 在選單列中點擊 `檔案` > `新增日誌...`，然後選擇一個或多個要加入目前視覺化中的日誌檔案。每個日誌的欄位會分別收錄在名為 `Log0`、`Log1` 等表格中。
 
+## 駕駛站佈局 {#driver-station-layout}
+
+AdvantageScope 內建專為檢視 FIRST 駕駛站 (FIRST Driver Station) 日誌與即時資料所設計的佈局，預先設定了概覽指標、主控台輸出、電源、通訊、系統資源、CAN 匯流排使用率、搖桿與統計資料等分頁。各分頁的完整說明請參閱 [FIRST 駕駛站](/more-features/driver-station) 頁面。
+
+在桌面版開啟由 FIRST 駕駛站產生的 WPILOG 檔案時，AdvantageScope 會詢問是否要使用駕駛站佈局在獨立視窗中開啟該日誌。你也可以點擊 `檔案` > `重設為 DS 佈局`，手動將任何視窗切換為此佈局。在 FIRST 駕駛站內建的 [AdvantageScope Lite](/more-features/advantagescope-lite) 中，預設即採用此佈局（點擊 `分頁` > `重設為預設佈局` 即可還原）。
+
 ## 從機器人下載 {#downloading-from-the-robot}
 
 <details>

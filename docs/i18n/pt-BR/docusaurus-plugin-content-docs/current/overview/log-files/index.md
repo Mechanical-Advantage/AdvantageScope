@@ -34,7 +34,7 @@ Na barra de menus, clique em `Arquivo` > `Adicionar novo(s) log(s)...` e escolha
 
 ## Layout da Driver Station {#driver-station-layout}
 
-O AdvantageScope inclui um layout integrado projetado para visualizar logs e dados ao vivo da FIRST Driver Station, com guias pré-configuradas para saída do console, métricas de comunicação, tensão da bateria, utilização da CPU e entradas de joysticks.
+O AdvantageScope inclui um layout integrado projetado para visualizar logs e dados ao vivo da FIRST Driver Station, com guias pré-configuradas para métricas de visão geral, saída do console, energia, comunicação, recursos do sistema, utilização do barramento CAN, joysticks e estatísticas. Consulte a página [FIRST Driver Station](/more-features/driver-station) para ver o detalhamento completo de cada guia.
 
 Ao abrir um arquivo WPILOG gerado pela FIRST Driver Station no desktop, o AdvantageScope pergunta se você deseja abrir o log em uma janela separada usando o layout da Driver Station. Qualquer janela também pode ser alternada para esse layout manualmente clicando em `Arquivo` > `Redefinir para o layout da DS`. No [AdvantageScope Lite](/more-features/advantagescope-lite) para a FIRST Driver Station, esse layout é usado por padrão (e pode ser restaurado clicando em `Guias` > `Redefinir para o layout padrão`).
 

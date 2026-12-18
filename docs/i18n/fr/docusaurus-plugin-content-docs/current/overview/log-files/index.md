@@ -34,7 +34,7 @@ Dans la barre de menus, cliquez sur `Fichier` > `Ajouter de nouveaux journaux...
 
 ## Disposition Driver Station {#driver-station-layout}
 
-AdvantageScope inclut une disposition intégrée conçue pour afficher les journaux et les données en direct de la FIRST Driver Station, avec des onglets préconfigurés pour la sortie de console, les métriques de communication, la tension de la batterie, l'utilisation du processeur et les entrées des manettes.
+AdvantageScope inclut une disposition intégrée conçue pour afficher les journaux et les données en direct de la console de pilotage FIRST, avec des onglets préconfigurés pour les métriques d'aperçu, la sortie de console, l'alimentation, la communication, les ressources système, l'utilisation du bus CAN, les manettes et les statistiques. Consultez la page [Console de pilotage FIRST](/more-features/driver-station) pour une présentation détaillée de chaque onglet.
 
 Lors de l'ouverture d'un fichier WPILOG généré par la FIRST Driver Station sur ordinateur, AdvantageScope vous propose d'ouvrir le journal dans une fenêtre distincte utilisant la disposition Driver Station. Vous pouvez également basculer manuellement n'importe quelle fenêtre vers cette disposition en cliquant sur `Fichier` > `Rétablir la disposition DS`. Dans [AdvantageScope Lite](/more-features/advantagescope-lite) pour la FIRST Driver Station, cette disposition est utilisée par défaut (et peut être restaurée en cliquant sur `Onglets` > `Rétablir la disposition par défaut`).
 
