@@ -25,6 +25,7 @@ import ObjectManager from "../shared/renderers/field3d/ObjectManager";
 import optimizeGeometries, { FTC_MULTIPLIER, XR_MAX_RADIUS } from "../shared/renderers/field3d/OptimizeGeometries";
 import AprilTagManager from "../shared/renderers/field3d/objectManagers/AprilTagManager";
 import AxesManager from "../shared/renderers/field3d/objectManagers/AxesManager";
+import CameraManager from "../shared/renderers/field3d/objectManagers/CameraManager";
 import ConeManager from "../shared/renderers/field3d/objectManagers/ConeManager";
 import GamePieceManager from "../shared/renderers/field3d/objectManagers/GamePieceManager";
 import HeatmapManager from "../shared/renderers/field3d/objectManagers/HeatmapManager";
@@ -295,6 +296,9 @@ export default class XRRenderer {
         break;
       case "cone":
         manager = new ConeManager(...args);
+        break;
+      case "camera":
+        manager = new CameraManager(...args);
         break;
     }
     manager.setResolution(this.resolution);

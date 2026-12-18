@@ -36,6 +36,7 @@ import Preferences, {
 } from "../../shared/Preferences";
 import {
   getSourceListPrefix,
+  isChildOf,
   SourceListConfig,
   SourceListItemState,
   SourceListTypeMemory,
@@ -1080,6 +1081,7 @@ async function handleHubMessage(message: NamedMessage) {
         let uuid: string = message.data.uuid;
         let config: SourceListConfig = message.data.config;
         let state: SourceListItemState = message.data.state;
+        let parentKey: string | undefined = message.data.parentKey;
         let rect: ButtonRect = message.data.rect;
         let menuItems: (MenuItem | Submenu | "-")[] = [];
 
@@ -1144,7 +1146,10 @@ async function handleHubMessage(message: NamedMessage) {
         // Add type options
         let validTypes = config.types.filter(
           (typeConfig) =>
-            typeConfig.sourceTypes.includes(state.logType) && typeConfig.childOf === currentTypeConfig.childOf
+            typeConfig.sourceTypes.includes(state.logType) &&
+            (currentTypeConfig.childOf === undefined
+              ? typeConfig.childOf === undefined
+              : isChildOf(typeConfig, parentKey))
         );
         if (validTypes.length > 1) {
           if (menuItems.length > 0) {

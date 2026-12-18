@@ -105,7 +105,7 @@ const Field2dController_Config: SourceListConfig = {
           values: ["normal", "bold"]
         }
       ],
-      childOf: "robot",
+      childOf: ["robot", "camera"],
       previewType: "Translation2d"
     },
     {
@@ -250,6 +250,33 @@ const Field2dController_Config: SourceListConfig = {
         }
       ],
       initialSelectionOption: "position",
+      previewType: "Pose2d"
+    },
+    {
+      key: "camera",
+      symbol: "photocamera",
+      showInTypeName: true,
+      color: "color",
+      sourceTypes: [
+        "Pose2d",
+        "Pose3d",
+        "Pose2d[]",
+        "Pose3d[]",
+        "Transform2d",
+        "Transform3d",
+        "Transform2d[]",
+        "Transform3d[]"
+      ],
+      showDocs: true,
+      options: [
+        {
+          key: "color",
+          showInTypeName: false,
+          values: NeonColors
+        }
+      ],
+      initialSelectionOption: "color",
+      parentKey: "camera",
       previewType: "Pose2d"
     }
   ]

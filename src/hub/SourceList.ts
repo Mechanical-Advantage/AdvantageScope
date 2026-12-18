@@ -14,6 +14,7 @@ import {
   SourceListTypeConfig,
   SourceListTypeMemoryEntry,
   getSourceListPrefix,
+  isChildOf,
   tType,
   tValue
 } from "../shared/SourceListConfig";
@@ -437,7 +438,7 @@ export default class SourceList {
       let typeConfig = this.config.types[i];
       if (
         (parentIndex === undefined && typeConfig.childOf !== undefined) || // Not inserting as a child
-        (parentIndex !== undefined && typeConfig.childOf !== this.parentKeys.get(this.state[parentIndex!].type)) // Type is not the correct parent
+        (parentIndex !== undefined && !isChildOf(typeConfig, this.parentKeys.get(this.state[parentIndex!].type))) // Type is not the correct parent
       ) {
         continue;
       }
@@ -689,7 +690,7 @@ export default class SourceList {
       if (parentKey === undefined) return false;
       let childAllowedTypes: Set<string> = new Set();
       this.config.types.forEach((typeConfig) => {
-        if (typeConfig.childOf === parentKey) {
+        if (isChildOf(typeConfig, parentKey)) {
           typeConfig.sourceTypes.forEach((type) => childAllowedTypes.add(type));
         }
       });
@@ -799,10 +800,21 @@ export default class SourceList {
     let typeNameElement = item.getElementsByClassName("type-name")[0] as HTMLElement;
     let promptType = (rect: ButtonRect) => {
       let index = Array.from(this.LIST.children).indexOf(item);
+      let parentKey: string | undefined = undefined;
+      if (isChild) {
+        let parentIndex = index - 1;
+        while (parentIndex >= 0 && this.isChild(parentIndex)) {
+          parentIndex--;
+        }
+        if (parentIndex >= 0) {
+          parentKey = this.parentKeys.get(this.state[parentIndex].type);
+        }
+      }
       window.sendMainMessage("source-list-type-prompt", {
         uuid: this.UUID,
         config: this.config,
         state: this.state[index],
+        parentKey: parentKey,
         rect: rect,
         isRtl: document.documentElement.dir === "rtl"
       });
@@ -817,18 +829,19 @@ export default class SourceList {
           let originalParentKey = this.config.types.find((typeConfig) => typeConfig.key === originalType)?.parentKey;
           let newParentKey = this.config.types.find((typeConfig) => typeConfig.key === newState.type)?.parentKey;
           if (originalParentKey !== newParentKey) {
-            // Changed parent key, remove children
-            index++;
-            if (!this.isChild(index)) return;
-            let childCount = 0;
-            while (index + childCount < this.state.length) {
-              childCount++;
-              if (!this.isChild(index + childCount)) break;
-            }
-            this.state.splice(index, childCount);
-            for (let i = 0; i < childCount; i++) {
-              this.LIST.removeChild(this.LIST.children[index]);
-              this.updateHandIcon();
+            // Changed parent key, remove incompatible children
+            let childIndex = index + 1;
+            while (childIndex < this.state.length && this.isChild(childIndex)) {
+              let childTypeConfig = this.config.types.find(
+                (typeConfig) => typeConfig.key === this.state[childIndex].type
+              );
+              if (childTypeConfig === undefined || !isChildOf(childTypeConfig, newParentKey)) {
+                this.state.splice(childIndex, 1);
+                this.LIST.removeChild(this.LIST.children[childIndex]);
+                this.updateHandIcon();
+              } else {
+                childIndex++;
+              }
             }
           }
         }
