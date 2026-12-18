@@ -16,6 +16,8 @@ import ResizableInstancedMesh from "../ResizableInstancedMesh";
 export default class CameraManager extends ObjectManager<Field3dRendererCommand_CameraObj> {
   private instances: ResizableInstancedMesh;
   private bodyMaterial: THREE.MeshPhongMaterial;
+  private bottomContext: CanvasRenderingContext2D = document.createElement("canvas").getContext("2d")!;
+  private bottomTexture = new THREE.CanvasTexture(this.bottomContext.canvas);
   private visionLines: Line2[] = [];
   private visionSpheres: THREE.Mesh[] = [];
   private sphereGeometry: THREE.SphereGeometry;
@@ -37,6 +39,16 @@ export default class CameraManager extends ObjectManager<Field3dRendererCommand_
     bodyGeometry.translate(-0.03075, 0, 0);
     this.bodyMaterial = new THREE.MeshPhongMaterial({
       color: 0xffffff,
+      specular: materialSpecular,
+      shininess: materialShininess
+    });
+    this.bottomContext.canvas.width = 1;
+    this.bottomContext.canvas.height = 9;
+    this.bottomTexture.colorSpace = THREE.SRGBColorSpace;
+    this.bottomTexture.magFilter = THREE.NearestFilter;
+    this.bottomTexture.minFilter = THREE.NearestFilter;
+    let bottomMaterial = new THREE.MeshPhongMaterial({
+      map: this.bottomTexture,
       specular: materialSpecular,
       shininess: materialShininess
     });
@@ -64,7 +76,17 @@ export default class CameraManager extends ObjectManager<Field3dRendererCommand_
     buttonGeometry.translate(-0.03075, -0.025, 0.02605);
 
     this.instances = new ResizableInstancedMesh(root, [
-      { geometry: bodyGeometry, material: this.bodyMaterial },
+      {
+        geometry: bodyGeometry,
+        material: [
+          this.bodyMaterial,
+          this.bodyMaterial,
+          this.bodyMaterial,
+          this.bodyMaterial,
+          this.bodyMaterial,
+          bottomMaterial
+        ]
+      },
       { geometry: lensGeometry, material: darkMaterial },
       { geometry: glassGeometry, material: glassMaterial },
       { geometry: buttonGeometry, material: darkMaterial }
@@ -73,6 +95,7 @@ export default class CameraManager extends ObjectManager<Field3dRendererCommand_
   }
 
   dispose(): void {
+    this.bottomTexture.dispose();
     this.instances.dispose();
     this.trimVisionLines(0);
     this.trimVisionSpheres(0);
@@ -91,6 +114,12 @@ export default class CameraManager extends ObjectManager<Field3dRendererCommand_
   setObjectData(object: Field3dRendererCommand_CameraObj): void {
     if (object.color !== this.lastColor) {
       this.bodyMaterial.color.set(object.color);
+      let darkColor = "#" + new THREE.Color(object.color).multiplyScalar(0.1).getHexString();
+      for (let i = 0; i < this.bottomContext.canvas.height; i++) {
+        this.bottomContext.fillStyle = i % 2 === 0 ? darkColor : object.color;
+        this.bottomContext.fillRect(0, i, 1, 1);
+      }
+      this.bottomTexture.needsUpdate = true;
       this.lastColor = object.color;
     }
 
