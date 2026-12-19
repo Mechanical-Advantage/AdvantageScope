@@ -888,6 +888,17 @@ menu:
     copyToClipboard: 'Copiar "{{title}}" al portapapeles'
     copyTunedValues: "Copiar valores ajustados"
     exportOriginalLog: "Exportar registro original..."
+    jumpToField: 'Ir a "{{key}}"'
+    jumpToRelated: "Ir a relacionados"
+    selectAllRelated: "Seleccionar todos los relacionados ({{count}})"
+
+  sourceList:
+    showInSidebar: "Mostrar en la barra lateral"
+    replaceWithField: 'Reemplazar con "{{key}}"'
+    replaceWithRelated: "Reemplazar con relacionado"
+    addField: 'Agregar "{{key}}"'
+    addRelated: "Agregar relacionados"
+    addAllRelated: "Agregar todos ({{count}})"
 
   help:
     heading: "Ayuda"

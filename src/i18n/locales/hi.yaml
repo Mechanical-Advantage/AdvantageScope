@@ -853,6 +853,17 @@ menu:
     copyToClipboard: '"{{title}}" को क्लिपबोर्ड पर कॉपी करें'
     copyTunedValues: "ट्यून किए गए मान कॉपी करें"
     exportOriginalLog: "मूल लॉग एक्सपोर्ट करें..."
+    jumpToField: '"{{key}}" पर जाएँ'
+    jumpToRelated: "संबंधित पर जाएँ"
+    selectAllRelated: "सभी संबंधित चुनें ({{count}})"
+
+  sourceList:
+    showInSidebar: "साइडबार में दिखाएँ"
+    replaceWithField: '"{{key}}" से बदलें'
+    replaceWithRelated: "संबंधित से बदलें"
+    addField: '"{{key}}" जोड़ें'
+    addRelated: "संबंधित जोड़ें"
+    addAllRelated: "सभी जोड़ें ({{count}})"
 
   help:
     heading: "सहायता"

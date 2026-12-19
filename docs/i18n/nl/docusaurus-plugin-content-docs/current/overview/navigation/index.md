@@ -21,6 +21,8 @@ Aan de linkerkant staat de zijbalk met het overzicht van alle beschikbare tabell
 
 Wil je een veld zoeken? Begin dan te typen in het zoekvak. Er verschijnt een keuzelijst met passende velden; zodra je er een kiest, licht het veld op in de zijbalk en scrolt het automatisch in beeld.
 
+Klik met de rechtermuisknop op een veld of tabel in de zijbalk om de naam of het volledige pad naar het klembord te kopiëren. Wanneer een veld of tabel gerelateerde tegenhangers heeft in AdvantageKit (`RealOutputs` / `ReplayOutputs`), Hoot Replay (`hoot_replay/`) of [samengevoegde logs](/overview/log-files#adding-new-logs) (`Log1`, `Log2`, enz.), bevat het contextmenu ook opties voor **Naar gerelateerde items gaan** of **Alle gerelateerde selecteren**, zodat je ze samen kunt verslepen.
+
 :::info
 Sleep de rechterrand om de zijbalk breder of smaller te maken, of om hem te verbergen. Dubbelklik op die rand om de zijbalk snel te tonen of te verbergen.
 :::
@@ -47,6 +49,8 @@ In het weergavepaneel verschijnt de data van het gekozen tabbladtype. Kijk in de
 ## Bedieningspaneel {#control-pane}
 
 In het bedieningspaneel kies je welke velden je wilt visualiseren en stel je extra opties in. Kijk in de tabbladreferentie welke opties elk tabblad biedt.
+
+Klik met de rechtermuisknop op een item in een bronlijst (of klik op het gekleurde pictogram) om de weergave aan te passen, of kies **Tonen in zijbalk**, **Vervangen door gerelateerd veld** of **Gerelateerde toevoegen** vanuit replaylogs of samengevoegde logs.
 
 :::info
 Sleep de bovenrand om het bedieningspaneel hoger of lager te maken, of om het te verbergen. Dubbelklik op die rand om het paneel snel te tonen of te verbergen.

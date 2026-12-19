@@ -21,6 +21,8 @@ Para abrir e comparar vários arquivos de log ao mesmo tempo em janelas separada
 
 Para buscar um campo, comece a digitar na caixa de pesquisa. Uma lista suspensa com os resultados será exibida; ao escolher um campo, ele será destacado na barra lateral e levado até a área visível.
 
+Clique com o botão direito em qualquer campo ou tabela na barra lateral para copiar o nome ou o caminho completo para a área de transferência. Quando um campo ou tabela tiver equivalentes relacionados no AdvantageKit (`RealOutputs` / `ReplayOutputs`), no Hoot Replay (`hoot_replay/`) ou em [logs mesclados](/overview/log-files#adding-new-logs) (`Log1`, `Log2`, etc.), o menu de contexto também incluirá as opções **Ir para relacionados** ou **Selecionar todos os relacionados** para que você possa arrastá-los juntos.
+
 :::info
 Clique e arraste a borda direita para redimensionar ou ocultar a barra lateral. Dê um duplo clique para mostrar ou ocultar a barra rapidamente.
 :::
@@ -47,6 +49,8 @@ O painel de visualização é onde os dados de cada tipo de guia são exibidos. 
 ## Painel de controle {#control-pane}
 
 O painel de controle serve para escolher os campos exibidos e ajustar outras opções da visualização. Confira a documentação de referência de guias para ver as opções disponíveis em cada guia.
+
+Clique com o botão direito em qualquer item de uma lista de fontes (ou clique no seu ícone colorido) para personalizar sua aparência, escolher **Mostrar na barra lateral**, **Substituir por relacionado** ou **Adicionar relacionados** a partir de logs de replay ou logs mesclados.
 
 :::info
 Clique e arraste a borda superior para redimensionar ou ocultar o painel de controle. Dê um duplo clique para mostrar ou ocultar o painel rapidamente.

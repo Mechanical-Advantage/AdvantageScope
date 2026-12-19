@@ -135,6 +135,18 @@ _上圖所示為英文介面。_
 
 _上圖所示為英文介面。_
 
+## 🔗 相關欄位導覽 {#related-field-navigation}
+
+現在可以更輕鬆地在 AdvantageKit 重播日誌（`RealOutputs` / `ReplayOutputs`）、Hoot Replay 日誌（`hoot_replay/`）與[合併日誌](/overview/log-files#adding-new-logs)（`Log1`、`Log2` 等）之間導覽並比較對應欄位：
+
+- 在[側邊欄](/overview/navigation#sidebar)中的任何欄位或表格上按右鍵，即可使用**跳至相關項目**，或**選取所有相關項目**並一起拖曳至分頁。
+- 在[來源清單](/overview/navigation#control-pane)中的任何項目上按右鍵（或點擊其圖示），即可在保留原有顏色與設定的情況下**取代為相關欄位**，或使用**加入相關欄位**一次加入單一或全部對應欄位。
+- 從任何來源清單項目的選單中使用**在側邊欄中顯示**，即可直接跳至側邊欄中的該欄位。
+
+<img src="/img/whats-new/related-fields-1.webp" alt="AdvantageScope 中的相關欄位右鍵選單" height="350" />
+
+_上圖所示為英文介面。_
+
 ## 🤝 無障礙功能強化 {#accessibility-enhancements}
 
 AdvantageScope 2027 包含多項更新，提升應用程式的無障礙體驗：

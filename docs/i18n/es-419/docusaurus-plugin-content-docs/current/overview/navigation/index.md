@@ -21,6 +21,8 @@ A la izquierda verás la barra lateral con la lista de tablas y campos disponibl
 
 Para buscar un campo, empieza a escribir en el cuadro de búsqueda. Aparecerá una lista desplegable; al elegir un campo, se resaltará en la barra lateral y la vista se desplazará hasta él.
 
+Haz clic derecho en cualquier campo o tabla de la barra lateral para copiar su nombre o su ruta completa al portapapeles. Cuando un campo o una tabla tiene equivalentes relacionados en AdvantageKit (`RealOutputs` / `ReplayOutputs`), Hoot Replay (`hoot_replay/`) o [registros combinados](/overview/log-files#adding-new-logs) (`Log1`, `Log2`, etc.), el menú contextual también incluye las opciones **Ir a relacionados** o **Seleccionar todos los relacionados** para que puedas arrastrarlos juntos.
+
 :::info
 Haz clic y arrastra el borde derecho para cambiar el tamaño de la barra lateral u ocultarla. También puedes hacer doble clic en ese borde para mostrarla u ocultarla rápido.
 :::
@@ -47,6 +49,8 @@ En el panel del visor se muestran los datos según el tipo de pestaña. Consulta
 ## Panel de control {#control-pane}
 
 En el panel de control eliges qué campos visualizar y ajustas las opciones de la pestaña. Revisa la documentación de cada pestaña para conocer todas las configuraciones disponibles.
+
+Haz clic derecho en cualquier elemento de una lista de fuentes (o haz clic en su ícono de color) para personalizar su apariencia, elegir **Mostrar en la barra lateral**, **Reemplazar con relacionado** o **Agregar relacionados** desde registros de reproducción o registros combinados.
 
 :::info
 Haz clic y arrastra el borde superior para cambiar el tamaño del panel de control u ocultarlo, o haz doble clic para mostrarlo y ocultarlo rápido.

@@ -135,6 +135,18 @@ _Mai sus este prezentată interfața în limba engleză._
 
 _Mai sus este prezentată interfața în limba engleză._
 
+## 🔗 Navigarea între câmpuri asociate {#related-field-navigation}
+
+Acum este mai ușor să navighezi și să compari câmpurile corespondente între logurile de replay AdvantageKit (`RealOutputs` / `ReplayOutputs`), logurile Hoot Replay (`hoot_replay/`) și [logurile combinate](/overview/log-files#adding-new-logs) (`Log1`, `Log2` etc.):
+
+- Dă clic dreapta pe orice câmp sau tabel din [bara laterală](/overview/navigation#sidebar) pentru a alege **Sari la elemente asociate** sau **Selectează toate elementele asociate** și a le trage împreună într-o filă.
+- Dă clic dreapta pe orice element dintr-o [listă de surse](/overview/navigation#control-pane) (sau dă clic pe pictograma sa) pentru a alege **Înlocuiește cu un câmp asociat**, păstrând culoarea și configurația existentă, sau **Adaugă câmpuri asociate** pentru a adăuga unul ori toate câmpurile corespondente simultan.
+- Folosește **Afișează în bara laterală** din meniul oricărui element din lista de surse pentru a sări direct la acel câmp în bara laterală.
+
+<img src="/img/whats-new/related-fields-1.webp" alt="Meniul contextual pentru câmpuri asociate în AdvantageScope" height="350" />
+
+_Mai sus este prezentată interfața în limba engleză._
+
 ## 🤝 Îmbunătățiri de accesibilitate {#accessibility-enhancements}
 
 AdvantageScope 2027 include câteva actualizări pentru a face aplicația mai accesibilă:

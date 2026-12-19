@@ -135,6 +135,18 @@ A [janela de download de logs](/overview/log-files#downloading-from-the-robot) f
 
 _A interface em inglês é exibida acima._
 
+## 🔗 Navegação entre campos relacionados {#related-field-navigation}
+
+Agora ficou mais fácil navegar e comparar campos correspondentes entre logs de replay do AdvantageKit (`RealOutputs` / `ReplayOutputs`), logs do Hoot Replay (`hoot_replay/`) e [logs mesclados](/overview/log-files#adding-new-logs) (`Log1`, `Log2`, etc.):
+
+- Clique com o botão direito em qualquer campo ou tabela na [barra lateral](/overview/navigation#sidebar) para usar **Ir para relacionados** ou **Selecionar todos os relacionados** e arrastá-los juntos para uma guia.
+- Clique com o botão direito em qualquer item de uma [lista de fontes](/overview/navigation#control-pane) (ou clique no seu ícone) para usar **Substituir por relacionado** mantendo sua cor e configuração atuais, ou **Adicionar relacionados** para incluir um ou todos os campos correspondentes de uma vez.
+- Use **Mostrar na barra lateral** no menu de qualquer item da lista de fontes para ir diretamente a esse campo na barra lateral.
+
+<img src="/img/whats-new/related-fields-1.webp" alt="Menu de contexto de campos relacionados no AdvantageScope" height="350" />
+
+_A interface em inglês é exibida acima._
+
 ## 🤝 Melhorias de acessibilidade {#accessibility-enhancements}
 
 O AdvantageScope 2027 inclui várias atualizações para tornar o aplicativo mais acessível:

@@ -940,6 +940,17 @@ menu:
     copyToClipboard: "نسخ «{{title}}» إلى الحافظة"
     copyTunedValues: "نسخ القيم المضبوطة"
     exportOriginalLog: "تصدير السجل الأصلي..."
+    jumpToField: "الانتقال إلى «{{key}}»"
+    jumpToRelated: "الانتقال إلى العناصر المرتبطة"
+    selectAllRelated: "تحديد كل العناصر المرتبطة ({{count}})"
+
+  sourceList:
+    showInSidebar: "إظهار في الشريط الجانبي"
+    replaceWithField: "استبدال بـ «{{key}}»"
+    replaceWithRelated: "استبدال بحقل مرتبط"
+    addField: "إضافة «{{key}}»"
+    addRelated: "إضافة حقول مرتبطة"
+    addAllRelated: "إضافة الكل ({{count}})"
 
   help:
     heading: "مساعدة"

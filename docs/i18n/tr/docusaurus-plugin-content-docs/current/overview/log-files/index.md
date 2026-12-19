@@ -32,6 +32,10 @@ Bir log dosyası açıkken mevcut görselleştirmeye kolayca başka loglar da ek
 
 Menü çubuğundan `Dosya` > `Yeni log ekle...` seçeneğine tıklayıp eklemek istediğiniz bir veya daha fazla log dosyasını seçin. Eklenen her logdaki alanlar `Log0`, `Log1` vb. tabloların altında listelenir.
 
+:::tip
+Birleştirilmiş loglardaki (veya replay loglarındaki) eşleşen alanları hızlıca karşılaştırmak için [kenar çubuğundaki](/overview/navigation#sidebar) bir alana ya da [kaynak listesindeki](/overview/navigation#control-pane) bir öğeye sağ tıklayarak ilgili karşılıkları arasında geçiş yapabilir, bunları seçebilir, değiştirebilir veya ekleyebilirsiniz.
+:::
+
 ## Driver Station düzeni {#driver-station-layout}
 
 AdvantageScope, genel bakış metrikleri, konsol çıktısı, güç, iletişim, sistem kaynakları, CAN veri yolu kullanımı, joystickler ve istatistikler için önceden yapılandırılmış sekmelerle FIRST Driver Station'dan gelen logları ve canlı verileri görüntülemek üzere tasarlanmış yerleşik bir düzen içerir. Her sekmenin ayrıntılı açıklaması için [FIRST Driver Station](/more-features/driver-station) sayfasına bakın.

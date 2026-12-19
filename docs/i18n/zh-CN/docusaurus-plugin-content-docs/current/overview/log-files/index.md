@@ -32,6 +32,10 @@ _上图所示为英文界面。_
 
 在菜单栏中点击 `文件` > `添加新日志...`，选择一个或多个日志文件即可加入当前视图。每个新日志的字段会分别归类在 `Log0`、`Log1` 等表下。
 
+:::tip
+如需快速对比合并日志（或回放日志）中的对应字段，可在[侧边栏](/overview/navigation#sidebar)或[来源列表](/overview/navigation#control-pane)中右键点击任意字段，以跳转至相关字段，或对其进行选中、替换或添加。
+:::
+
 ## 操控站布局 {#driver-station-layout}
 
 AdvantageScope 内置了一套专为查看 FIRST 操控站（FIRST Driver Station）日志与实时数据而设计的布局，预配置了概览指标、控制台输出、电源、通信、系统资源、CAN 总线利用率、控制器和统计等选项卡。有关各选项卡的完整说明，请参阅 [FIRST 操控站](/more-features/driver-station) 页面。

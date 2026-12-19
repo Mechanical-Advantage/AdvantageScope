@@ -888,6 +888,17 @@ menu:
     copyToClipboard: "Copier « {{title}} » dans le presse-papiers"
     copyTunedValues: "Copier les valeurs réglées"
     exportOriginalLog: "Exporter le journal d'origine..."
+    jumpToField: "Aller à « {{key}} »"
+    jumpToRelated: "Aller aux éléments associés"
+    selectAllRelated: "Sélectionner tous les éléments associés ({{count}})"
+
+  sourceList:
+    showInSidebar: "Afficher dans la barre latérale"
+    replaceWithField: "Remplacer par « {{key}} »"
+    replaceWithRelated: "Remplacer par un élément associé"
+    addField: "Ajouter « {{key}} »"
+    addRelated: "Ajouter des éléments associés"
+    addAllRelated: "Tout ajouter ({{count}})"
 
   help:
     heading: "Aide"

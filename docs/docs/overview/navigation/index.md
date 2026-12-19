@@ -19,6 +19,8 @@ To the left is the sidebar with the list of available tables and fields. Selecta
 
 To search for a field, begin typing in the search box. A dropdown of fields will display, then the selected field will be highlighted in the sidebar and scrolled into view.
 
+Right-click any field or table in the sidebar to copy its name or full path to the clipboard. When a field or table has related counterparts across AdvantageKit (`RealOutputs` / `ReplayOutputs`), Hoot Replay (`hoot_replay/`), or [merged logs](/overview/log-files#adding-new-logs) (`Log1`, `Log2`, etc.), the context menu also includes options to **Jump to Related** or **Select All Related** so you can drag them together.
+
 :::info
 Click and drag on the right edge to resize or hide the sidebar. Double-click to toggle the sidebar visibility.
 :::
@@ -45,6 +47,8 @@ The viewer pane is where data is presented for each tab type. Check the tab refe
 ## Control Pane {#control-pane}
 
 The control pane is used to select fields for visualization and manage other options. Check the tab reference documentation for details on the options available for each tab.
+
+Right-click any item in a source list (or click its colored icon) to customize its appearance, **Show in Sidebar**, **Replace with Related**, or **Add Related** fields from replay or merged logs.
 
 :::info
 Click and drag on the top edge to resize or hide the control pane. Double-click to toggle the control pane visibility.

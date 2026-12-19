@@ -32,6 +32,10 @@ Depois de abrir um arquivo de log, você pode adicionar outros arquivos à visua
 
 Na barra de menus, clique em `Arquivo` > `Adicionar novo(s) log(s)...` e escolha um ou mais arquivos para incluir na visualização atual. Os campos de cada log aparecerão em tabelas chamadas `Log0`, `Log1`, etc.
 
+:::tip
+Para comparar rapidamente campos correspondentes entre logs mesclados (ou logs de replay), clique com o botão direito em um campo na [barra lateral](/overview/navigation#sidebar) ou em uma [lista de fontes](/overview/navigation#control-pane) para ir até seus equivalentes relacionados, selecioná-los, substituí-los ou adicioná-los.
+:::
+
 ## Layout da Driver Station {#driver-station-layout}
 
 O AdvantageScope inclui um layout integrado projetado para visualizar logs e dados ao vivo da FIRST Driver Station, com guias pré-configuradas para métricas de visão geral, saída do console, energia, comunicação, recursos do sistema, utilização do barramento CAN, joysticks e estatísticas. Consulte a página [FIRST Driver Station](/more-features/driver-station) para ver o detalhamento completo de cada guia.

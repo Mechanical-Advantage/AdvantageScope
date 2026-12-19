@@ -878,6 +878,17 @@ menu:
     copyToClipboard: "将“{{title}}”复制到剪贴板"
     copyTunedValues: "复制调参值"
     exportOriginalLog: "导出原始日志..."
+    jumpToField: "跳转到“{{key}}”"
+    jumpToRelated: "跳转到相关项"
+    selectAllRelated: "选中所有相关项 ({{count}})"
+
+  sourceList:
+    showInSidebar: "在侧边栏中显示"
+    replaceWithField: "替换为“{{key}}”"
+    replaceWithRelated: "替换为相关字段"
+    addField: "添加“{{key}}”"
+    addRelated: "添加相关字段"
+    addAllRelated: "全部添加 ({{count}})"
 
   help:
     heading: "帮助"

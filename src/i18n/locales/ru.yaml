@@ -922,6 +922,17 @@ menu:
     copyToClipboard: "Скопировать «{{title}}» в буфер обмена"
     copyTunedValues: "Скопировать настроенные значения"
     exportOriginalLog: "Экспортировать исходный лог..."
+    jumpToField: "Перейти к «{{key}}»"
+    jumpToRelated: "Перейти к связанным"
+    selectAllRelated: "Выбрать все связанные ({{count}})"
+
+  sourceList:
+    showInSidebar: "Показать на боковой панели"
+    replaceWithField: "Заменить на «{{key}}»"
+    replaceWithRelated: "Заменить на связанное"
+    addField: "Добавить «{{key}}»"
+    addRelated: "Добавить связанные"
+    addAllRelated: "Добавить все ({{count}})"
 
   help:
     heading: "Помощь"

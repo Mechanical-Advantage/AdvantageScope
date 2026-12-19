@@ -32,6 +32,10 @@ _上圖所示為英文介面。_
 
 在選單列中點擊 `檔案` > `新增日誌...`，然後選擇一個或多個要加入目前視覺化中的日誌檔案。每個日誌的欄位會分別收錄在名為 `Log0`、`Log1` 等表格中。
 
+:::tip
+若要快速比較合併日誌（或重播日誌）中的對應欄位，可在[側邊欄](/overview/navigation#sidebar)或[來源清單](/overview/navigation#control-pane)中的欄位上按右鍵，以跳至其相關項目，或進行選取、取代或加入。
+:::
+
 ## 駕駛站佈局 {#driver-station-layout}
 
 AdvantageScope 內建專為檢視 FIRST 駕駛站 (FIRST Driver Station) 日誌與即時資料所設計的佈局，預先設定了概覽指標、主控台輸出、電源、通訊、系統資源、CAN 匯流排使用率、搖桿與統計資料等分頁。各分頁的完整說明請參閱 [FIRST 駕駛站](/more-features/driver-station) 頁面。

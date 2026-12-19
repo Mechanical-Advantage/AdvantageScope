@@ -9,7 +9,7 @@ import { IS_LITE } from "../shared/buildConstants";
 import { SidebarState } from "../shared/HubState";
 import LogFieldTree from "../shared/log/LogFieldTree";
 import LoggableType from "../shared/log/LoggableType";
-import { getChildLogExtension, isChildLog } from "../shared/log/LogKeyUtils";
+import { getChildLogExtension, getRelatedFieldKeys, getRelatedTreePaths, isChildLog } from "../shared/log/LogKeyUtils";
 import { formatMetadataString, getOrDefault, searchFields, TYPE_KEY } from "../shared/log/LogUtil";
 import { SelectionMode } from "../shared/Selection";
 import { arraysEqual, formatNumberAuto, htmlEncode, isDarkTheme, setsEqual } from "../shared/util";
@@ -63,14 +63,18 @@ export default class Sidebar {
   private fieldCount = 0;
   private isTuningMode = false;
   private lastFieldKeys: string[] = [];
+  private currentTree: { [id: string]: LogFieldTree } = {};
   private expandedFields = new Set<string>();
   private activeFields = new Set<string>();
   private activeFieldCallbacks: (() => void)[] = [];
   private updateTypeWarningCallbacks: (() => void)[] = [];
   private updateValueCallbacks: ((time: number | null) => void)[] = [];
   private selectGroup: string[] = [];
-  private selectGroupClearCallbacks: (() => void)[] = [];
+  private selectGroupUpdateCallbacks: (() => void)[] = [];
   private searchKey: string | null = null;
+  private searchTargetIsPath = false;
+  private searchMatched = false;
+  private pendingJumpTarget: { key: string; isTreePath: boolean; timeout: ReturnType<typeof setTimeout> } | null = null;
   private searchExpandCallbacks: (() => void)[] = [];
   private searchHoveredIndex: number | null = null;
   private searchResults: string[] = [];
@@ -334,10 +338,56 @@ export default class Sidebar {
   /** Close the search and highlight the selected field. */
   private runSearch() {
     if (this.searchHoveredIndex === null || this.searchHoveredIndex >= this.searchResults.length) return;
-    this.searchKey = this.searchResults[this.searchHoveredIndex];
+    this.jumpToField(this.searchResults[this.searchHoveredIndex], false);
+    this.SEARCH_INPUT.blur();
+  }
+
+  /** Expands, scrolls to, and highlights a field key or folder tree path in the sidebar. */
+  jumpToField(key: string, isTreePath = false) {
+    if (this.sidebarWidth <= 0) {
+      this.toggleVisible();
+    }
+    if (this.pendingJumpTarget !== null) {
+      clearTimeout(this.pendingJumpTarget.timeout);
+      this.pendingJumpTarget = null;
+    }
+
+    this.searchKey = key;
+    this.searchTargetIsPath = isTreePath;
+    this.searchMatched = false;
     this.searchExpandCallbacks.forEach((callback) => callback());
     this.searchKey = null;
-    this.SEARCH_INPUT.blur();
+    this.searchTargetIsPath = false;
+
+    // If the target is a not-yet-decoded generated subfield, expand its parent so it decodes
+    if (!this.searchMatched && !isTreePath) {
+      let existingKeys = window.log.getFieldKeys();
+      let parentPrefix: string | null = null;
+      existingKeys.forEach((candidate) => {
+        if (key.startsWith(candidate + "/") && (parentPrefix === null || candidate.length > parentPrefix.length)) {
+          parentPrefix = candidate;
+        }
+      });
+      if (parentPrefix !== null) {
+        this.pendingJumpTarget = {
+          key: key,
+          isTreePath: false,
+          timeout: setTimeout(() => {
+            this.pendingJumpTarget = null;
+          }, 5000)
+        };
+        this.searchKey = parentPrefix;
+        this.searchTargetIsPath = false;
+        this.searchExpandCallbacks.forEach((callback) => callback());
+        this.searchKey = null;
+      }
+    }
+  }
+
+  /** Selects a group of fields for multi-dragging. */
+  selectFields(keys: string[]) {
+    this.selectGroup = [...keys];
+    this.selectGroupUpdateCallbacks.forEach((callback) => callback());
   }
 
   /** Updates the displayed width based on the current state. */
@@ -440,10 +490,12 @@ export default class Sidebar {
       this.activeFieldCallbacks = [];
       this.updateTypeWarningCallbacks = [];
       this.updateValueCallbacks = [];
-      this.selectGroupClearCallbacks = [];
+      this.selectGroupUpdateCallbacks = [];
+      this.searchExpandCallbacks = [];
       this.setTuningModeActiveCallbacks = [];
       this.tuningModePublishCallbacks = [];
       this.updateMetadataCallbacks = [];
+      this.updateLoadingCallbacks = [];
 
       // Add new list
       let tree = window.log.getFieldTree();
@@ -461,6 +513,7 @@ export default class Sidebar {
       ) {
         tree = tree[secondaryRootKeys[0]].children;
       }
+      this.currentTree = tree;
       Object.keys(tree)
         .filter((key) => !this.HIDDEN_KEYS.includes(key))
         .sort((a, b) => this.sortKeys(a, b, true))
@@ -468,6 +521,12 @@ export default class Sidebar {
           this.addFields(key, "/" + key, tree[key], this.FIELD_LIST, 0);
         });
       this.SIDEBAR.scrollTop = originalScroll;
+
+      // Retry pending jump if a generated subfield just finished decoding
+      if (this.pendingJumpTarget !== null && fieldKeys.includes(this.pendingJumpTarget.key)) {
+        let pending = this.pendingJumpTarget;
+        this.jumpToField(pending.key, pending.isTreePath);
+      }
 
       // Update search
       this.updateSearchResults();
@@ -670,15 +729,38 @@ export default class Sidebar {
           }
         }
       }
+      let relatedKeys =
+        field.fullKey !== null
+          ? getRelatedFieldKeys(window.log, field.fullKey)
+          : getRelatedTreePaths(this.currentTree, fullTitle, this.HIDDEN_KEYS);
       window.sendMainMessage("ask-open-sidebar-context-menu", {
         title: title,
         fullTitle: fullTitle,
+        fullKey: field.fullKey,
+        relatedKeys: relatedKeys,
+        relatedIsTreePath: field.fullKey === null,
         childLogKey: childLogExtension !== null ? field.fullKey : null,
         childLogExtension: childLogExtension,
         logFilename: logFilename,
         position: [event.clientX, event.clientY]
       });
     });
+
+    // Search / jump highlight callback (applies to both fields and folders)
+    let highlightForSearch = () => {
+      if (
+        this.searchKey !== null &&
+        (this.searchTargetIsPath ? fullTitle === this.searchKey : field.fullKey === this.searchKey)
+      ) {
+        this.searchMatched = true;
+        // @ts-expect-error
+        fieldElement.scrollIntoViewIfNeeded(); // Available in Chromium but not standard
+        fieldElementContainer.classList.add("highlight");
+        setTimeout(() => fieldElementContainer.classList.remove("highlight"), 3000);
+      }
+    };
+    this.searchExpandCallbacks.push(highlightForSearch);
+    highlightForSearch(); // Try immediately in case this field was generating while expanding for search
 
     // Full key fields
     if (field.fullKey !== null) {
@@ -706,7 +788,7 @@ export default class Sidebar {
           });
           if (isGroup) {
             this.selectGroup = [];
-            this.selectGroupClearCallbacks.forEach((callback) => callback());
+            this.selectGroupUpdateCallbacks.forEach((callback) => callback());
           }
         };
         label.addEventListener("mousedown", (event) => {
@@ -754,21 +836,11 @@ export default class Sidebar {
       }
 
       // Select update callback
-      this.selectGroupClearCallbacks.push(() => {
-        label.style.fontWeight = "initial";
-      });
-
-      // Search expand callback
-      let highlightForSearch = () => {
-        if (this.searchKey !== null && field.fullKey === this.searchKey) {
-          // @ts-expect-error
-          fieldElement.scrollIntoViewIfNeeded(); // Available in Chromium but not standard
-          fieldElementContainer.classList.add("highlight");
-          setTimeout(() => fieldElementContainer.classList.remove("highlight"), 3000);
-        }
+      let updateSelectStyle = () => {
+        label.style.fontWeight = this.selectGroup.includes(field.fullKey!) ? "bolder" : "initial";
       };
-      this.searchExpandCallbacks.push(highlightForSearch);
-      highlightForSearch(); // Try immediately in case this field was generating while expanding for search
+      this.selectGroupUpdateCallbacks.push(updateSelectStyle);
+      updateSelectStyle();
 
       // Update value callback
       let type = window.log.getType(field.fullKey);
@@ -1046,16 +1118,24 @@ export default class Sidebar {
       // Search expand callback
       let expandForSearch = () => {
         if (this.searchKey === null) return;
-        let foundSearchKey = false;
-        let searchTree = (tree: LogFieldTree) => {
-          if (tree.fullKey === this.searchKey) {
-            foundSearchKey = true;
+        let shouldExpand = false;
+        if (this.searchTargetIsPath) {
+          shouldExpand = this.searchKey.startsWith(fullTitle + "/");
+        } else {
+          if (field.fullKey === this.searchKey && this.pendingJumpTarget !== null) {
+            shouldExpand = true;
           } else {
-            Object.values(tree.children).forEach((tree) => searchTree(tree));
+            let searchTree = (tree: LogFieldTree) => {
+              if (tree.fullKey === this.searchKey) {
+                shouldExpand = true;
+              } else {
+                Object.values(tree.children).forEach((tree) => searchTree(tree));
+              }
+            };
+            Object.values(field.children).forEach((tree) => searchTree(tree));
           }
-        };
-        Object.values(field.children).forEach((tree) => searchTree(tree));
-        if (foundSearchKey && !currentlyExpanded) {
+        }
+        if (shouldExpand && !currentlyExpanded) {
           setExpanded(true);
         }
       };

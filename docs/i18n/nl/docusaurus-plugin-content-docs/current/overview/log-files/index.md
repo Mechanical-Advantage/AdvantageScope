@@ -32,6 +32,10 @@ Heb je al een logbestand openstaan, dan kun je daar makkelijk extra logs aan toe
 
 Klik in de menubalk op `Bestand` > `Nieuw(e) logbestand(en) toevoegen...` en selecteer een of meer logbestanden. De velden uit elk nieuw bestand worden ondergebracht in tabellen met de naam `Log0`, `Log1`, enz.
 
+:::tip
+Wil je snel overeenkomende velden uit samengevoegde logs (of replaylogs) vergelijken? Klik dan met de rechtermuisknop op een veld in de [zijbalk](/overview/navigation#sidebar) of een [bronlijst](/overview/navigation#control-pane) om tussen gerelateerde tegenhangers te springen of ze te selecteren, te vervangen of toe te voegen.
+:::
+
 ## Driver Station-indeling {#driver-station-layout}
 
 AdvantageScope bevat een ingebouwde indeling die is ontworpen voor het bekijken van logbestanden en live-data van het FIRST Driver Station, met vooraf geconfigureerde tabbladen voor overzichtsstatistieken, console-uitvoer, voeding, communicatie, systeembronnen, CAN-busgebruik, joysticks en statistieken. Bekijk de pagina [FIRST Driver Station](/more-features/driver-station) voor een volledig overzicht van elk tabblad.

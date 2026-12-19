@@ -135,6 +135,18 @@ La [ventana de descarga de registros](/overview/log-files#downloading-from-the-r
 
 _La imagen de arriba muestra la interfaz en inglés._
 
+## 🔗 Navegación de campos relacionados {#related-field-navigation}
+
+Ahora es más fácil navegar y comparar campos coincidentes entre registros de reproducción de AdvantageKit (`RealOutputs` / `ReplayOutputs`), registros de Hoot Replay (`hoot_replay/`) y [registros combinados](/overview/log-files#adding-new-logs) (`Log1`, `Log2`, etc.):
+
+- Haz clic derecho en cualquier campo o tabla de la [barra lateral](/overview/navigation#sidebar) para **Ir a relacionados** o **Seleccionar todos los relacionados** y arrastrarlos juntos a una pestaña.
+- Haz clic derecho en cualquier elemento de una [lista de fuentes](/overview/navigation#control-pane) (o haz clic en su ícono) para elegir **Reemplazar con relacionado** conservando tu color y configuración actuales, o **Agregar relacionados** para añadir uno o todos los campos coincidentes a la vez.
+- Usa **Mostrar en la barra lateral** desde el menú de cualquier elemento de la lista de fuentes para ir directamente a ese campo en la barra lateral.
+
+<img src="/img/whats-new/related-fields-1.webp" alt="Menú contextual de campos relacionados en AdvantageScope" height="350" />
+
+_La imagen de arriba muestra la interfaz en inglés._
+
 ## 🤝 Mejoras de accesibilidad {#accessibility-enhancements}
 
 AdvantageScope 2027 incluye varias actualizaciones para hacer la aplicación más accesible:

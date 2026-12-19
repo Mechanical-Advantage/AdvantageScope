@@ -853,6 +853,17 @@ menu:
     copyToClipboard: '"{{title}}" naar klembord kopiëren'
     copyTunedValues: "Getunede waarden kopiëren"
     exportOriginalLog: "Origineel logbestand exporteren..."
+    jumpToField: 'Naar "{{key}}" gaan'
+    jumpToRelated: "Naar gerelateerde items gaan"
+    selectAllRelated: "Alle gerelateerde selecteren ({{count}})"
+
+  sourceList:
+    showInSidebar: "Tonen in zijbalk"
+    replaceWithField: 'Vervangen door "{{key}}"'
+    replaceWithRelated: "Vervangen door gerelateerd veld"
+    addField: '"{{key}}" toevoegen'
+    addRelated: "Gerelateerde toevoegen"
+    addAllRelated: "Alles toevoegen ({{count}})"
 
   help:
     heading: "Hulp"

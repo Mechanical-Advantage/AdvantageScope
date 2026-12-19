@@ -874,6 +874,17 @@ menu:
     copyToClipboard: "Panoya kopyala: “{{title}}”"
     copyTunedValues: "Ayarlanan değerleri kopyala"
     exportOriginalLog: "Orijinal logu dışa aktar..."
+    jumpToField: "Git: “{{key}}”"
+    jumpToRelated: "İlgili öğelere git"
+    selectAllRelated: "Tüm ilgili öğeleri seç ({{count}})"
+
+  sourceList:
+    showInSidebar: "Kenar çubuğunda göster"
+    replaceWithField: "“{{key}}” ile değiştir"
+    replaceWithRelated: "İlgili alanla değiştir"
+    addField: "“{{key}}” ekle"
+    addRelated: "İlgili alanları ekle"
+    addAllRelated: "Tümünü ekle ({{count}})"
 
   help:
     heading: "Yardım"

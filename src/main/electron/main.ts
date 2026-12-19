@@ -783,6 +783,52 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
           }
         })
       );
+      const relatedKeys: string[] = message.data.relatedKeys ?? [];
+      const relatedIsTreePath: boolean = message.data.relatedIsTreePath ?? false;
+      if (relatedKeys.length > 0) {
+        fieldCopyMenu.append(new MenuItem({ type: "separator" }));
+        if (relatedKeys.length === 1) {
+          fieldCopyMenu.append(
+            new MenuItem({
+              label: t("menu.sidebar.jumpToField", { key: relatedKeys[0] }),
+              click() {
+                sendMessage(window, "sidebar-jump-to-field", {
+                  key: relatedKeys[0],
+                  isTreePath: relatedIsTreePath
+                });
+              }
+            })
+          );
+        } else {
+          fieldCopyMenu.append(
+            new MenuItem({
+              label: t("menu.sidebar.jumpToRelated"),
+              submenu: relatedKeys.map((relatedKey) => {
+                return {
+                  label: relatedKey,
+                  click() {
+                    sendMessage(window, "sidebar-jump-to-field", {
+                      key: relatedKey,
+                      isTreePath: relatedIsTreePath
+                    });
+                  }
+                };
+              })
+            })
+          );
+        }
+        if (message.data.fullKey !== null && message.data.fullKey !== undefined) {
+          const allKeys: string[] = [message.data.fullKey, ...relatedKeys];
+          fieldCopyMenu.append(
+            new MenuItem({
+              label: t("menu.sidebar.selectAllRelated", { count: allKeys.length }),
+              click() {
+                sendMessage(window, "sidebar-select-fields", allKeys);
+              }
+            })
+          );
+        }
+      }
       if (message.data.childLogKey && message.data.childLogExtension) {
         const extension: string = message.data.childLogExtension;
         let defaultName: string | undefined = undefined;
@@ -1073,6 +1119,96 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
               })
             );
           });
+        }
+
+        let canShowInSidebar: boolean = message.data.canShowInSidebar ?? false;
+        let relatedReplaceKeys: string[] = message.data.relatedReplaceKeys ?? [];
+        let relatedAddKeys: string[] = message.data.relatedAddKeys ?? [];
+        if (canShowInSidebar || relatedReplaceKeys.length > 0 || relatedAddKeys.length > 0) {
+          if (menu.items.length > 0) {
+            menu.append(
+              new MenuItem({
+                type: "separator"
+              })
+            );
+          }
+          if (canShowInSidebar) {
+            menu.append(
+              new MenuItem({
+                label: t("menu.sourceList.showInSidebar"),
+                click() {
+                  sendMessage(window, "sidebar-jump-to-field", {
+                    key: state.logKey,
+                    isTreePath: false
+                  });
+                }
+              })
+            );
+          }
+          let respondRelated = (action: "replace" | "add", keys: string[]) => {
+            sendMessage(window, "source-list-related-response", {
+              uuid: uuid,
+              action: action,
+              keys: keys
+            });
+          };
+          if (relatedReplaceKeys.length === 1) {
+            menu.append(
+              new MenuItem({
+                label: t("menu.sourceList.replaceWithField", { key: relatedReplaceKeys[0] }),
+                click() {
+                  respondRelated("replace", [relatedReplaceKeys[0]]);
+                }
+              })
+            );
+          } else if (relatedReplaceKeys.length > 1) {
+            menu.append(
+              new MenuItem({
+                label: t("menu.sourceList.replaceWithRelated"),
+                submenu: relatedReplaceKeys.map((key) => {
+                  return {
+                    label: key,
+                    click() {
+                      respondRelated("replace", [key]);
+                    }
+                  };
+                })
+              })
+            );
+          }
+          if (relatedAddKeys.length === 1) {
+            menu.append(
+              new MenuItem({
+                label: t("menu.sourceList.addField", { key: relatedAddKeys[0] }),
+                click() {
+                  respondRelated("add", [relatedAddKeys[0]]);
+                }
+              })
+            );
+          } else if (relatedAddKeys.length > 1) {
+            menu.append(
+              new MenuItem({
+                label: t("menu.sourceList.addRelated"),
+                submenu: [
+                  {
+                    label: t("menu.sourceList.addAllRelated", { count: relatedAddKeys.length }),
+                    click() {
+                      respondRelated("add", relatedAddKeys);
+                    }
+                  },
+                  { type: "separator" },
+                  ...relatedAddKeys.map((key) => {
+                    return {
+                      label: key,
+                      click() {
+                        respondRelated("add", [key]);
+                      }
+                    };
+                  })
+                ]
+              })
+            );
+          }
         }
 
         if (menu.items.length === 0) {

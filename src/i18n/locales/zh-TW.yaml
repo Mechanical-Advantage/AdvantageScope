@@ -872,6 +872,17 @@ menu:
     copyToClipboard: "將「{{title}}」複製到剪貼簿"
     copyTunedValues: "複製微調值"
     exportOriginalLog: "匯出原始日誌..."
+    jumpToField: "跳至「{{key}}」"
+    jumpToRelated: "跳至相關項目"
+    selectAllRelated: "選取所有相關項目 ({{count}})"
+
+  sourceList:
+    showInSidebar: "在側邊欄中顯示"
+    replaceWithField: "取代為「{{key}}」"
+    replaceWithRelated: "取代為相關欄位"
+    addField: "加入「{{key}}」"
+    addRelated: "加入相關欄位"
+    addAllRelated: "全部加入 ({{count}})"
 
   help:
     heading: "說明"

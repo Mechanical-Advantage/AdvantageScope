@@ -801,7 +801,57 @@ async function handleHubMessage(message: NamedMessage) {
       break;
 
     case "ask-open-sidebar-context-menu":
-      // Sidebar context menu is currently not implemented in the Lite version since the only current options require HTTPS APIs (navigator.clipboard APIs).
+      {
+        const relatedKeys: string[] = message.data.relatedKeys ?? [];
+        const relatedIsTreePath: boolean = message.data.relatedIsTreePath ?? false;
+        if (relatedKeys.length > 0) {
+          let menuItems: (MenuItem | Submenu | "-")[] = [];
+          if (relatedKeys.length === 1) {
+            menuItems.push({
+              content: t("menu.sidebar.jumpToField", { key: relatedKeys[0] }),
+              callback() {
+                sendMessage(hubPort, "sidebar-jump-to-field", {
+                  key: relatedKeys[0],
+                  isTreePath: relatedIsTreePath
+                });
+              }
+            });
+          } else {
+            menuItems.push({
+              content: t("menu.sidebar.jumpToRelated"),
+              items: relatedKeys.map((relatedKey) => {
+                return {
+                  content: relatedKey,
+                  callback() {
+                    sendMessage(hubPort, "sidebar-jump-to-field", {
+                      key: relatedKey,
+                      isTreePath: relatedIsTreePath
+                    });
+                  }
+                };
+              })
+            });
+          }
+          if (message.data.fullKey !== null && message.data.fullKey !== undefined) {
+            const allKeys: string[] = [message.data.fullKey, ...relatedKeys];
+            menuItems.push({
+              content: t("menu.sidebar.selectAllRelated", { count: allKeys.length }),
+              callback() {
+                sendMessage(hubPort, "sidebar-select-fields", allKeys);
+              }
+            });
+          }
+          openMenu(
+            {
+              x: Math.round(message.data.position[0]),
+              y: Math.round(message.data.position[1]),
+              width: 0,
+              height: 0
+            },
+            menuItems
+          );
+        }
+      }
       break;
 
     case "ask-open-tuning-context-menu":
@@ -1306,6 +1356,81 @@ async function handleHubMessage(message: NamedMessage) {
               });
             }
           });
+        }
+
+        let canShowInSidebar: boolean = message.data.canShowInSidebar ?? false;
+        let relatedReplaceKeys: string[] = message.data.relatedReplaceKeys ?? [];
+        let relatedAddKeys: string[] = message.data.relatedAddKeys ?? [];
+        if (canShowInSidebar || relatedReplaceKeys.length > 0 || relatedAddKeys.length > 0) {
+          if (menuItems.length > 0) {
+            menuItems.push("-");
+          }
+          if (canShowInSidebar) {
+            menuItems.push({
+              content: t("menu.sourceList.showInSidebar"),
+              callback() {
+                sendMessage(hubPort, "sidebar-jump-to-field", {
+                  key: state.logKey,
+                  isTreePath: false
+                });
+              }
+            });
+          }
+          let respondRelated = (action: "replace" | "add", keys: string[]) => {
+            sendMessage(hubPort, "source-list-related-response", {
+              uuid: uuid,
+              action: action,
+              keys: keys
+            });
+          };
+          if (relatedReplaceKeys.length === 1) {
+            menuItems.push({
+              content: t("menu.sourceList.replaceWithField", { key: relatedReplaceKeys[0] }),
+              callback() {
+                respondRelated("replace", [relatedReplaceKeys[0]]);
+              }
+            });
+          } else if (relatedReplaceKeys.length > 1) {
+            menuItems.push({
+              content: t("menu.sourceList.replaceWithRelated"),
+              items: relatedReplaceKeys.map((key) => {
+                return {
+                  content: key,
+                  callback() {
+                    respondRelated("replace", [key]);
+                  }
+                };
+              })
+            });
+          }
+          if (relatedAddKeys.length === 1) {
+            menuItems.push({
+              content: t("menu.sourceList.addField", { key: relatedAddKeys[0] }),
+              callback() {
+                respondRelated("add", [relatedAddKeys[0]]);
+              }
+            });
+          } else if (relatedAddKeys.length > 1) {
+            menuItems.push({
+              content: t("menu.sourceList.addRelated"),
+              items: [
+                {
+                  content: t("menu.sourceList.addAllRelated", { count: relatedAddKeys.length }),
+                  callback() {
+                    respondRelated("add", relatedAddKeys);
+                  }
+                },
+                ...relatedAddKeys.map((key) => {
+                  return {
+                    content: key,
+                    callback() {
+                      respondRelated("add", [key]);
+                    }
+                  };
+                })
+              ]
+            });
+          }
         }
 
         if (menuItems.length === 0) {

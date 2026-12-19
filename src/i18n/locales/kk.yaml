@@ -883,6 +883,17 @@ menu:
     copyToClipboard: "«{{title}}» алмасу буферіне көшіру"
     copyTunedValues: "Бапталған мәндерді көшіру"
     exportOriginalLog: "Бастапқы журналды экспорттау..."
+    jumpToField: "«{{key}}» элементіне өту"
+    jumpToRelated: "Байланысты элементтерге өту"
+    selectAllRelated: "Барлық байланысты элементтерді таңдау ({{count}})"
+
+  sourceList:
+    showInSidebar: "Бүйірлік тақтада көрсету"
+    replaceWithField: "«{{key}}» өрісімен ауыстыру"
+    replaceWithRelated: "Байланысты өріспен ауыстыру"
+    addField: "«{{key}}» өрісін қосу"
+    addRelated: "Байланысты өрістерді қосу"
+    addAllRelated: "Барлығын қосу ({{count}})"
 
   help:
     heading: "Анықтама"

@@ -27,6 +27,7 @@ import {
   rotation3dToRPY
 } from "../shared/geometry";
 import { getDSAlertCounts } from "../shared/log/LogAlertState";
+import { getRelatedFieldKeys } from "../shared/log/LogKeyUtils";
 import { getMechanismState } from "../shared/log/LogMechanismState";
 import { formatMetadataString, getFieldMetadataWithParent, getLogValueText, getOrDefault } from "../shared/log/LogUtil";
 import LoggableType from "../shared/log/LoggableType";
@@ -37,6 +38,7 @@ export default class SourceList {
   private DRAG_THRESHOLD_PX = 5;
 
   static typePromptCallbacks: { [key: string]: (state: SourceListItemState) => void } = {};
+  static relatedPromptCallbacks: { [key: string]: (action: "replace" | "add", keys: string[]) => void } = {};
   static clearPromptCallbacks: { [key: string]: () => void } = {};
 
   private UUID = createUUID();
@@ -429,11 +431,19 @@ export default class SourceList {
    *
    * @param logKey The key for the field to add
    * @param parentIndex The index of the parent item (optional)
+   * @param fallbackLogType Optional log type to use if the field is a not-yet-decoded generated subfield
    */
-  addField(logKey: string, parentIndex?: number) {
+  addField(logKey: string, parentIndex?: number, fallbackLogType?: string) {
     let logType = window.log.getType(logKey);
     let logTypeString = logType === null ? null : LoggableType[logType];
     let structuredType = window.log.getStructuredType(logKey);
+    if (logTypeString === null && structuredType === null && fallbackLogType !== undefined) {
+      if (fallbackLogType in LoggableType) {
+        logTypeString = fallbackLogType;
+      } else {
+        structuredType = fallbackLogType;
+      }
+    }
 
     // Get memory entry
     let memory: SourceListTypeMemoryEntry | null = null;
@@ -814,28 +824,86 @@ export default class SourceList {
     let typeNameElement = item.getElementsByClassName("type-name")[0] as HTMLElement;
     let promptType = (rect: ButtonRect) => {
       let index = Array.from(this.LIST.children).indexOf(item);
+      let currentState = this.state[index];
+      let parentIndex: number | undefined = undefined;
       let parentKey: string | undefined = undefined;
       if (isChild) {
-        let parentIndex = index - 1;
-        while (parentIndex >= 0 && this.isChild(parentIndex)) {
-          parentIndex--;
+        let searchParentIndex = index - 1;
+        while (searchParentIndex >= 0 && this.isChild(searchParentIndex)) {
+          searchParentIndex--;
         }
-        if (parentIndex >= 0) {
-          parentKey = this.parentKeys.get(this.state[parentIndex].type);
+        if (searchParentIndex >= 0) {
+          parentIndex = searchParentIndex;
+          parentKey = this.parentKeys.get(this.state[searchParentIndex].type);
         }
       }
+
+      // Compute compatible related fields for replace and add actions
+      let currentTypeConfig = this.config.types.find((typeConfig) => typeConfig.key === currentState.type);
+      let allowedAddSourceTypes = new Set<string>();
+      this.config.types.forEach((typeConfig) => {
+        if (isChild ? isChildOf(typeConfig, parentKey) : typeConfig.childOf === undefined) {
+          typeConfig.sourceTypes.forEach((sourceType) => allowedAddSourceTypes.add(sourceType));
+        }
+      });
+      let existingKeys = new Set<string>();
+      if (isChild && parentIndex !== undefined) {
+        let i = parentIndex + 1;
+        while (i < this.state.length && this.isChild(i)) {
+          existingKeys.add(this.state[i].logKey);
+          i++;
+        }
+      } else {
+        this.state.forEach((itemState, i) => {
+          if (!this.isChild(i)) existingKeys.add(itemState.logKey);
+        });
+      }
+
+      let relatedKeys = getRelatedFieldKeys(window.log, currentState.logKey);
+      let relatedReplaceKeys: string[] = [];
+      let relatedAddKeys: string[] = [];
+      relatedKeys.forEach((candidate) => {
+        let candidateLogType = window.log.getType(candidate);
+        let candidateLogTypeString = candidateLogType === null ? null : LoggableType[candidateLogType];
+        let candidateStructuredType = window.log.getStructuredType(candidate);
+        let isPendingGenerated = candidateLogTypeString === null && candidateStructuredType === null;
+
+        let compatibleForReplace =
+          currentTypeConfig !== undefined &&
+          (isPendingGenerated
+            ? currentTypeConfig.sourceTypes.includes(currentState.logType)
+            : (candidateStructuredType !== null && currentTypeConfig.sourceTypes.includes(candidateStructuredType)) ||
+              (candidateLogTypeString !== null && currentTypeConfig.sourceTypes.includes(candidateLogTypeString)));
+        if (compatibleForReplace) {
+          relatedReplaceKeys.push(candidate);
+        }
+
+        let compatibleForAdd = isPendingGenerated
+          ? allowedAddSourceTypes.has(currentState.logType)
+          : (candidateStructuredType !== null && allowedAddSourceTypes.has(candidateStructuredType)) ||
+            (candidateLogTypeString !== null && allowedAddSourceTypes.has(candidateLogTypeString));
+        if (compatibleForAdd && !existingKeys.has(candidate)) {
+          relatedAddKeys.push(candidate);
+        }
+      });
+
       window.sendMainMessage("source-list-type-prompt", {
         uuid: this.UUID,
         config: this.config,
-        state: this.state[index],
+        state: currentState,
         parentKey: parentKey,
+        canShowInSidebar: this.isFieldAvailable(currentState),
+        relatedReplaceKeys: relatedReplaceKeys,
+        relatedAddKeys: relatedAddKeys,
         rect: rect,
         isRtl: document.documentElement.dir === "rtl"
       });
-      let originalType = this.state[index].type;
+      let originalType = currentState.type;
       SourceList.typePromptCallbacks[this.UUID] = (newState) => {
         delete SourceList.typePromptCallbacks[this.UUID];
+        delete SourceList.relatedPromptCallbacks[this.UUID];
         let index = Array.from(this.LIST.children).indexOf(item);
+        if (index === -1) return;
         this.state[index] = newState;
         this.updateItem(item, newState);
 
@@ -858,6 +926,45 @@ export default class SourceList {
               }
             }
           }
+        }
+      };
+      SourceList.relatedPromptCallbacks[this.UUID] = (action, keys) => {
+        delete SourceList.typePromptCallbacks[this.UUID];
+        delete SourceList.relatedPromptCallbacks[this.UUID];
+        let index = Array.from(this.LIST.children).indexOf(item);
+        if (index === -1 || keys.length === 0) return;
+
+        if (action === "replace") {
+          let newKey = keys[0];
+          let itemState = this.state[index];
+          itemState.logKey = newKey;
+          let typeConfig = this.config.types.find((typeConfig) => typeConfig.key === itemState.type);
+          if (typeConfig !== undefined) {
+            let newStructuredType = window.log.getStructuredType(newKey);
+            let newLogType = window.log.getType(newKey);
+            let newLogTypeString = newLogType === null ? null : LoggableType[newLogType];
+            if (newStructuredType !== null && typeConfig.sourceTypes.includes(newStructuredType)) {
+              itemState.logType = newStructuredType;
+            } else if (newLogTypeString !== null && typeConfig.sourceTypes.includes(newLogTypeString)) {
+              itemState.logType = newLogTypeString;
+            }
+          }
+          this.updateItem(item, itemState);
+        } else if (action === "add") {
+          let targetParentIndex: number | undefined = undefined;
+          if (isChild) {
+            let searchParentIndex = index - 1;
+            while (searchParentIndex >= 0 && this.isChild(searchParentIndex)) {
+              searchParentIndex--;
+            }
+            if (searchParentIndex >= 0) {
+              targetParentIndex = searchParentIndex;
+            }
+          }
+          let fallbackType = this.state[index].logType;
+          keys.forEach((key) => {
+            this.addField(key, targetParentIndex, fallbackType);
+          });
         }
       };
     };

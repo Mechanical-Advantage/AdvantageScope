@@ -121,6 +121,16 @@ The [log download window](/overview/log-files#downloading-from-the-robot) has be
 
 <img src="/img/overview/log-files/open-file-2.webp" alt="Downloading log files" height="450" />
 
+## 🔗 Related Field Navigation {#related-field-navigation}
+
+It is now easier to navigate and compare matching fields across AdvantageKit replay logs (`RealOutputs` / `ReplayOutputs`), Hoot Replay logs (`hoot_replay/`), and [merged logs](/overview/log-files#adding-new-logs) (`Log1`, `Log2`, etc.):
+
+- Right-click any field or table in the [sidebar](/overview/navigation#sidebar) to **Jump to Related** counterparts or **Select All Related** fields to drag them into a tab together.
+- Right-click any item in a [source list](/overview/navigation#control-pane) (or click its icon) to **Replace with Related** while keeping your existing color and configuration, or **Add Related** to append one or all matching fields at once.
+- Use **Show in Sidebar** from any source list item menu to jump directly to that field in the sidebar.
+
+<img src="/img/whats-new/related-fields-1.webp" alt="Related fields context menu in AdvantageScope" height="350" />
+
 ## 🤝 Accessibility Enhancements {#accessibility-enhancements}
 
 AdvantageScope 2027 includes several updates to make the application more accessible:

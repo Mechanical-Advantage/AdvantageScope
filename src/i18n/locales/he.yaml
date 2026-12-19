@@ -905,6 +905,17 @@ menu:
     copyToClipboard: 'העתקת "{{title}}" ללוח'
     copyTunedValues: "העתקת ערכים מכווננים"
     exportOriginalLog: "ייצוא היומן המקורי..."
+    jumpToField: 'מעבר אל "{{key}}"'
+    jumpToRelated: "מעבר לפריטים קשורים"
+    selectAllRelated: "בחירת כל הפריטים הקשורים ({{count}})"
+
+  sourceList:
+    showInSidebar: "הצגה בסרגל הצד"
+    replaceWithField: 'החלפה ב-"{{key}}"'
+    replaceWithRelated: "החלפה בשדה קשור"
+    addField: 'הוספת "{{key}}"'
+    addRelated: "הוספת שדות קשורים"
+    addAllRelated: "הוספת הכול ({{count}})"
 
   help:
     heading: "עזרה"

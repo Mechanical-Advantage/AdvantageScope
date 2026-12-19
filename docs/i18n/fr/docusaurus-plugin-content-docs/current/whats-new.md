@@ -135,6 +135,18 @@ La [fenêtre de téléchargement des journaux](/overview/log-files#downloading-f
 
 _L'interface en anglais est illustrée ci-dessus._
 
+## 🔗 Navigation entre champs associés {#related-field-navigation}
+
+Il est désormais plus facile de naviguer et de comparer les champs correspondants entre les journaux de relecture d'AdvantageKit (`RealOutputs` / `ReplayOutputs`), les journaux Hoot Replay (`hoot_replay/`) et les [journaux fusionnés](/overview/log-files#adding-new-logs) (`Log1`, `Log2`, etc.) :
+
+- Faites un clic droit sur n'importe quel champ ou table dans la [barre latérale](/overview/navigation#sidebar) pour utiliser **Aller aux éléments associés** ou **Sélectionner tous les éléments associés** afin de les faire glisser ensemble dans un onglet.
+- Faites un clic droit sur n'importe quel élément d'une [liste des sources](/overview/navigation#control-pane) (ou cliquez sur son icône) pour choisir **Remplacer par un élément associé** tout en conservant votre couleur et votre configuration existantes, ou **Ajouter des éléments associés** pour ajouter un ou tous les champs correspondants en une seule fois.
+- Utilisez **Afficher dans la barre latérale** depuis le menu de n'importe quel élément de la liste des sources pour accéder directement à ce champ dans la barre latérale.
+
+<img src="/img/whats-new/related-fields-1.webp" alt="Menu contextuel des champs associés dans AdvantageScope" height="350" />
+
+_L'interface en anglais est illustrée ci-dessus._
+
 ## 🤝 Améliorations d'accessibilité {#accessibility-enhancements}
 
 AdvantageScope 2027 inclut plusieurs mises à jour pour rendre l'application plus accessible :

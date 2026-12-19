@@ -905,6 +905,17 @@ menu:
     copyToClipboard: "Copiază „{{title}}” în clipboard"
     copyTunedValues: "Copiază valorile ajustate"
     exportOriginalLog: "Exportă logul original..."
+    jumpToField: "Sari la „{{key}}”"
+    jumpToRelated: "Sari la elemente asociate"
+    selectAllRelated: "Selectează toate elementele asociate ({{count}})"
+
+  sourceList:
+    showInSidebar: "Afișează în bara laterală"
+    replaceWithField: "Înlocuiește cu „{{key}}”"
+    replaceWithRelated: "Înlocuiește cu un câmp asociat"
+    addField: "Adaugă „{{key}}”"
+    addRelated: "Adaugă câmpuri asociate"
+    addAllRelated: "Adaugă toate ({{count}})"
 
   help:
     heading: "Ajutor"

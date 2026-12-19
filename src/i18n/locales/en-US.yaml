@@ -896,6 +896,17 @@ menu:
     copyToClipboard: 'Copy "{{title}}" to clipboard' # Menu option to copy a field name to clipboard
     copyTunedValues: "Copy Tuned Values" # Context menu option to copy all published tuning values to the clipboard
     exportOriginalLog: "Export Original Log..." # Context menu option to export an embedded original log file
+    jumpToField: 'Jump to "{{key}}"' # Context menu option to jump to a single related field in the sidebar
+    jumpToRelated: "Jump to Related" # Context menu submenu to jump to a related field in the sidebar
+    selectAllRelated: "Select All Related ({{count}})" # Context menu option to select all related fields for dragging together
+
+  sourceList:
+    showInSidebar: "Show in Sidebar" # Context menu option to jump to a source list field in the sidebar
+    replaceWithField: 'Replace with "{{key}}"' # Context menu option to replace a source list item with a single related field
+    replaceWithRelated: "Replace with Related" # Context menu submenu to replace a source list item with a related field
+    addField: 'Add "{{key}}"' # Context menu option to add a single related field to a source list
+    addRelated: "Add Related" # Context menu submenu to add one or all related fields to a source list
+    addAllRelated: "Add All ({{count}})" # Context menu option to add all related fields to a source list
 
   help:
     heading: "Help" # Help menu option or button label

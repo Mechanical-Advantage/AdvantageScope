@@ -898,6 +898,25 @@ async function handleMainMessage(message: NamedMessage) {
       }
       break;
 
+    case "source-list-related-response":
+      {
+        let uuid: string = message.data.uuid;
+        let action: "replace" | "add" = message.data.action;
+        let keys: string[] = message.data.keys;
+        if (uuid in SourceList.relatedPromptCallbacks) {
+          SourceList.relatedPromptCallbacks[uuid](action, keys);
+        }
+      }
+      break;
+
+    case "sidebar-jump-to-field":
+      window.sidebar.jumpToField(message.data.key, message.data.isTreePath);
+      break;
+
+    case "sidebar-select-fields":
+      window.sidebar.selectFields(message.data);
+      break;
+
     case "source-list-clear-response":
       {
         let uuid: string = message.data.uuid;

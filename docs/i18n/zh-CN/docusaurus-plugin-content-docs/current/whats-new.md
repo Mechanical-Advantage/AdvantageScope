@@ -135,6 +135,18 @@ _上图所示为英文界面。_
 
 _上图所示为英文界面。_
 
+## 🔗 相关字段导航 {#related-field-navigation}
+
+现在可以更轻松地在 AdvantageKit 回放日志（`RealOutputs` / `ReplayOutputs`）、Hoot Replay 日志（`hoot_replay/`）和[合并日志](/overview/log-files#adding-new-logs)（`Log1`、`Log2` 等）之间定位并对比对应字段：
+
+- 右键点击[侧边栏](/overview/navigation#sidebar)中的任意字段或表格，可选择**跳转到相关项**，或使用**选中所有相关项**将它们一并拖入选项卡。
+- 右键点击[来源列表](/overview/navigation#control-pane)中的任意条目（或点击其图标），可选择**替换为相关字段**并保留现有颜色和配置，或使用**添加相关字段**一次性追加单个或全部匹配字段。
+- 在任意来源列表条目的右键菜单中使用**在侧边栏中显示**，即可直接跳转到侧边栏中的对应字段。
+
+<img src="/img/whats-new/related-fields-1.webp" alt="AdvantageScope 中的相关字段右键菜单" height="350" />
+
+_上图所示为英文界面。_
+
 ## 🤝 无障碍功能增强 {#accessibility-enhancements}
 
 AdvantageScope 2027 包含多项更新，提升应用的无障碍体验：

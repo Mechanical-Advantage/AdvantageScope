@@ -135,6 +135,18 @@ _Yukarıda İngilizce arayüz gösteriliyor._
 
 _Yukarıda İngilizce arayüz gösteriliyor._
 
+## 🔗 İlgili alanlar arasında gezinme {#related-field-navigation}
+
+AdvantageKit replay logları (`RealOutputs` / `ReplayOutputs`), Hoot Replay logları (`hoot_replay/`) ve [birleştirilmiş loglar](/overview/log-files#adding-new-logs) (`Log1`, `Log2` vb.) genelindeki eşleşen alanlar arasında gezinmek ve bunları karşılaştırmak artık daha kolay:
+
+- [Kenar çubuğundaki](/overview/navigation#sidebar) herhangi bir alana veya tabloya sağ tıklayarak **İlgili öğelere git** seçeneğiyle karşılıklarına atlayın ya da **Tüm ilgili öğeleri seç** ile hepsini birlikte bir sekmeye sürükleyin.
+- [Kaynak listesindeki](/overview/navigation#control-pane) herhangi bir öğeye sağ tıklayarak (veya simgesine tıklayarak) mevcut renginizi ve yapılandırmanızı koruyup **İlgili alanla değiştir** seçeneğini kullanın ya da **İlgili alanları ekle** ile eşleşen alanlardan birini veya tümünü tek seferde ekleyin.
+- Herhangi bir kaynak listesi öğesinin menüsünden **Kenar çubuğunda göster** seçeneğini kullanarak kenar çubuğunda doğrudan o alana gidin.
+
+<img src="/img/whats-new/related-fields-1.webp" alt="AdvantageScope'ta ilgili alanlar sağ tık menüsü" height="350" />
+
+_Yukarıda İngilizce arayüz gösteriliyor._
+
 ## 🤝 Erişilebilirlik iyileştirmeleri {#accessibility-enhancements}
 
 AdvantageScope 2027, uygulamayı daha erişilebilir kılmak için çeşitli güncellemeler içerir:

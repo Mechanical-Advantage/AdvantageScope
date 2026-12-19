@@ -134,6 +134,18 @@ Het [downloadvenster voor logs](/overview/log-files#downloading-from-the-robot) 
 
 _Hierboven zie je de Engelstalige interface._
 
+## 🔗 Navigatie tussen gerelateerde velden {#related-field-navigation}
+
+Het is nu makkelijker om overeenkomende velden te bekijken en te vergelijken in AdvantageKit-replaylogs (`RealOutputs` / `ReplayOutputs`), Hoot Replay-logs (`hoot_replay/`) en [samengevoegde logs](/overview/log-files#adding-new-logs) (`Log1`, `Log2`, enz.):
+
+- Klik met de rechtermuisknop op een veld of tabel in de [zijbalk](/overview/navigation#sidebar) om **Naar gerelateerde items gaan** of **Alle gerelateerde selecteren** te kiezen en ze samen naar een tabblad te slepen.
+- Klik met de rechtermuisknop op een item in een [bronlijst](/overview/navigation#control-pane) (of klik op het pictogram) om **Vervangen door gerelateerd veld** te kiezen met behoud van je bestaande kleur en instellingen, of **Gerelateerde toevoegen** om één of alle overeenkomende velden in één keer toe te voegen.
+- Gebruik **Tonen in zijbalk** vanuit het menu van elk bronlijstitem om direct naar dat veld in de zijbalk te gaan.
+
+<img src="/img/whats-new/related-fields-1.webp" alt="Contextmenu voor gerelateerde velden in AdvantageScope" height="350" />
+
+_Hierboven zie je de Engelstalige interface._
+
 ## 🤝 Toegankelijkheidsverbeteringen {#accessibility-enhancements}
 
 AdvantageScope 2027 bevat verschillende updates om de applicatie toegankelijker te maken:
