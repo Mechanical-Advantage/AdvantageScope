@@ -372,6 +372,7 @@ hub:
     loadFailedContent: "Certains fichiers de ressources n'ont pas pu être chargés. Consultez la console de développement pour plus de détails."
 
   live:
+    name: "En direct"
     statusSearching: "Recherche"
     statusError: "Erreur"
     connectErrorTitle: "Problème avec la source en direct"

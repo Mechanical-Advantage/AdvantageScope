@@ -372,6 +372,7 @@ hub:
     loadFailedContent: "No se pudieron cargar algunos archivos de recursos. Consulta la consola de desarrollador para obtener detalles."
 
   live:
+    name: "En vivo"
     statusSearching: "Buscando"
     statusError: "Error"
     connectErrorTitle: "Problema con la fuente en vivo"

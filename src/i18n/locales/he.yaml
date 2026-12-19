@@ -385,6 +385,7 @@ hub:
     loadFailedContent: "טעינת חלק מקובצי הנכסים נכשלה. יש לבדוק במסוף המפתחים לפרטים נוספים."
 
   live:
+    name: "חי"
     statusSearching: "מחפש"
     statusError: "שגיאה"
     connectErrorTitle: "בעיה במקור החי"

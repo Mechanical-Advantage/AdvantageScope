@@ -362,6 +362,7 @@ hub:
     loadFailedContent: "Bazı varlık dosyaları yüklenemedi. Detaylar için geliştirici konsolunu kontrol edin."
 
   live:
+    name: "Canlı"
     statusSearching: "Aranıyor"
     statusError: "Hata"
     connectErrorTitle: "Canlı kaynakla ilgili sorun"

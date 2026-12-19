@@ -367,6 +367,7 @@ hub:
     loadFailedContent: "Sommige assetbestanden konden niet worden geladen. Bekijk de ontwikkelaarsconsole voor details."
 
   live:
+    name: "Live"
     statusSearching: "Zoeken"
     statusError: "Fout"
     connectErrorTitle: "Probleem met live-bron"

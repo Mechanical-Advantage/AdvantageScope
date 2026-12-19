@@ -375,6 +375,7 @@ hub:
     loadFailedContent: "Some asset files failed to load. Check the developer console for details." # Error content when assets fail to load
 
   live:
+    name: "Live" # Display name in window title for live connection in AdvantageScope Lite (DS)
     statusSearching: "Searching" # Searching status for live connections
     statusError: "Error" # Error status for live connections
     connectErrorTitle: "Problem with live source" # Error title for live connection failure

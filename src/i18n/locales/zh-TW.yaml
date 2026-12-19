@@ -360,6 +360,7 @@ hub:
     loadFailedContent: "部分資源檔案載入失敗。請查看開發者主控台以取得詳細資訊。"
 
   live:
+    name: "即時"
     statusSearching: "搜尋中"
     statusError: "錯誤"
     connectErrorTitle: "即時來源發生問題"

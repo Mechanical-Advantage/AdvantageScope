@@ -370,6 +370,7 @@ hub:
     loadFailedContent: "Кейбір актив файлдарын жүктеу сәтсіз аяқталды. Мәліметтер алу үшін әзірлеуші консолін тексеріңіз."
 
   live:
+    name: "Тікелей"
     statusSearching: "Ізделуде"
     statusError: "Қате"
     connectErrorTitle: "Тікелей дереккөз мәселесі"

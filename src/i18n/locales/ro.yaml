@@ -385,6 +385,7 @@ hub:
     loadFailedContent: "Unele fișiere de resurse nu au putut fi încărcate. Verifică consola de dezvoltare pentru detalii."
 
   live:
+    name: "Live"
     statusSearching: "Se caută"
     statusError: "Eroare"
     connectErrorTitle: "Problemă cu sursa live"

@@ -359,6 +359,7 @@ hub:
     loadFailedContent: "部分资源文件加载失败。请查看开发者控制台以了解详细信息。"
 
   live:
+    name: "实时"
     statusSearching: "搜索中"
     statusError: "错误"
     connectErrorTitle: "实时数据源出现问题"

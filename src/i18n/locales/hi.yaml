@@ -367,6 +367,7 @@ hub:
     loadFailedContent: "कुछ एसेट फ़ाइलें लोड नहीं हो सकीं। विवरण के लिए डेवलपर कंसोल जाँचें।"
 
   live:
+    name: "लाइव"
     statusSearching: "खोजा जा रहा है"
     statusError: "त्रुटि"
     connectErrorTitle: "लाइव स्रोत के साथ समस्या"

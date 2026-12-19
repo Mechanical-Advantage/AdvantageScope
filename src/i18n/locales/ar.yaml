@@ -409,6 +409,7 @@ hub:
     loadFailedContent: "فشل تحميل بعض ملفات الأصول. راجع وحدة تحكم المطور للحصول على التفاصيل."
 
   live:
+    name: "مباشر"
     statusSearching: "جاري البحث"
     statusError: "خطأ"
     connectErrorTitle: "مشكلة في المصدر المباشر"

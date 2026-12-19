@@ -469,18 +469,20 @@ function startLive(sourceType: "robot" | "sim" | "ds") {
     }
   }
 
+  let displayName = DISTRIBUTION === Distribution.LiteDS ? t("hub.live.name") : address;
+
   liveSource.connect(
     address,
     (status: LiveDataSourceStatus) => {
       switch (status) {
         case LiveDataSourceStatus.Connecting:
-          setWindowTitle(address, t("hub.live.statusSearching"));
+          setWindowTitle(displayName, t("hub.live.statusSearching"));
           break;
         case LiveDataSourceStatus.Active:
-          setWindowTitle(address);
+          setWindowTitle(displayName);
           break;
         case LiveDataSourceStatus.Error:
-          setWindowTitle(address, t("hub.live.statusError"));
+          setWindowTitle(displayName, t("hub.live.statusError"));
           window.sendMainMessage("error", {
             title: t("hub.live.connectErrorTitle"),
             content: t("hub.live.connectErrorContent")
