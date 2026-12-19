@@ -99,15 +99,66 @@ export default class Tabs {
     this.FIXED_CONTROL_HEIGHTS.set(TabType.Metadata, 0);
 
     // Hover and click handling
-    let mouseDownInfo: [number, number] | null = null;
-    this.SCROLL_OVERLAY.addEventListener("mousedown", (event) => {
-      mouseDownInfo = [event.clientX, event.clientY];
+    let pointerDownInfo: { x: number; y: number; pointerId: number; pointerType: string } | null = null;
+    let touchDragTimer: ReturnType<typeof setTimeout> | null = null;
+    const cancelTouchDragTimer = () => {
+      if (touchDragTimer !== null) {
+        clearTimeout(touchDragTimer);
+        touchDragTimer = null;
+      }
+    };
+    const startTabDrag = (clientX: number, clientY: number) => {
+      let tabIndex = 0;
+      this.tabList.forEach((tab, index) => {
+        let rect = tab.titleElement.getBoundingClientRect();
+        if (clientX >= rect.left && clientX <= rect.right && clientY >= rect.top && clientY <= rect.bottom) {
+          tabIndex = index;
+        }
+      });
+      if (tabIndex === 0 && DISTRIBUTION !== Distribution.LiteDS) return;
+
+      // Trigger drag event
+      while (this.DRAG_ITEM.firstChild) {
+        this.DRAG_ITEM.removeChild(this.DRAG_ITEM.firstChild);
+      }
+      let tab = document.createElement("div");
+      tab.classList.add("tab");
+      if (tabIndex === this.selectedTab) {
+        tab.classList.add("tab-selected");
+      }
+      tab.innerText = this.tabList[tabIndex].titleElement.innerText;
+      this.DRAG_ITEM.appendChild(tab);
+      let tabRect = this.tabList[tabIndex].titleElement.getBoundingClientRect();
+      window.startDrag(clientX, clientY, clientX - tabRect.left, clientY - tabRect.top, {
+        tabIndex: tabIndex
+      });
+    };
+    this.SCROLL_OVERLAY.addEventListener("pointerdown", (event) => {
+      if (!event.isPrimary || (event.pointerType === "mouse" && event.button !== 0)) return;
+      cancelTouchDragTimer();
+      pointerDownInfo = {
+        x: event.clientX,
+        y: event.clientY,
+        pointerId: event.pointerId,
+        pointerType: event.pointerType
+      };
+      if (event.pointerType === "touch") {
+        let startX = event.clientX;
+        let startY = event.clientY;
+        touchDragTimer = setTimeout(() => {
+          touchDragTimer = null;
+          pointerDownInfo = null;
+          startTabDrag(startX, startY);
+        }, 250);
+      }
     });
-    this.SCROLL_OVERLAY.addEventListener("mouseup", (event) => {
-      if (mouseDownInfo === null) return;
+    this.SCROLL_OVERLAY.addEventListener("pointerup", (event) => {
+      cancelTouchDragTimer();
+      if (pointerDownInfo === null || event.pointerId !== pointerDownInfo.pointerId) return;
+      const tapThreshold = event.pointerType === "touch" ? 10 : this.TAB_DRAG_THRESHOLD_PX;
       if (
-        Math.abs(event.clientX - mouseDownInfo[0]) < this.TAB_DRAG_THRESHOLD_PX &&
-        Math.abs(event.clientY - mouseDownInfo[1]) < this.TAB_DRAG_THRESHOLD_PX
+        Math.abs(event.clientX - pointerDownInfo.x) < tapThreshold &&
+        Math.abs(event.clientY - pointerDownInfo.y) < tapThreshold
       ) {
         this.tabList.forEach((tab, index) => {
           let rect = tab.titleElement.getBoundingClientRect();
@@ -121,33 +172,16 @@ export default class Tabs {
           }
         });
       }
-      mouseDownInfo = null;
+      pointerDownInfo = null;
     });
-    this.SCROLL_OVERLAY.addEventListener("mousemove", (event) => {
-      // Update hover
-      this.tabList.forEach((tab) => {
-        let rect = tab.titleElement.getBoundingClientRect();
-        if (
-          event.clientX >= rect.left &&
-          event.clientX <= rect.right &&
-          event.clientY >= rect.top &&
-          event.clientY <= rect.bottom
-        ) {
-          tab.titleElement.classList.add("tab-hovered");
-        } else {
-          tab.titleElement.classList.remove("tab-hovered");
-        }
-      });
-
-      // Start drag
-      if (
-        mouseDownInfo !== null &&
-        (Math.abs(event.clientX - mouseDownInfo[0]) >= this.TAB_DRAG_THRESHOLD_PX ||
-          Math.abs(event.clientY - mouseDownInfo[1]) >= this.TAB_DRAG_THRESHOLD_PX)
-      ) {
-        // Find tab
-        let tabIndex = 0;
-        this.tabList.forEach((tab, index) => {
+    this.SCROLL_OVERLAY.addEventListener("pointercancel", () => {
+      cancelTouchDragTimer();
+      pointerDownInfo = null;
+    });
+    this.SCROLL_OVERLAY.addEventListener("pointermove", (event) => {
+      // Update hover (non-touch only)
+      if (event.pointerType !== "touch") {
+        this.tabList.forEach((tab) => {
           let rect = tab.titleElement.getBoundingClientRect();
           if (
             event.clientX >= rect.left &&
@@ -155,36 +189,40 @@ export default class Tabs {
             event.clientY >= rect.top &&
             event.clientY <= rect.bottom
           ) {
-            tabIndex = index;
+            tab.titleElement.classList.add("tab-hovered");
+          } else {
+            tab.titleElement.classList.remove("tab-hovered");
           }
         });
-        if (tabIndex === 0 && DISTRIBUTION !== Distribution.LiteDS) return;
+      }
 
-        // Trigger drag event
-        while (this.DRAG_ITEM.firstChild) {
-          this.DRAG_ITEM.removeChild(this.DRAG_ITEM.firstChild);
+      if (pointerDownInfo === null || event.pointerId !== pointerDownInfo.pointerId) return;
+
+      if (pointerDownInfo.pointerType === "touch") {
+        if (Math.abs(event.clientX - pointerDownInfo.x) > 8 || Math.abs(event.clientY - pointerDownInfo.y) > 8) {
+          cancelTouchDragTimer();
+          pointerDownInfo = null;
         }
-        let tab = document.createElement("div");
-        tab.classList.add("tab");
-        if (tabIndex === this.selectedTab) {
-          tab.classList.add("tab-selected");
-        }
-        tab.innerText = this.tabList[tabIndex].titleElement.innerText;
-        this.DRAG_ITEM.appendChild(tab);
-        let tabRect = this.tabList[tabIndex].titleElement.getBoundingClientRect();
-        window.startDrag(event.clientX, event.clientY, event.clientX - tabRect.left, event.clientY - tabRect.top, {
-          tabIndex: tabIndex
-        });
-        mouseDownInfo = null;
+        return;
+      }
+
+      // Start drag
+      if (
+        Math.abs(event.clientX - pointerDownInfo.x) >= this.TAB_DRAG_THRESHOLD_PX ||
+        Math.abs(event.clientY - pointerDownInfo.y) >= this.TAB_DRAG_THRESHOLD_PX
+      ) {
+        startTabDrag(event.clientX, event.clientY);
+        pointerDownInfo = null;
       }
     });
-    this.SCROLL_OVERLAY.addEventListener("mouseout", () => {
+    this.SCROLL_OVERLAY.addEventListener("pointerleave", () => {
       this.tabList.forEach((tab) => {
         tab.titleElement.classList.remove("tab-hovered");
       });
     });
     this.SCROLL_OVERLAY.addEventListener("contextmenu", (event) => {
-      mouseDownInfo = null;
+      cancelTouchDragTimer();
+      pointerDownInfo = null;
       this.tabList.forEach((tab, index) => {
         if (index === 0 && DISTRIBUTION !== Distribution.LiteDS) return;
         let rect = tab.titleElement.getBoundingClientRect();
@@ -212,30 +250,54 @@ export default class Tabs {
     });
 
     // Controls handle
-    this.CONTROLS_HANDLE.addEventListener("mousedown", () => {
+    let controlsHandlePointerId: number | null = null;
+    let controlsHandleStartY = 0;
+    let controlsHandleMoved = false;
+    let lastClick = 0;
+    this.CONTROLS_HANDLE.addEventListener("pointerdown", (event) => {
+      if (!event.isPrimary || (event.pointerType === "mouse" && event.button !== 0)) return;
       this.controlsHandleActive = true;
+      controlsHandlePointerId = event.pointerId;
+      controlsHandleStartY = event.clientY;
+      controlsHandleMoved = false;
+      this.CONTROLS_HANDLE.setPointerCapture(event.pointerId);
       document.body.style.cursor = "row-resize";
     });
-    window.addEventListener("mouseup", () => {
+    this.CONTROLS_HANDLE.addEventListener("pointermove", (event) => {
+      if (!this.controlsHandleActive || event.pointerId !== controlsHandlePointerId) return;
+      const moveThreshold = event.pointerType === "touch" ? 6 : 2;
+      if (!controlsHandleMoved && Math.abs(event.clientY - controlsHandleStartY) < moveThreshold) return;
+      controlsHandleMoved = true;
+
+      this.tabList[this.selectedTab].controlsHeight = window.innerHeight - event.clientY;
+      this.updateControlsHeight();
+    });
+    const endControlsHandle = (event: PointerEvent) => {
+      if (!this.controlsHandleActive || event.pointerId !== controlsHandlePointerId) return;
       this.controlsHandleActive = false;
+      controlsHandlePointerId = null;
+      if (this.CONTROLS_HANDLE.hasPointerCapture(event.pointerId)) {
+        this.CONTROLS_HANDLE.releasePointerCapture(event.pointerId);
+      }
       document.body.style.cursor = "initial";
-    });
-    window.addEventListener("mousemove", (event) => {
-      if (this.controlsHandleActive) {
-        this.tabList[this.selectedTab].controlsHeight = window.innerHeight - event.clientY;
-        this.updateControlsHeight();
+
+      if (!controlsHandleMoved && event.type === "pointerup") {
+        if (event.pointerType === "touch" && this.tabList[this.selectedTab]?.controlsHeight === 0) {
+          this.toggleControlsVisible();
+          lastClick = 0;
+        } else {
+          let now = new Date().getTime();
+          if (now - lastClick < 400) {
+            this.toggleControlsVisible();
+            lastClick = 0;
+          } else {
+            lastClick = now;
+          }
+        }
       }
-    });
-    let lastClick = 0;
-    this.CONTROLS_HANDLE.addEventListener("click", () => {
-      let now = new Date().getTime();
-      if (now - lastClick < 400) {
-        this.toggleControlsVisible();
-        lastClick = 0;
-      } else {
-        lastClick = now;
-      }
-    });
+    };
+    this.CONTROLS_HANDLE.addEventListener("pointerup", endControlsHandle);
+    this.CONTROLS_HANDLE.addEventListener("pointercancel", endControlsHandle);
     this.updateControlsHeight();
 
     // Control buttons

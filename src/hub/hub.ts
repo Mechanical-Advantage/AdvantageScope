@@ -252,12 +252,19 @@ function dragMove(x: number, y: number) {
     );
   }
 }
-window.addEventListener("mousemove", (event) => {
+window.addEventListener("pointermove", (event) => {
   dragMove(event.clientX, event.clientY);
 });
-window.addEventListener("touchmove", (event) => {
-  dragMove(event.touches[0].clientX, event.touches[0].clientY);
-});
+window.addEventListener(
+  "touchmove",
+  (event) => {
+    if (dragActive && event.touches.length > 0) {
+      event.preventDefault();
+      dragMove(event.touches[0].clientX, event.touches[0].clientY);
+    }
+  },
+  { passive: false }
+);
 
 function dragEnd() {
   if (dragActive) {
@@ -271,10 +278,16 @@ function dragEnd() {
     );
   }
 }
-window.addEventListener("mouseup", () => {
+window.addEventListener("pointerup", () => {
+  dragEnd();
+});
+window.addEventListener("pointercancel", () => {
   dragEnd();
 });
 window.addEventListener("touchend", () => {
+  dragEnd();
+});
+window.addEventListener("touchcancel", () => {
   dragEnd();
 });
 

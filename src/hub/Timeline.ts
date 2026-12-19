@@ -53,7 +53,7 @@ export default class Timeline {
     });
 
     // Selection handling
-    this.SCROLL_OVERLAY.addEventListener("mousedown", (event) => {
+    this.SCROLL_OVERLAY.addEventListener("pointerdown", (event) => {
       this.mouseDownX = event.clientX - this.SCROLL_OVERLAY.getBoundingClientRect().x;
       let hoveredTime = window.selection.getHoveredTime();
       if (event.shiftKey && hoveredTime !== null) {
@@ -80,10 +80,15 @@ export default class Timeline {
       }
     });
     this.SCROLL_OVERLAY.addEventListener("click", (event) => {
-      if (Math.abs(event.clientX - this.SCROLL_OVERLAY.getBoundingClientRect().x - this.mouseDownX) <= 5) {
+      let clickX = event.clientX - this.SCROLL_OVERLAY.getBoundingClientRect().x;
+      if (Math.abs(clickX - this.mouseDownX) <= 8) {
         let hoveredTime = window.selection.getHoveredTime();
-        if (hoveredTime) {
+        if (hoveredTime !== null) {
           window.selection.setSelectedTime(hoveredTime);
+        } else if (this.SCROLL_OVERLAY.clientWidth > 0) {
+          let timeRange = window.selection.getTimelineRange();
+          let selectedTime = scaleValue(clickX, [0, this.SCROLL_OVERLAY.clientWidth], timeRange);
+          window.selection.setSelectedTime(selectedTime);
         }
       }
     });

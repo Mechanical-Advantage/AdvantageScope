@@ -46,6 +46,9 @@ export default class LineGraphRenderer implements TabRenderer {
   private lastHoveredTime: number | null = null;
   private lastCursorInRect = false;
   private didClearHoveredTime = false;
+  private lastGraphLeft = 0;
+  private lastGraphWidth = 0;
+  private lastTimeRange: [number, number] | null = null;
 
   constructor(root: HTMLElement, hasController: boolean) {
     this.hasController = hasController;
@@ -69,7 +72,7 @@ export default class LineGraphRenderer implements TabRenderer {
     });
 
     // Selection handling
-    this.SCROLL_OVERLAY.addEventListener("mousedown", (event) => {
+    this.SCROLL_OVERLAY.addEventListener("pointerdown", (event) => {
       this.mouseDownX = event.clientX - this.SCROLL_OVERLAY.getBoundingClientRect().x;
       if (event.shiftKey && this.lastHoveredTime !== null) {
         this.grabZoomActive = true;
@@ -94,10 +97,21 @@ export default class LineGraphRenderer implements TabRenderer {
       }
     });
     this.SCROLL_OVERLAY.addEventListener("click", (event) => {
-      if (Math.abs(event.clientX - this.SCROLL_OVERLAY.getBoundingClientRect().x - this.mouseDownX) <= 5) {
+      let clickX = event.clientX - this.SCROLL_OVERLAY.getBoundingClientRect().x;
+      if (Math.abs(clickX - this.mouseDownX) <= 8) {
         let hoveredTime = this.lastHoveredTime;
-        if (hoveredTime) {
+        if (hoveredTime !== null) {
           window.selection.setSelectedTime(hoveredTime);
+        } else if (this.lastTimeRange !== null && this.lastGraphWidth > 0) {
+          let graphClickX = event.clientX - this.ROOT.getBoundingClientRect().x;
+          if (graphClickX >= this.lastGraphLeft && graphClickX <= this.lastGraphLeft + this.lastGraphWidth) {
+            let selectedTime = scaleValue(
+              graphClickX,
+              [this.lastGraphLeft, this.lastGraphLeft + this.lastGraphWidth],
+              this.lastTimeRange
+            );
+            window.selection.setSelectedTime(selectedTime);
+          }
         }
       }
     });
@@ -612,6 +626,9 @@ export default class LineGraphRenderer implements TabRenderer {
     }
 
     // Update hovered time based on graph layout
+    this.lastGraphLeft = graphLeft;
+    this.lastGraphWidth = graphWidth;
+    this.lastTimeRange = command.timeRange;
     if (this.lastCursorX === null || this.lastCursorX < graphLeft || this.lastCursorX > graphLeft + graphWidth) {
       if (!this.didClearHoveredTime) {
         window.selection.setHoveredTime(null);

@@ -103,6 +103,12 @@ export default class Field2dRenderer implements TabRenderer {
     );
 
     // Context menu for camera mode
+    const openCameraMenu = (clientX: number, clientY: number) => {
+      window.sendMainMessage("ask-2d-camera", {
+        position: [clientX, clientY],
+        selectedIndex: this.trackingMode
+      });
+    };
     let startPx: [number, number] | null = null;
     this.SCROLL_CONTAINER.addEventListener("mousedown", (event) => {
       if (event.button === 2) {
@@ -111,13 +117,75 @@ export default class Field2dRenderer implements TabRenderer {
     });
     this.SCROLL_CONTAINER.addEventListener("mouseup", (event) => {
       if (startPx && event.clientX === startPx[0] && event.clientY === startPx[1]) {
-        window.sendMainMessage("ask-2d-camera", {
-          position: [event.clientX, event.clientY],
-          selectedIndex: this.trackingMode
-        });
+        openCameraMenu(event.clientX, event.clientY);
       }
       startPx = null;
     });
+    let touchMenuTimer: ReturnType<typeof setTimeout> | null = null;
+    let touchMenuStart: [number, number] | null = null;
+    let touchMenuOpened = false;
+    const cancelTouchMenu = () => {
+      if (touchMenuTimer !== null) {
+        clearTimeout(touchMenuTimer);
+        touchMenuTimer = null;
+      }
+      touchMenuStart = null;
+    };
+    this.SCROLL_CONTAINER.addEventListener(
+      "touchstart",
+      (event) => {
+        touchMenuOpened = false;
+        if (event.touches.length !== 1) {
+          cancelTouchMenu();
+          return;
+        }
+        let touch = event.touches[0];
+        let x = touch.clientX;
+        let y = touch.clientY;
+        touchMenuStart = [x, y];
+        touchMenuTimer = setTimeout(() => {
+          touchMenuTimer = null;
+          touchMenuStart = null;
+          touchMenuOpened = true;
+          openCameraMenu(x, y);
+        }, 500);
+      },
+      { passive: true }
+    );
+    this.SCROLL_CONTAINER.addEventListener(
+      "touchmove",
+      (event) => {
+        if (touchMenuStart === null) return;
+        if (event.touches.length !== 1) {
+          cancelTouchMenu();
+          return;
+        }
+        let touch = event.touches[0];
+        if (Math.abs(touch.clientX - touchMenuStart[0]) > 8 || Math.abs(touch.clientY - touchMenuStart[1]) > 8) {
+          cancelTouchMenu();
+        }
+      },
+      { passive: true }
+    );
+    this.SCROLL_CONTAINER.addEventListener(
+      "touchend",
+      (event) => {
+        cancelTouchMenu();
+        if (touchMenuOpened) {
+          touchMenuOpened = false;
+          event.preventDefault();
+        }
+      },
+      { passive: false }
+    );
+    this.SCROLL_CONTAINER.addEventListener(
+      "touchcancel",
+      () => {
+        cancelTouchMenu();
+        touchMenuOpened = false;
+      },
+      { passive: true }
+    );
   }
 
   set2DCamera(index: number) {

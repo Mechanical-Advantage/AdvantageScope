@@ -195,11 +195,14 @@ function openMenu(rect: ButtonRect, items: (MenuItem | Submenu | "-")[]) {
   };
   MENU_ANCHOR.click();
 }
+let pointerDownOnBlock = false;
 window.addEventListener("resize", () => popupMenu.close());
 popupMenu.on("open", () => {
+  pointerDownOnBlock = false;
   POINTER_BLOCK.hidden = false;
 });
 popupMenu.on("close", () => {
+  pointerDownOnBlock = false;
   POINTER_BLOCK.hidden = true;
 });
 
@@ -2008,7 +2011,15 @@ window.addEventListener("load", async () => {
   updateTooSmallWarning();
 
   // Set up pointer block
-  POINTER_BLOCK.addEventListener("click", () => {
+  POINTER_BLOCK.addEventListener("pointerdown", () => {
+    pointerDownOnBlock = true;
+  });
+  POINTER_BLOCK.addEventListener("click", (event) => {
+    if (!pointerDownOnBlock) {
+      event.stopPropagation();
+      return;
+    }
+    pointerDownOnBlock = false;
     popupMenu.close();
   });
 
