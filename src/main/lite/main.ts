@@ -627,6 +627,35 @@ async function handleHubMessage(message: NamedMessage) {
       }
       break;
 
+    case "nt4-akit-detected-warning":
+      {
+        let prefs = Object.assign({}, DISTRIBUTION === Distribution.LiteDS ? DEFAULT_PREFS_LITEDS : DEFAULT_PREFS);
+        let prefsRaw = localStorage.getItem(LocalStorageKeys.PREFS);
+        if (prefsRaw !== null) mergePreferences(prefs, JSON.parse(prefsRaw));
+        if (prefs.skipAkitModeWarning) return;
+        if (confirm(window.t("hub.live.nt4AkitDetectedContent"))) {
+          prefs.liveMode = "nt4-akit";
+          localStorage.setItem(LocalStorageKeys.PREFS, JSON.stringify(prefs));
+          sendMessage(hubPort, "set-preferences", prefs);
+          sendMessage(hubPort, "start-live", message.data.sourceType);
+        }
+      }
+      break;
+
+    case "nt4-no-fields-warning":
+      {
+        if (confirm(window.t("hub.live.nt4NoFieldsContent"))) {
+          let prefs = Object.assign({}, DISTRIBUTION === Distribution.LiteDS ? DEFAULT_PREFS_LITEDS : DEFAULT_PREFS);
+          let prefsRaw = localStorage.getItem(LocalStorageKeys.PREFS);
+          if (prefsRaw !== null) mergePreferences(prefs, JSON.parse(prefsRaw));
+          prefs.liveMode = "nt4";
+          localStorage.setItem(LocalStorageKeys.PREFS, JSON.stringify(prefs));
+          sendMessage(hubPort, "set-preferences", prefs);
+          sendMessage(hubPort, "start-live", message.data.sourceType);
+        }
+      }
+      break;
+
     case "historical-start":
       {
         const uuid: string = message.data.uuid;

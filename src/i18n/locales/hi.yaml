@@ -373,7 +373,9 @@ hub:
     connectErrorTitle: "लाइव स्रोत के साथ समस्या"
     connectErrorContent: "लाइव स्रोत से कनेक्ट करते समय कोई समस्या हुई। कृपया अपनी कनेक्शन सेटिंग्स जाँचें और पुनः प्रयास करें।"
     nt4NoFieldsTitle: "NetworkTables कनेक्शन के साथ समस्या"
-    nt4NoFieldsContent: "सर्वर से कोई फ़ील्ड नहीं मिला। AdvantageKit मोड चुना गया है। क्या आप बिना AdvantageKit वाले सर्वर से कनेक्ट कर रहे हैं?"
+    nt4NoFieldsContent: "सर्वर से कोई फ़ील्ड नहीं मिला, और AdvantageKit मोड चुना गया है। क्या आप स्टैंडर्ड NetworkTables मोड पर स्विच करना चाहेंगे?"
+    nt4AkitDetectedTitle: "AdvantageKit फ़ील्ड्स मिले"
+    nt4AkitDetectedContent: "AdvantageKit फ़ील्ड्स मिले हैं, लेकिन स्टैंडर्ड NetworkTables मोड चुना गया है। क्या आप AdvantageKit मोड पर स्विच करना चाहेंगे?"
     cannotConnectTitle: "कनेक्ट नहीं किया जा सकता"
     cannotConnectContent: "कृपया एक्सपोर्ट समाप्त होने की प्रतीक्षा करें, फिर पुनः प्रयास करें।"
     cannotPublishTitle: "पब्लिश नहीं किया जा सकता"
@@ -947,6 +949,8 @@ main:
     dontShowAgain: "फिर से न दिखाएँ"
     reset: "रीसेट करें"
     documentation: "डॉक्यूमेंटेशन"
+    switchToAkit: "AdvantageKit पर स्विच करें"
+    switchToStandard: "स्टैंडर्ड पर स्विच करें"
 
   app:
     selectAssetsFolder: "कस्टम AdvantageScope एसेट्स युक्त फ़ोल्डर चुनें"

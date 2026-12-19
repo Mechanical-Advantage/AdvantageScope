@@ -415,7 +415,9 @@ hub:
     connectErrorTitle: "مشكلة في المصدر المباشر"
     connectErrorContent: "حدثت مشكلة أثناء الاتصال بالمصدر المباشر. يرجى التحقق من إعدادات الاتصال والمحاولة مرة أخرى."
     nt4NoFieldsTitle: "مشكلة في اتصال NetworkTables"
-    nt4NoFieldsContent: "لم يتم استلام أي حقول من الخادم. تم تحديد وضع AdvantageKit. هل تتصل بخادم بدون AdvantageKit؟"
+    nt4NoFieldsContent: "لم يتم استلام أي حقول من الخادم، وتم تحديد وضع AdvantageKit. هل ترغب في التبديل إلى وضع NetworkTables القياسي؟"
+    nt4AkitDetectedTitle: "تم اكتشاف حقول AdvantageKit"
+    nt4AkitDetectedContent: "تم اكتشاف حقول AdvantageKit، ولكن تم تحديد وضع NetworkTables القياسي. هل ترغب في التبديل إلى وضع AdvantageKit؟"
     cannotConnectTitle: "لا يمكن الاتصال"
     cannotConnectContent: "يرجى انتظار انتهاء التصدير، ثم حاول مرة أخرى."
     cannotPublishTitle: "لا يمكن النشر"
@@ -1034,6 +1036,8 @@ main:
     dontShowAgain: "عدم الإظهار مرة أخرى"
     reset: "إعادة تعيين"
     documentation: "الوثائق"
+    switchToAkit: "التبديل إلى AdvantageKit"
+    switchToStandard: "التبديل إلى الوضع القياسي"
 
   app:
     selectAssetsFolder: "تحديد المجلد الذي يحتوي على أصول AdvantageScope المخصصة"

@@ -366,7 +366,9 @@ hub:
     connectErrorTitle: "即時來源發生問題"
     connectErrorContent: "連線至即時來源時發生問題。請檢查你的連線設定並再試一次。"
     nt4NoFieldsTitle: "NetworkTables 連線發生問題"
-    nt4NoFieldsContent: "未從伺服器收到任何欄位。目前已選擇 AdvantageKit 模式，你是否正在連線到未使用 AdvantageKit 的伺服器？"
+    nt4NoFieldsContent: "未從伺服器收到任何欄位，且目前已選擇 AdvantageKit 模式。要切換至標準 NetworkTables 模式嗎？"
+    nt4AkitDetectedTitle: "偵測到 AdvantageKit 欄位"
+    nt4AkitDetectedContent: "偵測到 AdvantageKit 欄位，但目前已選擇標準 NetworkTables 模式。要切換至 AdvantageKit 模式嗎？"
     cannotConnectTitle: "無法連線"
     cannotConnectContent: "請等待匯出完成，然後再試一次。"
     cannotPublishTitle: "無法發布"
@@ -966,6 +968,8 @@ main:
     dontShowAgain: "不再顯示"
     reset: "重設"
     documentation: "說明文件"
+    switchToAkit: "切換至 AdvantageKit"
+    switchToStandard: "切換至標準模式"
 
   app:
     selectAssetsFolder: "選擇包含自訂 AdvantageScope 資源的資料夾"

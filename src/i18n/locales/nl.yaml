@@ -373,7 +373,9 @@ hub:
     connectErrorTitle: "Probleem met live-bron"
     connectErrorContent: "Er is een probleem opgetreden tijdens het verbinden met de live-bron. Controleer je verbindingsinstellingen en probeer het opnieuw."
     nt4NoFieldsTitle: "Probleem met NetworkTables-verbinding"
-    nt4NoFieldsContent: "Er zijn geen velden ontvangen van de server. De AdvantageKit-modus is geselecteerd. Maak je verbinding met een server zonder AdvantageKit?"
+    nt4NoFieldsContent: "Er zijn geen velden ontvangen van de server en de AdvantageKit-modus is geselecteerd. Wil je overschakelen naar de standaard NetworkTables-modus?"
+    nt4AkitDetectedTitle: "AdvantageKit-velden gedetecteerd"
+    nt4AkitDetectedContent: "Er zijn AdvantageKit-velden gedetecteerd, maar de standaard NetworkTables-modus is geselecteerd. Wil je overschakelen naar de AdvantageKit-modus?"
     cannotConnectTitle: "Kan geen verbinding maken"
     cannotConnectContent: "Wacht tot de export is voltooid en probeer het vervolgens opnieuw."
     cannotPublishTitle: "Kan niet publiceren"
@@ -947,6 +949,8 @@ main:
     dontShowAgain: "Niet meer tonen"
     reset: "Resetten"
     documentation: "Documentatie"
+    switchToAkit: "Overschakelen naar AdvantageKit"
+    switchToStandard: "Overschakelen naar standaard"
 
   app:
     selectAssetsFolder: "Selecteer de map met aangepaste AdvantageScope-assets"

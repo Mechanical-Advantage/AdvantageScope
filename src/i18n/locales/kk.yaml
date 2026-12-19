@@ -376,7 +376,9 @@ hub:
     connectErrorTitle: "Тікелей дереккөз мәселесі"
     connectErrorContent: "Тікелей дереккөзге қосылу кезінде мәселе туындады. Қосылым параметрлерін тексеріп, қайталап көріңіз."
     nt4NoFieldsTitle: "NetworkTables қосылымындағы мәселе"
-    nt4NoFieldsContent: "Серверден ешқандай өріс алынбады. AdvantageKit режимі таңдалған. AdvantageKit жоқ серверге қосылып жатырсыз ба?"
+    nt4NoFieldsContent: "Серверден ешқандай өріс алынбады және AdvantageKit режимі таңдалған. Стандартты NetworkTables режиміне ауысқыңыз келе ме?"
+    nt4AkitDetectedTitle: "AdvantageKit өрістері анықталды"
+    nt4AkitDetectedContent: "AdvantageKit өрістері анықталды, бірақ стандартты NetworkTables режимі таңдалған. AdvantageKit режиміне ауысқыңыз келе ме?"
     cannotConnectTitle: "Қосылу мүмкін емес"
     cannotConnectContent: "Экспорттаудың аяқталуын күтіңіз, содан кейін қайталап көріңіз."
     cannotPublishTitle: "Жариялау мүмкін емес"
@@ -977,6 +979,8 @@ main:
     dontShowAgain: "Қайта көрсетпеу"
     reset: "Қалпына келтіру"
     documentation: "Құжаттама"
+    switchToAkit: "AdvantageKit режиміне ауысу"
+    switchToStandard: "Стандартты режимге ауысу"
 
   app:
     selectAssetsFolder: "Пайдаланушының AdvantageScope активтері бар қалтаны таңдау"

@@ -634,6 +634,66 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
       }
       break;
 
+    case "nt4-akit-detected-warning":
+      {
+        let prefs: Preferences = jsonfile.readFileSync(PREFS_FILENAME);
+        if (prefs.skipAkitModeWarning) return;
+        dialog
+          .showMessageBox(window, {
+            type: "info",
+            title: t("main.warnings.alert"),
+            message: t("hub.live.nt4AkitDetectedTitle"),
+            detail: t("hub.live.nt4AkitDetectedContent"),
+            buttons: [t("main.buttons.switchToAkit"), t("main.buttons.continue")],
+            defaultId: 0,
+            cancelId: 1,
+            checkboxLabel: t("main.buttons.dontShowAgain"),
+            icon: WINDOW_ICON
+          })
+          .then((response) => {
+            if (response.checkboxChecked || response.response === 0) {
+              let updatedPrefs: Preferences = jsonfile.readFileSync(PREFS_FILENAME);
+              if (response.checkboxChecked) {
+                updatedPrefs.skipAkitModeWarning = true;
+              }
+              if (response.response === 0) {
+                updatedPrefs.liveMode = "nt4-akit";
+              }
+              jsonfile.writeFileSync(PREFS_FILENAME, updatedPrefs);
+              sendAllPreferences();
+              if (response.response === 0) {
+                sendMessage(window, "start-live", message.data.sourceType);
+              }
+            }
+          });
+      }
+      break;
+
+    case "nt4-no-fields-warning":
+      {
+        dialog
+          .showMessageBox(window, {
+            type: "error",
+            title: t("main.warnings.error"),
+            message: t("hub.live.nt4NoFieldsTitle"),
+            detail: t("hub.live.nt4NoFieldsContent"),
+            buttons: [t("main.buttons.switchToStandard"), t("main.buttons.cancel")],
+            defaultId: 0,
+            cancelId: 1,
+            icon: WINDOW_ICON
+          })
+          .then((response) => {
+            if (response.response === 0) {
+              let updatedPrefs: Preferences = jsonfile.readFileSync(PREFS_FILENAME);
+              updatedPrefs.liveMode = "nt4";
+              jsonfile.writeFileSync(PREFS_FILENAME, updatedPrefs);
+              sendAllPreferences();
+              sendMessage(window, "start-live", message.data.sourceType);
+            }
+          });
+      }
+      break;
+
     case "live-rlog-start":
       rlogSockets[windowId]?.destroy();
       rlogSockets[windowId] = net.createConnection({

@@ -368,7 +368,9 @@ hub:
     connectErrorTitle: "Canlı kaynakla ilgili sorun"
     connectErrorContent: "Canlı kaynağa bağlanırken bir sorun oluştu. Lütfen bağlantı ayarlarınızı kontrol edip tekrar deneyin."
     nt4NoFieldsTitle: "NetworkTables bağlantısıyla ilgili sorun"
-    nt4NoFieldsContent: "Sunucudan hiçbir alan alınamadı. AdvantageKit modu seçili. AdvantageKit kullanmayan bir sunucuya mı bağlanıyorsunuz?"
+    nt4NoFieldsContent: "Sunucudan hiçbir alan alınamadı ve AdvantageKit modu seçili. Standart NetworkTables moduna geçmek ister misiniz?"
+    nt4AkitDetectedTitle: "AdvantageKit alanları algılandı"
+    nt4AkitDetectedContent: "AdvantageKit alanları algılandı ancak standart NetworkTables modu seçili. AdvantageKit moduna geçmek ister misiniz?"
     cannotConnectTitle: "Bağlanılamıyor"
     cannotConnectContent: "Lütfen dışa aktarmanın bitmesini bekleyin, ardından tekrar deneyin."
     cannotPublishTitle: "Yayınlanamıyor"
@@ -968,6 +970,8 @@ main:
     dontShowAgain: "Tekrar gösterme"
     reset: "Sıfırla"
     documentation: "Belgeler"
+    switchToAkit: "AdvantageKit'e geç"
+    switchToStandard: "Standart moda geç"
 
   app:
     selectAssetsFolder: "Özel AdvantageScope varlıklarını içeren klasörü seçin"

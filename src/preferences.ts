@@ -126,6 +126,7 @@ window.addEventListener("message", (event) => {
             skipLanguageWarning: oldPrefs.skipLanguageWarning,
             skipFRCCoordinateSystemWarning: oldPrefs.skipFRCCoordinateSystemWarning,
             skipFTCCoordinateSystemWarning: oldPrefs.skipFTCCoordinateSystemWarning,
+            skipAkitModeWarning: oldPrefs.skipAkitModeWarning,
             ctreLicenseAccepted: oldPrefs.ctreLicenseAccepted,
             systemcoreStaticAddress: oldPrefs.systemcoreStaticAddress,
             hasScrolledLineGraph: oldPrefs.hasScrolledLineGraph,

@@ -28,6 +28,7 @@ export default interface Preferences {
   skipLanguageWarning: boolean;
   skipFRCCoordinateSystemWarning: boolean;
   skipFTCCoordinateSystemWarning: boolean;
+  skipAkitModeWarning: boolean;
   ctreLicenseAccepted: boolean;
   systemcoreStaticAddress: "" | "usb" | "wifi";
   hasScrolledLineGraph: boolean;
@@ -73,6 +74,7 @@ export const DEFAULT_PREFS: Preferences = {
   skipLanguageWarning: false,
   skipFRCCoordinateSystemWarning: false,
   skipFTCCoordinateSystemWarning: false,
+  skipAkitModeWarning: false,
   ctreLicenseAccepted: false,
   systemcoreStaticAddress: "",
   hasScrolledLineGraph: false,
@@ -226,6 +228,9 @@ export function mergePreferences(basePrefs: Preferences, newPrefs: object) {
   }
   if ("skipFTCCoordinateSystemWarning" in newPrefs && typeof newPrefs.skipFTCCoordinateSystemWarning === "boolean") {
     basePrefs.skipFTCCoordinateSystemWarning = newPrefs.skipFTCCoordinateSystemWarning;
+  }
+  if ("skipAkitModeWarning" in newPrefs && typeof newPrefs.skipAkitModeWarning === "boolean") {
+    basePrefs.skipAkitModeWarning = newPrefs.skipAkitModeWarning;
   }
   if ("ctreLicenseAccepted" in newPrefs && typeof newPrefs.ctreLicenseAccepted === "boolean") {
     basePrefs.ctreLicenseAccepted = newPrefs.ctreLicenseAccepted;

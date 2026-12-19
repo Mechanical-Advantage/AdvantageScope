@@ -404,7 +404,9 @@ hub:
     connectErrorTitle: "Проблема с источником в реальном времени"
     connectErrorContent: "Возникла проблема при подключении к источнику в реальном времени. Проверьте настройки подключения и попробуйте снова."
     nt4NoFieldsTitle: "Проблема с подключением NetworkTables"
-    nt4NoFieldsContent: "Сервер не передал ни одного поля. Сейчас выбран режим AdvantageKit — возможно, Вы подключаетесь к серверу без AdvantageKit?"
+    nt4NoFieldsContent: "Сервер не передал ни одного поля, при этом выбран режим AdvantageKit. Хотите переключиться на стандартный режим NetworkTables?"
+    nt4AkitDetectedTitle: "Обнаружены поля AdvantageKit"
+    nt4AkitDetectedContent: "Обнаружены поля AdvantageKit, но выбран стандартный режим NetworkTables. Хотите переключиться на режим AdvantageKit?"
     cannotConnectTitle: "Не удалось подключиться"
     cannotConnectContent: "Дождитесь завершения экспорта и попробуйте снова."
     cannotPublishTitle: "Не удалось опубликовать"
@@ -1016,6 +1018,8 @@ main:
     dontShowAgain: "Больше не показывать"
     reset: "Сбросить"
     documentation: "Документация"
+    switchToAkit: "Переключиться на AdvantageKit"
+    switchToStandard: "Переключиться на стандартный режим"
 
   app:
     selectAssetsFolder: "Выберите папку, содержащую пользовательские ресурсы AdvantageScope"

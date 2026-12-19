@@ -391,7 +391,9 @@ hub:
     connectErrorTitle: "בעיה במקור החי"
     connectErrorContent: "אירעה בעיה במהלך ההתחברות למקור החי. יש לבדוק את הגדרות החיבור ולנסות שוב."
     nt4NoFieldsTitle: "בעיה בחיבור NetworkTables"
-    nt4NoFieldsContent: "לא התקבלו שדות מהשרת. נבחר מצב AdvantageKit. האם מתבצע חיבור לשרת ללא AdvantageKit?"
+    nt4NoFieldsContent: "לא התקבלו שדות מהשרת, ונבחר מצב AdvantageKit. האם תרצו לעבור למצב NetworkTables רגיל?"
+    nt4AkitDetectedTitle: "זוהו שדות AdvantageKit"
+    nt4AkitDetectedContent: "זוהו שדות AdvantageKit, אך נבחר מצב NetworkTables רגיל. האם תרצו לעבור למצב AdvantageKit?"
     cannotConnectTitle: "לא ניתן להתחבר"
     cannotConnectContent: "יש להמתין לסיום הייצוא, ולאחר מכן לנסות שוב."
     cannotPublishTitle: "לא ניתן לפרסם"
@@ -999,6 +1001,8 @@ main:
     dontShowAgain: "לא להציג שוב"
     reset: "איפוס"
     documentation: "תיעוד"
+    switchToAkit: "מעבר ל-AdvantageKit"
+    switchToStandard: "מעבר למצב רגיל"
 
   app:
     selectAssetsFolder: "בחירת תיקייה המכילה נכסי AdvantageScope מותאמים אישית"

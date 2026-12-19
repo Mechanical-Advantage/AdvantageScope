@@ -378,7 +378,9 @@ hub:
     connectErrorTitle: "Problème avec la source en direct"
     connectErrorContent: "Un problème est survenu lors de la connexion à la source en direct. Veuillez vérifier vos paramètres de connexion et réessayer."
     nt4NoFieldsTitle: "Problème avec la connexion NetworkTables"
-    nt4NoFieldsContent: "Aucun champ n'a été reçu du serveur. Le mode AdvantageKit est sélectionné. Essayez-vous de vous connecter à un serveur sans AdvantageKit?"
+    nt4NoFieldsContent: "Aucun champ n'a été reçu du serveur et le mode AdvantageKit est sélectionné. Souhaitez-vous passer au mode NetworkTables standard?"
+    nt4AkitDetectedTitle: "Champs AdvantageKit détectés"
+    nt4AkitDetectedContent: "Des champs AdvantageKit ont été détectés, mais le mode NetworkTables standard est sélectionné. Souhaitez-vous passer au mode AdvantageKit?"
     cannotConnectTitle: "Impossible de se connecter"
     cannotConnectContent: "Veuillez patienter jusqu'à la fin de l'exportation, puis réessayer."
     cannotPublishTitle: "Impossible de publier"
@@ -982,6 +984,8 @@ main:
     dontShowAgain: "Ne plus afficher"
     reset: "Réinitialiser"
     documentation: "Documentation"
+    switchToAkit: "Passer à AdvantageKit"
+    switchToStandard: "Passer au mode standard"
 
   app:
     selectAssetsFolder: "Sélectionner le dossier contenant des ressources AdvantageScope personnalisées"

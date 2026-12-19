@@ -381,7 +381,9 @@ hub:
     connectErrorTitle: "Problem with live source" # Error title for live connection failure
     connectErrorContent: "There was a problem while connecting to the live source. Please check your connection settings and try again." # Error content for live connection failure
     nt4NoFieldsTitle: "Problem with NetworkTables connection" # Error title when NT4 connection has no fields
-    nt4NoFieldsContent: "No fields were received from the server. AdvantageKit mode is selected. Are you connecting to a server without AdvantageKit?" # Error content when NT4 connection has no fields
+    nt4NoFieldsContent: "No fields were received from the server, and AdvantageKit mode is selected. Would you like to switch to standard NetworkTables mode?" # Error content when NT4 connection has no fields
+    nt4AkitDetectedTitle: "AdvantageKit fields detected" # Alert title when AdvantageKit fields are detected in standard NT4 mode
+    nt4AkitDetectedContent: "AdvantageKit fields were detected, but standard NetworkTables mode is selected. Would you like to switch to AdvantageKit mode?" # Alert content when AdvantageKit fields are detected in standard NT4 mode
     cannotConnectTitle: "Cannot connect" # Error title when connection cannot be established
     cannotConnectContent: "Please wait for the export to finish, then try again." # Error content for connection during export
     cannotPublishTitle: "Cannot publish" # Error title when publishing cannot start
@@ -990,6 +992,8 @@ main:
     dontShowAgain: "Don't Show Again" # Checkbox label to suppress future warnings
     reset: "Reset" # Reset button label
     documentation: "Documentation" # Documentation button label
+    switchToAkit: "Switch to AdvantageKit" # Button label to switch to AdvantageKit NT4 live mode
+    switchToStandard: "Switch to Standard" # Button label to switch to standard NT4 live mode
 
   app:
     selectAssetsFolder: "Select folder containing custom AdvantageScope assets" # File dialog title for custom assets

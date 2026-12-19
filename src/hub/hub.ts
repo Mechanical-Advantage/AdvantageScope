@@ -434,17 +434,17 @@ function startLive(sourceType: "robot" | "sim" | "ds") {
 
   if (!window.preferences) return;
   if (sourceType === "ds") {
-    liveSource = new NT4Source(NT4Mode.DriverStation);
+    liveSource = new NT4Source(NT4Mode.DriverStation, sourceType);
   } else {
     switch (window.preferences.liveMode) {
       case "nt4":
-        liveSource = new NT4Source(NT4Mode.Default);
+        liveSource = new NT4Source(NT4Mode.Default, sourceType);
         break;
       case "nt4-akit":
-        liveSource = new NT4Source(NT4Mode.AdvantageKit);
+        liveSource = new NT4Source(NT4Mode.AdvantageKit, sourceType);
         break;
       case "nt4-systemcore":
-        liveSource = new NT4Source(NT4Mode.Systemcore);
+        liveSource = new NT4Source(NT4Mode.Systemcore, sourceType);
         break;
       case "phoenix":
         liveSource = new PhoenixDiagnosticsSource();

@@ -391,7 +391,9 @@ hub:
     connectErrorTitle: "Problemă cu sursa live"
     connectErrorContent: "A apărut o problemă la conectarea la sursa live. Verifică setările de conexiune și încearcă din nou."
     nt4NoFieldsTitle: "Problemă la conexiunea NetworkTables"
-    nt4NoFieldsContent: "Nu s-a primit niciun câmp de la server. Este selectat modul AdvantageKit. Te conectezi la un server fără AdvantageKit?"
+    nt4NoFieldsContent: "Nu s-a primit niciun câmp de la server și este selectat modul AdvantageKit. Vrei să treci la modul NetworkTables standard?"
+    nt4AkitDetectedTitle: "Câmpuri AdvantageKit detectate"
+    nt4AkitDetectedContent: "S-au detectat câmpuri AdvantageKit, dar este selectat modul NetworkTables standard. Vrei să treci la modul AdvantageKit?"
     cannotConnectTitle: "Nu se poate realiza conexiunea"
     cannotConnectContent: "Așteaptă finalizarea exportului, apoi încearcă din nou."
     cannotPublishTitle: "Nu se poate publica"
@@ -999,6 +1001,8 @@ main:
     dontShowAgain: "Nu mai afișa"
     reset: "Resetează"
     documentation: "Documentație"
+    switchToAkit: "Treci la AdvantageKit"
+    switchToStandard: "Treci la standard"
 
   app:
     selectAssetsFolder: "Selectează folderul care conține resursele personalizate AdvantageScope"
