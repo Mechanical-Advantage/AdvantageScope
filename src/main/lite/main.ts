@@ -93,6 +93,7 @@ let popupMenu = new TinyPopupMenu();
 let assetsPromise: Promise<AdvantageScopeAssets>;
 let downloadInterval: number | null = null;
 let popupRequiresForceClose = false;
+let popupResizeObserver: ResizeObserver | null = null;
 let isReloading = false;
 let localFiles: Map<string, File> = new Map();
 
@@ -212,7 +213,7 @@ popupMenu.on("close", () => {
  */
 function openPopupWindow(
   path: string,
-  size: [number, number],
+  size: [number, number | "auto"],
   type: "pixels" | "percent",
   messageCallback?: (message: NamedMessage | any, port: MessagePort) => void,
   requireForceClose = false
@@ -223,14 +224,23 @@ function openPopupWindow(
     if (downloadInterval !== null) {
       window.clearInterval(downloadInterval);
     }
+    if (popupResizeObserver !== null) {
+      popupResizeObserver.disconnect();
+      popupResizeObserver = null;
+    }
 
+    const isAutoHeight = size[1] === "auto";
     POPUP_FRAME.style.width = size[0].toString() + (type === "pixels" ? "px" : "%");
-    POPUP_FRAME.style.height = size[1].toString() + (type === "pixels" ? "px" : "%");
+    POPUP_FRAME.style.height = isAutoHeight ? "1px" : size[1].toString() + (type === "pixels" ? "px" : "%");
+    POPUP_FRAME.style.maxHeight = isAutoHeight ? "85vh" : "";
     POPUP_FRAME.onload = () => {
       if (POPUP_FRAME.contentDocument?.documentElement) {
         POPUP_FRAME.contentDocument.documentElement.lang = lang;
         POPUP_FRAME.contentDocument.documentElement.dir = isRtl ? "rtl" : "ltr";
         POPUP_FRAME.contentDocument.documentElement.classList.toggle("dark", isDarkThemeEnabled());
+      }
+      if (isAutoHeight) {
+        POPUP_FRAME.style.visibility = "hidden";
       }
       POPUP_FRAME.hidden = false;
       HUB_FRAME.classList.add("background");
@@ -265,7 +275,33 @@ function openPopupWindow(
           { capture: true }
         );
       }
-      POPUP_FRAME.contentWindow?.focus();
+
+      if (isAutoHeight) {
+        const doc = POPUP_FRAME.contentDocument;
+        const updateHeight = () => {
+          if (!doc?.body || POPUP_FRAME.hidden) return;
+          const height = Math.ceil(doc.body.getBoundingClientRect().height);
+          if (height > 0) {
+            POPUP_FRAME.style.height = height.toString() + "px";
+          }
+        };
+        const reveal = () => {
+          if (!doc?.body || POPUP_FRAME.hidden) return;
+          updateHeight();
+          popupResizeObserver = new ResizeObserver(updateHeight);
+          popupResizeObserver.observe(doc.body);
+          POPUP_FRAME.style.visibility = "";
+          POPUP_FRAME.contentWindow?.focus();
+        };
+        const fontsReady = doc?.fonts?.ready ?? Promise.resolve();
+        fontsReady.then(() => {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(reveal);
+          });
+        });
+      } else {
+        POPUP_FRAME.contentWindow?.focus();
+      }
     };
     POPUP_FRAME.src = path;
   });
@@ -274,8 +310,14 @@ function openPopupWindow(
 /** Close any open popup windows */
 function closePopupWindow(forceClose = false) {
   if (popupRequiresForceClose && !forceClose) return;
+  if (popupResizeObserver !== null) {
+    popupResizeObserver.disconnect();
+    popupResizeObserver = null;
+  }
   window.onclick = null;
   POPUP_FRAME.onload = null;
+  POPUP_FRAME.style.visibility = "";
+  POPUP_FRAME.style.maxHeight = "";
   POPUP_FRAME.hidden = true;
   POPUP_FRAME.src = "";
   HUB_FRAME.classList.remove("background");
@@ -319,11 +361,7 @@ function openSourceListHelp(config: SourceListConfig) {
 
 /** Opens a popup window for preferences. */
 function openPreferences() {
-  const width = 400;
-  const optionRows = 10;
-  const titleRows = 2;
-  const height = optionRows * 27 + titleRows * 34 + 54;
-  openPopupWindow("www/preferences.html", [width, height], "pixels", (message) => {
+  openPopupWindow("www/preferences.html", [400, "auto"], "pixels", (message) => {
     // Check if language has changed
     let newLang = getLocale(message);
     let reload = false;
@@ -402,7 +440,7 @@ function openDownload() {
 
 /** Opens a popup window for uploading assets. */
 async function openUploadAsset() {
-  let port = await openPopupWindow("www/uploadAsset.html", [360, 120], "pixels", async () => {
+  let port = await openPopupWindow("www/uploadAsset.html", [360, "auto"], "pixels", async () => {
     closePopupWindow();
     sendMessage(hubPort, "set-assets", await loadAssets());
   });
@@ -1344,7 +1382,7 @@ async function handleHubMessage(message: NamedMessage) {
             content: t("menu.lineGraph.editRange"),
             className: lockedRange !== null ? "" : "disabled",
             async callback() {
-              let port = await openPopupWindow("www/editRange.html", [300, 108], "pixels", (message) => {
+              let port = await openPopupWindow("www/editRange.html", [300, "auto"], "pixels", (message) => {
                 closePopupWindow();
                 sendMessage(hubPort, "edit-axis", {
                   legend: legend,
@@ -1415,7 +1453,7 @@ async function handleHubMessage(message: NamedMessage) {
               {
                 content: t("menu.lineGraph.editConversion"),
                 async callback() {
-                  let port = await openPopupWindow("www/unitConversion.html", [300, 162], "pixels", (message) => {
+                  let port = await openPopupWindow("www/unitConversion.html", [300, "auto"], "pixels", (message) => {
                     closePopupWindow();
                     if (message === null) return;
                     unitConversion.autoTarget = null;
@@ -1559,7 +1597,7 @@ async function handleHubMessage(message: NamedMessage) {
             content: t("menu.tabs.renameTab"),
 
             async callback() {
-              let port = await openPopupWindow("www/renameTab.html", [300, 81], "pixels", (renameMessage) => {
+              let port = await openPopupWindow("www/renameTab.html", [300, "auto"], "pixels", (renameMessage) => {
                 closePopupWindow();
                 const newName: string = renameMessage;
                 sendMessage(hubPort, "rename-tab", {
@@ -1672,7 +1710,7 @@ async function handleHubMessage(message: NamedMessage) {
           {
             content: t("menu.field3d.setFov"),
             async callback() {
-              let port = await openPopupWindow("www/editFov.html", [300, 81], "pixels", (message) => {
+              let port = await openPopupWindow("www/editFov.html", [300, "auto"], "pixels", (message) => {
                 closePopupWindow();
                 sendMessage(hubPort, "edit-fov", message);
               });
@@ -1914,7 +1952,7 @@ window.addEventListener("load", async () => {
       if (lang === "en-US") {
         openPopupWindow(
           "www/betaWelcome.html",
-          [450, 490],
+          [450, "auto"],
           "pixels",
           () => {
             closePopupWindow(true); // Force close

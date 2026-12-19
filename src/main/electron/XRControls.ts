@@ -52,7 +52,7 @@ export namespace XRControls {
     }
 
     const width = 700;
-    const height = process.platform === "win32" ? 365 : 325;
+    const height = 325;
     window = new BrowserWindow({
       width: width,
       height: height,
@@ -60,6 +60,7 @@ export namespace XRControls {
       y: Math.floor(parentWindow.getBounds().y + parentWindow.getBounds().height / 2 - height / 2),
       resizable: false,
       useContentSize: true,
+      autoHideMenuBar: true,
       icon: WINDOW_ICON,
       show: false,
       fullscreenable: false,
@@ -94,7 +95,13 @@ export namespace XRControls {
     // Finish setup
     window.setMenu(null);
     window.setMenuBarVisibility(false);
-    window.once("ready-to-show", window.show);
+    window.once("ready-to-show", () => {
+      if (window === null || window.isDestroyed()) return;
+      window.setResizable(true);
+      window.setContentSize(width, height);
+      window.setResizable(false);
+      window.show();
+    });
     hasConfirmedClose = false;
     window.on("close", (event) => {
       if (window === null || hasConfirmedClose) return;

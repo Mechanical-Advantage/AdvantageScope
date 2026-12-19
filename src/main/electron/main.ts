@@ -23,6 +23,7 @@ import {
   nativeImage,
   nativeTheme,
   powerMonitor,
+  screen,
   shell,
   TitleBarOverlay,
   TouchBar,
@@ -3157,6 +3158,56 @@ function createHubWindow(state?: WindowState, layoutOverride?: any) {
 }
 
 /**
+ * Configures a fixed-width BrowserWindow to automatically size its content height
+ * to fit its rendered document, showing the window once the initial layout settles.
+ */
+function setupAutoHeightWindow(
+  window: Electron.BrowserWindow,
+  width: number,
+  parentWindow: Electron.BrowserWindow,
+  centerOnParent = false
+) {
+  window.setMenu(null);
+  window.setMenuBarVisibility(false);
+
+  let hasShown = false;
+  window.webContents.ipc.on("set-content-height", (_event, height: number) => {
+    if (window.isDestroyed()) return;
+    const display = !parentWindow.isDestroyed()
+      ? screen.getDisplayMatching(parentWindow.getBounds())
+      : screen.getDisplayMatching(window.getBounds());
+    const maxHeight = Math.max(200, Math.floor(display.workAreaSize.height * 0.85));
+    const targetHeight = Math.max(1, Math.min(Math.ceil(height), maxHeight));
+
+    // Temporarily enable resizing so setContentSize is honored reliably on Windows
+    window.setResizable(true);
+    window.setContentSize(width, targetHeight);
+    window.setResizable(false);
+
+    if (!hasShown) {
+      hasShown = true;
+      if ((centerOnParent || process.platform !== "darwin") && !parentWindow.isDestroyed()) {
+        const parentBounds = parentWindow.getBounds();
+        const winBounds = window.getBounds();
+        const x = Math.floor(parentBounds.x + parentBounds.width / 2 - winBounds.width / 2);
+        const y = Math.max(
+          display.workArea.y,
+          Math.floor(parentBounds.y + parentBounds.height / 2 - winBounds.height / 2)
+        );
+        window.setPosition(x, y);
+      }
+      window.show();
+    }
+  });
+
+  window.webContents.on("dom-ready", () => {
+    if (!window.isDestroyed()) {
+      window.webContents.send("enable-auto-height");
+    }
+  });
+}
+
+/**
  * Creates a new window to edit axis range.
  * @param parentWindow The parent window to use for alignment
  * @param range The window range
@@ -3167,11 +3218,13 @@ function createEditRangeWindow(
   range: [number, number],
   callback: (range: [number, number]) => void
 ) {
+  const width = 300;
   const editWindow = new BrowserWindow({
-    width: 300,
-    height: 108,
+    width: width,
+    height: 100,
     useContentSize: true,
     resizable: false,
+    autoHideMenuBar: true,
     icon: WINDOW_ICON,
     show: false,
 
@@ -3183,9 +3236,7 @@ function createEditRangeWindow(
   });
 
   // Finish setup
-  editWindow.setMenu(null);
-  editWindow.setMenuBarVisibility(false);
-  editWindow.once("ready-to-show", editWindow.show);
+  setupAutoHeightWindow(editWindow, width, parentWindow);
   editWindow.webContents.on("dom-ready", () => {
     // Create ports on reload
     const { port1, port2 } = new MessageChannelMain();
@@ -3213,11 +3264,13 @@ function createUnitConversionWindow(
   unitConversion: Units.UnitConversionPreset,
   callback: (unitConversion: Units.UnitConversionPreset | null) => void
 ) {
+  const width = 300;
   const unitConversionWindow = new BrowserWindow({
-    width: 300,
-    height: 162,
+    width: width,
+    height: 100,
     useContentSize: true,
     resizable: false,
+    autoHideMenuBar: true,
     icon: WINDOW_ICON,
     show: false,
     parent: parentWindow,
@@ -3228,9 +3281,7 @@ function createUnitConversionWindow(
   });
 
   // Finish setup
-  unitConversionWindow.setMenu(null);
-  unitConversionWindow.setMenuBarVisibility(false);
-  unitConversionWindow.once("ready-to-show", unitConversionWindow.show);
+  setupAutoHeightWindow(unitConversionWindow, width, parentWindow);
   unitConversionWindow.webContents.on("dom-ready", () => {
     // Create ports on reload
     const { port1, port2 } = new MessageChannelMain();
@@ -3258,11 +3309,13 @@ function createRenameTabWindow(
   name: string,
   callback: (newName: string) => void
 ) {
+  const width = 300;
   const renameTabWindow = new BrowserWindow({
-    width: 300,
-    height: 81,
+    width: width,
+    height: 100,
     useContentSize: true,
     resizable: false,
+    autoHideMenuBar: true,
     icon: WINDOW_ICON,
     show: false,
     parent: parentWindow,
@@ -3273,9 +3326,7 @@ function createRenameTabWindow(
   });
 
   // Finish setup
-  renameTabWindow.setMenu(null);
-  renameTabWindow.setMenuBarVisibility(false);
-  renameTabWindow.once("ready-to-show", renameTabWindow.show);
+  setupAutoHeightWindow(renameTabWindow, width, parentWindow);
   renameTabWindow.webContents.on("dom-ready", () => {
     // Create ports on reload
     const { port1, port2 } = new MessageChannelMain();
@@ -3299,11 +3350,13 @@ function createRenameTabWindow(
  * @param callback Window callback.
  */
 function createEditFovWindow(parentWindow: Electron.BrowserWindow, fov: number, callback: (newFov: number) => void) {
+  const width = 300;
   const editFovWindow = new BrowserWindow({
-    width: 300,
-    height: 81,
+    width: width,
+    height: 100,
     useContentSize: true,
     resizable: false,
+    autoHideMenuBar: true,
     icon: WINDOW_ICON,
     show: false,
 
@@ -3315,9 +3368,7 @@ function createEditFovWindow(parentWindow: Electron.BrowserWindow, fov: number, 
   });
 
   // Finish setup
-  editFovWindow.setMenu(null);
-  editFovWindow.setMenuBarVisibility(false);
-  editFovWindow.once("ready-to-show", editFovWindow.show);
+  setupAutoHeightWindow(editFovWindow, width, parentWindow);
   editFovWindow.webContents.on("dom-ready", () => {
     // Create ports on reload
     const { port1, port2 } = new MessageChannelMain();
@@ -3345,11 +3396,13 @@ function createExportWindow(
   supportsAkit: boolean,
   currentLogPath: string | null
 ) {
+  const width = 300;
   const exportWindow = new BrowserWindow({
-    width: 300,
-    height: 189,
+    width: width,
+    height: 100,
     useContentSize: true,
     resizable: false,
+    autoHideMenuBar: true,
     icon: WINDOW_ICON,
     show: false,
 
@@ -3361,9 +3414,7 @@ function createExportWindow(
   });
 
   // Finish setup
-  exportWindow.setMenu(null);
-  exportWindow.setMenuBarVisibility(false);
-  exportWindow.once("ready-to-show", exportWindow.show);
+  setupAutoHeightWindow(exportWindow, width, parentWindow);
   let isPreparingExport = false;
   exportWindow.webContents.on("dom-ready", () => {
     // Create ports on reload
@@ -3616,16 +3667,12 @@ function openPreferences(parentWindow: Electron.BrowserWindow) {
   }
 
   const width = 400;
-  const optionRows = 14;
-  const titleRows = 2;
-  const height = optionRows * 27 + titleRows * 34 + 54;
   prefsWindow = new BrowserWindow({
     width: width,
-    height: height,
-    x: Math.floor(parentWindow.getBounds().x + parentWindow.getBounds().width / 2 - width / 2),
-    y: Math.floor(parentWindow.getBounds().y + parentWindow.getBounds().height / 2 - height / 2),
+    height: 100,
     useContentSize: true,
     resizable: false,
+    autoHideMenuBar: true,
     alwaysOnTop: true,
     icon: WINDOW_ICON,
     show: false,
@@ -3636,9 +3683,7 @@ function openPreferences(parentWindow: Electron.BrowserWindow) {
   });
 
   // Finish setup
-  prefsWindow.setMenu(null);
-  prefsWindow.setMenuBarVisibility(false);
-  prefsWindow.once("ready-to-show", prefsWindow.show);
+  setupAutoHeightWindow(prefsWindow, width, parentWindow, true);
   prefsWindow.webContents.on("dom-ready", () => {
     // Create ports on reload
     const { port1, port2 } = new MessageChannelMain();
@@ -3828,12 +3873,12 @@ function openSourceListHelp(parentWindow: Electron.BrowserWindow, config: Source
  */
 function openBetaWelcome(parentWindow: Electron.BrowserWindow) {
   const width = 450;
-  const height = process.platform === "win32" ? 530 : 490;
   let betaWelcome = new BrowserWindow({
     width: width,
-    height: height,
+    height: 100,
     useContentSize: true,
     resizable: false,
+    autoHideMenuBar: true,
     icon: WINDOW_ICON,
     show: false,
     parent: parentWindow,
@@ -3843,8 +3888,7 @@ function openBetaWelcome(parentWindow: Electron.BrowserWindow) {
     }
   });
   // Finish setup
-  betaWelcome.setMenu(null);
-  betaWelcome.setMenuBarVisibility(false);
+  setupAutoHeightWindow(betaWelcome, width, parentWindow);
   betaWelcome.on("close", () => {
     app.quit();
   });
@@ -3860,7 +3904,6 @@ function openBetaWelcome(parentWindow: Electron.BrowserWindow) {
       shouldPromptBetaSurvey(); // Ensures survey is scheduled
     });
     port2.start();
-    betaWelcome.show();
   });
   betaWelcome.loadFile(path.join(__dirname, "../www/betaWelcome.html"));
 }
