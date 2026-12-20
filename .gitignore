@@ -1,8 +1,8 @@
 /node_modules
 /dist
 /bundles
-/lite/static/bundles
-/lite/static/bundledAssets
+/lite/dist
+/lite/bundledAssets
 /lite/ascope_assets
 /lite/ipk/build
 /lite/ipk/*.ipk

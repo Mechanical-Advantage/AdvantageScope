@@ -11,6 +11,7 @@ import yaml from "@rollup/plugin-yaml";
 import { execSync } from "child_process";
 import fs from "fs";
 import { replacePlugin } from "rolldown/plugins";
+import { createLiteStage } from "./liteStagePlugin.mjs";
 
 const isWpilib = process.env.ASCOPE_DISTRIBUTION === "WPILIB";
 const isDS = process.env.ASCOPE_DISTRIBUTION === "LITEDS";
@@ -22,10 +23,17 @@ try {
     .toString()
     .trim();
 } catch {}
+const buildDate = new Date().toISOString();
+const packageJson = JSON.parse(
+  fs.readFileSync("package.json", {
+    encoding: "utf-8"
+  })
+);
+const liteStage = isLite ? createLiteStage({ isDS }) : null;
 const licenseHeader =
   "// Copyright (c) 2021-2026 Littleton Robotics\n// http://github.com/Mechanical-Advantage\n//\n// Use of this source code is governed by a BSD\n// license that can be found in the LICENSE file\n// at the resources directory of this application.\n";
 const liteI18nLoader =
-  "if (typeof window !== 'undefined' ) {window.t = window.parent.t; window.lang = window.parent.lang}";
+  "if (typeof window !== 'undefined' && window.parent !== window) { window.t = window.parent.t; window.lang = window.parent.lang; }";
 
 /**
  * @import { RolldownOptions } from "rolldown"
@@ -36,16 +44,12 @@ const liteI18nLoader =
  * @returns {RolldownOptions}
  */
 function bundle(input, isMain, isXRClient, external = []) {
-  const packageJson = JSON.parse(
-    fs.readFileSync("package.json", {
-      encoding: "utf-8"
-    })
-  );
   return {
     input: input.map((input) => "src/" + input),
     output: {
-      dir: (isLite ? "lite/static/" : "") + "bundles/",
+      dir: liteStage ? liteStage.bundlesDir : "bundles/",
       chunkFileNames: "chunk/[name].js",
+      cleanDir: isLite,
       format: isMain ? "cjs" : "es",
       banner: licenseHeader + (isLite && !isMain ? liteI18nLoader : ""),
       comments: false,
@@ -74,14 +78,15 @@ function bundle(input, isMain, isXRClient, external = []) {
                 presets: [["@babel/preset-env", { modules: false }]],
                 compact: true,
                 targets: "> 0.1%, not dead"
-              })
+              }),
+              liteStage.plugin
             ]
           : []),
       replacePlugin(
         {
           __distribution__: isWpilib ? "WPILib" : isDS ? "LiteDS" : isLite ? "Lite" : "FRC6328",
           __version__: packageJson.version,
-          __build_date__: new Date().toISOString(),
+          __build_date__: buildDate,
           __build_type__: buildType,
           __commit_hash__: commitHash,
           __copyright__: packageJson.build.copyright
@@ -118,10 +123,9 @@ export default (cliArgs) => {
   }
 
   return [
-    // Main bundles
-    ...(isLite
-      ? [bundle(["main/lite/main.ts"], false, false)]
-      : [
+    // Main bundles (Electron)
+    ...(!isLite
+      ? [
           bundle(["main/electron/main.ts"], true, false, [
             "electron",
             "fs",
@@ -139,11 +143,13 @@ export default (cliArgs) => {
             "@rev-robotics/revlog-converter"
           ]),
           bundle(["preload.ts"], true, false, ["electron"])
-        ]),
+        ]
+      : []),
 
     // App bundles
     bundle(
       [
+        ...(isLite ? ["main/lite/main.ts"] : []),
         "hub/hub.ts",
         ...(!isLite ? ["satellite.ts"] : []),
 
