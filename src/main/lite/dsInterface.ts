@@ -39,9 +39,10 @@ export async function fetchDsForceEnglish(timeoutMs = 500): Promise<boolean> {
  * Watches the Driver Station WebSocket endpoint (`/ipws`) for `forceEnglish` updates.
  * Automatically reconnects if the connection closes.
  */
-export function watchDsForceEnglish(onUpdate: (forceEnglish: boolean) => void): void {
+export function watchDsForceEnglish(onUpdate: (forceEnglish: boolean) => void, onReconnect?: () => void): void {
   const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
   const url = `${protocol}//${window.location.host}${IPWS_ENDPOINT}`;
+  let hasConnectedBefore = false;
 
   const connect = () => {
     let ws: WebSocket;
@@ -51,6 +52,13 @@ export function watchDsForceEnglish(onUpdate: (forceEnglish: boolean) => void): 
       window.setTimeout(connect, RECONNECT_DELAY_MS);
       return;
     }
+
+    ws.addEventListener("open", () => {
+      if (hasConnectedBefore) {
+        onReconnect?.();
+      }
+      hasConnectedBefore = true;
+    });
 
     ws.addEventListener("message", (event) => {
       if (typeof event.data !== "string") return;

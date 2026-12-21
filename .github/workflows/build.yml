@@ -157,7 +157,7 @@ jobs:
         run: |
           mkdir advantagescopelite-desktop
           cp lite/lite_server.py advantagescopelite-desktop/lite_server.py
-          cp -rL lite/static advantagescopelite-desktop/static
+          cp -rL lite/dist advantagescopelite-desktop/dist
       - name: Upload development artifact (desktop)
         uses: actions/upload-artifact@v7
         with:
@@ -210,8 +210,7 @@ jobs:
           ASCOPE_DISTRIBUTION: LITEDS
       - name: Prepare artifact
         run: |
-          mkdir docs/build
-          cp -rL lite/static advantagescopelite-ds
+          cp -rL lite/dist advantagescopelite-ds
       - name: Upload development artifact
         uses: actions/upload-artifact@v7
         with:
