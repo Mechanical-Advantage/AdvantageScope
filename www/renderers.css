@@ -729,6 +729,10 @@ table.console-table tr.error.selected td {
     background-color: #222;
   }
 
+  table.console-table th:not(:first-child) input::-webkit-search-cancel-button {
+    filter: invert(100%);
+  }
+
   table.console-table td span.highlight {
     color: black;
   }
