@@ -2,7 +2,7 @@
 
 AdvantageScope XR מפיחה חיים בתצוגת 👀 [מגרש 3D](/tab-reference/3d-field) במציאות רבודה (AR), ומאפשרת להציג נתונים בדרכים חדשות לגמרי. תוכלו לצפות במסלול אוטונומי בסימולציה בגודל טבעי, לבחון אסטרטגיית משחק על גבי מודל מגרש שולחני, להקרין מידע דיאגנוסטי על גבי רובוט אמיתי, ועוד! הסרטון למטה מדגים כמה שימושים אפשריים:
 
-<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube.com/embed/gWPhQyB66DQ" title="AdvantageScope XR: Feature Overview" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/gWPhQyB66DQ" title="AdvantageScope XR: Feature Overview" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## דרישות {#requirements}
 

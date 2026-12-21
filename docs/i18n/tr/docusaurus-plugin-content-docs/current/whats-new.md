@@ -29,7 +29,7 @@ AdvantageScope 2027, yeni Systemcore robot kontrolcüsü ve WPILib 2027 ile soru
 
 [AdvantageScope Lite](/more-features/advantagescope-lite), AdvantageScope'un görselleştirme ve analiz araçlarını doğrudan web tarayıcınıza getirir. Hem Systemcore web arayüzünden hem de FIRST Driver Station içinden **kurulum gerektirmeden** erişilebilir.
 
-<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demosu" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demosu" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## 🎮 FIRST Driver Station {#first-driver-station}
 

@@ -29,7 +29,7 @@ AdvantageScope 2027 is built for seamless operation with the new Systemcore robo
 
 [AdvantageScope Lite](/more-features/advantagescope-lite) brings AdvantageScope's visualization and analysis tools directly to your web browser. It's accessible both from the Systemcore web interface and inside the FIRST Driver Station with **no installation required**.
 
-<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## 🎮 FIRST Driver Station {#first-driver-station}
 

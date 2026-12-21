@@ -29,7 +29,7 @@ AdvantageScope 2027 בנויה לפעולה חלקה עם בקר הרובוט ה
 
 [AdvantageScope Lite](/more-features/advantagescope-lite) מביאה את כלי הוויזואליזציה והניתוח של AdvantageScope ישירות לדפדפן האינטרנט שלכם. היא נגישה הן מממשק הווב של Systemcore והן מתוך FIRST Driver Station **ללא צורך בהתקנה**.
 
-<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube.com/embed/lHsak9Mmx2M" title="הדגמת AdvantageScope Lite" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/lHsak9Mmx2M" title="הדגמת AdvantageScope Lite" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## 🎮 FIRST Driver Station {#first-driver-station}
 

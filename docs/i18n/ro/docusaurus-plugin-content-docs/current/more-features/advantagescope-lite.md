@@ -6,7 +6,7 @@ sidebar_position: 2
 
 AdvantageScope Lite este o versiune care rulează în browser a aplicației AdvantageScope, accesibilă direct din interfața web a FIRST Driver Station și Systemcore. Include majoritatea funcționalităților de bază ale aplicației desktop, însă câteva funcții lipsesc din cauza unor limitări de compatibilitate (inclusiv anumite tipuri de file, formate de log și opțiuni asociate).
 
-<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 _Mai sus este prezentată interfața în limba engleză._
 

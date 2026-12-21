@@ -6,7 +6,7 @@ sidebar_position: 2
 
 يُعدّ AdvantageScope Lite إصدارًا يعمل عبر المتصفح من AdvantageScope، ويمكن الوصول إليه من واجهة الويب في FIRST Driver Station وSystemcore. يتضمن هذا الإصدار معظم الميزات الأساسية لتطبيق سطح المكتب AdvantageScope، غير أن بعض الميزات غير متوفرة فيه بسبب قيود التوافق (بما في ذلك بعض أنواع علامات التبويب وتنسيقات السجلات والميزات المرتبطة بها).
 
-<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 _تظهر الواجهة في الفيديو أعلاه باللغة الإنجليزية._
 

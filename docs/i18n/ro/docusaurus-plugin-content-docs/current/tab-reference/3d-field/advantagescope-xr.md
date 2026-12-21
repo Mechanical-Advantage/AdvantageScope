@@ -2,7 +2,7 @@
 
 AdvantageScope XR aduce la viață vizualizarea 👀 [Teren 3D](/tab-reference/3d-field) în realitate augmentată, ca să poți analiza datele în moduri complet noi. Vezi o simulare a autonomului în mărime naturală, analizează strategia de meci cu un model de teren pe masă, suprapune informații de diagnosticare peste un robot real și multe altele! Videoclipul de mai jos îți arată câteva moduri în care poți folosi această funcție:
 
-<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube.com/embed/gWPhQyB66DQ" title="AdvantageScope XR: Feature Overview" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/gWPhQyB66DQ" title="AdvantageScope XR: Feature Overview" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## Cerințe {#requirements}
 

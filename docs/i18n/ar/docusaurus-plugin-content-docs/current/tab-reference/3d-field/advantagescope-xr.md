@@ -2,7 +2,7 @@
 
 ينقل AdvantageScope XR عرض 👀 [ملعب ثلاثي الأبعاد](/tab-reference/3d-field) إلى الواقع المعزز (AR)، مما يتيح لك استعراض البيانات بطرق جديدة كليًا. يمكنك مشاهدة محاكاة للتحكم الذاتي بالحجم الكامل، ومراجعة استراتيجية المباراة باستخدام نموذج ملعب على الطاولة، وعرض المعلومات التشخيصية فوق روبوت حقيقي، وغير ذلك الكثير! يوضح الفيديو أدناه عدة حالات استخدام لهذه الميزة:
 
-<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube.com/embed/gWPhQyB66DQ" title="AdvantageScope XR: Feature Overview" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/gWPhQyB66DQ" title="AdvantageScope XR: Feature Overview" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## المتطلبات {#requirements}
 

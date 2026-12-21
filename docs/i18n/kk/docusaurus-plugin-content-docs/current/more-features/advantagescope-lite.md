@@ -6,7 +6,7 @@ sidebar_position: 2
 
 AdvantageScope Lite — FIRST Driver Station бағдарламасынан және Systemcore веб-интерфейсінен қолжетімді AdvantageScope қолданбасының браузерлік нұсқасы. AdvantageScope жұмыс үстелі қолданбасының негізгі мүмкіндіктерінің көбі AdvantageScope Lite нұсқасында да бар. Дегенмен үйлесімділік шектеулеріне байланысты кейбір мүмкіндіктер (соның ішінде жекелеген қойынды түрлері, журнал пішімдері және олармен байланысты функциялар) қамтылмаған.
 
-<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 _Жоғарыда ағылшын тіліндегі интерфейс көрсетілген._
 

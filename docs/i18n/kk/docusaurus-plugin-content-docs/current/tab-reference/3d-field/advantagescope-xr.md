@@ -2,7 +2,7 @@
 
 AdvantageScope XR толықтырылған шынайылықта 👀 [3D алаңы](/tab-reference/3d-field) көрінісіне жан бітіріп, деректерді мүлдем жаңа тәсілдермен визуализациялауға мүмкіндік береді. Модельденген автономды режимді шынайы өлшемде көріңіз, үстел үстіндегі алаң үлгісімен матч стратегиясын талқылаңыз, нақты роботтың үстіне диагностикалық ақпаратты шығарыңыз және тағы басқа көптеген мүмкіндіктерді пайдаланыңыз! Төмендегі бейнеде бұл мүмкіндікті қолданудың бірнеше жолы көрсетілген:
 
-<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube.com/embed/gWPhQyB66DQ" title="AdvantageScope XR: Feature Overview" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/gWPhQyB66DQ" title="AdvantageScope XR: Feature Overview" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## Талаптар {#requirements}
 

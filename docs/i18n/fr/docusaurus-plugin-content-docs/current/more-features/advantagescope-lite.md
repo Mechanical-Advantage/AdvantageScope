@@ -6,7 +6,7 @@ sidebar_position: 2
 
 AdvantageScope Lite est la version navigateur d'AdvantageScope, accessible directement depuis la console de pilotage FIRST et l'interface web de Systemcore. Elle reprend la plupart des fonctionnalités de base de l'application de bureau, mais certaines options (comme certains types d'onglets ou formats de journaux) ne sont pas disponibles pour des raisons de compatibilité.
 
-<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 _L'interface en anglais est illustrée ci-dessus._
 

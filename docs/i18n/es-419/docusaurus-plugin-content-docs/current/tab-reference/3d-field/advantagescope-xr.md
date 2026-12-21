@@ -2,7 +2,7 @@
 
 AdvantageScope XR lleva la vista 👀 [Campo 3D](/tab-reference/3d-field) a la realidad aumentada para que explores tus datos de formas completamente nuevas. Puedes ver un autónomo simulado en tamaño real, planear la estrategia del partido con una maqueta del campo sobre la mesa, superponer diagnósticos encima de tu robot real y mucho más. En este video puedes ver varios ejemplos de lo que logra:
 
-<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube.com/embed/gWPhQyB66DQ" title="AdvantageScope XR: Feature Overview" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/gWPhQyB66DQ" title="AdvantageScope XR: Feature Overview" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## Requisitos {#requirements}
 

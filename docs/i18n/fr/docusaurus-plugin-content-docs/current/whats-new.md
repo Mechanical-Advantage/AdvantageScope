@@ -29,7 +29,7 @@ AdvantageScope 2027 est conçu pour fonctionner de manière fluide avec le nouve
 
 [AdvantageScope Lite](/more-features/advantagescope-lite) apporte les outils de visualisation et d'analyse d'AdvantageScope directement dans votre navigateur web. Il est accessible depuis l'interface web de Systemcore ainsi que dans la FIRST Driver Station, **sans aucune installation requise**.
 
-<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube.com/embed/lHsak9Mmx2M" title="Démonstration d'AdvantageScope Lite" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/lHsak9Mmx2M" title="Démonstration d'AdvantageScope Lite" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## 🎮 FIRST Driver Station {#first-driver-station}
 

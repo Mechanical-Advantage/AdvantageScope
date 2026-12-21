@@ -29,7 +29,7 @@ AdvantageScope 2027 專為與全新 Systemcore 機器人控制器及 WPILib 2027
 
 [AdvantageScope Lite](/more-features/advantagescope-lite) 將 AdvantageScope 的視覺化與分析工具直接帶入網頁瀏覽器，可從 Systemcore 網頁介面以及 FIRST Driver Station 內部直接存取，**無需安裝**。
 
-<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## 🎮 FIRST Driver Station {#first-driver-station}
 

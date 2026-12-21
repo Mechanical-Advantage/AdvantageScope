@@ -2,7 +2,7 @@
 
 AdvantageScope XR, 👀 [3B saha](/tab-reference/3d-field) görünümünü artırılmış gerçeklik (AR) ile fiziksel ortama taşıyarak verilerinizi yepyeni yollarla incelemenizi sağlar. Simüle edilmiş bir otonomu gerçek boyutunda izleyin, masaüstü saha modeliyle maç stratejisi kurun, gerçek robotunuzun üzerine tanılama verilerini bindirin ve çok daha fazlasını yapın! Aşağıdaki videoda bu özelliğin farklı kullanım örneklerini görebilirsiniz:
 
-<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube.com/embed/gWPhQyB66DQ" title="AdvantageScope XR: Feature Overview" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/gWPhQyB66DQ" title="AdvantageScope XR: Feature Overview" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## Gereksinimler {#requirements}
 

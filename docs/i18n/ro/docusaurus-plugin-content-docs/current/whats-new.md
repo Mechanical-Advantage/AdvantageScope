@@ -29,7 +29,7 @@ AdvantageScope 2027 este construit pentru o funcționare fluidă cu noul control
 
 [AdvantageScope Lite](/more-features/advantagescope-lite) aduce instrumentele de vizualizare și analiză ale AdvantageScope direct în browserul tău web. Este accesibil atât din interfața web Systemcore, cât și din interiorul FIRST Driver Station, **fără a necesita instalare**.
 
-<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube.com/embed/lHsak9Mmx2M" title="Demonstrație AdvantageScope Lite" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/lHsak9Mmx2M" title="Demonstrație AdvantageScope Lite" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## 🎮 FIRST Driver Station {#first-driver-station}
 
