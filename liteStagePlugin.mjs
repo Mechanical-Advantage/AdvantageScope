@@ -84,7 +84,8 @@ export function createLiteStage({ isDS }) {
           linkOrCopy("lite/static/icons", path.join(versionDir, "icons"));
           linkOrCopy("lite/static/popups.css", path.join(versionDir, "popups.css"));
           if (!isDS) {
-            linkOrCopy("lite/static/docs", path.join(versionDir, "docs"));
+            fs.mkdirSync(path.join(versionDir, "docs"), { recursive: true });
+            linkOrCopy("docs/build", path.join(versionDir, "docs", "build"));
           }
         }
         writeIndexHtml();
