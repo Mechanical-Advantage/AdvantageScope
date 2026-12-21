@@ -76,18 +76,10 @@ bool_val = tunable_boolean.get()
 
 ## Tuning With AdvantageKit {#tuning-with-advantagekit}
 
-Fields published by AdvantageKit to the `AdvantageKit` subtable are output-only and cannot be edited. However, users can publish fields from user code that are tunable from AdvantageScope. **Any fields published to the "/Tuning" table on NetworkTables will appear under the "Tuning" table when using the "NetworkTables (AdvantageKit)" live source.**
+Fields published by AdvantageKit to the `AdvantageKit` subtable are output-only and cannot be edited. However, AdvantageKit automatically integrates with WPILib's [Tunables API](#wpilib-tunables) (see the [AdvantageKit documentation](https://docs.advantagekit.org/features/built-in-logging/tunables) for details).
 
-For example, a tunable number can be published using the [`LoggedNetworkNumber`](https://docs.advantagekit.org/data-flow/recording-inputs/dashboard-inputs) class:
-
-```java
-LoggedNetworkNumber tunableNumber = new LoggedNetworkNumber("/Tuning/MyTunableNumber", 0.0);
-```
-
-:::note
-Note that keys must include the leading slash (e.g. `/Tuning/MyTunableNumber`, not `Tuning/MyTunableNumber`).
-:::
+Any fields published to the "/Tunables" (or legacy "/Tuning") table on NetworkTables will appear under the corresponding top-level table when using the "NetworkTables (AdvantageKit)" live source.
 
 :::warning
-The `NetworkInputs` subtable **cannot be edited**, since it is used by AdvantageKit to record network values for logging and replay. Use the `Tuning` table to interact with network inputs in real time.
+The `TunableInputs` (or legacy `NetworkInputs`) subtable **cannot be edited**, since it is used by AdvantageKit to record tunable values for logging and replay. Use the `Tunables` (or `Tuning`) table to interact with tunable values in real time.
 :::
