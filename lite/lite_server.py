@@ -19,7 +19,7 @@ import zipfile
 from multipart import parse_options_header, MultipartParser
 
 PORT = 5808
-ROOT = os.path.abspath("static")
+ROOT = os.path.abspath("dist")
 IS_SYSTEMCORE = hasattr(os, "uname") and os.uname().nodename == "robot"
 EXTRA_ASSETS_PATH = "/home/systemcore/ascope_assets" if IS_SYSTEMCORE else os.path.abspath("ascope_assets")
 BUNDLED_ASSETS_PATH = os.path.join(ROOT, "bundledAssets")
@@ -44,7 +44,23 @@ def _resolve_within(base_dir, *paths):
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
-    def _send_response_with_compression(self, status_code, content_type, source_data, allow_gzip=True):
+    def _etag_matches(self, etag):
+        """Checks whether an If-None-Match header matches the given ETag using weak comparison."""
+        header = self.headers.get("If-None-Match")
+        if not header:
+            return False
+        target = etag.removeprefix("W/")
+        return any(t in ("*", target) for t in (raw.strip().removeprefix("W/") for raw in header.split(",")))
+
+    def _send_response_with_compression(
+        self,
+        status_code,
+        content_type,
+        source_data,
+        allow_gzip=True,
+        cache_control="no-store",
+        etag=None,
+    ):
         """Sends a response, compressing it with gzip if appropriate."""
         use_gzip = (
             allow_gzip
@@ -60,14 +76,39 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         self.send_response(status_code)
         self.send_header("Content-type", content_type)
         self.send_header("Content-Length", str(len(data)))
+        if cache_control is not None:
+            self.send_header("Cache-Control", cache_control)
+        if etag is not None:
+            self.send_header("ETag", etag)
+        if allow_gzip:
+            self.send_header("Vary", "Accept-Encoding")
         if use_gzip:
             self.send_header("Content-Encoding", "gzip")
         self.end_headers()
 
         self.wfile.write(data)
 
-    def _send_file_response(self, status_code, content_type, filepath):
-        """Reads and sends a file response."""
+    def _send_file_response(self, status_code, content_type, filepath, cache_control="no-cache"):
+        """Reads and sends a file response, handling conditional 304 responses when cacheable."""
+        allow_gzip = not filepath.lower().endswith(UNCOMPRESSED_SUFFIXES)
+        etag = None
+
+        if cache_control != "no-store":
+            try:
+                stat = os.stat(filepath)
+            except Exception as e:
+                self.send_error(500, f"Error serving file: {e}")
+                return
+            etag = f'W/"{stat.st_mtime_ns:x}-{stat.st_size:x}"'
+            if status_code == 200 and self._etag_matches(etag):
+                self.send_response(304)
+                self.send_header("Cache-Control", cache_control)
+                self.send_header("ETag", etag)
+                if allow_gzip:
+                    self.send_header("Vary", "Accept-Encoding")
+                self.end_headers()
+                return
+
         try:
             with open(filepath, "rb") as f:
                 file_content = f.read()
@@ -75,8 +116,14 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             self.send_error(500, f"Error serving file: {e}")
             return
 
-        allow_gzip = not filepath.lower().endswith(UNCOMPRESSED_SUFFIXES)
-        self._send_response_with_compression(status_code, content_type, file_content, allow_gzip=allow_gzip)
+        self._send_response_with_compression(
+            status_code,
+            content_type,
+            file_content,
+            allow_gzip=allow_gzip,
+            cache_control=cache_control,
+            etag=etag,
+        )
 
     def do_GET(self):
         request = urllib.parse.urlparse(self.path)
@@ -145,7 +192,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 if any(filename.endswith(suffix) for suffix in ALLOWED_LOG_SUFFIXES):
                     full_path = os.path.join(query["folder"][0], filename)
                     if os.path.exists(full_path):
-                        self._send_file_response(200, "application/octet-stream", full_path)
+                        self._send_file_response(200, "application/octet-stream", full_path, cache_control="no-store")
                         return
             self.send_error(404, f"File not found: {request.path}")
 
@@ -164,7 +211,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 mimetype, _ = mimetypes.guess_type(filepath)
                 if not mimetype:
                     mimetype = "application/octet-stream"
-                self._send_file_response(200, mimetype, filepath)
+                cache_control = "no-store" if request.path == WEBROOT + "/build.json" else "no-cache"
+                self._send_file_response(200, mimetype, filepath, cache_control=cache_control)
             else:
                 self.send_error(404, f"File not found: {self.path}")
 

@@ -6,7 +6,7 @@ sidebar_position: 2
 
 AdvantageScope Lite 是 AdvantageScope 的網頁版，可直接從 FIRST Driver Station 和 Systemcore 網頁介面開啟。它保留了桌面版大部分的基本功能，不過受限於相容性，部分功能並未提供（包含特定分頁類型、日誌格式與相關功能）。
 
-<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 _上圖所示為英文介面。_
 

@@ -1,6 +1,7 @@
 node_modules
 dist
 bundles
+lite/dist
 src/licenses.json
 docs/build
 docs/snippets

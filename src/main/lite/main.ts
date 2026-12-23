@@ -86,6 +86,7 @@ declare global {
   interface Window {
     t: TFunction;
     lang: string;
+    checkServerBuildId?: (force?: boolean) => Promise<boolean>;
   }
 }
 
@@ -403,7 +404,9 @@ function openDownload() {
         let updateList = async () => {
           let response: Response;
           try {
-            response = await fetch(`logs?folder=${encodeURIComponent(path)}`);
+            response = await fetch(new URL(`logs?folder=${encodeURIComponent(path)}`, window.location.href), {
+              cache: "no-store"
+            });
           } catch (e) {
             sendMessage(port, "show-error", "Fetch failed");
             return;
@@ -539,6 +542,17 @@ async function initHub() {
       return;
     }
     event.preventDefault();
+    const activeElement = HUB_FRAME.contentDocument?.activeElement;
+    if (
+      activeElement !== null &&
+      activeElement !== undefined &&
+      "tagName" in activeElement &&
+      typeof activeElement.tagName === "string" &&
+      activeElement.tagName.toLowerCase() === "iframe"
+    ) {
+      (activeElement as HTMLElement).blur();
+    }
+    HUB_FRAME.contentWindow?.focus();
   });
   HUB_FRAME.contentWindow?.addEventListener("mousemove", (event) => event.preventDefault());
 
@@ -546,6 +560,42 @@ async function initHub() {
   HUB_FRAME.contentWindow?.addEventListener("keydown", (event) => processKeydown(event as KeyboardEvent), {
     capture: true
   });
+
+  // Forward keyboard shortcuts from nested iframes (e.g., documentation)
+  const attachedIframeDocuments = new WeakSet<Document>();
+  const attachIframeKeydown = (iframe: HTMLIFrameElement) => {
+    try {
+      const contentDocument = iframe.contentDocument;
+      const contentWindow = iframe.contentWindow;
+      if (contentDocument && contentWindow && !attachedIframeDocuments.has(contentDocument)) {
+        attachedIframeDocuments.add(contentDocument);
+        contentWindow.addEventListener("keydown", (event) => processKeydown(event as KeyboardEvent), {
+          capture: true
+        });
+      }
+    } catch {
+      // Cross-origin iframe
+    }
+  };
+  HUB_FRAME.contentDocument?.querySelectorAll("iframe").forEach((iframe) => {
+    attachIframeKeydown(iframe);
+  });
+  HUB_FRAME.contentDocument?.addEventListener(
+    "load",
+    (event) => {
+      const target = event.target;
+      if (
+        target !== null &&
+        typeof target === "object" &&
+        "tagName" in target &&
+        typeof target.tagName === "string" &&
+        target.tagName.toLowerCase() === "iframe"
+      ) {
+        attachIframeKeydown(target as HTMLIFrameElement);
+      }
+    },
+    { capture: true }
+  );
 }
 
 async function handleHubMessage(message: NamedMessage) {
@@ -738,7 +788,15 @@ async function handleHubMessage(message: NamedMessage) {
 
         let response: Response;
         try {
-          response = await fetch(`logs/${encodeURIComponent(path)}?folder=${encodeURIComponent(prefs.remotePath)}`);
+          response = await fetch(
+            new URL(
+              `logs/${encodeURIComponent(path)}?folder=${encodeURIComponent(prefs.remotePath)}`,
+              window.location.href
+            ),
+            {
+              cache: "no-store"
+            }
+          );
         } catch (e) {
           sendMessage(hubPort, "historical-data", {
             files: [null],
@@ -1959,29 +2017,39 @@ function processKeydown(event: KeyboardEvent): boolean {
 
 // Get elements on page load
 window.addEventListener("load", async () => {
+  // Check for a newer server build before initializing
+  if (await window.checkServerBuildId?.()) return;
+
   // Initialize locale (awaiting DS force English preference in Lite DS)
   dsForceEnglish = await dsForceEnglishPromise;
   initLocale();
 
   // Watch for live force English updates from Driver Station
   if (DISTRIBUTION === Distribution.LiteDS) {
-    watchDsForceEnglish((newForceEnglish) => {
-      if (newForceEnglish === dsForceEnglish) return;
-      dsForceEnglish = newForceEnglish;
-      let newLang = getLocale();
-      if (newLang !== lang && !isReloading && !isLanguagePromptOpen) {
-        isLanguagePromptOpen = true;
-        let shouldReload = confirm(
-          t("main.language.reloadResetLite", { lng: newLang }) + "\n\n" + t("main.language.reloadResetLite")
-        );
-        isLanguagePromptOpen = false;
-        if (shouldReload) {
-          isReloading = true;
-          localStorage.removeItem(LocalStorageKeys.STATE);
-          location.reload();
+    watchDsForceEnglish(
+      (newForceEnglish) => {
+        if (newForceEnglish === dsForceEnglish) return;
+        dsForceEnglish = newForceEnglish;
+        let newLang = getLocale();
+        if (newLang !== lang && !isReloading && !isLanguagePromptOpen) {
+          isLanguagePromptOpen = true;
+          let shouldReload = confirm(
+            t("main.language.reloadResetLite", { lng: newLang }) + "\n\n" + t("main.language.reloadResetLite")
+          );
+          isLanguagePromptOpen = false;
+          if (shouldReload) {
+            isReloading = true;
+            localStorage.removeItem(LocalStorageKeys.STATE);
+            location.reload();
+          }
         }
+      },
+      () => {
+        window.checkServerBuildId?.(true).then((reloading) => {
+          if (reloading) isReloading = true;
+        });
       }
-    });
+    );
   }
 
   // Set tab title

@@ -29,7 +29,7 @@ AdvantageScope 2027 नए Systemcore रोबोट कंट्रोलर �
 
 [AdvantageScope लाइट](/more-features/advantagescope-lite) AdvantageScope के विज़ुअलाइज़ेशन और विश्लेषण टूल्स को सीधे आपके वेब ब्राउज़र में लाता है। यह Systemcore वेब इंटरफ़ेस और FIRST ड्राइवर स्टेशन के अंदर से **बिना किसी इंस्टॉलेशन** के उपलब्ध है।
 
-<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## 🎮 FIRST ड्राइवर स्टेशन {#first-driver-station}
 

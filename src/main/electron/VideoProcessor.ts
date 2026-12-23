@@ -6,7 +6,7 @@
 // at the root directory of this project.
 
 import { ChildProcess, spawn } from "child_process";
-import { BrowserWindow, Menu, MenuItem, app, clipboard, dialog } from "electron";
+import { BrowserWindow, Menu, app, clipboard, dialog } from "electron";
 import fs from "fs";
 import jsonfile from "jsonfile";
 import crypto from "node:crypto";
@@ -20,6 +20,7 @@ import VideoSource from "../../shared/VideoSource";
 import { createUUID, zfill } from "../../shared/util";
 import { PREFS_FILENAME, VIDEO_CACHE, VIDEO_CACHE_FALLBACK, WINDOW_ICON } from "./ElectronConstants";
 import getElectronPlatform from "./getElectronPlatform";
+import { createMenuItem } from "./menuBuilder";
 
 export class VideoProcessor {
   private static FFMPEG_DOWNLOAD_INFO: { [key: string]: { url: string; sha256: string } } = {
@@ -710,7 +711,7 @@ export class VideoProcessor {
         let resolved = false;
         for (let i = 0; i < videoKeys.length; i++) {
           menu.append(
-            new MenuItem({
+            createMenuItem({
               label: titles[i],
               click() {
                 resolved = true;

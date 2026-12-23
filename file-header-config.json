@@ -2,6 +2,7 @@
   "ignore": [
     "**/!(*.js|*.mjs|*.ts|*.tsx|*.swift|*.html|*.css|*.c|*.h|*.metal|*.py)",
     "bundles",
+    "lite/dist",
     "docs/build",
     "docs/snippets",
     "docs/.docusaurus",

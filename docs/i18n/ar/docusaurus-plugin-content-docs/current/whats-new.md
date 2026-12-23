@@ -29,7 +29,7 @@ sidebar_position: 2
 
 ينقل [AdvantageScope Lite](/more-features/advantagescope-lite) أدوات العرض والتحليل في AdvantageScope مباشرة إلى متصفح الويب الخاص بك. وهو متاح من واجهة ويب Systemcore وداخل FIRST Driver Station **دون الحاجة إلى أي تثبيت**.
 
-<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube.com/embed/lHsak9Mmx2M" title="عرض توضيحي لـ AdvantageScope Lite" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/lHsak9Mmx2M" title="عرض توضيحي لـ AdvantageScope Lite" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## 🎮 FIRST Driver Station {#first-driver-station}
 

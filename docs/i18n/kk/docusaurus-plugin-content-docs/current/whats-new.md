@@ -29,7 +29,7 @@ AdvantageScope 2027 жаңа Systemcore робот контроллерімен 
 
 [AdvantageScope Lite](/more-features/advantagescope-lite) AdvantageScope визуализация және талдау құралдарын тікелей веб-шолғышыңызға әкеледі. Оған Systemcore веб-интерфейсінен де, FIRST Driver Station ішінен де **ешқандай орнатусыз** қол жеткізуге болады.
 
-<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite демонстрациясы" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite демонстрациясы" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## 🎮 FIRST Driver Station {#first-driver-station}
 

@@ -6,7 +6,7 @@ sidebar_position: 2
 
 AdvantageScope Lite es una versión web de AdvantageScope que funciona directo en el navegador desde la Driver Station de FIRST y la interfaz web de Systemcore. Incluye la mayoría de las funciones básicas de la aplicación de escritorio, aunque deja fuera algunas herramientas por límites de compatibilidad (como ciertos tipos de pestañas, formatos de registro y funciones relacionadas).
 
-<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 _En el video de arriba se muestra la interfaz en inglés._
 

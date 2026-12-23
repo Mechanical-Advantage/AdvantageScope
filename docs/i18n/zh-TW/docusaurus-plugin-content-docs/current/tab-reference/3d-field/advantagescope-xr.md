@@ -2,7 +2,7 @@
 
 AdvantageScope XR 將 👀 [3D 場地](/tab-reference/3d-field)帶入擴增實境，讓你以全新方式呈現資料。你可以用實際尺寸觀看模擬的自動階段、透過桌面場地模型討論比賽策略，甚至在真實機器人上疊加診斷資訊！以下影片示範了這項功能的幾種常見應用：
 
-<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube.com/embed/gWPhQyB66DQ" title="AdvantageScope XR: Feature Overview" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/gWPhQyB66DQ" title="AdvantageScope XR: Feature Overview" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## 系統需求 {#requirements}
 

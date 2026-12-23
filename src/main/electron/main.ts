@@ -17,7 +17,6 @@ import {
   FileFilter,
   ipcMain,
   Menu,
-  MenuItem,
   MessageChannelMain,
   MessagePortMain,
   nativeImage,
@@ -105,7 +104,14 @@ import {
   saveBetaWelcomeComplete,
   shouldPromptBetaSurvey
 } from "./betaUtil";
-import { buildAppMenuSystemItems, buildEditMenu, buildViewMenu, buildWindowMenu } from "./menuBuilder";
+import {
+  buildAppMenuSystemItems,
+  buildEditMenu,
+  buildMenuFromTemplate,
+  buildViewMenu,
+  buildWindowMenu,
+  createMenuItem
+} from "./menuBuilder";
 import { getOwletDownloadStatus, startOwletDownloadLoop } from "./owletDownloadLoop";
 import { checkHootIsPro, convertHoot, CTRE_LICENSE_URL } from "./owletInterface";
 
@@ -203,7 +209,7 @@ function sendAllPreferences() {
       data.systemcoreStaticAddress === "usb";
     (menuTemplate[1].submenu as Electron.MenuItemConstructorOptions[])[8].checked =
       data.systemcoreStaticAddress === "wifi";
-    let menu = Menu.buildFromTemplate(menuTemplate);
+    let menu = buildMenuFromTemplate(menuTemplate);
     Menu.setApplicationMenu(menu);
     BrowserWindow.getAllWindows().forEach((w) => {
       if (!hubWindows.includes(w)) w.setMenu(null);
@@ -768,7 +774,7 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
     case "ask-open-sidebar-context-menu":
       const fieldCopyMenu = new Menu();
       fieldCopyMenu.append(
-        new MenuItem({
+        createMenuItem({
           label: t("menu.sidebar.copyToClipboard", { title: message.data.title }),
           click() {
             clipboard.writeText(message.data.title);
@@ -776,7 +782,7 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
         })
       );
       fieldCopyMenu.append(
-        new MenuItem({
+        createMenuItem({
           label: t("menu.sidebar.copyToClipboard", { title: message.data.fullTitle }),
           click() {
             clipboard.writeText(message.data.fullTitle);
@@ -786,10 +792,10 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
       const relatedKeys: string[] = message.data.relatedKeys ?? [];
       const relatedIsTreePath: boolean = message.data.relatedIsTreePath ?? false;
       if (relatedKeys.length > 0) {
-        fieldCopyMenu.append(new MenuItem({ type: "separator" }));
+        fieldCopyMenu.append(createMenuItem({ type: "separator" }));
         if (relatedKeys.length === 1) {
           fieldCopyMenu.append(
-            new MenuItem({
+            createMenuItem({
               label: t("menu.sidebar.jumpToField", { key: relatedKeys[0] }),
               click() {
                 sendMessage(window, "sidebar-jump-to-field", {
@@ -801,7 +807,7 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
           );
         } else {
           fieldCopyMenu.append(
-            new MenuItem({
+            createMenuItem({
               label: t("menu.sidebar.jumpToRelated"),
               submenu: relatedKeys.map((relatedKey) => {
                 return {
@@ -820,7 +826,7 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
         if (message.data.fullKey !== null && message.data.fullKey !== undefined) {
           const allKeys: string[] = [message.data.fullKey, ...relatedKeys];
           fieldCopyMenu.append(
-            new MenuItem({
+            createMenuItem({
               label: t("menu.sidebar.selectAllRelated", { count: allKeys.length }),
               click() {
                 sendMessage(window, "sidebar-select-fields", allKeys);
@@ -837,9 +843,9 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
           if (pathComponents.length > 1) pathComponents.pop();
           defaultName = pathComponents.join(".") + "." + extension;
         }
-        fieldCopyMenu.append(new MenuItem({ type: "separator" }));
+        fieldCopyMenu.append(createMenuItem({ type: "separator" }));
         fieldCopyMenu.append(
-          new MenuItem({
+          createMenuItem({
             label: t("menu.sidebar.exportOriginalLog"),
             click() {
               dialog
@@ -876,7 +882,7 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
     case "ask-open-tuning-context-menu":
       const tuningMenu = new Menu();
       tuningMenu.append(
-        new MenuItem({
+        createMenuItem({
           label: t("menu.sidebar.copyTunedValues"),
           enabled: message.data.isTuningMode,
           click() {
@@ -918,7 +924,7 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
       const playbackOptionsMenu = new Menu();
       Array(0.25, 0.5, 1, 1.5, 2, 4, 8).forEach((value) => {
         playbackOptionsMenu.append(
-          new MenuItem({
+          createMenuItem({
             label: value.toLocaleString(lang, { style: "percent" }),
             type: "checkbox",
             checked: value === message.data.speed,
@@ -929,12 +935,12 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
         );
       });
       playbackOptionsMenu.append(
-        new MenuItem({
+        createMenuItem({
           type: "separator"
         })
       );
       playbackOptionsMenu.append(
-        new MenuItem({
+        createMenuItem({
           label: t("menu.view.loopVisible"),
           type: "checkbox",
           checked: message.data.looping,
@@ -1002,7 +1008,7 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
           let optionConfig = currentTypeConfig.options[0];
           optionConfig.values.forEach((valueKey, index) => {
             menu.append(
-              new MenuItem({
+              createMenuItem({
                 label:
                   optionConfig.titles && optionConfig.titles[index]
                     ? optionConfig.titles[index]!
@@ -1020,7 +1026,7 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
         } else {
           currentTypeConfig.options.forEach((optionConfig) => {
             menu.append(
-              new MenuItem({
+              createMenuItem({
                 label: tOption(prefix, currentTypeConfig.key, optionConfig.key),
                 submenu: optionConfig.values.map((valueKey, index) => {
                   return {
@@ -1053,7 +1059,7 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
         if (validTypes.length > 1) {
           if (menu.items.length > 0) {
             menu.append(
-              new MenuItem({
+              createMenuItem({
                 type: "separator"
               })
             );
@@ -1064,7 +1070,7 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
               ? undefined
               : typeConfig.options.find((optionConfig) => optionConfig.key === typeConfig.initialSelectionOption);
             menu.append(
-              new MenuItem({
+              createMenuItem({
                 label: tType(prefix, typeConfig.key),
                 type: current ? "checkbox" : optionConfig !== undefined ? "submenu" : "normal",
                 checked: current,
@@ -1127,14 +1133,14 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
         if (canShowInSidebar || relatedReplaceKeys.length > 0 || relatedAddKeys.length > 0) {
           if (menu.items.length > 0) {
             menu.append(
-              new MenuItem({
+              createMenuItem({
                 type: "separator"
               })
             );
           }
           if (canShowInSidebar) {
             menu.append(
-              new MenuItem({
+              createMenuItem({
                 label: t("menu.sourceList.showInSidebar"),
                 click() {
                   sendMessage(window, "sidebar-jump-to-field", {
@@ -1154,7 +1160,7 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
           };
           if (relatedReplaceKeys.length === 1) {
             menu.append(
-              new MenuItem({
+              createMenuItem({
                 label: t("menu.sourceList.replaceWithField", { key: relatedReplaceKeys[0] }),
                 click() {
                   respondRelated("replace", [relatedReplaceKeys[0]]);
@@ -1163,7 +1169,7 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
             );
           } else if (relatedReplaceKeys.length > 1) {
             menu.append(
-              new MenuItem({
+              createMenuItem({
                 label: t("menu.sourceList.replaceWithRelated"),
                 submenu: relatedReplaceKeys.map((key) => {
                   return {
@@ -1178,7 +1184,7 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
           }
           if (relatedAddKeys.length === 1) {
             menu.append(
-              new MenuItem({
+              createMenuItem({
                 label: t("menu.sourceList.addField", { key: relatedAddKeys[0] }),
                 click() {
                   respondRelated("add", [relatedAddKeys[0]]);
@@ -1187,7 +1193,7 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
             );
           } else if (relatedAddKeys.length > 1) {
             menu.append(
-              new MenuItem({
+              createMenuItem({
                 label: t("menu.sourceList.addRelated"),
                 submenu: [
                   {
@@ -1213,7 +1219,7 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
 
         if (menu.items.length === 0) {
           menu.append(
-            new MenuItem({
+            createMenuItem({
               label: t("menu.help.noOptions"),
               enabled: false
             })
@@ -1221,12 +1227,12 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
         }
 
         menu.append(
-          new MenuItem({
+          createMenuItem({
             type: "separator"
           })
         );
         menu.append(
-          new MenuItem({
+          createMenuItem({
             label: t("menu.help.heading"),
             click() {
               openSourceListHelp(window, config);
@@ -1245,7 +1251,7 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
       {
         const clearMenu = new Menu();
         clearMenu.append(
-          new MenuItem({
+          createMenuItem({
             label: t("menu.sidebar.clearAll"),
             click() {
               sendMessage(window, "source-list-clear-response", {
@@ -1276,7 +1282,7 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
           let showRobotMode: boolean = message.data.showRobotMode;
           // Discrete controls
           editAxisMenu.append(
-            new MenuItem({
+            createMenuItem({
               label: t("menu.view.showRobotMode"),
               type: "checkbox",
               checked: showRobotMode,
@@ -1295,7 +1301,7 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
           let filter: LineGraphFilter = message.data.filter;
 
           editAxisMenu.append(
-            new MenuItem({
+            createMenuItem({
               label: t("menu.lineGraph.lockAxis"),
               type: "checkbox",
               checked: lockedRange !== null,
@@ -1310,7 +1316,7 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
             })
           );
           editAxisMenu.append(
-            new MenuItem({
+            createMenuItem({
               label: t("menu.lineGraph.editRange"),
               enabled: lockedRange !== null,
               click() {
@@ -1326,14 +1332,14 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
             })
           );
           editAxisMenu.append(
-            new MenuItem({
+            createMenuItem({
               type: "separator"
             })
           );
           switch (autoUnitGroup) {
             case "none":
               editAxisMenu.append(
-                new MenuItem({
+                createMenuItem({
                   label: t("menu.lineGraph.noUnitMetadata"),
                   enabled: false
                 })
@@ -1342,7 +1348,7 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
 
             case "inconsistent":
               editAxisMenu.append(
-                new MenuItem({
+                createMenuItem({
                   label: t("menu.lineGraph.inconsistentUnits"),
                   enabled: false
                 })
@@ -1352,7 +1358,7 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
             default:
               Object.keys(Units.UNIT_GROUPS[autoUnitGroup]).forEach((unit) => {
                 editAxisMenu.append(
-                  new MenuItem({
+                  createMenuItem({
                     label:
                       unit === autoUnitDefault
                         ? t("units.defaultLabel", { unit: t(`units.names.${unit}`) })
@@ -1392,7 +1398,7 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
             ? jsonfile.readFileSync(RECENT_UNITS_FILENAME)
             : [];
           editAxisMenu.append(
-            new MenuItem({
+            createMenuItem({
               label: t("menu.lineGraph.manualUnits"),
               type: "submenu",
               submenu: [
@@ -1494,12 +1500,12 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
             })
           );
           editAxisMenu.append(
-            new MenuItem({
+            createMenuItem({
               type: "separator"
             })
           );
           editAxisMenu.append(
-            new MenuItem({
+            createMenuItem({
               label: t("menu.lineGraph.differentiate"),
               type: "checkbox",
               checked: filter === LineGraphFilter.Differentiate,
@@ -1515,7 +1521,7 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
             })
           );
           editAxisMenu.append(
-            new MenuItem({
+            createMenuItem({
               label: t("menu.lineGraph.integrate"),
               type: "checkbox",
               checked: filter === LineGraphFilter.Integrate,
@@ -1530,7 +1536,7 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
             })
           );
           editAxisMenu.append(
-            new MenuItem({
+            createMenuItem({
               type: "separator"
             })
           );
@@ -1538,7 +1544,7 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
 
         // Always include help and clear buttons
         editAxisMenu.append(
-          new MenuItem({
+          createMenuItem({
             label: t("menu.help.heading"),
             click() {
               openSourceListHelp(window, message.data.config);
@@ -1546,7 +1552,7 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
           })
         );
         editAxisMenu.append(
-          new MenuItem({
+          createMenuItem({
             label: t("menu.sidebar.clearAll"),
             click() {
               sendMessage(window, "clear-axis", legend);
@@ -1565,7 +1571,7 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
     case "ask-rename-tab":
       const renameTabMenu = new Menu();
       renameTabMenu.append(
-        new MenuItem({
+        createMenuItem({
           label: t("menu.tabs.renameTab"),
           click() {
             createRenameTabWindow(window, message.data.name, (newName) => {
@@ -1739,7 +1745,7 @@ function newTabPopup(window: BrowserWindow, rect: ButtonRect & { isRtl?: boolean
     .slice(1)
     .forEach((tabType) => {
       newTabMenu.append(
-        new MenuItem({
+        createMenuItem({
           label: getTabIcon(tabType) + " " + getDefaultTabTitle(tabType),
           accelerator: getTabAccelerator(tabType),
           click() {
@@ -1765,7 +1771,7 @@ function select3DCameraPopup(
 ) {
   const cameraMenu = new Menu();
   cameraMenu.append(
-    new MenuItem({
+    createMenuItem({
       label: t("menu.field3d.orbitField"),
       type: "checkbox",
       checked: selectedIndex === -1,
@@ -1775,7 +1781,7 @@ function select3DCameraPopup(
     })
   );
   cameraMenu.append(
-    new MenuItem({
+    createMenuItem({
       label: t("menu.field3d.orbitRobot"),
       type: "checkbox",
       checked: selectedIndex === -2,
@@ -1785,7 +1791,7 @@ function select3DCameraPopup(
     })
   );
   cameraMenu.append(
-    new MenuItem({
+    createMenuItem({
       label: isFTC ? t("menu.field3d.driverView") : t("menu.field3d.driverStation"),
       submenu: isFTC
         ? [
@@ -1883,7 +1889,7 @@ function select3DCameraPopup(
     })
   );
   cameraMenu.append(
-    new MenuItem({
+    createMenuItem({
       label: t("menu.field3d.setFov"),
       click() {
         createEditFovWindow(window, fov, (newFov) => {
@@ -1894,14 +1900,14 @@ function select3DCameraPopup(
   );
   if (options.length > 0) {
     cameraMenu.append(
-      new MenuItem({
+      createMenuItem({
         type: "separator"
       })
     );
   }
   options.forEach((option, index) => {
     cameraMenu.append(
-      new MenuItem({
+      createMenuItem({
         label: option,
         type: "checkbox",
         checked: index === selectedIndex,
@@ -1921,7 +1927,7 @@ function select3DCameraPopup(
 function select2DCameraPopup(window: BrowserWindow, position: [number, number], selectedIndex: Field2dCameraMode) {
   const cameraMenu = new Menu();
   cameraMenu.append(
-    new MenuItem({
+    createMenuItem({
       label: t("menu.field2d.unlocked"),
       type: "checkbox",
       checked: selectedIndex === Field2dCameraMode.Unlocked,
@@ -1931,7 +1937,7 @@ function select2DCameraPopup(window: BrowserWindow, position: [number, number], 
     })
   );
   cameraMenu.append(
-    new MenuItem({
+    createMenuItem({
       label: t("menu.field2d.lockedRobot"),
       type: "checkbox",
       checked: selectedIndex === Field2dCameraMode.Robot,
@@ -1941,7 +1947,7 @@ function select2DCameraPopup(window: BrowserWindow, position: [number, number], 
     })
   );
   cameraMenu.append(
-    new MenuItem({
+    createMenuItem({
       label: t("menu.field2d.lockedRobotRotation"),
       type: "checkbox",
       checked: selectedIndex === Field2dCameraMode.RobotAndRotation,
@@ -2959,7 +2965,7 @@ function setupMenu() {
     }
   ];
 
-  const menu = Menu.buildFromTemplate(menuTemplate);
+  const menu = buildMenuFromTemplate(menuTemplate);
   Menu.setApplicationMenu(menu);
   BrowserWindow.getAllWindows().forEach((w) => {
     if (!hubWindows.includes(w)) w.setMenu(null);

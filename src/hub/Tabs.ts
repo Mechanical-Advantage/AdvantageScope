@@ -707,12 +707,23 @@ export default class Tabs {
     if (!force && this.tabList[index].controller.UUID === this.activeXRUUID) {
       window.sendMainMessage("confirm-xr-close", this.activeXRUUID);
     } else {
+      const activeElement = document.activeElement;
+      const hadFocus =
+        activeElement !== null &&
+        (this.tabList[index].rendererElement.contains(activeElement) ||
+          this.tabList[index].controlsElement.contains(activeElement));
+      if (hadFocus && activeElement instanceof HTMLElement) {
+        activeElement.blur();
+      }
       this.RENDERER_CONTENT.removeChild(this.tabList[index].rendererElement);
       this.CONTROLS_CONTENT.removeChild(this.tabList[index].controlsElement);
       this.tabList.splice(index, 1);
       if (this.selectedTab > index) this.selectedTab--;
       if (this.selectedTab > this.tabList.length - 1) this.selectedTab = this.tabList.length - 1;
       this.updateElements();
+      if (hadFocus) {
+        window.focus();
+      }
     }
   }
 
@@ -884,6 +895,14 @@ export default class Tabs {
         item.controlsElement.hidden = false;
       } else {
         item.titleElement.classList.remove("tab-selected");
+        const activeElement = document.activeElement;
+        if (
+          activeElement instanceof HTMLElement &&
+          (item.rendererElement.contains(activeElement) || item.controlsElement.contains(activeElement))
+        ) {
+          activeElement.blur();
+          window.focus();
+        }
         item.rendererElement.hidden = true;
         item.controlsElement.hidden = true;
       }

@@ -31,7 +31,7 @@ window.addEventListener("message", (event) => {
   function confirm() {
     if (ASSET_INPUT.files !== null && ASSET_INPUT.files.length > 0) {
       PROGRESS_TEXT.innerText = t("uploadAsset.progressUploading");
-      const API_ENDPOINT = "../uploadAsset";
+      const API_ENDPOINT = new URL("uploadAsset", window.parent.location.href).toString();
       const request = new XMLHttpRequest();
       const formData = new FormData();
 

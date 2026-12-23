@@ -29,7 +29,7 @@ AdvantageScope 2027 is gebouwd voor naadloze samenwerking met de nieuwe Systemco
 
 [AdvantageScope Lite](/more-features/advantagescope-lite) brengt de visualisatie- en analysetools van AdvantageScope rechtstreeks naar je webbrowser. Het is toegankelijk vanuit zowel de Systemcore-webinterface als binnen het FIRST Driver Station, **zonder dat installatie nodig is**.
 
-<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## 🎮 FIRST Driver Station {#first-driver-station}
 

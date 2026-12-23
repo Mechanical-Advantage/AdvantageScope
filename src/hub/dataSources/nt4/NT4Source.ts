@@ -20,7 +20,12 @@ import NT4Tuner from "./NT4Tuner";
 export const WPILOG_PREFIX = "NT:";
 export const DS_PREFIX = "DS:";
 export const AKIT_PREFIX = "/AdvantageKit";
-export const AKIT_TUNING_PREFIX = "/Tuning";
+export const AKIT_TUNING_PREFIXES = ["/Tunables", "/Tuning"];
+export const SCHEMA_PREFIX = "/.schema";
+
+export function isAkitTuningKey(key: string): boolean {
+  return AKIT_TUNING_PREFIXES.some((prefix) => key === prefix || key.startsWith(prefix + "/"));
+}
 
 export enum NT4Mode {
   Default,
@@ -84,7 +89,9 @@ export default class NT4Source extends LiveDataSource {
         }
         if (this.loggingSubscription === null) {
           this.loggingSubscription = this.client.subscribe(
-            this.mode === NT4Mode.AdvantageKit ? [AKIT_PREFIX + "/", AKIT_TUNING_PREFIX + "/"] : [""],
+            this.mode === NT4Mode.AdvantageKit
+              ? [AKIT_PREFIX + "/", ...AKIT_TUNING_PREFIXES.map((prefix) => prefix + "/"), SCHEMA_PREFIX + "/"]
+              : [""],
             true,
             true,
             0.02
@@ -98,7 +105,9 @@ export default class NT4Source extends LiveDataSource {
         }
         if (this.lowBandwidthTopicSubscription === null) {
           this.lowBandwidthTopicSubscription = this.client.subscribeTopicsOnly(
-            this.mode === NT4Mode.AdvantageKit ? [AKIT_PREFIX + "/", AKIT_TUNING_PREFIX + "/"] : [""],
+            this.mode === NT4Mode.AdvantageKit
+              ? [AKIT_PREFIX + "/", ...AKIT_TUNING_PREFIXES.map((prefix) => prefix + "/"), SCHEMA_PREFIX + "/"]
+              : [""],
             true
           );
         }
@@ -142,7 +151,10 @@ export default class NT4Source extends LiveDataSource {
               }
               if (subscribeKey !== null) {
                 if (this.mode === NT4Mode.AdvantageKit) {
-                  if (subscribeKey.startsWith(AKIT_TUNING_PREFIX)) {
+                  if (subscribeKey.startsWith(SCHEMA_PREFIX)) {
+                    activeFields.add(subscribeKey);
+                    activeFields.add(AKIT_PREFIX + subscribeKey);
+                  } else if (isAkitTuningKey(subscribeKey)) {
                     activeFields.add(subscribeKey);
                   } else {
                     activeFields.add(AKIT_PREFIX + subscribeKey);
@@ -277,7 +289,7 @@ export default class NT4Source extends LiveDataSource {
           if (!this.log || !this.client || topic.name === "") return;
 
           let key = this.getKeyFromTopic(topic);
-          let timestamp = Math.max(timestamp_us, this.log.getTimestampRange()[0]) / 1000000;
+          let timestamp = Math.max(timestamp_us / 1000000, this.log.getTimestampRange()[0]);
 
           let updated = false;
           switch (topic.type) {
