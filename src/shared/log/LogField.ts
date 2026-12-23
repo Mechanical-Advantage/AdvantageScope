@@ -299,11 +299,26 @@ export default class LogField {
     let length = timestamps.length;
     if (length > 0 && timestamps[length - 1] === timestamp) {
       values[length - 1] = value;
+      if (length > 1 && logValuesEqual(this.type, value, values[length - 2])) {
+        this.insertSampleTimestamp(timestamp);
+        timestamps.pop();
+        values.pop();
+      }
       return;
     }
     let insertIndex = lowerBound(timestamps, timestamp);
     if (insertIndex < length && timestamps[insertIndex] === timestamp) {
       values[insertIndex] = value;
+      if (insertIndex + 1 < values.length && logValuesEqual(this.type, value, values[insertIndex + 1])) {
+        this.insertSampleTimestamp(timestamps[insertIndex + 1]);
+        timestamps.splice(insertIndex + 1, 1);
+        values.splice(insertIndex + 1, 1);
+      }
+      if (insertIndex > 0 && logValuesEqual(this.type, value, values[insertIndex - 1])) {
+        this.insertSampleTimestamp(timestamps[insertIndex]);
+        timestamps.splice(insertIndex, 1);
+        values.splice(insertIndex, 1);
+      }
       return;
     }
 
