@@ -29,11 +29,11 @@ AdvantageScope 2027 está diseñado para funcionar sin problemas con el nuevo co
 
 [AdvantageScope Lite](/more-features/advantagescope-lite) lleva las herramientas de visualización y análisis de AdvantageScope directamente a tu navegador web. Es accesible tanto desde la interfaz web de Systemcore como dentro de la Driver Station de FIRST **sin necesidad de instalación**.
 
-<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube.com/embed/lHsak9Mmx2M" title="Demostración de AdvantageScope Lite" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/lHsak9Mmx2M" title="Demostración de AdvantageScope Lite" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## 🎮 FIRST Driver Station {#first-driver-station}
 
-AdvantageScope se integra estrechamente con la nueva [FIRST Driver Station](https://docs.wpilib.org/es/latest/docs/software/firstdriverstation) para agilizar el diagnóstico de partidos:
+AdvantageScope se integra estrechamente con la nueva [FIRST Driver Station](https://docs.wpilib.org/es/stable/docs/software/firstdriverstation) para agilizar el diagnóstico de partidos:
 
 - Se puede acceder a [AdvantageScope Lite](/more-features/advantagescope-lite) directamente desde el menú de configuración de la FIRST Driver Station para analizar archivos WPILOG generados por la DS.
 - Usa la aplicación de escritorio para transmitir en tiempo real el estado del partido, métricas de comunicación, voltaje de la batería y entradas de joysticks desde una Driver Station local sin configuración adicional.
@@ -99,6 +99,7 @@ _La imagen de arriba muestra la interfaz en inglés._
 Se han agregado varias mejoras de usabilidad a las pestañas 🗺️ [Campo 2D](/tab-reference/2d-field) y 👀 [Campo 3D](/tab-reference/3d-field):
 
 - Desplázate y haz zoom por el campo 2D, o haz clic derecho para fijar la cámara y seguir la posición y rotación del robot ([documentación](/tab-reference/2d-field#camera-controls)).
+- Se agregó el tipo de objeto "Cámara" (que reemplaza a "Anulación de cámara") para visualizar cámaras móviles o múltiples cámaras en los campos 2D y 3D, con soporte para configurar el FOV y la relación de aspecto, además de visualización independiente de objetivos de visión ([documentación](/tab-reference/3d-field#fixed-camera)).
 - Se agregó una opción para desvanecer los fantasmas 2D y 3D cuando los campos no se han actualizado recientemente (útil para renderizar poses de visión).
 - Se agregaron líneas de cuadrícula de losetas en los campos FTC 2D y 3D para facilitar la referencia espacial.
 - AdvantageScope ahora recuerda si se usó por última vez un campo FRC o FTC al abrir nuevas pestañas de campo 2D o 3D.
@@ -111,12 +112,13 @@ _La imagen de arriba muestra la interfaz en inglés._
 
 El 📉 [Gráfico de líneas](/tab-reference/line-graph) y la línea de tiempo incluyen varias mejoras visuales para un análisis más claro:
 
-- Al habilitar "Mostrar modo del robot", ahora se muestra una barra codificada por colores para los períodos autónomo, teledirigido, utilidad y deshabilitado.
+- Visualiza líneas de tiempo del `Scheduler` de WPILib Commands v3 como campos discretos, con jerarquías de comandos anidados, filtrado y esquemas de colores personalizables ([documentación](/tab-reference/line-graph#commands)).
+- Al habilitar "Mostrar modo del robot", ahora se muestra una barra codificada por colores para los períodos autónomo, teleoperado, utilidad y deshabilitado.
 - Los gráficos de estilo de puntos escalan automáticamente el tamaño de los puntos para una mejor visibilidad en cualquier nivel de zoom.
 - Aparecen sugerencias útiles en el gráfico de líneas y la línea de tiempo para guiar a los nuevos usuarios sobre los gestos de desplazamiento y zoom.
 - Se mejoró el renderizado y la legibilidad de valores grandes de marcas de tiempo en los ejes de la línea de tiempo y del gráfico de líneas.
 
-<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="Superposición del modo del robot codificado por colores en el gráfico de líneas" />
+<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="Superposición del modo del robot codificado por colores en el gráfico de líneas" />
 
 _La imagen de arriba muestra la interfaz en inglés._
 
@@ -130,6 +132,18 @@ La [ventana de descarga de registros](/overview/log-files#downloading-from-the-r
 - Presiona `Ctrl+Shift+A` (`Cmd+Shift+A` en macOS) para seleccionar rápidamente todos los registros de partidos para descargar.
 
 <img src="/img/overview/log-files/open-file-2.webp" alt="Descarga de archivos de registro" height="450" />
+
+_La imagen de arriba muestra la interfaz en inglés._
+
+## 🔗 Navegación de campos relacionados {#related-field-navigation}
+
+Ahora es más fácil navegar y comparar campos coincidentes entre registros de reproducción de AdvantageKit (`RealOutputs` / `ReplayOutputs`), registros de Hoot Replay (`hoot_replay/`) y [registros combinados](/overview/log-files#adding-new-logs) (`Log1`, `Log2`, etc.):
+
+- Haz clic derecho en cualquier campo o tabla de la [barra lateral](/overview/navigation#sidebar) para **Ir a relacionados** o **Seleccionar todos los relacionados** y arrastrarlos juntos a una pestaña.
+- Haz clic derecho en cualquier elemento de una [lista de fuentes](/overview/navigation#control-pane) (o haz clic en su ícono) para elegir **Reemplazar con relacionado** conservando tu color y configuración actuales, o **Agregar relacionados** para añadir uno o todos los campos coincidentes a la vez.
+- Usa **Mostrar en la barra lateral** desde el menú de cualquier elemento de la lista de fuentes para ir directamente a ese campo en la barra lateral.
+
+<img src="/img/whats-new/related-fields-1.webp" alt="Menú contextual de campos relacionados en AdvantageScope" height="350" />
 
 _La imagen de arriba muestra la interfaz en inglés._
 

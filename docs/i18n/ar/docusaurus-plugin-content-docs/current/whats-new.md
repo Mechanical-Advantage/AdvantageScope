@@ -29,11 +29,11 @@ sidebar_position: 2
 
 ينقل [AdvantageScope Lite](/more-features/advantagescope-lite) أدوات العرض والتحليل في AdvantageScope مباشرة إلى متصفح الويب الخاص بك. وهو متاح من واجهة ويب Systemcore وداخل FIRST Driver Station **دون الحاجة إلى أي تثبيت**.
 
-<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube.com/embed/lHsak9Mmx2M" title="عرض توضيحي لـ AdvantageScope Lite" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/lHsak9Mmx2M" title="عرض توضيحي لـ AdvantageScope Lite" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## 🎮 FIRST Driver Station {#first-driver-station}
 
-يتكامل AdvantageScope بشكل وثيق مع [FIRST Driver Station](https://docs.wpilib.org/en/latest/docs/software/firstdriverstation) الجديد لتبسيط تشخيص المباريات:
+يتكامل AdvantageScope بشكل وثيق مع [FIRST Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) الجديد لتبسيط تشخيص المباريات:
 
 - يمكن الوصول إلى [AdvantageScope Lite](/more-features/advantagescope-lite) مباشرة من قائمة إعدادات FIRST Driver Station لتحليل ملفات WPILOG التي ينتجها DS.
 - استخدم تطبيق سطح المكتب لبث حالة المباراة ومقاييس الاتصال وجهد البطارية ومدخلات أذرع التحكم في الوقت الفعلي من Driver Station محلي دون أي إعداد.
@@ -99,6 +99,7 @@ _تظهر في الصورة أعلاه الواجهة باللغة الإنجل�
 أُضيفت عدة تحسينات لسهولة الاستخدام إلى علامتَي التبويب 🗺️ [ملعب ثنائي الأبعاد](/tab-reference/2d-field) و👀 [ملعب ثلاثي الأبعاد](/tab-reference/3d-field):
 
 - حرّك وقرّب عبر الملعب ثنائي الأبعاد، أو انقر بزر الماوس الأيمن لقفل الكاميرا لتتبع موضع الروبوت ودورانه ([الوثائق](/tab-reference/2d-field#camera-controls)).
+- أُضيف نوع الكائن «كاميرا» (بدلًا من «تجاوز الكاميرا») لعرض الكاميرات المتحركة أو المتعددة على الملاعب ثنائية وثلاثية الأبعاد، مع دعم تكوين مجال الرؤية (FOV) ونسبة الأبعاد وعرض أهداف الرؤية بشكل مستقل ([الوثائق](/tab-reference/3d-field#fixed-camera)).
 - أُضيف خيار لتلاشي الأشباح ثنائية وثلاثية الأبعاد عندما لا تُحدّث الحقول مؤخرًا (مفيد لعرض وضعيات الرؤية).
 - أُضيفت خطوط شبكة البلاط على ملاعب FTC ثنائية وثلاثية الأبعاد لتسهيل المرجعية المكانية.
 - يتذكر AdvantageScope الآن ما إذا كان ملعب FRC أو FTC قد استُخدم آخر مرة عند فتح علامات تبويب ملعب ثنائية أو ثلاثية الأبعاد جديدة.
@@ -111,12 +112,13 @@ _تظهر في الصورة أعلاه الواجهة باللغة الإنجل�
 
 يتضمن 📉 [الرسم البياني الخطي](/tab-reference/line-graph) والجدول الزمني عدة تحسينات بصرية لتحليل أوضح:
 
+- عرض الجداول الزمنية لـ `Scheduler` في WPILib Commands v3 كحقول منفصلة، مع التسلسلات الهرمية المتداخلة للأوامر والتصفية وأنظمة الألوان القابلة للتخصيص ([الوثائق](/tab-reference/line-graph#commands)).
 - يؤدي تفعيل «إظهار وضع الروبوت» الآن إلى عرض شريط مرمز بالألوان لفترات التحكم الذاتي والتحكم عن بُعد والاختبار والتعطيل.
 - تضبط الرسوم البيانية بنمط النقاط أحجام النقاط تلقائيًا لرؤية أفضل عند أي مستوى تكبير.
 - تظهر تلميحات مفيدة على الرسم البياني الخطي والجدول الزمني لإرشاد المستخدمين الجدد حول إيماءات التمرير والتكبير.
 - حُسّن عرض وقراءة قيم الطوابع الزمنية الكبيرة على محاور الجدول الزمني والرسم البياني الخطي.
 
-<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="تراكب وضع الروبوت المرمز بالألوان على الرسم البياني الخطي" />
+<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="تراكب وضع الروبوت المرمز بالألوان على الرسم البياني الخطي" />
 
 _تظهر في الصورة أعلاه الواجهة باللغة الإنجليزية._
 
@@ -130,6 +132,18 @@ _تظهر في الصورة أعلاه الواجهة باللغة الإنجل�
 - اضغط على `Ctrl+Shift+A` (`Cmd+Shift+A` على macOS) لتحديد جميع سجلات المباريات للتنزيل بسرعة.
 
 <img src="/img/overview/log-files/open-file-2.webp" alt="تنزيل ملفات السجل" height="450" />
+
+_تظهر في الصورة أعلاه الواجهة باللغة الإنجليزية._
+
+## 🔗 التنقل بين الحقول المرتبطة {#related-field-navigation}
+
+أصبح من الأسهل الآن التنقل بين الحقول المتطابقة ومقارنتها عبر سجلات إعادة تشغيل AdvantageKit (`RealOutputs` / `ReplayOutputs`) وسجلات Hoot Replay (`hoot_replay/`) و[السجلات المدمجة](/overview/log-files#adding-new-logs) (`Log1`، `Log2`، إلخ):
+
+- انقر بزر الماوس الأيمن على أي حقل أو جدول في [الشريط الجانبي](/overview/navigation#sidebar) لاختيار **الانتقال إلى العناصر المرتبطة** أو **تحديد كل العناصر المرتبطة** وسحبها معًا إلى علامة تبويب.
+- انقر بزر الماوس الأيمن على أي عنصر في [قائمة المصادر](/overview/navigation#control-pane) (أو انقر على أيقونته) لاختيار **استبدال بحقل مرتبط** مع الاحتفاظ باللون والإعدادات الحالية، أو **إضافة حقول مرتبطة** لإلحاق حقل متطابق واحد أو جميع الحقول المتطابقة دفعة واحدة.
+- استخدم **إظهار في الشريط الجانبي** من قائمة أي عنصر في قائمة المصادر للانتقال مباشرة إلى ذلك الحقل في الشريط الجانبي.
+
+<img src="/img/whats-new/related-fields-1.webp" alt="القائمة السياقية للحقول المرتبطة في AdvantageScope" height="350" />
 
 _تظهر في الصورة أعلاه الواجهة باللغة الإنجليزية._
 

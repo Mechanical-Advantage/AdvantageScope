@@ -4,7 +4,7 @@ sidebar_position: 3
 
 # 🕹️ Берём управление: DS и джойстики
 
-Понимание действий оператора и состояния связи крайне важно при отладке проблем на поле. AdvantageScope обеспечивает тесную интеграцию с [FIRST Driver Station](https://docs.wpilib.org/en/latest/docs/software/firstdriverstation), позволяя отслеживать диагностику в реальном времени, проверять логи Driver Station и визуализировать ввод с контроллеров.
+Понимание действий оператора и состояния связи крайне важно при отладке проблем на поле. AdvantageScope обеспечивает тесную интеграцию с [FIRST Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation), позволяя отслеживать диагностику в реальном времени, проверять логи Driver Station и визуализировать ввод с контроллеров.
 
 В этом руководстве Вы узнаете, как:
 

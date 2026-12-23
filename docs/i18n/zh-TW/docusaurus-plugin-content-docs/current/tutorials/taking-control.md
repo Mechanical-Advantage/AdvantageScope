@@ -4,7 +4,7 @@ sidebar_position: 3
 
 # 🕹️ 掌握控制：DS 與搖桿
 
-在場上除錯時，了解駕駛員輸入與通訊健康狀況至關重要。AdvantageScope 與 [FIRST Driver Station](https://docs.wpilib.org/en/latest/docs/software/firstdriverstation) 無縫整合，讓你能監控即時診斷資訊、檢視駕駛站日誌並視覺化控制器輸入。
+在場上除錯時，了解駕駛員輸入與通訊健康狀況至關重要。AdvantageScope 與 [FIRST Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) 無縫整合，讓你能監控即時診斷資訊、檢視駕駛站日誌並視覺化控制器輸入。
 
 在這篇教學課程中，你將學會如何：
 

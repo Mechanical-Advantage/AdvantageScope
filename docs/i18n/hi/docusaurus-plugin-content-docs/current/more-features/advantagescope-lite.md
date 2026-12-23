@@ -6,7 +6,7 @@ sidebar_position: 2
 
 AdvantageScope लाइट, AdvantageScope का एक ब्राउज़र-आधारित संस्करण है जिसे FIRST ड्राइवर स्टेशन और Systemcore वेब इंटरफ़ेस से एक्सेस किया जा सकता है। AdvantageScope डेस्कटॉप ऐप के ज़्यादातर बुनियादी फ़ीचर्स AdvantageScope लाइट में शामिल हैं। हालाँकि, कम्पैटिबिलिटी सीमाओं (जैसे कुछ टैब प्रकार, लॉगिंग फ़ॉर्मेट और उनसे जुड़े फ़ीचर्स) के कारण कुछ फ़ीचर्स इसमें नहीं दिए गए हैं।
 
-<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## इंस्टॉलेशन और एसेट्स {#installation-and-assets}
 
@@ -24,5 +24,5 @@ Systemcore के लिए AdvantageScope लाइट को इंस्ट�
 :::
 
 :::tip
-FIRST ड्राइवर स्टेशन में AdvantageScope लाइट का उपयोग करने के लिए किसी इंस्टॉलेशन की ज़रूरत नहीं है। लाइव कनेक्ट करने या लॉग फ़ाइलें देखने के लिए http://localhost:6768/ascope पर जाएँ। आप बाहरी ड्राइवर स्टेशन लॉग फ़ाइलों को विंडो पर ड्रैग और ड्रॉप करके भी खोल सकते हैं।
+FIRST ड्राइवर स्टेशन में AdvantageScope लाइट का उपयोग करने के लिए किसी इंस्टॉलेशन की ज़रूरत नहीं है। लाइव कनेक्ट करने या लॉग फ़ाइलें देखने के लिए http://localhost:6768/ascope पर जाएँ। आप बाहरी ड्राइवर स्टेशन लॉग फ़ाइलों को विंडो पर ड्रैग और ड्रॉप करके भी खोल सकते हैं। DS इंटीग्रेशन और डिफ़ॉल्ट टैब्स के विवरण के लिए [FIRST ड्राइवर स्टेशन](/more-features/driver-station) पेज देखें।
 :::

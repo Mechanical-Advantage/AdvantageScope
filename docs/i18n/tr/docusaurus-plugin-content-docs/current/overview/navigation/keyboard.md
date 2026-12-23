@@ -9,7 +9,7 @@ AdvantageScope, uygulamada daha hızlı gezinmenizi sağlayan pek çok klavye k�
 <tr><td>`Ctrl+Shift+O`</td><td>Mevcut görselleştirmeye bir veya daha fazla log dosyası ekle</td></tr>
 <tr><td>`Ctrl+K`</td><td>Canlı kaynak olarak robota bağlan</td></tr>
 <tr><td>`Ctrl+Shift+K`</td><td>Canlı kaynak olarak simülatöre bağlan</td></tr>
-<tr><td>`Ctrl+Option+Shift+K`</td><td>Canlı kaynak olarak Sürücü İstasyonuna bağlan</td></tr>
+<tr><td>`Ctrl+Option+Shift+K`</td><td>Canlı kaynak olarak Driver Station'a bağlan</td></tr>
 <tr><td>`Ctrl+D`</td><td>Robottan log dosyalarını indir</td></tr>
 </table>
 

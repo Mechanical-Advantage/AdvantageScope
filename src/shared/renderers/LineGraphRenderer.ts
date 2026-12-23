@@ -7,11 +7,12 @@
 
 import ScrollSensor from "../../hub/ScrollSensor";
 import { isolateValue } from "../bidi";
-import { ensureThemeContrast } from "../Colors";
+import { ensureThemeContrast, PastelColors, PastelColors_Dark } from "../Colors";
 import LineGraphFilter from "../LineGraphFilter";
 import { SelectionMode } from "../Selection";
 import { Units } from "../units";
 import {
+  calcAxisFractionDigits,
   calcAxisStepSize,
   clampValue,
   cleanFloat,
@@ -48,6 +49,9 @@ export default class LineGraphRenderer implements TabRenderer {
   // Reusable per-Y-pixel generation buffer for O(1) column deduplication in "points" mode
   private pointYGenBuffer = new Int32Array(0);
   private pointYGenCounter = 0;
+  private lastGraphLeft = 0;
+  private lastGraphWidth = 0;
+  private lastTimeRange: [number, number] | null = null;
 
   constructor(root: HTMLElement, hasController: boolean) {
     this.hasController = hasController;
@@ -56,23 +60,33 @@ export default class LineGraphRenderer implements TabRenderer {
     this.SCROLL_OVERLAY = root.getElementsByClassName("line-graph-scroll")[0] as HTMLCanvasElement;
 
     // Hover handling
-    window.addEventListener("mousemove", (event) => {
+    window.addEventListener("pointermove", (event) => {
+      if (event.pointerType === "touch") return;
       if (this.ROOT.hidden || !this.grabZoomActive) return;
       this.lastCursorX = event.clientX - this.ROOT.getBoundingClientRect().x;
     });
-    this.SCROLL_OVERLAY.addEventListener("mousemove", (event) => {
+    this.SCROLL_OVERLAY.addEventListener("pointermove", (event) => {
+      if (event.pointerType === "touch") return;
       this.lastCursorX = event.clientX - this.ROOT.getBoundingClientRect().x;
       this.lastCursorInRect = true;
     });
-    this.SCROLL_OVERLAY.addEventListener("mouseleave", () => {
+    this.SCROLL_OVERLAY.addEventListener("pointerleave", (event) => {
+      if (event.pointerType === "touch") return;
       this.lastCursorX = null;
       this.lastCursorInRect = false;
       window.selection.setHoveredTime(null);
     });
 
     // Selection handling
-    this.SCROLL_OVERLAY.addEventListener("mousedown", (event) => {
+    this.SCROLL_OVERLAY.addEventListener("pointerdown", (event) => {
       this.mouseDownX = event.clientX - this.SCROLL_OVERLAY.getBoundingClientRect().x;
+      if (event.pointerType === "touch") {
+        this.lastCursorX = null;
+        this.lastCursorInRect = false;
+        this.lastHoveredTime = null;
+        window.selection.setHoveredTime(null);
+        return;
+      }
       if (event.shiftKey && this.lastHoveredTime !== null) {
         this.grabZoomActive = true;
         this.grabZoomStartTime = this.lastHoveredTime;
@@ -96,10 +110,21 @@ export default class LineGraphRenderer implements TabRenderer {
       }
     });
     this.SCROLL_OVERLAY.addEventListener("click", (event) => {
-      if (Math.abs(event.clientX - this.SCROLL_OVERLAY.getBoundingClientRect().x - this.mouseDownX) <= 5) {
+      let clickX = event.clientX - this.SCROLL_OVERLAY.getBoundingClientRect().x;
+      if (Math.abs(clickX - this.mouseDownX) <= 8) {
         let hoveredTime = this.lastHoveredTime;
-        if (hoveredTime) {
+        if (hoveredTime !== null) {
           window.selection.setSelectedTime(hoveredTime);
+        } else if (this.lastTimeRange !== null && this.lastGraphWidth > 0) {
+          let graphClickX = event.clientX - this.ROOT.getBoundingClientRect().x;
+          if (graphClickX >= this.lastGraphLeft && graphClickX <= this.lastGraphLeft + this.lastGraphWidth) {
+            let selectedTime = scaleValue(
+              graphClickX,
+              [this.lastGraphLeft, this.lastGraphLeft + this.lastGraphWidth],
+              this.lastTimeRange
+            );
+            window.selection.setSelectedTime(selectedTime);
+          }
         }
       }
     });
@@ -112,9 +137,15 @@ export default class LineGraphRenderer implements TabRenderer {
     // Scroll handling
     this.scrollSensor = new ScrollSensor(
       this.SCROLL_OVERLAY,
-      (dx: number, dy: number, isPan: boolean, _cursorX: number, _cursorY: number) => {
+      (dx: number, dy: number, isPan: boolean, cursorX: number, _cursorY: number) => {
         if (root.hidden) return;
-        window.selection.applyTimelineScroll(dx, isPan ? 0 : dy, this.SCROLL_OVERLAY.clientWidth);
+        let zoomCenterPercent: number | null = null;
+        if (this.lastCursorX === null && this.lastGraphWidth > 0) {
+          let graphCursorX =
+            cursorX + this.SCROLL_OVERLAY.getBoundingClientRect().x - this.ROOT.getBoundingClientRect().x;
+          zoomCenterPercent = clampValue((graphCursorX - this.lastGraphLeft) / this.lastGraphWidth, 0, 1);
+        }
+        window.selection.applyTimelineScroll(dx, isPan ? 0 : dy, this.SCROLL_OVERLAY.clientWidth, zoomCenterPercent);
 
         if (window.preferences && !window.preferences.hasScrolledLineGraph && !this.isFadingOut) {
           if (dy < 0) {
@@ -136,9 +167,20 @@ export default class LineGraphRenderer implements TabRenderer {
     return null;
   }
 
-  private getAxisValueText(value: number, units: Units.UnitConfig | null, filter: LineGraphFilter): string {
-    let valueClean = Math.abs(value) < this.MAX_DECIMAL_VALUE ? cleanFloat(value) : Math.round(value);
-    let output = valueClean.toLocaleString(undefined, { useGrouping: false });
+  private getAxisValueText(
+    value: number,
+    stepSize: number,
+    units: Units.UnitConfig | null,
+    filter: LineGraphFilter
+  ): string {
+    let fractionDigits = calcAxisFractionDigits(stepSize);
+    let valueClean =
+      Math.abs(value) < this.MAX_DECIMAL_VALUE ? Number(value.toFixed(fractionDigits)) : Math.round(value);
+    if (valueClean === 0) valueClean = 0; // Normalize -0 to 0
+    let output = valueClean.toLocaleString(undefined, {
+      useGrouping: false,
+      maximumFractionDigits: fractionDigits
+    });
     if (units !== null) {
       let unitKey = Object.keys(Units.ALL_UNITS).find((k) => Units.ALL_UNITS[k] === units) ?? null;
       if (unitKey !== null) {
@@ -203,7 +245,19 @@ export default class LineGraphRenderer implements TabRenderer {
         field.colorMap ? field.values : null // Specific values affect color-mapped fields so serialize full state
       ]),
       command.rightFields.map((field) => [field.values.length, field.color, field.type, field.size]),
-      command.alerts.map((row) => row.map((alert) => [alert.type, alert.text, alert.range]))
+      command.alerts.map((row) => row.map((alert) => [alert.type, alert.text, alert.range])),
+      command.commands.map((cmd) => [
+        cmd.id,
+        cmd.parentId,
+        cmd.name,
+        cmd.range,
+        cmd.row,
+        cmd.height,
+        cmd.level,
+        cmd.colorIndex,
+        cmd.showBorders
+      ]),
+      command.commandRowCount
     ];
     let renderStateString = JSON.stringify(renderState);
     if (renderStateString === this.lastRenderState) {
@@ -223,7 +277,7 @@ export default class LineGraphRenderer implements TabRenderer {
     this.SCROLL_OVERLAY.style.top = graphTop.toString() + "px";
     let graphHeight = height - graphTop - 35;
     if (graphHeight < 1) graphHeight = 1;
-    let discreteRowCount = command.discreteFields.length + command.alerts.length;
+    let discreteRowCount = command.discreteFields.length + command.alerts.length + command.commandRowCount;
     let graphHeightOpen = graphHeight - discreteRowCount * 20 - (discreteRowCount > 0 ? 5 : 0);
     if (graphHeightOpen < 1) graphHeightOpen = 1;
 
@@ -241,7 +295,7 @@ export default class LineGraphRenderer implements TabRenderer {
       let length = 0;
       let value = Math.floor(range[1] / stepSize) * stepSize;
       while (value > range[0]) {
-        length = Math.max(length, context.measureText(this.getAxisValueText(value, units, filter)).width);
+        length = Math.max(length, context.measureText(this.getAxisValueText(value, stepSize, units, filter)).width);
         value -= stepSize;
       }
       return Math.ceil(length / 10) * 10;
@@ -404,6 +458,107 @@ export default class LineGraphRenderer implements TabRenderer {
       });
     });
 
+    // Render commands
+    // In Commands v3, nested commands can never outlive their parent (and transitively, their root command).
+    // Therefore, every command tree fits strictly within the 2D bounding box of its root command:
+    // - Horizontally: bounded by [root.startTime, root.endTime].
+    // - Vertically: spanning from the top row downward across all descendant rows (height = 1 + descendantRows).
+    //
+    // LineGraphRenderer exploits this invariant:
+    // Commands are rendered in level order (root commands first at level 0, followed by nested children)
+    // so the root command establishes the base rectangular background for the entire tree, and nested
+    // child commands draw on top, at their respective rows with horizontal indentation.
+    // Unlike alerts and generic discrete data, only root commands have a 5px gap between them, while inner commands
+    // have no gap between them. This lets us visually group inner commands while keeping different compositions
+    // distinct from one another.
+    const sortedCommands = [...command.commands].sort((a, b) => a.level - b.level);
+    const commandMap = new Map<number, LineGraphRendererCommand_Command>();
+    command.commands.forEach((cmd) => {
+      commandMap.set(cmd.id, cmd);
+    });
+
+    const rootCommands = command.commands.filter((cmd) => cmd.level === 0);
+    rootCommands.sort((a, b) => a.row - b.row);
+
+    const rootStackLevels = new Map<number, number>();
+    rootCommands.forEach((root) => {
+      let maxBelowLevel = -1;
+      rootCommands.forEach((other) => {
+        if (other.id !== root.id && other.row < root.row) {
+          if (other.range[0] < root.range[1] && other.range[1] > root.range[0]) {
+            let otherLevel = rootStackLevels.get(other.id) ?? 0;
+            if (otherLevel > maxBelowLevel) {
+              maxBelowLevel = otherLevel;
+            }
+          }
+        }
+      });
+      rootStackLevels.set(root.id, maxBelowLevel + 1);
+    });
+
+    let discreteBaseCount = command.discreteFields.length + command.alerts.length;
+    let commandBaseY = graphTop + graphHeight - 5 - discreteBaseCount * 20;
+
+    sortedCommands.forEach((cmd) => {
+      discreteBorders.push(cmd.range[0], cmd.range[1]);
+
+      let rootCmd = cmd;
+      while (rootCmd.parentId !== undefined && commandMap.has(rootCmd.parentId)) {
+        rootCmd = commandMap.get(rootCmd.parentId)!;
+      }
+
+      let heightBelow = rootCmd.row - rootCmd.height + 1;
+      let stacksBelow = rootStackLevels.get(rootCmd.id) ?? 0;
+      let rootYIndex = rootCmd.height * 15 + heightBelow * 15 + stacksBelow * 5;
+      let rootTopY = commandBaseY - rootYIndex;
+      let topY = rootTopY + (rootCmd.row - cmd.row) * 15;
+      let boxHeight = cmd.height * 15;
+
+      let startX = scaleValue(cmd.range[0], timeRange, [graphLeft, graphLeft + graphWidth]);
+      let endX = scaleValue(cmd.range[1], timeRange, [graphLeft, graphLeft + graphWidth]);
+      if (endX - startX < 1) {
+        // Ensure positive width if the indentation would cause the start to be after the end
+        endX = startX + 1;
+      }
+
+      let color;
+      let textColor;
+
+      if (cmd.colorIndex === null) {
+        color = light ? "#eee" : "#444";
+        textColor = light ? "#222" : "#eee";
+      } else {
+        let colorPalette = light ? PastelColors : PastelColors_Dark;
+        color = colorPalette[cmd.colorIndex % colorPalette.length];
+        textColor = shiftColor(color, light ? -130 : 130);
+      }
+
+      // Draw shape
+      context.fillStyle = color;
+      context.fillRect(startX, topY, endX - startX, boxHeight);
+
+      // Draw bounding box around commands to distinguish them from each other and from their parents
+      if (cmd.showBorders) {
+        context.strokeStyle = light ? "#222" : "#111";
+        context.lineWidth = 1;
+        context.strokeRect(startX, topY, endX - startX, boxHeight);
+      }
+
+      // Draw text label
+      let indent = (cmd.level ?? 0) * 2;
+      let adjustedStartX = startX < graphLeft ? graphLeft : startX;
+      let adjustedEndX = endX > graphLeft + graphWidth ? graphLeft + graphWidth : endX;
+      if (adjustedEndX - adjustedStartX > 10 + indent) {
+        context.fillStyle = textColor;
+        context.fillText(
+          formatCommandLineGraphLabel(cmd.name, cmd.requirements),
+          adjustedStartX + 5 + indent,
+          topY + 15 / 2,
+          adjustedEndX - adjustedStartX - 10 - indent
+        );
+      }
+    });
+
     // Render continuous data
     const xScaler = new ValueScaler(timeRange, [graphLeft, graphLeft + graphWidth]);
     let drawNumericFields = (fields: LineGraphRendererCommand_NumericField[], yRange: [number, number]) => {
@@ -456,6 +611,9 @@ export default class LineGraphRenderer implements TabRenderer {
     }
 
     // Update hovered time based on graph layout
+    this.lastGraphLeft = graphLeft;
+    this.lastGraphWidth = graphWidth;
+    this.lastTimeRange = command.timeRange;
     if (this.lastCursorX === null || this.lastCursorX < graphLeft || this.lastCursorX > graphLeft + graphWidth) {
       if (!this.didClearHoveredTime) {
         window.selection.setHoveredTime(null);
@@ -658,7 +816,11 @@ export default class LineGraphRenderer implements TabRenderer {
 
         context.globalAlpha = 1;
         if (Math.abs(stepPos) < this.MAX_DECIMAL_VALUE || stepPos % 1 === 0) {
-          context.fillText(this.getAxisValueText(stepPos, command.leftUnits, command.leftFilter), graphLeft - 15, y);
+          context.fillText(
+            this.getAxisValueText(stepPos, leftStepSize, command.leftUnits, command.leftFilter),
+            graphLeft - 15,
+            y
+          );
           context.beginPath();
           context.moveTo(graphLeft, y);
           context.lineTo(graphLeft - 5, y);
@@ -688,7 +850,7 @@ export default class LineGraphRenderer implements TabRenderer {
         context.globalAlpha = 1;
         if (Math.abs(stepPos) < this.MAX_DECIMAL_VALUE || stepPos % 1 === 0) {
           context.fillText(
-            this.getAxisValueText(stepPos, command.rightUnits, command.rightFilter),
+            this.getAxisValueText(stepPos, rightStepSize, command.rightUnits, command.rightFilter),
             graphLeft + graphWidth + 15,
             y
           );
@@ -712,6 +874,7 @@ export default class LineGraphRenderer implements TabRenderer {
 
     // Render x axis
     context.textAlign = "center";
+    let timeFractionDigits = calcAxisFractionDigits(timeStepSize);
     let stepPos = Math.ceil(cleanFloat(displayTimeRange[0] / timeStepSize)) * timeStepSize;
     let iterCount = 0;
     while (iterCount++ < 100) {
@@ -725,7 +888,10 @@ export default class LineGraphRenderer implements TabRenderer {
       }
 
       let value = cleanFloat(stepPos);
-      let formattedValue = value.toLocaleString(undefined, { useGrouping: false });
+      let formattedValue = value.toLocaleString(undefined, {
+        useGrouping: false,
+        maximumFractionDigits: timeFractionDigits
+      });
       if (isStartAt0) {
         formattedValue = t("units.relativeValue", { value: formattedValue });
       }
@@ -1034,6 +1200,21 @@ export type LineGraphRendererCommand = {
   rightFields: LineGraphRendererCommand_NumericField[];
   discreteFields: LineGraphRendererCommand_DiscreteField[];
   alerts: LineGraphRendererCommand_AlertSet;
+  commands: LineGraphRendererCommand_Command[];
+  commandRowCount: number;
+};
+
+export type LineGraphRendererCommand_Command = {
+  name: string;
+  id: number;
+  parentId?: number;
+  requirements: string[];
+  range: [number, number];
+  row: number;
+  height: number;
+  level: number;
+  colorIndex: number | null;
+  showBorders: boolean;
 };
 
 export type LineGraphRendererCommand_NumericField = {
@@ -1061,3 +1242,18 @@ export type LineGraphRendererCommand_Alert = {
   text: string;
   range: [number, number];
 };
+
+/**
+ * Formats the label text for a command box.
+ *
+ * @param name The name of the command.
+ * @param requirements The requirements of the command. May be empty.
+ */
+export function formatCommandLineGraphLabel(name: string, requirements: string[]): string {
+  const parts = [name];
+  if (requirements.length > 0) {
+    const reqsList = "(" + requirements.join(", ") + ")";
+    parts.push(reqsList);
+  }
+  return parts.join(" ");
+}

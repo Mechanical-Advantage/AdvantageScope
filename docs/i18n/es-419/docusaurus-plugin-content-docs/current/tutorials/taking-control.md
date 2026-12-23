@@ -4,7 +4,7 @@ sidebar_position: 3
 
 # 🕹️ Tomando el control: DS y joysticks
 
-Entender las entradas del conductor y el estado de la comunicación es fundamental al depurar problemas en la cancha. AdvantageScope ofrece integración directa con la [FIRST Driver Station](https://docs.wpilib.org/es/latest/docs/software/firstdriverstation), lo que te permite monitorear diagnósticos en vivo, inspeccionar registros de la Driver Station y visualizar entradas de controles.
+Entender las entradas del conductor y el estado de la comunicación es fundamental al depurar problemas en la cancha. AdvantageScope ofrece integración directa con la [FIRST Driver Station](https://docs.wpilib.org/es/stable/docs/software/firstdriverstation), lo que te permite monitorear diagnósticos en vivo, inspeccionar registros de la Driver Station y visualizar entradas de controles.
 
 En este tutorial aprenderás a:
 

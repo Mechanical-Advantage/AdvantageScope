@@ -193,10 +193,10 @@ Fiecare model de robot este configurat cu un set de camere fixe, cum ar fi camer
 
 <img src="/img/tab-reference/3d-field/3d-field-5.webp" alt="Cameră fixă" />
 
-Dacă furnizezi un pose de „Suprascriere cameră”, acesta înlocuiește pose-urile implicite ale tuturor camerelor fixe, păstrând în același timp FOV-urile și raporturile de aspect configurate. Astfel, codul robotului poate trimite poziția unei camere mobile, cum ar fi una montată pe o turelă sau pe hood-ul lansatorului.
+Poți adăuga și obiecte de tip „Cameră” în lista „Pose-uri” folosind câmpuri `Pose3d` sau `Transform3d` (cum ar fi camere mobile montate pe o turelă sau pe hood-ul lansatorului, ori mai multe camere de vision). Fiecare cameră apare în meniul de cameră (clic dreapta) cu FOV și raport de aspect configurabile și acceptă obiecte copil de tip „Țintă vizuală”.
 
 :::info
-La fel ca în cazul celorlalte date de pose, pose-ul de „Suprascriere cameră” trebuie să fie _relativ la teren_, nu relativ la robot.
+La fel ca în cazul celorlalte date de pose, pose-urile de tip „Cameră” trebuie să fie _relative la teren_, nu relative la robot.
 :::
 
 ## Configurare {#configuration}

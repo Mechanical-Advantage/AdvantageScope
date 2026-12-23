@@ -14,7 +14,7 @@ _Yukarıda İngilizce arayüz gösterilmiştir._
 
 Zaman çizelgesi, oynatmayı ve görselleştirmeyi kontrol etmenizi sağlar. Zaman çizelgesine tıklayarak bir anı seçebilir, sağ tıklayarak seçimi kaldırabilirsiniz. Seçilen zaman tüm sekmelerde senkronize edildiği için aynı anı diğer görünümlerde de kolayca bulabilirsiniz.
 
-Sarı bölümler robotun otonomda, mavi bölümler teleop modunda, gri bölümler ise test modunda olduğu aralıkları gösterir.
+Sarı bölümler robotun otonomda, mavi bölümler teleop modunda, gri bölümler ise yardımcı modda olduğu aralıkları gösterir.
 
 Yakınlaştırmak için imleci zaman çizelgesinin üzerine getirip yukarı veya aşağı kaydırın. `Shift` tuşunu basılı tutarak tıklayıp sürüklediğinizde belirli bir aralığı da seçebilirsiniz. Yatay kaydırma yaparak (desteklenen cihazlarda) veya zaman çizelgesini tıklayıp sürükleyerek sağa ve sola hareket edebilirsiniz. Canlı bağlantıdayken sola kaydırmak mevcut zamandaki kilidi açar, en sağa kadar kaydırmak ise tekrar mevcut zamana kilitler. Robotun etkin olduğu aralığa yakınlaştırmak için `Ctrl+\` tuşlarına basın.
 
@@ -193,10 +193,10 @@ Her robot modelinde görüntü işleme (vision) ve sürücü kameraları gibi sa
 
 <img src="/img/tab-reference/3d-field/3d-field-5.webp" alt="Sabit kamera" />
 
-Bir “Özel kamera konumu” pozu sağlandığında, tüm sabit kameraların yapılandırılmış FOV ve en boy oranları korunarak varsayılan pozlarının yerini alır. Böylece robot kodunuz, taret veya atıcı başlığı üzerine monte edilmiş hareketli bir kameranın konumunu da sağlayabilir.
+`Pose3d` veya `Transform3d` alanlarını kullanarak “Pozlar” listesine “Kamera” nesneleri de ekleyebilirsiniz (örneğin bir taret veya atıcı başlığı üzerine monte edilmiş hareketli kameralar ya da birden fazla görüntü işleme kamerası). Her kamera, yapılandırılabilir FOV ve en boy oranıyla sağ tık kamera menüsünde görünür ve alt nesne olarak “Kamera hedefi” kabul eder.
 
 :::info
-Diğer poz verileriyle uyumlu olarak, “Özel kamera konumu” pozu robota göre değil, _sahaya göre_ olmalıdır.
+Diğer poz verileriyle uyumlu olarak, “Kamera” pozları robota göre değil, _sahaya göre_ olmalıdır.
 :::
 
 ## Yapılandırma {#configuration}

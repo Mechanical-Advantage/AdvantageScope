@@ -139,7 +139,7 @@ const Field3dController_Config: SourceListConfig = {
           values: ["normal", "bold"]
         }
       ],
-      childOf: "robot",
+      childOf: ["robot", "camera"],
       previewType: "Translation3d"
     },
     {
@@ -348,13 +348,31 @@ const Field3dController_Config: SourceListConfig = {
       previewType: "Pose3d"
     },
     {
-      key: "cameraOverride",
+      key: "camera",
       symbol: "photocamera",
       showInTypeName: true,
-      color: "#888888",
-      sourceTypes: ["Pose3d", "Transform3d"],
+      color: "color",
+      sourceTypes: ["Pose3d", "Pose3d[]", "Transform3d", "Transform3d[]"],
       showDocs: true,
-      options: [],
+      options: [
+        {
+          key: "color",
+          showInTypeName: false,
+          values: NeonColors
+        },
+        {
+          key: "fov",
+          showInTypeName: false,
+          values: ["default", "50", "60", "70", "80", "90", "100", "110", "120"]
+        },
+        {
+          key: "aspectRatio",
+          showInTypeName: false,
+          values: ["fill", "4x3", "16x9", "16x10"]
+        }
+      ],
+      initialSelectionOption: "color",
+      parentKey: "camera",
       previewType: "Pose3d"
     }
   ]

@@ -6,7 +6,7 @@ sidebar_position: 2
 
 AdvantageScope Lite — FIRST Driver Station бағдарламасынан және Systemcore веб-интерфейсінен қолжетімді AdvantageScope қолданбасының браузерлік нұсқасы. AdvantageScope жұмыс үстелі қолданбасының негізгі мүмкіндіктерінің көбі AdvantageScope Lite нұсқасында да бар. Дегенмен үйлесімділік шектеулеріне байланысты кейбір мүмкіндіктер (соның ішінде жекелеген қойынды түрлері, журнал пішімдері және олармен байланысты функциялар) қамтылмаған.
 
-<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 _Жоғарыда ағылшын тіліндегі интерфейс көрсетілген._
 
@@ -26,5 +26,5 @@ Systemcore жүйесіне арналған AdvantageScope Lite нұсқасы�
 :::
 
 :::tip
-FIRST Driver Station қолданбасында AdvantageScope Lite нұсқасын пайдалану үшін бөлек орнату қажет емес. Тікелей қосылу немесе журнал файлдарын қарау үшін http://localhost:6768/ascope мекенжайына өтіңіз. Сондай-ақ сыртқы Driver Station журнал файлдарын терезеге сүйреп апарып ашуға болады.
+FIRST Driver Station қолданбасында AdvantageScope Lite нұсқасын пайдалану үшін бөлек орнату қажет емес. Тікелей қосылу немесе журнал файлдарын қарау үшін http://localhost:6768/ascope мекенжайына өтіңіз. Сондай-ақ сыртқы Driver Station журнал файлдарын терезеге сүйреп апарып ашуға болады. DS интеграциясы мен әдепкі қойындылар туралы толығырақ [FIRST Driver Station](/more-features/driver-station) бетінен қараңыз.
 :::

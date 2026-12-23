@@ -485,6 +485,14 @@ export default class Field2dController implements TabController {
             position: position
           });
           break;
+        case "camera":
+          objects.push({
+            type: "camera",
+            color: source.options.color,
+            poses: poses,
+            visionTargets: visionTargets
+          });
+          break;
       }
     }
 

@@ -29,11 +29,11 @@ AdvantageScope 2027 בנויה לפעולה חלקה עם בקר הרובוט ה
 
 [AdvantageScope Lite](/more-features/advantagescope-lite) מביאה את כלי הוויזואליזציה והניתוח של AdvantageScope ישירות לדפדפן האינטרנט שלכם. היא נגישה הן מממשק הווב של Systemcore והן מתוך FIRST Driver Station **ללא צורך בהתקנה**.
 
-<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube.com/embed/lHsak9Mmx2M" title="הדגמת AdvantageScope Lite" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/lHsak9Mmx2M" title="הדגמת AdvantageScope Lite" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## 🎮 FIRST Driver Station {#first-driver-station}
 
-AdvantageScope משתלבת באופן הדוק עם [FIRST Driver Station](https://docs.wpilib.org/en/latest/docs/software/firstdriverstation) החדשה כדי לייעל את אבחון המשחקים:
+AdvantageScope משתלבת באופן הדוק עם [FIRST Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) החדשה כדי לייעל את אבחון המשחקים:
 
 - [AdvantageScope Lite](/more-features/advantagescope-lite) נגישה ישירות מתפריט ההגדרות של FIRST Driver Station לניתוח קובצי WPILOG שנוצרו על ידי ה-DS.
 - השתמשו באפליקציית שולחן העבודה כדי להזרים בזמן אמת את מצב המשחק, מדדי תקשורת, מתח סוללה וקלט ג'ויסטיקים מ-Driver Station מקומי ללא כל הגדרה.
@@ -99,6 +99,7 @@ _הממשק בתמונה מוצג באנגלית._
 מספר שיפורי שימושיות נוספו לכרטיסיות 🗺️ [מגרש 2D](/tab-reference/2d-field) ו-👀 [מגרש 3D](/tab-reference/3d-field):
 
 - הזיזו והתקרבו ברחבי מגרש ה-2D, או לחצו לחיצה ימנית כדי לנעול את המצלמה כך שתעקוב אחר מיקום הרובוט והסיבוב שלו ([תיעוד](/tab-reference/2d-field#camera-controls)).
+- נוסף סוג אובייקט "מצלמה" (המחליף את "דריסת מצלמה") להצגת מצלמות נעות או מספר מצלמות במגרשי 2D ו-3D, עם תמיכה בהגדרת FOV ויחס גובה-רוחב ותצוגה עצמאית של יעדי מצלמה ([תיעוד](/tab-reference/3d-field#fixed-camera)).
 - נוספה אפשרות לעמעום רובוטי רפאים ב-2D וב-3D כאשר השדות לא התעדכנו לאחרונה (שימושי להצגת תנוחות ראייה ממוחשבת).
 - נוספו קווי רשת אריחים במגרשי FTC ב-2D וב-3D להתמצאות מרחבית קלה יותר.
 - AdvantageScope זוכרת כעת אם נעשה שימוש לאחרונה במגרש FRC או FTC בעת פתיחת כרטיסיות מגרש 2D או 3D חדשות.
@@ -111,12 +112,13 @@ _הממשק בתמונה מוצג באנגלית._
 
 ה-📉 [גרף קווי](/tab-reference/line-graph) וציר הזמן כוללים מספר ליטושים חזותיים לניתוח ברור יותר:
 
-- הפעלת "הצגת מצב רובוט" מציגה כעת סרגל מקודד-צבע עבור שלבי אוטונומי, Teleop, שירות ומושבת.
+- הצגת צירי זמן של `Scheduler` מ-WPILib Commands v3 כשדות בדידים, כולל היררכיות של פקודות מקוננות, סינון וערכות צבעים הניתנות להתאמה אישית ([תיעוד](/tab-reference/line-graph#commands)).
+- הפעלת "הצגת מצב רובוט" מציגה כעת סרגל מקודד-צבע עבור שלבי אוטונומי, טלאופ, שירות ומושבת.
 - גרפים בסגנון נקודות מתאימים אוטומטית את גודל הנקודות לנראות טובה יותר בכל רמת זום.
 - רמזים מועילים מופיעים בגרף הקווי ובציר הזמן כדי להדריך משתמשים חדשים במחוות גלילה וזום.
 - שופרו העיבוד והקריאות של ערכי חותמות זמן גדולים על צירי ציר הזמן והגרף הקווי.
 
-<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="שכבת מצב רובוט מקודדת-צבע על הגרף הקווי" />
+<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="שכבת מצב רובוט מקודדת-צבע על הגרף הקווי" />
 
 _הממשק בתמונה מוצג באנגלית._
 
@@ -130,6 +132,18 @@ _הממשק בתמונה מוצג באנגלית._
 - לחצו על `Ctrl+Shift+A` (`Cmd+Shift+A` ב-macOS) כדי לבחור במהירות את כל יומני המשחק להורדה.
 
 <img src="/img/overview/log-files/open-file-2.webp" alt="הורדת קובצי יומן" height="450" />
+
+_הממשק בתמונה מוצג באנגלית._
+
+## 🔗 ניווט בין שדות קשורים {#related-field-navigation}
+
+כעת קל יותר לנווט ולהשוות שדות תואמים בין יומני שחזור של AdvantageKit (`RealOutputs` / `ReplayOutputs`), יומני Hoot Replay (`hoot_replay/`) ו[יומנים ממוזגים](/overview/log-files#adding-new-logs) (`Log1`, `Log2` וכו'):
+
+- לחצו לחיצה ימנית על כל שדה או טבלה ב[סרגל הצד](/overview/navigation#sidebar) כדי לבחור **מעבר לפריטים קשורים** או **בחירת כל הפריטים הקשורים** ולגרור אותם יחד לכרטיסייה.
+- לחצו לחיצה ימנית על כל פריט ב[רשימת מקורות](/overview/navigation#control-pane) (או לחצו על הסמל שלו) כדי לבחור **החלפה בשדה קשור** תוך שמירה על הצבע וההגדרות הקיימות, או **הוספת שדות קשורים** כדי להוסיף שדה תואם אחד או את כולם בבת אחת.
+- השתמשו באפשרות **הצגה בסרגל הצד** מהתפריט של כל פריט ברשימת המקורות כדי לעבור ישירות אל אותו שדה בסרגל הצד.
+
+<img src="/img/whats-new/related-fields-1.webp" alt="תפריט ההקשר של שדות קשורים ב-AdvantageScope" height="350" />
 
 _הממשק בתמונה מוצג באנגלית._
 

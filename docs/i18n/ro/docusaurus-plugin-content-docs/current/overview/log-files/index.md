@@ -32,9 +32,13 @@ După deschiderea unui fișier log, poți adăuga cu ușurință loguri suplimen
 
 În bara de meniu, dă clic pe `Fișier` > `Adaugă log(uri) noi...`, apoi alege unul sau mai multe fișiere log pentru a le adăuga la vizualizarea curentă. Câmpurile din fiecare log vor fi înregistrate în tabele denumite `Log0`, `Log1` etc.
 
+:::tip
+Pentru a compara rapid câmpurile corespondente între loguri combinate (sau loguri de replay), dă clic dreapta pe un câmp din [bara laterală](/overview/navigation#sidebar) sau dintr-o [listă de surse](/overview/navigation#control-pane) pentru a sări între echivalentele sale asociate, a le selecta, a le înlocui sau a le adăuga.
+:::
+
 ## Aranjamentul Driver Station {#driver-station-layout}
 
-AdvantageScope include un aranjament integrat conceput pentru vizualizarea logurilor și a datelor în timp real de la FIRST Driver Station, cu file preconfigurate pentru ieșirea din consolă, metrici de comunicare, tensiunea bateriei, utilizarea CPU și intrările de la joystick-uri.
+AdvantageScope include un aranjament integrat conceput pentru vizualizarea logurilor și a datelor în timp real de la FIRST Driver Station, cu file preconfigurate pentru metrici de prezentare generală, ieșirea din consolă, alimentare, comunicare, resurse de sistem, utilizarea magistralei CAN, joystick-uri și statistici. Consultă pagina [FIRST Driver Station](/more-features/driver-station) pentru o prezentare completă a fiecărei file.
 
 Când deschizi un fișier WPILOG generat de FIRST Driver Station pe desktop, AdvantageScope te întreabă dacă dorești să deschizi logul într-o fereastră separată folosind aranjamentul Driver Station. Orice fereastră poate fi comutată manual la acest aranjament dând clic pe `Fișier` > `Resetează la aranjamentul DS`. În [AdvantageScope Lite](/more-features/advantagescope-lite) pentru FIRST Driver Station, acest aranjament este folosit implicit (și poate fi restaurat dând clic pe `Fișier` > `Resetează la aranjamentul implicit`).
 

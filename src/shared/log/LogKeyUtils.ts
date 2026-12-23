@@ -6,6 +6,7 @@
 // at the root directory of this project.
 
 import Log from "./Log";
+import LogFieldTree from "./LogFieldTree";
 import ProtoDecoder from "./ProtoDecoder";
 
 export const STRUCT_PREFIX = "struct:";
@@ -135,6 +136,97 @@ export function splitLogKey(key: string): string[] {
   } else {
     return key.split(SEPARATOR_REGEX);
   }
+}
+
+/** Returns a canonical representation of a log key for matching related fields across namespaces and merged logs. */
+export function getCanonicalFieldKey(key: string): string {
+  let normalized = removeMergePrefix(key);
+  if (normalized.startsWith("/")) {
+    normalized = normalized.slice(1);
+  }
+  normalized = normalized.replace(/^hoot_replay\//, "");
+  normalized = normalized.replace(/^(?:NT:?\/)?(?:AdvantageKit\/)?(?:RealOutputs|ReplayOutputs)(?=\/|$)/, "Outputs");
+  return normalized;
+}
+
+/** Extracts the numeric merge index for sorting (0 for root log, 1 for Log1, etc.). */
+function getMergeIndex(key: string): number {
+  let prefix = extractMergePrefix(key);
+  if (prefix.length === 0) return 0;
+  let numberString = prefix.replace(/^\/?Log/, "");
+  let parsed = Number(numberString);
+  return Number.isNaN(parsed) ? Infinity : parsed;
+}
+
+/** Sorts related keys deterministically with same-log matches first, then by merge index. */
+function sortRelatedKeys(sourceKey: string, relatedKeys: string[]): string[] {
+  let sourceMergeIndex = getMergeIndex(sourceKey);
+  return relatedKeys.sort((a, b) => {
+    let aMergeIndex = getMergeIndex(a);
+    let bMergeIndex = getMergeIndex(b);
+    let aSameMerge = aMergeIndex === sourceMergeIndex ? 0 : 1;
+    let bSameMerge = bMergeIndex === sourceMergeIndex ? 0 : 1;
+    if (aSameMerge !== bSameMerge) return aSameMerge - bSameMerge;
+    if (aMergeIndex !== bMergeIndex) return aMergeIndex - bMergeIndex;
+    return a.localeCompare(b, undefined, { numeric: true });
+  });
+}
+
+/** Returns all field keys in the log related to the provided key (e.g. RealOutputs/ReplayOutputs or merged logs). */
+export function getRelatedFieldKeys(log: Log, key: string): string[] {
+  let targetCanonical = getCanonicalFieldKey(key);
+  let relatedSet = new Set<string>();
+  log.getFieldKeys().forEach((candidate) => {
+    if (candidate !== key && getCanonicalFieldKey(candidate) === targetCanonical) {
+      relatedSet.add(candidate);
+    }
+  });
+
+  // Also discover related subfields whose generated parent hasn't been decoded yet
+  let parentKey = log.getGeneratedParent(key);
+  if (parentKey !== null) {
+    let suffix = key.slice(parentKey.length);
+    let parentType = log.getType(parentKey);
+    let parentStructuredType = log.getStructuredType(parentKey);
+    let relatedParents = getRelatedFieldKeys(log, parentKey);
+    relatedParents.forEach((relatedParent) => {
+      if (log.getType(relatedParent) === parentType && log.getStructuredType(relatedParent) === parentStructuredType) {
+        let candidate = relatedParent + suffix;
+        if (candidate !== key) {
+          relatedSet.add(candidate);
+        }
+      }
+    });
+  }
+
+  return sortRelatedKeys(key, Array.from(relatedSet));
+}
+
+/** Returns all folder paths in a sidebar field tree related to the provided fullTitle. */
+export function getRelatedTreePaths(
+  tree: { [id: string]: LogFieldTree },
+  fullTitle: string,
+  hiddenKeys: string[] = []
+): string[] {
+  let targetCanonical = getCanonicalFieldKey(fullTitle);
+  let relatedSet = new Set<string>();
+
+  let walk = (children: { [id: string]: LogFieldTree }, parentPath: string) => {
+    Object.entries(children).forEach(([name, node]) => {
+      if (hiddenKeys.includes(name)) return;
+      let path = parentPath + "/" + name;
+      let hasChildren = Object.keys(node.children).length > 0;
+      if (hasChildren) {
+        if (path !== fullTitle && getCanonicalFieldKey(path) === targetCanonical) {
+          relatedSet.add(path);
+        }
+        walk(node.children, path);
+      }
+    });
+  };
+  walk(tree, "");
+
+  return sortRelatedKeys(fullTitle, Array.from(relatedSet));
 }
 
 /** Filters an array of log fields based on a comma-separated list of prefixes. */

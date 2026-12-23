@@ -6,7 +6,7 @@ sidebar_position: 2
 
 AdvantageScope Lite is a browser-based version of AdvantageScope accessible from the FIRST Driver Station and Systemcore web interface. Most basic features of the AdvantageScope desktop app are included in AdvantageScope Lite. However, several features are omitted due to compatibility restrictions (including some tab types, logging formats, and related features).
 
-<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## Installation & Assets {#installation-and-assets}
 
@@ -24,5 +24,5 @@ Zip files containing collections of common assets can be downloaded by clicking 
 :::
 
 :::tip
-No installation is required to use AdvantageScope Lite in the FIRST Driver Station. Navigate to http://localhost:6768/ascope to connect live or view log files. External Driver Station log files can also be opened by dragging and dropping them onto the window.
+No installation is required to use AdvantageScope Lite in the FIRST Driver Station. Navigate to http://localhost:6768/ascope to connect live or view log files. External Driver Station log files can also be opened by dragging and dropping them onto the window. See the [FIRST Driver Station](/more-features/driver-station) page for details on DS integration and the default tabs.
 :::

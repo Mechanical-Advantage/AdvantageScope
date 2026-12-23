@@ -6,6 +6,7 @@
 // at the root directory of this project.
 
 import { BuiltIn3dFields, getAssetName } from "../../shared/AdvantageScopeAssets";
+import { NeonColors } from "../../shared/Colors";
 import { SourceListItemState, SourceListState } from "../../shared/SourceListConfig";
 import { IS_LITE } from "../../shared/buildConstants";
 import {
@@ -18,6 +19,7 @@ import {
   grabPosesAuto,
   rotationSequenceToQuaternion
 } from "../../shared/geometry";
+import { splitLogKey } from "../../shared/log/LogKeyUtils";
 import { MechanismState, getMechanismState, mergeMechanismStates } from "../../shared/log/LogMechanismState";
 import { getOrDefault } from "../../shared/log/LogUtil";
 import LoggableType from "../../shared/log/LoggableType";
@@ -210,8 +212,13 @@ export default class Field3dController implements TabController {
     if (typeof state !== "object" || state === null) return;
 
     this.updateFieldOptions();
-    if ("sources" in state) {
-      this.sourceList.setState(state.sources as SourceListState);
+    if ("sources" in state && Array.isArray(state.sources)) {
+      let sources = (state.sources as SourceListState).map((item) =>
+        item.type === "cameraOverride"
+          ? { ...item, type: "camera", options: { color: NeonColors[0], fov: "default", aspectRatio: "fill" } }
+          : item
+      );
+      this.sourceList.setState(sources);
     }
     if ("game" in state && typeof state.game === "string") {
       this.FIELD_SELECT.value = state.game;
@@ -274,8 +281,11 @@ export default class Field3dController implements TabController {
     let isRedAlliance = time === null ? false : getIsRedAlliance(window.log, time);
 
     let objects: Field3dRendererCommand_AnyObj[] = [];
-    let cameraOverride: AnnotatedPose3d | null = null;
     let sources = this.sourceList.getState(true);
+    let cameraNames = this.getCameraDisplayNames(
+      sources.filter((source) => source.type === "camera").map((source) => source.logKey)
+    );
+    let cameraNameIndex = 0;
     for (let i = 0; i < sources.length; i++) {
       let source = sources[i];
       let typeConfig = Field3dController_Config.types.find((typeConfig) => typeConfig.key === source.type);
@@ -509,11 +519,20 @@ export default class Field3dController implements TabController {
             poses: poses
           });
           break;
-        case "cameraOverride":
-          if (cameraOverride === null) {
-            cameraOverride = poses[0];
-          }
+        case "camera": {
+          let fov = source.options.fov === "default" ? null : Number(source.options.fov) || null;
+          let aspectRatios: { [key: string]: number } = { "4x3": 4 / 3, "16x9": 16 / 9, "16x10": 16 / 10 };
+          objects.push({
+            type: "camera",
+            name: cameraNames[cameraNameIndex++] ?? source.logKey,
+            color: source.options.color ?? NeonColors[0],
+            fov: fov,
+            aspectRatio: aspectRatios[source.options.aspectRatio] ?? null,
+            poses: poses,
+            visionTargets: visionTargets
+          });
           break;
+        }
       }
     }
 
@@ -561,9 +580,34 @@ export default class Field3dController implements TabController {
       isRedAlliance: isRedAlliance,
       coordinateSystem: coordinateSystem,
       objects: objects,
-      cameraOverride: cameraOverride,
       autoDriverStation: getDriverStation(window.log, time!),
       allRobotModels: [...allRobotModels]
     };
+  }
+
+  private getCameraDisplayNames(logKeys: string[]): string[] {
+    let parts = logKeys.map((key) => splitLogKey(key).filter((part) => part.length > 0));
+    let depths = parts.map(() => 1);
+    let candidate = (i: number) => (parts[i].length > 0 ? parts[i].slice(-depths[i]).join("/") : logKeys[i]);
+
+    let expanded = true;
+    while (expanded) {
+      expanded = false;
+      let names = parts.map((_, i) => candidate(i));
+      names.forEach((name, i) => {
+        if (depths[i] < parts[i].length && names.some((other, j) => j !== i && other === name)) {
+          depths[i]++;
+          expanded = true;
+        }
+      });
+    }
+
+    let names = parts.map((_, i) => candidate(i));
+    return names.map((name, i) => {
+      let dupes = names.filter((other) => other === name).length;
+      if (dupes <= 1) return name;
+      let index = names.slice(0, i + 1).filter((other) => other === name).length;
+      return `${name} (${index})`;
+    });
   }
 }

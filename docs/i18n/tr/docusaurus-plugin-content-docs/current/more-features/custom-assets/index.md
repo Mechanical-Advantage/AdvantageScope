@@ -35,7 +35,7 @@ Bu klasörde aşağıda anlatıldığı gibi “config.json” dosyası ile bir 
 
 ### Video anlatımı {#video-tutorial}
 
-<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube.com/embed/unX1PsPi0VA" title="Configuring Custom Robot Models for AdvantageScope" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/unX1PsPi0VA" title="Configuring Custom Robot Models for AdvantageScope" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ### Genel bakış {#overview}
 
@@ -125,9 +125,9 @@ Klasörde “image.png” adında bir görsel bulunmalıdır. Yapılandırma dos
 ```
 
 :::info
-Düğmeler, joystickler ve eksen değerleri hem [SDL](https://www.libsdl.org) bağlamalarını (mevcut FIRST Sürücü İstasyonu'nun kullandığı) hem de NI bağlamalarını (eski NI FRC Sürücü İstasyonu'nun kullandığı) destekler. Her bileşen için en az bir bağlama seti tanımlanmalıdır.
+Düğmeler, joystickler ve eksen değerleri hem [SDL](https://www.libsdl.org) bağlamalarını (mevcut FIRST Driver Station'ın kullandığı) hem de NI bağlamalarını (eski NI FRC Driver Station'ın kullandığı) destekler. Her bileşen için en az bir bağlama seti tanımlanmalıdır.
 
-NI bağlamaları için AdvantageScope, ön eksiz eski yapılandırma anahtarlarıyla (örneğin `sourceIndex`) geriye dönük uyumludur. **Tüm yeni joystickler, mevcut FIRST Sürücü İstasyonu ile uyumlu olması için açık SDL bağlamalarını (örneğin `sdlSourceIndex`) kullanmalıdır.**
+NI bağlamaları için AdvantageScope, ön eksiz eski yapılandırma anahtarlarıyla (örneğin `sourceIndex`) geriye dönük uyumludur. **Tüm yeni joystickler, mevcut FIRST Driver Station ile uyumlu olması için açık SDL bağlamalarını (örneğin `sdlSourceIndex`) kullanmalıdır.**
 :::
 
 ### Tek düğme / POV değeri {#single-button-pov-value}
@@ -142,7 +142,7 @@ NI bağlamaları için AdvantageScope, ön eksiz eski yapılandırma anahtarlar�
   "sdlSourceIndex": number
   "sdlSourcePov": string // İsteğe bağlı, "up", "right", "down" veya "left" olabilir. Belirtilirse "sdlSourceIndex" okunacak POV'un dizini olur.
 
-  // NI Sürücü İstasyonu için alternatif bağlamalar (isteğe bağlı)
+  // NI Driver Station için alternatif bağlamalar (isteğe bağlı)
   "niSourceIndex": number
   "niSourcePov": string
 }
@@ -162,7 +162,7 @@ NI bağlamaları için AdvantageScope, ön eksiz eski yapılandırma anahtarlar�
   "sdlYSourceInverted": boolean // Ters çevrilmemiş: yukarı = pozitif
   "sdlButtonSourceIndex": number // İsteğe bağlı
 
-  // NI Sürücü İstasyonu için alternatif bağlamalar (isteğe bağlı)
+  // NI Driver Station için alternatif bağlamalar (isteğe bağlı)
   "niXSourceIndex": number
   "niXSourceInverted": boolean
   "niYSourceIndex": number
@@ -182,7 +182,7 @@ NI bağlamaları için AdvantageScope, ön eksiz eski yapılandırma anahtarlar�
   "sdlSourceIndex": number,
   "sdlSourceRange": [number, number] // Ters çevirmek için min değerinin max değerinden büyük olması gerekir
 
-  // NI Sürücü İstasyonu için alternatif bağlamalar (isteğe bağlı)
+  // NI Driver Station için alternatif bağlamalar (isteğe bağlı)
   "niSourceIndex": number,
   "niSourceRange": [number, number]
 }

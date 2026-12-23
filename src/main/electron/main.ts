@@ -17,12 +17,12 @@ import {
   FileFilter,
   ipcMain,
   Menu,
-  MenuItem,
   MessageChannelMain,
   MessagePortMain,
   nativeImage,
   nativeTheme,
   powerMonitor,
+  screen,
   shell,
   TitleBarOverlay,
   TouchBar,
@@ -48,6 +48,7 @@ import NamedMessage from "../../shared/NamedMessage";
 import Preferences, { DEFAULT_PREFS, getLiveModeName, LiveMode, mergePreferences } from "../../shared/Preferences";
 import {
   getSourceListPrefix,
+  isChildOf,
   SourceListConfig,
   SourceListItemState,
   SourceListTypeMemory,
@@ -103,7 +104,14 @@ import {
   saveBetaWelcomeComplete,
   shouldPromptBetaSurvey
 } from "./betaUtil";
-import { buildAppMenuSystemItems, buildEditMenu, buildViewMenu, buildWindowMenu } from "./menuBuilder";
+import {
+  buildAppMenuSystemItems,
+  buildEditMenu,
+  buildMenuFromTemplate,
+  buildViewMenu,
+  buildWindowMenu,
+  createMenuItem
+} from "./menuBuilder";
 import { getOwletDownloadStatus, startOwletDownloadLoop } from "./owletDownloadLoop";
 import { checkHootIsPro, convertHoot, CTRE_LICENSE_URL } from "./owletInterface";
 
@@ -201,7 +209,7 @@ function sendAllPreferences() {
       data.systemcoreStaticAddress === "usb";
     (menuTemplate[1].submenu as Electron.MenuItemConstructorOptions[])[8].checked =
       data.systemcoreStaticAddress === "wifi";
-    let menu = Menu.buildFromTemplate(menuTemplate);
+    let menu = buildMenuFromTemplate(menuTemplate);
     Menu.setApplicationMenu(menu);
     BrowserWindow.getAllWindows().forEach((w) => {
       if (!hubWindows.includes(w)) w.setMenu(null);
@@ -633,6 +641,66 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
       }
       break;
 
+    case "nt4-akit-detected-warning":
+      {
+        let prefs: Preferences = jsonfile.readFileSync(PREFS_FILENAME);
+        if (prefs.skipAkitModeWarning) return;
+        dialog
+          .showMessageBox(window, {
+            type: "info",
+            title: t("main.warnings.alert"),
+            message: t("hub.live.nt4AkitDetectedTitle"),
+            detail: t("hub.live.nt4AkitDetectedContent"),
+            buttons: [t("main.buttons.switchToAkit"), t("main.buttons.continue")],
+            defaultId: 0,
+            cancelId: 1,
+            checkboxLabel: t("main.buttons.dontShowAgain"),
+            icon: WINDOW_ICON
+          })
+          .then((response) => {
+            if (response.checkboxChecked || response.response === 0) {
+              let updatedPrefs: Preferences = jsonfile.readFileSync(PREFS_FILENAME);
+              if (response.checkboxChecked) {
+                updatedPrefs.skipAkitModeWarning = true;
+              }
+              if (response.response === 0) {
+                updatedPrefs.liveMode = "nt4-akit";
+              }
+              jsonfile.writeFileSync(PREFS_FILENAME, updatedPrefs);
+              sendAllPreferences();
+              if (response.response === 0) {
+                sendMessage(window, "start-live", message.data.sourceType);
+              }
+            }
+          });
+      }
+      break;
+
+    case "nt4-no-fields-warning":
+      {
+        dialog
+          .showMessageBox(window, {
+            type: "error",
+            title: t("main.warnings.error"),
+            message: t("hub.live.nt4NoFieldsTitle"),
+            detail: t("hub.live.nt4NoFieldsContent"),
+            buttons: [t("main.buttons.switchToStandard"), t("main.buttons.cancel")],
+            defaultId: 0,
+            cancelId: 1,
+            icon: WINDOW_ICON
+          })
+          .then((response) => {
+            if (response.response === 0) {
+              let updatedPrefs: Preferences = jsonfile.readFileSync(PREFS_FILENAME);
+              updatedPrefs.liveMode = "nt4";
+              jsonfile.writeFileSync(PREFS_FILENAME, updatedPrefs);
+              sendAllPreferences();
+              sendMessage(window, "start-live", message.data.sourceType);
+            }
+          });
+      }
+      break;
+
     case "live-rlog-start":
       rlogSockets[windowId]?.destroy();
       rlogSockets[windowId] = net.createConnection({
@@ -706,7 +774,7 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
     case "ask-open-sidebar-context-menu":
       const fieldCopyMenu = new Menu();
       fieldCopyMenu.append(
-        new MenuItem({
+        createMenuItem({
           label: t("menu.sidebar.copyToClipboard", { title: message.data.title }),
           click() {
             clipboard.writeText(message.data.title);
@@ -714,13 +782,59 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
         })
       );
       fieldCopyMenu.append(
-        new MenuItem({
+        createMenuItem({
           label: t("menu.sidebar.copyToClipboard", { title: message.data.fullTitle }),
           click() {
             clipboard.writeText(message.data.fullTitle);
           }
         })
       );
+      const relatedKeys: string[] = message.data.relatedKeys ?? [];
+      const relatedIsTreePath: boolean = message.data.relatedIsTreePath ?? false;
+      if (relatedKeys.length > 0) {
+        fieldCopyMenu.append(createMenuItem({ type: "separator" }));
+        if (relatedKeys.length === 1) {
+          fieldCopyMenu.append(
+            createMenuItem({
+              label: t("menu.sidebar.jumpToField", { key: relatedKeys[0] }),
+              click() {
+                sendMessage(window, "sidebar-jump-to-field", {
+                  key: relatedKeys[0],
+                  isTreePath: relatedIsTreePath
+                });
+              }
+            })
+          );
+        } else {
+          fieldCopyMenu.append(
+            createMenuItem({
+              label: t("menu.sidebar.jumpToRelated"),
+              submenu: relatedKeys.map((relatedKey) => {
+                return {
+                  label: relatedKey,
+                  click() {
+                    sendMessage(window, "sidebar-jump-to-field", {
+                      key: relatedKey,
+                      isTreePath: relatedIsTreePath
+                    });
+                  }
+                };
+              })
+            })
+          );
+        }
+        if (message.data.fullKey !== null && message.data.fullKey !== undefined) {
+          const allKeys: string[] = [message.data.fullKey, ...relatedKeys];
+          fieldCopyMenu.append(
+            createMenuItem({
+              label: t("menu.sidebar.selectAllRelated", { count: allKeys.length }),
+              click() {
+                sendMessage(window, "sidebar-select-fields", allKeys);
+              }
+            })
+          );
+        }
+      }
       if (message.data.childLogKey && message.data.childLogExtension) {
         const extension: string = message.data.childLogExtension;
         let defaultName: string | undefined = undefined;
@@ -729,9 +843,9 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
           if (pathComponents.length > 1) pathComponents.pop();
           defaultName = pathComponents.join(".") + "." + extension;
         }
-        fieldCopyMenu.append(new MenuItem({ type: "separator" }));
+        fieldCopyMenu.append(createMenuItem({ type: "separator" }));
         fieldCopyMenu.append(
-          new MenuItem({
+          createMenuItem({
             label: t("menu.sidebar.exportOriginalLog"),
             click() {
               dialog
@@ -768,7 +882,7 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
     case "ask-open-tuning-context-menu":
       const tuningMenu = new Menu();
       tuningMenu.append(
-        new MenuItem({
+        createMenuItem({
           label: t("menu.sidebar.copyTunedValues"),
           enabled: message.data.isTuningMode,
           click() {
@@ -810,7 +924,7 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
       const playbackOptionsMenu = new Menu();
       Array(0.25, 0.5, 1, 1.5, 2, 4, 8).forEach((value) => {
         playbackOptionsMenu.append(
-          new MenuItem({
+          createMenuItem({
             label: value.toLocaleString(lang, { style: "percent" }),
             type: "checkbox",
             checked: value === message.data.speed,
@@ -821,12 +935,12 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
         );
       });
       playbackOptionsMenu.append(
-        new MenuItem({
+        createMenuItem({
           type: "separator"
         })
       );
       playbackOptionsMenu.append(
-        new MenuItem({
+        createMenuItem({
           label: t("menu.view.loopVisible"),
           type: "checkbox",
           checked: message.data.looping,
@@ -852,6 +966,7 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
         let uuid: string = message.data.uuid;
         let config: SourceListConfig = message.data.config;
         let state: SourceListItemState = message.data.state;
+        let parentKey: string | undefined = message.data.parentKey;
         let rect: ButtonRect = message.data.rect;
         const menu = new Menu();
 
@@ -893,7 +1008,7 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
           let optionConfig = currentTypeConfig.options[0];
           optionConfig.values.forEach((valueKey, index) => {
             menu.append(
-              new MenuItem({
+              createMenuItem({
                 label:
                   optionConfig.titles && optionConfig.titles[index]
                     ? optionConfig.titles[index]!
@@ -911,7 +1026,7 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
         } else {
           currentTypeConfig.options.forEach((optionConfig) => {
             menu.append(
-              new MenuItem({
+              createMenuItem({
                 label: tOption(prefix, currentTypeConfig.key, optionConfig.key),
                 submenu: optionConfig.values.map((valueKey, index) => {
                   return {
@@ -936,12 +1051,15 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
         // Add type options
         let validTypes = config.types.filter(
           (typeConfig) =>
-            typeConfig.sourceTypes.includes(state.logType) && typeConfig.childOf === currentTypeConfig.childOf
+            typeConfig.sourceTypes.includes(state.logType) &&
+            (currentTypeConfig.childOf === undefined
+              ? typeConfig.childOf === undefined
+              : isChildOf(typeConfig, parentKey))
         );
         if (validTypes.length > 1) {
           if (menu.items.length > 0) {
             menu.append(
-              new MenuItem({
+              createMenuItem({
                 type: "separator"
               })
             );
@@ -952,7 +1070,7 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
               ? undefined
               : typeConfig.options.find((optionConfig) => optionConfig.key === typeConfig.initialSelectionOption);
             menu.append(
-              new MenuItem({
+              createMenuItem({
                 label: tType(prefix, typeConfig.key),
                 type: current ? "checkbox" : optionConfig !== undefined ? "submenu" : "normal",
                 checked: current,
@@ -1009,9 +1127,99 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
           });
         }
 
+        let canShowInSidebar: boolean = message.data.canShowInSidebar ?? false;
+        let relatedReplaceKeys: string[] = message.data.relatedReplaceKeys ?? [];
+        let relatedAddKeys: string[] = message.data.relatedAddKeys ?? [];
+        if (canShowInSidebar || relatedReplaceKeys.length > 0 || relatedAddKeys.length > 0) {
+          if (menu.items.length > 0) {
+            menu.append(
+              createMenuItem({
+                type: "separator"
+              })
+            );
+          }
+          if (canShowInSidebar) {
+            menu.append(
+              createMenuItem({
+                label: t("menu.sourceList.showInSidebar"),
+                click() {
+                  sendMessage(window, "sidebar-jump-to-field", {
+                    key: state.logKey,
+                    isTreePath: false
+                  });
+                }
+              })
+            );
+          }
+          let respondRelated = (action: "replace" | "add", keys: string[]) => {
+            sendMessage(window, "source-list-related-response", {
+              uuid: uuid,
+              action: action,
+              keys: keys
+            });
+          };
+          if (relatedReplaceKeys.length === 1) {
+            menu.append(
+              createMenuItem({
+                label: t("menu.sourceList.replaceWithField", { key: relatedReplaceKeys[0] }),
+                click() {
+                  respondRelated("replace", [relatedReplaceKeys[0]]);
+                }
+              })
+            );
+          } else if (relatedReplaceKeys.length > 1) {
+            menu.append(
+              createMenuItem({
+                label: t("menu.sourceList.replaceWithRelated"),
+                submenu: relatedReplaceKeys.map((key) => {
+                  return {
+                    label: key,
+                    click() {
+                      respondRelated("replace", [key]);
+                    }
+                  };
+                })
+              })
+            );
+          }
+          if (relatedAddKeys.length === 1) {
+            menu.append(
+              createMenuItem({
+                label: t("menu.sourceList.addField", { key: relatedAddKeys[0] }),
+                click() {
+                  respondRelated("add", [relatedAddKeys[0]]);
+                }
+              })
+            );
+          } else if (relatedAddKeys.length > 1) {
+            menu.append(
+              createMenuItem({
+                label: t("menu.sourceList.addRelated"),
+                submenu: [
+                  {
+                    label: t("menu.sourceList.addAllRelated", { count: relatedAddKeys.length }),
+                    click() {
+                      respondRelated("add", relatedAddKeys);
+                    }
+                  },
+                  { type: "separator" },
+                  ...relatedAddKeys.map((key) => {
+                    return {
+                      label: key,
+                      click() {
+                        respondRelated("add", [key]);
+                      }
+                    };
+                  })
+                ]
+              })
+            );
+          }
+        }
+
         if (menu.items.length === 0) {
           menu.append(
-            new MenuItem({
+            createMenuItem({
               label: t("menu.help.noOptions"),
               enabled: false
             })
@@ -1019,12 +1227,12 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
         }
 
         menu.append(
-          new MenuItem({
+          createMenuItem({
             type: "separator"
           })
         );
         menu.append(
-          new MenuItem({
+          createMenuItem({
             label: t("menu.help.heading"),
             click() {
               openSourceListHelp(window, config);
@@ -1043,7 +1251,7 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
       {
         const clearMenu = new Menu();
         clearMenu.append(
-          new MenuItem({
+          createMenuItem({
             label: t("menu.sidebar.clearAll"),
             click() {
               sendMessage(window, "source-list-clear-response", {
@@ -1074,7 +1282,7 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
           let showRobotMode: boolean = message.data.showRobotMode;
           // Discrete controls
           editAxisMenu.append(
-            new MenuItem({
+            createMenuItem({
               label: t("menu.view.showRobotMode"),
               type: "checkbox",
               checked: showRobotMode,
@@ -1093,7 +1301,7 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
           let filter: LineGraphFilter = message.data.filter;
 
           editAxisMenu.append(
-            new MenuItem({
+            createMenuItem({
               label: t("menu.lineGraph.lockAxis"),
               type: "checkbox",
               checked: lockedRange !== null,
@@ -1108,7 +1316,7 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
             })
           );
           editAxisMenu.append(
-            new MenuItem({
+            createMenuItem({
               label: t("menu.lineGraph.editRange"),
               enabled: lockedRange !== null,
               click() {
@@ -1124,14 +1332,14 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
             })
           );
           editAxisMenu.append(
-            new MenuItem({
+            createMenuItem({
               type: "separator"
             })
           );
           switch (autoUnitGroup) {
             case "none":
               editAxisMenu.append(
-                new MenuItem({
+                createMenuItem({
                   label: t("menu.lineGraph.noUnitMetadata"),
                   enabled: false
                 })
@@ -1140,7 +1348,7 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
 
             case "inconsistent":
               editAxisMenu.append(
-                new MenuItem({
+                createMenuItem({
                   label: t("menu.lineGraph.inconsistentUnits"),
                   enabled: false
                 })
@@ -1150,7 +1358,7 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
             default:
               Object.keys(Units.UNIT_GROUPS[autoUnitGroup]).forEach((unit) => {
                 editAxisMenu.append(
-                  new MenuItem({
+                  createMenuItem({
                     label:
                       unit === autoUnitDefault
                         ? t("units.defaultLabel", { unit: t(`units.names.${unit}`) })
@@ -1190,7 +1398,7 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
             ? jsonfile.readFileSync(RECENT_UNITS_FILENAME)
             : [];
           editAxisMenu.append(
-            new MenuItem({
+            createMenuItem({
               label: t("menu.lineGraph.manualUnits"),
               type: "submenu",
               submenu: [
@@ -1292,12 +1500,12 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
             })
           );
           editAxisMenu.append(
-            new MenuItem({
+            createMenuItem({
               type: "separator"
             })
           );
           editAxisMenu.append(
-            new MenuItem({
+            createMenuItem({
               label: t("menu.lineGraph.differentiate"),
               type: "checkbox",
               checked: filter === LineGraphFilter.Differentiate,
@@ -1313,7 +1521,7 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
             })
           );
           editAxisMenu.append(
-            new MenuItem({
+            createMenuItem({
               label: t("menu.lineGraph.integrate"),
               type: "checkbox",
               checked: filter === LineGraphFilter.Integrate,
@@ -1328,7 +1536,7 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
             })
           );
           editAxisMenu.append(
-            new MenuItem({
+            createMenuItem({
               type: "separator"
             })
           );
@@ -1336,7 +1544,7 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
 
         // Always include help and clear buttons
         editAxisMenu.append(
-          new MenuItem({
+          createMenuItem({
             label: t("menu.help.heading"),
             click() {
               openSourceListHelp(window, message.data.config);
@@ -1344,7 +1552,7 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
           })
         );
         editAxisMenu.append(
-          new MenuItem({
+          createMenuItem({
             label: t("menu.sidebar.clearAll"),
             click() {
               sendMessage(window, "clear-axis", legend);
@@ -1363,7 +1571,7 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
     case "ask-rename-tab":
       const renameTabMenu = new Menu();
       renameTabMenu.append(
-        new MenuItem({
+        createMenuItem({
           label: t("menu.tabs.renameTab"),
           click() {
             createRenameTabWindow(window, message.data.name, (newName) => {
@@ -1537,7 +1745,7 @@ function newTabPopup(window: BrowserWindow, rect: ButtonRect & { isRtl?: boolean
     .slice(1)
     .forEach((tabType) => {
       newTabMenu.append(
-        new MenuItem({
+        createMenuItem({
           label: getTabIcon(tabType) + " " + getDefaultTabTitle(tabType),
           accelerator: getTabAccelerator(tabType),
           click() {
@@ -1563,7 +1771,7 @@ function select3DCameraPopup(
 ) {
   const cameraMenu = new Menu();
   cameraMenu.append(
-    new MenuItem({
+    createMenuItem({
       label: t("menu.field3d.orbitField"),
       type: "checkbox",
       checked: selectedIndex === -1,
@@ -1573,7 +1781,7 @@ function select3DCameraPopup(
     })
   );
   cameraMenu.append(
-    new MenuItem({
+    createMenuItem({
       label: t("menu.field3d.orbitRobot"),
       type: "checkbox",
       checked: selectedIndex === -2,
@@ -1583,7 +1791,7 @@ function select3DCameraPopup(
     })
   );
   cameraMenu.append(
-    new MenuItem({
+    createMenuItem({
       label: isFTC ? t("menu.field3d.driverView") : t("menu.field3d.driverStation"),
       submenu: isFTC
         ? [
@@ -1681,7 +1889,7 @@ function select3DCameraPopup(
     })
   );
   cameraMenu.append(
-    new MenuItem({
+    createMenuItem({
       label: t("menu.field3d.setFov"),
       click() {
         createEditFovWindow(window, fov, (newFov) => {
@@ -1692,14 +1900,14 @@ function select3DCameraPopup(
   );
   if (options.length > 0) {
     cameraMenu.append(
-      new MenuItem({
+      createMenuItem({
         type: "separator"
       })
     );
   }
   options.forEach((option, index) => {
     cameraMenu.append(
-      new MenuItem({
+      createMenuItem({
         label: option,
         type: "checkbox",
         checked: index === selectedIndex,
@@ -1719,7 +1927,7 @@ function select3DCameraPopup(
 function select2DCameraPopup(window: BrowserWindow, position: [number, number], selectedIndex: Field2dCameraMode) {
   const cameraMenu = new Menu();
   cameraMenu.append(
-    new MenuItem({
+    createMenuItem({
       label: t("menu.field2d.unlocked"),
       type: "checkbox",
       checked: selectedIndex === Field2dCameraMode.Unlocked,
@@ -1729,7 +1937,7 @@ function select2DCameraPopup(window: BrowserWindow, position: [number, number], 
     })
   );
   cameraMenu.append(
-    new MenuItem({
+    createMenuItem({
       label: t("menu.field2d.lockedRobot"),
       type: "checkbox",
       checked: selectedIndex === Field2dCameraMode.Robot,
@@ -1739,7 +1947,7 @@ function select2DCameraPopup(window: BrowserWindow, position: [number, number], 
     })
   );
   cameraMenu.append(
-    new MenuItem({
+    createMenuItem({
       label: t("menu.field2d.lockedRobotRotation"),
       type: "checkbox",
       checked: selectedIndex === Field2dCameraMode.RobotAndRotation,
@@ -2757,7 +2965,7 @@ function setupMenu() {
     }
   ];
 
-  const menu = Menu.buildFromTemplate(menuTemplate);
+  const menu = buildMenuFromTemplate(menuTemplate);
   Menu.setApplicationMenu(menu);
   BrowserWindow.getAllWindows().forEach((w) => {
     if (!hubWindows.includes(w)) w.setMenu(null);
@@ -3092,6 +3300,56 @@ function createHubWindow(state?: WindowState, layoutOverride?: any) {
 }
 
 /**
+ * Configures a fixed-width BrowserWindow to automatically size its content height
+ * to fit its rendered document, showing the window once the initial layout settles.
+ */
+function setupAutoHeightWindow(
+  window: Electron.BrowserWindow,
+  width: number,
+  parentWindow: Electron.BrowserWindow,
+  centerOnParent = false
+) {
+  window.setMenu(null);
+  window.setMenuBarVisibility(false);
+
+  let hasShown = false;
+  window.webContents.ipc.on("set-content-height", (_event, height: number) => {
+    if (window.isDestroyed()) return;
+    const display = !parentWindow.isDestroyed()
+      ? screen.getDisplayMatching(parentWindow.getBounds())
+      : screen.getDisplayMatching(window.getBounds());
+    const maxHeight = Math.max(200, Math.floor(display.workAreaSize.height * 0.85));
+    const targetHeight = Math.max(1, Math.min(Math.ceil(height), maxHeight));
+
+    // Temporarily enable resizing so setContentSize is honored reliably on Windows
+    window.setResizable(true);
+    window.setContentSize(width, targetHeight);
+    window.setResizable(false);
+
+    if (!hasShown) {
+      hasShown = true;
+      if ((centerOnParent || process.platform !== "darwin") && !parentWindow.isDestroyed()) {
+        const parentBounds = parentWindow.getBounds();
+        const winBounds = window.getBounds();
+        const x = Math.floor(parentBounds.x + parentBounds.width / 2 - winBounds.width / 2);
+        const y = Math.max(
+          display.workArea.y,
+          Math.floor(parentBounds.y + parentBounds.height / 2 - winBounds.height / 2)
+        );
+        window.setPosition(x, y);
+      }
+      window.show();
+    }
+  });
+
+  window.webContents.on("dom-ready", () => {
+    if (!window.isDestroyed()) {
+      window.webContents.send("enable-auto-height");
+    }
+  });
+}
+
+/**
  * Creates a new window to edit axis range.
  * @param parentWindow The parent window to use for alignment
  * @param range The window range
@@ -3102,11 +3360,13 @@ function createEditRangeWindow(
   range: [number, number],
   callback: (range: [number, number]) => void
 ) {
+  const width = 300;
   const editWindow = new BrowserWindow({
-    width: 300,
-    height: 108,
+    width: width,
+    height: 100,
     useContentSize: true,
     resizable: false,
+    autoHideMenuBar: true,
     icon: WINDOW_ICON,
     show: false,
 
@@ -3118,9 +3378,7 @@ function createEditRangeWindow(
   });
 
   // Finish setup
-  editWindow.setMenu(null);
-  editWindow.setMenuBarVisibility(false);
-  editWindow.once("ready-to-show", editWindow.show);
+  setupAutoHeightWindow(editWindow, width, parentWindow);
   editWindow.webContents.on("dom-ready", () => {
     // Create ports on reload
     const { port1, port2 } = new MessageChannelMain();
@@ -3148,11 +3406,13 @@ function createUnitConversionWindow(
   unitConversion: Units.UnitConversionPreset,
   callback: (unitConversion: Units.UnitConversionPreset | null) => void
 ) {
+  const width = 300;
   const unitConversionWindow = new BrowserWindow({
-    width: 300,
-    height: 162,
+    width: width,
+    height: 100,
     useContentSize: true,
     resizable: false,
+    autoHideMenuBar: true,
     icon: WINDOW_ICON,
     show: false,
     parent: parentWindow,
@@ -3163,9 +3423,7 @@ function createUnitConversionWindow(
   });
 
   // Finish setup
-  unitConversionWindow.setMenu(null);
-  unitConversionWindow.setMenuBarVisibility(false);
-  unitConversionWindow.once("ready-to-show", unitConversionWindow.show);
+  setupAutoHeightWindow(unitConversionWindow, width, parentWindow);
   unitConversionWindow.webContents.on("dom-ready", () => {
     // Create ports on reload
     const { port1, port2 } = new MessageChannelMain();
@@ -3193,11 +3451,13 @@ function createRenameTabWindow(
   name: string,
   callback: (newName: string) => void
 ) {
+  const width = 300;
   const renameTabWindow = new BrowserWindow({
-    width: 300,
-    height: 81,
+    width: width,
+    height: 100,
     useContentSize: true,
     resizable: false,
+    autoHideMenuBar: true,
     icon: WINDOW_ICON,
     show: false,
     parent: parentWindow,
@@ -3208,9 +3468,7 @@ function createRenameTabWindow(
   });
 
   // Finish setup
-  renameTabWindow.setMenu(null);
-  renameTabWindow.setMenuBarVisibility(false);
-  renameTabWindow.once("ready-to-show", renameTabWindow.show);
+  setupAutoHeightWindow(renameTabWindow, width, parentWindow);
   renameTabWindow.webContents.on("dom-ready", () => {
     // Create ports on reload
     const { port1, port2 } = new MessageChannelMain();
@@ -3234,11 +3492,13 @@ function createRenameTabWindow(
  * @param callback Window callback.
  */
 function createEditFovWindow(parentWindow: Electron.BrowserWindow, fov: number, callback: (newFov: number) => void) {
+  const width = 300;
   const editFovWindow = new BrowserWindow({
-    width: 300,
-    height: 81,
+    width: width,
+    height: 100,
     useContentSize: true,
     resizable: false,
+    autoHideMenuBar: true,
     icon: WINDOW_ICON,
     show: false,
 
@@ -3250,9 +3510,7 @@ function createEditFovWindow(parentWindow: Electron.BrowserWindow, fov: number, 
   });
 
   // Finish setup
-  editFovWindow.setMenu(null);
-  editFovWindow.setMenuBarVisibility(false);
-  editFovWindow.once("ready-to-show", editFovWindow.show);
+  setupAutoHeightWindow(editFovWindow, width, parentWindow);
   editFovWindow.webContents.on("dom-ready", () => {
     // Create ports on reload
     const { port1, port2 } = new MessageChannelMain();
@@ -3275,11 +3533,13 @@ function createEditFovWindow(parentWindow: Electron.BrowserWindow, fov: number, 
  * @param currentLogPath The current log path
  */
 function createExportWindow(parentWindow: Electron.BrowserWindow, currentLogPath: string | null) {
+  const width = 300;
   const exportWindow = new BrowserWindow({
-    width: 300,
-    height: 189,
+    width: width,
+    height: 100,
     useContentSize: true,
     resizable: false,
+    autoHideMenuBar: true,
     icon: WINDOW_ICON,
     show: false,
 
@@ -3291,9 +3551,7 @@ function createExportWindow(parentWindow: Electron.BrowserWindow, currentLogPath
   });
 
   // Finish setup
-  exportWindow.setMenu(null);
-  exportWindow.setMenuBarVisibility(false);
-  exportWindow.once("ready-to-show", exportWindow.show);
+  setupAutoHeightWindow(exportWindow, width, parentWindow);
   let isPreparingExport = false;
   exportWindow.webContents.on("dom-ready", () => {
     // Create ports on reload
@@ -3545,16 +3803,12 @@ function openPreferences(parentWindow: Electron.BrowserWindow) {
   }
 
   const width = 400;
-  const optionRows = 14;
-  const titleRows = 2;
-  const height = optionRows * 27 + titleRows * 34 + 54;
   prefsWindow = new BrowserWindow({
     width: width,
-    height: height,
-    x: Math.floor(parentWindow.getBounds().x + parentWindow.getBounds().width / 2 - width / 2),
-    y: Math.floor(parentWindow.getBounds().y + parentWindow.getBounds().height / 2 - height / 2),
+    height: 100,
     useContentSize: true,
     resizable: false,
+    autoHideMenuBar: true,
     alwaysOnTop: true,
     icon: WINDOW_ICON,
     show: false,
@@ -3565,9 +3819,7 @@ function openPreferences(parentWindow: Electron.BrowserWindow) {
   });
 
   // Finish setup
-  prefsWindow.setMenu(null);
-  prefsWindow.setMenuBarVisibility(false);
-  prefsWindow.once("ready-to-show", prefsWindow.show);
+  setupAutoHeightWindow(prefsWindow, width, parentWindow, true);
   prefsWindow.webContents.on("dom-ready", () => {
     // Create ports on reload
     const { port1, port2 } = new MessageChannelMain();
@@ -3757,12 +4009,12 @@ function openSourceListHelp(parentWindow: Electron.BrowserWindow, config: Source
  */
 function openBetaWelcome(parentWindow: Electron.BrowserWindow) {
   const width = 450;
-  const height = process.platform === "win32" ? 530 : 490;
   let betaWelcome = new BrowserWindow({
     width: width,
-    height: height,
+    height: 100,
     useContentSize: true,
     resizable: false,
+    autoHideMenuBar: true,
     icon: WINDOW_ICON,
     show: false,
     parent: parentWindow,
@@ -3772,8 +4024,7 @@ function openBetaWelcome(parentWindow: Electron.BrowserWindow) {
     }
   });
   // Finish setup
-  betaWelcome.setMenu(null);
-  betaWelcome.setMenuBarVisibility(false);
+  setupAutoHeightWindow(betaWelcome, width, parentWindow);
   betaWelcome.on("close", () => {
     app.quit();
   });
@@ -3789,7 +4040,6 @@ function openBetaWelcome(parentWindow: Electron.BrowserWindow) {
       shouldPromptBetaSurvey(); // Ensures survey is scheduled
     });
     port2.start();
-    betaWelcome.show();
   });
   betaWelcome.loadFile(path.join(__dirname, "../www/betaWelcome.html"));
 }

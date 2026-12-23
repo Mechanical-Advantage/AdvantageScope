@@ -29,11 +29,11 @@ AdvantageScope 2027 est conçu pour fonctionner de manière fluide avec le nouve
 
 [AdvantageScope Lite](/more-features/advantagescope-lite) apporte les outils de visualisation et d'analyse d'AdvantageScope directement dans votre navigateur web. Il est accessible depuis l'interface web de Systemcore ainsi que dans la FIRST Driver Station, **sans aucune installation requise**.
 
-<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube.com/embed/lHsak9Mmx2M" title="Démonstration d'AdvantageScope Lite" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/lHsak9Mmx2M" title="Démonstration d'AdvantageScope Lite" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## 🎮 FIRST Driver Station {#first-driver-station}
 
-AdvantageScope s'intègre étroitement avec la nouvelle [FIRST Driver Station](https://docs.wpilib.org/fr/latest/docs/software/firstdriverstation) pour simplifier les diagnostics de match :
+AdvantageScope s'intègre étroitement avec la nouvelle [FIRST Driver Station](https://docs.wpilib.org/fr/stable/docs/software/firstdriverstation) pour simplifier les diagnostics de match :
 
 - [AdvantageScope Lite](/more-features/advantagescope-lite) est accessible directement depuis le menu des paramètres de la FIRST Driver Station pour analyser les fichiers WPILOG produits par la DS.
 - Utilisez l'application de bureau pour diffuser en temps réel l'état du match, les métriques de communication, la tension de la batterie et les entrées des manettes depuis une console de pilotage locale sans aucune configuration.
@@ -99,6 +99,7 @@ _L'interface en anglais est illustrée ci-dessus._
 Plusieurs améliorations ergonomiques ont été ajoutées aux onglets 🗺️ [Terrain 2D](/tab-reference/2d-field) et 👀 [Terrain 3D](/tab-reference/3d-field) :
 
 - Déplacez et zoomez sur le terrain 2D, ou faites un clic droit pour verrouiller la caméra afin qu'elle suive la position et la rotation du robot ([documentation](/tab-reference/2d-field#camera-controls)).
+- Ajout d'un type d'objet « Caméra » (remplaçant « Remplacement de la caméra ») pour visualiser des caméras mobiles ou multiples sur les terrains 2D et 3D, avec prise en charge de la configuration du champ de vision et du format d'image ainsi que la visualisation indépendante des cibles de vision ([documentation](/tab-reference/3d-field#fixed-camera)).
 - Ajout d'une option permettant d'estomper les fantômes 2D et 3D lorsque les champs n'ont pas été mis à jour récemment (utile pour le rendu des poses de vision).
 - Ajout de lignes de grille de dalles sur les terrains FTC 2D et 3D pour faciliter le repérage spatial.
 - AdvantageScope mémorise désormais si un terrain FRC ou FTC a été utilisé en dernier lors de l'ouverture de nouveaux onglets de terrain 2D ou 3D.
@@ -111,12 +112,13 @@ _L'interface en anglais est illustrée ci-dessus._
 
 Le 📉 [Graphique linéaire](/tab-reference/line-graph) et la chronologie bénéficient de plusieurs améliorations visuelles pour une analyse plus claire :
 
+- Visualisez les chronologies du `Scheduler` de WPILib Commands v3 sous forme de champs discrets, avec hiérarchies de commandes imbriquées, filtrage et palettes de couleurs personnalisables ([documentation](/tab-reference/line-graph#commands)).
 - L'activation de « Afficher le mode du robot » affiche désormais une barre codée par couleur pour les périodes autonome, téléopérée, utilitaire et désactivée.
 - Les graphiques en points adaptent automatiquement la taille des points pour une meilleure visibilité à tout niveau de zoom.
 - Des info-bulles utiles apparaissent sur le graphique linéaire et la chronologie pour guider les nouveaux utilisateurs sur les gestes de défilement et de zoom.
 - Amélioration du rendu et de la lisibilité des grandes valeurs d'horodatage sur les axes de la chronologie et du graphique linéaire.
 
-<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="Superposition du mode du robot codée par couleur sur le graphique linéaire" />
+<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="Superposition du mode du robot codée par couleur sur le graphique linéaire" />
 
 _L'interface en anglais est illustrée ci-dessus._
 
@@ -130,6 +132,18 @@ La [fenêtre de téléchargement des journaux](/overview/log-files#downloading-f
 - Appuyez sur `Ctrl+Maj+A` (`Cmd+Maj+A` sur macOS) pour sélectionner rapidement tous les journaux de match à télécharger.
 
 <img src="/img/overview/log-files/open-file-2.webp" alt="Téléchargement des fichiers journaux" height="450" />
+
+_L'interface en anglais est illustrée ci-dessus._
+
+## 🔗 Navigation entre champs associés {#related-field-navigation}
+
+Il est désormais plus facile de naviguer et de comparer les champs correspondants entre les journaux de relecture d'AdvantageKit (`RealOutputs` / `ReplayOutputs`), les journaux Hoot Replay (`hoot_replay/`) et les [journaux fusionnés](/overview/log-files#adding-new-logs) (`Log1`, `Log2`, etc.) :
+
+- Faites un clic droit sur n'importe quel champ ou table dans la [barre latérale](/overview/navigation#sidebar) pour utiliser **Aller aux éléments associés** ou **Sélectionner tous les éléments associés** afin de les faire glisser ensemble dans un onglet.
+- Faites un clic droit sur n'importe quel élément d'une [liste des sources](/overview/navigation#control-pane) (ou cliquez sur son icône) pour choisir **Remplacer par un élément associé** tout en conservant votre couleur et votre configuration existantes, ou **Ajouter des éléments associés** pour ajouter un ou tous les champs correspondants en une seule fois.
+- Utilisez **Afficher dans la barre latérale** depuis le menu de n'importe quel élément de la liste des sources pour accéder directement à ce champ dans la barre latérale.
+
+<img src="/img/whats-new/related-fields-1.webp" alt="Menu contextuel des champs associés dans AdvantageScope" height="350" />
 
 _L'interface en anglais est illustrée ci-dessus._
 

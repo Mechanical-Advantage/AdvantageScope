@@ -7,7 +7,21 @@
   at the root directory of this project.
 */
 
+html {
+  margin: 0px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
 body {
+  margin: 0px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px 5px;
+  padding: 10px 8px 8px 8px;
+  box-sizing: border-box;
   background-color: #fff;
 }
 
@@ -22,10 +36,10 @@ body.lite .hide-lite {
 }
 
 table {
-  position: absolute;
-  top: 10px;
-  inset-inline-start: 10px;
-  width: calc(100% - 20px);
+  flex: 1 0 100%;
+  width: 100%;
+  padding-inline: 2px;
+  box-sizing: border-box;
   border-spacing: 0px;
 }
 
@@ -93,24 +107,20 @@ input[type="file"] {
 }
 
 button {
-  position: absolute;
-  bottom: 8px;
   width: 30px;
   height: 30px;
 }
 
 #exit {
-  inset-inline-end: 43px;
+  order: 2;
 }
 
 #confirm {
-  inset-inline-end: 8px;
+  order: 3;
 }
 
 div.help-div {
-  position: absolute;
-  bottom: 8px;
-  inset-inline-end: 78px;
+  order: 1;
   height: 30px;
   display: flex;
   align-items: center;

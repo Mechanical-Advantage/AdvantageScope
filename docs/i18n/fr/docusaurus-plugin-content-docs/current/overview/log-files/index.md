@@ -32,9 +32,13 @@ Une fois un fichier journal ouvert, vous pouvez facilement en ajouter d'autres �
 
 Dans la barre de menus, cliquez sur `Fichier` > `Ajouter de nouveaux journaux...`, puis choisissez un ou plusieurs fichiers à ajouter. Les champs de chaque journal seront regroupés dans des tables nommées `Log0`, `Log1`, etc.
 
+:::tip
+Pour comparer rapidement les champs correspondants entre des journaux fusionnés (ou des journaux de relecture), faites un clic droit sur un champ dans la [barre latérale](/overview/navigation#sidebar) ou dans une [liste des sources](/overview/navigation#control-pane) pour passer à ses équivalents associés, les sélectionner, les remplacer ou les ajouter.
+:::
+
 ## Disposition Driver Station {#driver-station-layout}
 
-AdvantageScope inclut une disposition intégrée conçue pour afficher les journaux et les données en direct de la FIRST Driver Station, avec des onglets préconfigurés pour la sortie de console, les métriques de communication, la tension de la batterie, l'utilisation du processeur et les entrées des manettes.
+AdvantageScope inclut une disposition intégrée conçue pour afficher les journaux et les données en direct de la console de pilotage FIRST, avec des onglets préconfigurés pour les métriques d'aperçu, la sortie de console, l'alimentation, la communication, les ressources système, l'utilisation du bus CAN, les manettes et les statistiques. Consultez la page [Console de pilotage FIRST](/more-features/driver-station) pour une présentation détaillée de chaque onglet.
 
 Lors de l'ouverture d'un fichier WPILOG généré par la FIRST Driver Station sur ordinateur, AdvantageScope vous propose d'ouvrir le journal dans une fenêtre distincte utilisant la disposition Driver Station. Vous pouvez également basculer manuellement n'importe quelle fenêtre vers cette disposition en cliquant sur `Fichier` > `Rétablir la disposition DS`. Dans [AdvantageScope Lite](/more-features/advantagescope-lite) pour la FIRST Driver Station, cette disposition est utilisée par défaut (et peut être restaurée en cliquant sur `Onglets` > `Rétablir la disposition par défaut`).
 

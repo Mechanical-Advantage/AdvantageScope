@@ -1,3 +1,6 @@
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 # 📉 Grafic liniar {#line-graph}
 
 Graficul liniar este vizualizarea implicită în AdvantageScope și suportă atât câmpuri continue (numerice), cât și câmpuri discrete.
@@ -20,14 +23,12 @@ Diferența (delta) dintre timpul selectat și cel peste care ții cursorul este 
 
 Pentru a începe, trage un câmp într-una dintre cele trei secțiuni (axa stângă, axa dreaptă sau câmpuri discrete). Șterge un câmp folosind butonul X sau ascunde-l temporar dând clic pe pictograma ochi ori dublu clic pe numele câmpului. Pentru a elimina toate câmpurile, dă clic pe cele trei puncte de lângă titlul axei și apoi pe `Elimină tot`. Poți reorganiza câmpurile în listă prin clic și tragere.
 
-Poți personaliza culoarea și stilul liniei fiecărui câmp dând clic pe pictograma colorată sau clic dreapta pe numele câmpului. De asemenea, poți vizualiza datele din API-ul WPILib pentru [alerte persistente](https://docs.wpilib.org/en/latest/docs/software/telemetry/persistent-alerts.html) adăugând grupul de alerte drept câmp discret. Mai jos este prezentat un exemplu de vizualizare.
-
-<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="Vizualizare alerte" />
+Poți personaliza culoarea și stilul liniei fiecărui câmp dând clic pe pictograma colorată sau clic dreapta pe numele câmpului.
 
 :::tip
 Pentru a suprapune modul robotului (autonom, teleoperat sau utilitar), dă clic pe cele trei puncte de lângă „Câmpuri discrete” și selectează `Afișează modul robotului`.
 
-<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="Suprapunere mod robot" />
+<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="Suprapunere mod robot" />
 
 _Mai sus este prezentată interfața în limba engleză._
 :::
@@ -36,7 +37,7 @@ _Mai sus este prezentată interfața în limba engleză._
 
 În mod implicit, fiecare axă își ajustează intervalul în funcție de datele vizibile. Pentru a dezactiva ajustarea automată și a bloca intervalul la valorile curente minimă și maximă, dă clic pe cele trei puncte de lângă titlul axei și apoi pe `Blochează axa`. Pentru a ajusta manual intervalul, alege `Editează intervalul` și introdu valorile dorite.
 
-<img src="/img/tab-reference/line-graph/line-graph-4.webp" alt="Editarea intervalului axei" height="250" />
+<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="Editarea intervalului axei" height="250" />
 
 _Mai sus este prezentată interfața în limba engleză._
 
@@ -47,3 +48,51 @@ AdvantageScope poate integra sau deriva automat valorile. Timpul delta este măs
 :::info
 Derivatele sunt calculate folosind [diferența finită](https://ro.wikipedia.org/wiki/Diferen%C8%9B%C4%83_finit%C4%83) a eșantioanelor adiacente. Integralele sunt calculate folosind [integrarea trapezoidală](https://en.wikipedia.org/wiki/Trapezoidal_rule).
 :::
+
+## Alerte {#alerts}
+
+Poți vizualiza datele din API-ul WPILib pentru [alerte](https://docs.wpilib.org/en/stable/docs/software/telemetry/persistent-alerts.html) trăgând grupul de alerte în secțiunea „Câmpuri discrete”. Mai jos este prezentat un exemplu de vizualizare.
+
+<img src="/img/tab-reference/line-graph/line-graph-4.webp" alt="Vizualizare alerte" />
+
+_Mai sus este prezentată interfața în limba engleză._
+
+## Comenzi {#commands}
+
+Poți vizualiza datele din `Scheduler`-ul WPILib Commands v3 trăgând câmpul `Scheduler` înregistrat în secțiunea „Câmpuri discrete”. Comenzile care rulează sunt redate ca blocuri pe axa timpului, cu comenzile copil imbricate grupate în interiorul comenzii părinte, etichetate cu numele fiecărei comenzi și cerințele de mecanisme. Legenda afișează numărul de comenzi active la momentul selectat sau peste care ții cursorul.
+
+<img src="/img/tab-reference/line-graph/line-graph-5.webp" alt="Vizualizare comenzi" />
+
+_Mai sus este prezentată interfața în limba engleză._
+
+Dă clic pe pictograma colorată sau clic dreapta pe numele câmpului pentru a personaliza vizualizarea:
+
+- **Adâncime:** Filtrează comenzile după adâncimea de imbricare (`Toate`, `Doar rădăcini`, `Adâncime 1`, `Adâncime 2` sau `Adâncime 3`).
+- **Durată minimă:** Ascunde comenzile mai scurte decât pragul selectat (`Fără`, `20 ms`, `50 ms`, `100 ms`, `250 ms`, `500 ms` sau `1 s`).
+- **Cerințe:** Filtrează după `Toate`, `Cu cerințe` sau `Fără cerințe`.
+- **Schemă de culori:** Colorează comenzile `După mecanism` (comenzile cu un singur mecanism primesc o culoare consecventă per mecanism, iar comenzile fără cerințe sau cu mai multe cerințe folosesc o culoare neutră), `După adâncime` sau `După ordinea rulării`.
+- **Afișează chenare:** Comută chenarele din jurul blocurilor de comenzi (`Da` sau `Nu`).
+- **Comenzi implicite:** `Afișează` sau `Ascunde` comenzile implicite (ascunderea exclude și descendenții comenzilor implicite).
+
+Pentru a publica datele din scheduler, înregistrează periodic `Scheduler.getDefault()` ca protobuf:
+
+<Tabs groupId="library">
+<TabItem value="wpilib-java" label="WPILib (Java)" default>
+
+```java
+periodic() {
+  Telemetry.log("Scheduler", Scheduler.getDefault());
+}
+```
+
+</TabItem>
+<TabItem value="advantagekit" label="AdvantageKit">
+
+```java
+periodic() {
+  Logger.recordOutput("Scheduler", Scheduler.getDefault());
+}
+```
+
+</TabItem>
+</Tabs>

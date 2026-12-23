@@ -6,7 +6,7 @@ sidebar_position: 2
 
 AdvantageScope Lite is een browserversie van AdvantageScope die je opent via de webinterface van het FIRST Driver Station of Systemcore. De meeste basisfuncties van de desktopapp zitten ook in Lite, al ontbreken er door compatibiliteitsbeperkingen een paar dingen (zoals bepaalde tabbladen, logformaten en bijbehorende opties).
 
-<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## Installatie en assets {#installation-and-assets}
 
@@ -23,5 +23,5 @@ Via de onderstaande links download je zipbestanden met verzamelingen van veelgeb
   :::
 
 :::tip
-Je hoeft niets te installeren om AdvantageScope Lite in het FIRST Driver Station te gebruiken. Ga in je browser naar http://localhost:6768/ascope om live verbinding te maken of logbestanden te bekijken. Je kunt externe Driver Station-logbestanden ook openen door ze naar het venster te slepen.
+Je hoeft niets te installeren om AdvantageScope Lite in het FIRST Driver Station te gebruiken. Ga in je browser naar http://localhost:6768/ascope om live verbinding te maken of logbestanden te bekijken. Je kunt externe Driver Station-logbestanden ook openen door ze naar het venster te slepen. Bekijk de pagina [FIRST Driver Station](/more-features/driver-station) voor details over de DS-integratie en de standaardtabbladen.
 :::

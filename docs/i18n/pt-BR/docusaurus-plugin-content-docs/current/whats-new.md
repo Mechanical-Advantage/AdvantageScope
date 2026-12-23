@@ -29,11 +29,11 @@ O AdvantageScope 2027 foi desenvolvido para funcionar perfeitamente com o novo c
 
 O [AdvantageScope Lite](/more-features/advantagescope-lite) leva as ferramentas de visualização e análise do AdvantageScope diretamente para o seu navegador. Ele pode ser acessado tanto pela interface web do Systemcore quanto dentro da FIRST Driver Station, **sem necessidade de instalação**.
 
-<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube.com/embed/lHsak9Mmx2M" title="Demonstração do AdvantageScope Lite" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/lHsak9Mmx2M" title="Demonstração do AdvantageScope Lite" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## 🎮 FIRST Driver Station {#first-driver-station}
 
-O AdvantageScope integra-se perfeitamente com a nova [FIRST Driver Station](https://docs.wpilib.org/pt/latest/docs/software/firstdriverstation) para agilizar o diagnóstico de partidas:
+O AdvantageScope integra-se perfeitamente com a nova [FIRST Driver Station](https://docs.wpilib.org/pt/stable/docs/software/firstdriverstation) para agilizar o diagnóstico de partidas:
 
 - O [AdvantageScope Lite](/more-features/advantagescope-lite) pode ser acessado diretamente no menu de configurações da FIRST Driver Station para analisar arquivos WPILOG produzidos pela DS.
 - Use o aplicativo para desktop para transmitir em tempo real o estado da partida, métricas de comunicação, tensão da bateria e entradas de joysticks de uma Driver Station local sem nenhuma configuração.
@@ -99,6 +99,7 @@ _A interface em inglês é exibida acima._
 Várias melhorias de usabilidade foram adicionadas às guias 🗺️ [Campo 2D](/tab-reference/2d-field) e 👀 [Campo 3D](/tab-reference/3d-field):
 
 - Mova e dê zoom pelo campo 2D, ou clique com o botão direito para travar a câmera seguindo a posição e a rotação do robô ([documentação](/tab-reference/2d-field#camera-controls)).
+- Adicionado o tipo de objeto "Câmera" (substituindo "Substituição de câmera") para visualizar câmeras móveis ou múltiplas câmeras nos campos 2D e 3D, com suporte à configuração de FOV/proporção de tela e visualização independente de alvos de visão ([documentação](/tab-reference/3d-field#fixed-camera)).
 - Adicionada uma opção para esmaecer fantasmas 2D e 3D quando os campos não forem atualizados recentemente (útil para renderização de poses de visão).
 - Adicionadas linhas de grade de placas nos campos FTC 2D e 3D para facilitar a referência espacial.
 - O AdvantageScope agora lembra se um campo FRC ou FTC foi usado por último ao abrir novas guias de campo 2D ou 3D.
@@ -111,12 +112,13 @@ _A interface em inglês é exibida acima._
 
 O 📉 [Gráfico de linha](/tab-reference/line-graph) e a linha do tempo incluem vários refinamentos visuais para uma análise mais clara:
 
+- Visualize linhas do tempo do `Scheduler` do WPILib Commands v3 como campos discretos, com hierarquias de comandos aninhados, filtros e esquemas de cores personalizáveis ([documentação](/tab-reference/line-graph#commands)).
 - Ativar "Mostrar modo do robô" agora exibe uma barra codificada por cores para os períodos autônomo, teleoperado, utility e desabilitado.
 - Gráficos no estilo de pontos dimensionam automaticamente o tamanho dos pontos para melhor visibilidade em qualquer nível de zoom.
 - Dicas úteis aparecem no gráfico de linha e na linha do tempo para orientar novos usuários sobre gestos de rolagem e zoom.
 - Melhorada a renderização e legibilidade de valores grandes de timestamp na linha do tempo e nos eixos do gráfico de linha.
 
-<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="Sobreposição do modo do robô codificada por cores no gráfico de linha" />
+<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="Sobreposição do modo do robô codificada por cores no gráfico de linha" />
 
 _A interface em inglês é exibida acima._
 
@@ -130,6 +132,18 @@ A [janela de download de logs](/overview/log-files#downloading-from-the-robot) f
 - Pressione `Ctrl+Shift+A` (`Cmd+Shift+A` no macOS) para selecionar rapidamente todos os logs de partidas para download.
 
 <img src="/img/overview/log-files/open-file-2.webp" alt="Baixando arquivos de log" height="450" />
+
+_A interface em inglês é exibida acima._
+
+## 🔗 Navegação entre campos relacionados {#related-field-navigation}
+
+Agora ficou mais fácil navegar e comparar campos correspondentes entre logs de replay do AdvantageKit (`RealOutputs` / `ReplayOutputs`), logs do Hoot Replay (`hoot_replay/`) e [logs mesclados](/overview/log-files#adding-new-logs) (`Log1`, `Log2`, etc.):
+
+- Clique com o botão direito em qualquer campo ou tabela na [barra lateral](/overview/navigation#sidebar) para usar **Ir para relacionados** ou **Selecionar todos os relacionados** e arrastá-los juntos para uma guia.
+- Clique com o botão direito em qualquer item de uma [lista de fontes](/overview/navigation#control-pane) (ou clique no seu ícone) para usar **Substituir por relacionado** mantendo sua cor e configuração atuais, ou **Adicionar relacionados** para incluir um ou todos os campos correspondentes de uma vez.
+- Use **Mostrar na barra lateral** no menu de qualquer item da lista de fontes para ir diretamente a esse campo na barra lateral.
+
+<img src="/img/whats-new/related-fields-1.webp" alt="Menu de contexto de campos relacionados no AdvantageScope" height="350" />
 
 _A interface em inglês é exibida acima._
 

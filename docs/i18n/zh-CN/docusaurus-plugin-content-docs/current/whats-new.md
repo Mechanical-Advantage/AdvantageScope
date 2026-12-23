@@ -29,11 +29,11 @@ AdvantageScope 2027 专为与全新 Systemcore 机器人控制器和 WPILib 2027
 
 [AdvantageScope Lite](/more-features/advantagescope-lite) 将 AdvantageScope 的可视化与分析工具直接带入网页浏览器。你可以从 Systemcore 网页界面以及 FIRST Driver Station 内部直接访问它，**无需任何安装**。
 
-<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## 🎮 FIRST Driver Station {#first-driver-station}
 
-AdvantageScope 与全新 [FIRST Driver Station](https://docs.wpilib.org/en/latest/docs/software/firstdriverstation) 深度集成，简化赛场诊断流程：
+AdvantageScope 与全新 [FIRST Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) 深度集成，简化赛场诊断流程：
 
 - 可直接从 FIRST Driver Station 设置菜单打开 [AdvantageScope Lite](/more-features/advantagescope-lite)，分析由 DS 生成的 WPILOG 文件。
 - 使用桌面应用无需任何配置即可从本地操控站实时串流比赛状态、通信指标、电池电压和控制器输入。
@@ -99,6 +99,7 @@ _上图所示为英文界面。_
 🗺️ [2D 场地](/tab-reference/2d-field)和 👀 [3D 场地](/tab-reference/3d-field)选项卡新增了多项实用改进：
 
 - 支持在 2D 场地上平移和缩放，或右键点击锁定相机以跟随机器人的位置和旋转（[文档](/tab-reference/2d-field#camera-controls)）。
+- 新增“相机”对象类型（取代“相机覆盖”），用于在 2D 和 3D 场地上可视化可动相机或多个相机，支持配置 FOV/宽高比以及独立可视化视觉目标（[文档](/tab-reference/3d-field#fixed-camera)）。
 - 新增选项，可在字段近期未更新时淡出 2D 和 3D 虚影（适用于视觉位姿渲染）。
 - 在 2D 和 3D FTC 场地上新增地垫网格线，方便空间参考。
 - 新建 2D 或 3D 场地选项卡时，AdvantageScope 现在会记住上次使用的是 FRC 还是 FTC 场地。
@@ -111,12 +112,13 @@ _上图所示为英文界面。_
 
 📉 [折线图](/tab-reference/line-graph)和时间轴包含多项视觉优化，让分析更加清晰：
 
+- 支持将 WPILib Commands v3 `Scheduler` 时间轴作为离散字段进行可视化，包含嵌套命令层级、筛选功能和自定义配色方案（[文档](/tab-reference/line-graph#commands)）。
 - 启用“显示机器人模式”时，现在会为自动、遥控、测试和禁用阶段渲染带颜色编码的横条。
 - 点状图表会根据任意缩放级别自动调整点的大小，以保持良好的可见性。
 - 折线图和时间轴上新增实用提示，引导新用户掌握滚动和缩放手势。
 - 改进了时间轴和折线图坐标轴上较大时间戳数值的渲染和可读性。
 
-<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="折线图上带颜色编码的机器人模式叠加显示" />
+<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="折线图上带颜色编码的机器人模式叠加显示" />
 
 _上图所示为英文界面。_
 
@@ -130,6 +132,18 @@ _上图所示为英文界面。_
 - 按 `Ctrl+Shift+A`（macOS 上为 `Cmd+Shift+A`）即可快速选中所有比赛日志进行下载。
 
 <img src="/img/overview/log-files/open-file-2.webp" alt="下载日志文件" height="450" />
+
+_上图所示为英文界面。_
+
+## 🔗 相关字段导航 {#related-field-navigation}
+
+现在可以更轻松地在 AdvantageKit 回放日志（`RealOutputs` / `ReplayOutputs`）、Hoot Replay 日志（`hoot_replay/`）和[合并日志](/overview/log-files#adding-new-logs)（`Log1`、`Log2` 等）之间定位并对比对应字段：
+
+- 右键点击[侧边栏](/overview/navigation#sidebar)中的任意字段或表格，可选择**跳转到相关项**，或使用**选中所有相关项**将它们一并拖入选项卡。
+- 右键点击[来源列表](/overview/navigation#control-pane)中的任意条目（或点击其图标），可选择**替换为相关字段**并保留现有颜色和配置，或使用**添加相关字段**一次性追加单个或全部匹配字段。
+- 在任意来源列表条目的右键菜单中使用**在侧边栏中显示**，即可直接跳转到侧边栏中的对应字段。
+
+<img src="/img/whats-new/related-fields-1.webp" alt="AdvantageScope 中的相关字段右键菜单" height="350" />
 
 _上图所示为英文界面。_
 

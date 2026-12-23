@@ -29,11 +29,11 @@ AdvantageScope 2027 नए Systemcore रोबोट कंट्रोलर �
 
 [AdvantageScope लाइट](/more-features/advantagescope-lite) AdvantageScope के विज़ुअलाइज़ेशन और विश्लेषण टूल्स को सीधे आपके वेब ब्राउज़र में लाता है। यह Systemcore वेब इंटरफ़ेस और FIRST ड्राइवर स्टेशन के अंदर से **बिना किसी इंस्टॉलेशन** के उपलब्ध है।
 
-<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## 🎮 FIRST ड्राइवर स्टेशन {#first-driver-station}
 
-मैच डायग्नोस्टिक्स को सुव्यवस्थित करने के लिए AdvantageScope नए [FIRST ड्राइवर स्टेशन](https://docs.wpilib.org/en/latest/docs/software/firstdriverstation) के साथ गहराई से एकीकृत होता है:
+मैच डायग्नोस्टिक्स को सुव्यवस्थित करने के लिए AdvantageScope नए [FIRST ड्राइवर स्टेशन](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) के साथ गहराई से एकीकृत होता है:
 
 - DS द्वारा बनाई गई WPILOG फ़ाइलों का विश्लेषण करने के लिए [AdvantageScope लाइट](/more-features/advantagescope-lite) सीधे FIRST ड्राइवर स्टेशन सेटिंग्स मेनू से उपलब्ध है।
 - बिना किसी कॉन्फ़िगरेशन के लोकल ड्राइवर स्टेशन से रीयल-टाइम मैच स्टेट, कॉम्स मेट्रिक्स, बैटरी वोल्टेज और जॉयस्टिक इनपुट स्ट्रीम करने के लिए डेस्कटॉप ऐप का उपयोग करें।
@@ -99,6 +99,7 @@ _ऊपर अंग्रेजी इंटरफ़ेस दिखाया 
 🗺️ [2D फील्ड](/tab-reference/2d-field) और 👀 [3D फील्ड](/tab-reference/3d-field) टैब्स में कई उपयोगिता सुधार जोड़े गए हैं:
 
 - 2D फ़ील्ड पर पैन और ज़ूम करें, या रोबोट की स्थिति और रोटेशन का अनुसरण करने के लिए कैमरे को लॉक करने हेतु दायाँ-क्लिक करें ([डॉक्स](/tab-reference/2d-field#camera-controls))।
+- 2D और 3D फ़ील्ड्स पर मूविंग या एक से अधिक कैमरों को विज़ुअलाइज़ करने के लिए "कैमरा" ऑब्जेक्ट प्रकार जोड़ा गया ("कैमरा ओवरराइड" की जगह), जो FOV/आस्पेक्ट रेशियो कॉन्फ़िगरेशन और स्वतंत्र विज़न टारगेट विज़ुअलाइज़ेशन को सपोर्ट करता है ([डॉक्स](/tab-reference/3d-field#fixed-camera))।
 - जब फील्ड्स हाल ही में अपडेट नहीं हुए हों तो 2D और 3D घोस्ट्स को फ़ेड-आउट (धुंधला) करने का विकल्प जोड़ा गया (विज़न पोज़ रेंडरिंग के लिए उपयोगी)।
 - आसान स्थानिक संदर्भ के लिए 2D और 3D FTC फ़ील्ड्स पर टाइल ग्रिड लाइनें जोड़ी गईं।
 - नए 2D या 3D फ़ील्ड टैब खोलते समय AdvantageScope अब याद रखता है कि पिछली बार FRC या FTC फ़ील्ड का उपयोग किया गया था।
@@ -116,7 +117,7 @@ _ऊपर अंग्रेजी इंटरफ़ेस दिखाया 
 - नए उपयोगकर्ताओं को स्क्रॉलिंग और ज़ूमिंग जेस्चर पर मार्गदर्शन करने के लिए लाइन ग्राफ और टाइमलाइन पर उपयोगी संकेत दिखाई देते हैं।
 - टाइमलाइन और लाइन ग्राफ एक्सिस पर बड़े टाइमस्टैम्प मानों की रेंडरिंग और पठनीयता में सुधार किया गया।
 
-<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="लाइन ग्राफ पर रंग-कोडित रोबोट मोड ओवरले" />
+<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="लाइन ग्राफ पर रंग-कोडित रोबोट मोड ओवरले" />
 
 _ऊपर अंग्रेजी इंटरफ़ेस दिखाया गया है।_
 
@@ -130,6 +131,18 @@ _ऊपर अंग्रेजी इंटरफ़ेस दिखाया 
 - डाउनलोड करने के लिए सभी मैच लॉग्स को तुरंत चुनने हेतु `Ctrl+Shift+A` (macOS पर `Cmd+Shift+A`) दबाएँ।
 
 <img src="/img/overview/log-files/open-file-2.webp" alt="लॉग फ़ाइलें डाउनलोड करना" height="450" />
+
+_ऊपर अंग्रेजी इंटरफ़ेस दिखाया गया है।_
+
+## 🔗 संबंधित फील्ड नेविगेशन {#related-field-navigation}
+
+अब AdvantageKit रीप्ले लॉग्स (`RealOutputs` / `ReplayOutputs`), Hoot Replay लॉग्स (`hoot_replay/`), और [मर्ज किए गए लॉग्स](/overview/log-files#adding-new-logs) (`Log1`, `Log2`, आदि) में मेल खाने वाले फील्ड्स के बीच नेविगेट करना और उनकी तुलना करना पहले से आसान है:
+
+- [साइडबार](/overview/navigation#sidebar) में किसी भी फील्ड या टेबल पर राइट-क्लिक करके **संबंधित पर जाएँ** चुनें या **सभी संबंधित चुनें** का उपयोग करके उन्हें एक साथ किसी टैब में ड्रैग करें।
+- [स्रोत सूची](/overview/navigation#control-pane) में किसी भी आइटम पर राइट-क्लिक करें (या उसके आइकन पर क्लिक करें) और अपने मौजूदा रंग व कॉन्फ़िगरेशन को बनाए रखते हुए **संबंधित से बदलें** चुनें, या एक अथवा सभी मेल खाने वाले फील्ड्स को एक साथ जोड़ने के लिए **संबंधित जोड़ें** का उपयोग करें।
+- किसी भी स्रोत सूची आइटम के मेनू से **साइडबार में दिखाएँ** चुनकर साइडबार में सीधे उस फील्ड पर जाएँ।
+
+<img src="/img/whats-new/related-fields-1.webp" alt="AdvantageScope में संबंधित फील्ड्स का कॉन्टेक्स्ट मेनू" height="350" />
 
 _ऊपर अंग्रेजी इंटरफ़ेस दिखाया गया है।_
 

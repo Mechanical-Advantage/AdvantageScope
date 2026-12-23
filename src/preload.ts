@@ -45,15 +45,45 @@ const updateTheme = () => {
 darkThemeMedia.addEventListener("change", updateTheme);
 window.addEventListener("DOMContentLoaded", updateTheme);
 
+// Set up communication port
 const windowLoaded = new Promise((resolve) => {
   window.onload = resolve;
 });
-
 ipcRenderer.on("port", async (event) => {
   await windowLoaded;
   window.postMessage("port", "*", event.ports);
 });
 
+// Set up auto height adjustment (for fixed-size windows)
+let autoHeightObserver: ResizeObserver | null = null;
+ipcRenderer.on("enable-auto-height", async () => {
+  await windowLoaded;
+  await document.fonts.ready;
+
+  let lastHeight = 0;
+  const sendHeight = () => {
+    const height = Math.ceil(document.body.getBoundingClientRect().height);
+    if (height > 0 && height !== lastHeight) {
+      lastHeight = height;
+      ipcRenderer.send("set-content-height", height);
+    }
+  };
+
+  if (autoHeightObserver !== null) {
+    autoHeightObserver.disconnect();
+    autoHeightObserver = null;
+  }
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      sendHeight();
+      autoHeightObserver = new ResizeObserver(sendHeight);
+      autoHeightObserver.observe(document.body);
+    });
+  });
+});
+
+// Set up file path utility
 contextBridge.exposeInMainWorld("electron", {
   getFilePath(file: File): string {
     return webUtils.getPathForFile(file);

@@ -6,7 +6,7 @@ sidebar_position: 2
 
 O AdvantageScope Lite é a versão para navegador do AdvantageScope, acessível diretamente pela Driver Station da FIRST e pela interface web do Systemcore. Ele traz a maioria das funções básicas do aplicativo para computador, mas deixa de fora alguns recursos por limitações de compatibilidade (como certos tipos de guias, formatos de log e ferramentas relacionadas).
 
-<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 _A interface em inglês é exibida acima._
 
@@ -26,5 +26,5 @@ Você pode baixar arquivos `.zip` com coleções dos recursos mais usados nos li
 :::
 
 :::tip
-Você não precisa instalar nada para usar o AdvantageScope Lite na Driver Station da FIRST. Basta acessar http://localhost:6768/ascope no navegador para se conectar ao vivo ou visualizar arquivos de log. Você também pode abrir arquivos de log externos da Driver Station arrastando-os e soltando-os na janela.
+Você não precisa instalar nada para usar o AdvantageScope Lite na Driver Station da FIRST. Basta acessar http://localhost:6768/ascope no navegador para se conectar ao vivo ou visualizar arquivos de log. Você também pode abrir arquivos de log externos da Driver Station arrastando-os e soltando-os na janela. Consulte a página [FIRST Driver Station](/more-features/driver-station) para ver detalhes sobre a integração com a DS e as guias padrão.
 :::

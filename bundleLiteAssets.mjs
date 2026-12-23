@@ -12,7 +12,7 @@ import path from "path";
 // Constants
 const isDS = process.env.ASCOPE_DISTRIBUTION === "LITEDS";
 const bundledAssetsPath = "bundledAssets";
-const liteAssetsPath = path.join("lite", "static", "bundledAssets");
+const liteAssetsPath = path.join("lite", "bundledAssets");
 const githubAssetsRepository = "Mechanical-Advantage/AdvantageScopeAssets";
 const githubAssetsTag = "archive-v1";
 let githubAssetNames = [

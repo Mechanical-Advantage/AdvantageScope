@@ -22,6 +22,7 @@ import { checkArrayType, clampValue, isDarkTheme } from "../util";
 import {
   Field3dRendererCommand,
   Field3dRendererCommand_AnyObj,
+  Field3dRendererCommand_CameraObj,
   Field3dRendererCommand_RobotObj
 } from "./Field3dRenderer";
 import TabRenderer from "./TabRenderer";
@@ -30,6 +31,7 @@ import makeEvergreenField from "./field3d/EvergreenField";
 import ObjectManager from "./field3d/ObjectManager";
 import AprilTagManager from "./field3d/objectManagers/AprilTagManager";
 import AxesManager from "./field3d/objectManagers/AxesManager";
+import CameraManager from "./field3d/objectManagers/CameraManager";
 import ConeManager from "./field3d/objectManagers/ConeManager";
 import GamePieceManager from "./field3d/objectManagers/GamePieceManager";
 import HeatmapManager from "./field3d/objectManagers/HeatmapManager";
@@ -109,7 +111,7 @@ export default class Field3dRendererImpl implements TabRenderer {
   private fieldPieces: { [key: string]: THREE.Mesh } = {};
   private primaryRobotGroup: THREE.Group;
   private fixedCameraObj: THREE.Object3D;
-  private fixedCameraOverrideObj: THREE.Object3D;
+  private customCameraObj: THREE.Object3D;
   private dsCameraGroup: THREE.Group;
   private dsCameraObj: THREE.Object3D;
   private spotLights: THREE.SpotLight[] = [];
@@ -123,6 +125,7 @@ export default class Field3dRendererImpl implements TabRenderer {
 
   private shouldRender = false;
   private cameraIndex: CameraIndex = CameraIndexEnum.OrbitField;
+  private cameraObjectNames: string[] = [];
   private orbitFov = 50;
   private primaryRobotModel = "";
   private resolutionVector = new THREE.Vector2();
@@ -177,6 +180,19 @@ export default class Field3dRendererImpl implements TabRenderer {
     }
 
     // Change camera menu
+    const openCameraMenu = (clientX: number, clientY: number) => {
+      let robotConfig = window.assets?.robots.find((robotData) => robotData.name === this.primaryRobotModel);
+      let cameraList = (
+        robotConfig === undefined ? [] : robotConfig.cameras.map((camera) => getAssetName(camera, window.lang))
+      ).concat(this.cameraObjectNames);
+      window.sendMainMessage("ask-3d-camera", {
+        options: cameraList,
+        position: [clientX, clientY],
+        selectedIndex: this.cameraIndex >= cameraList.length ? CameraIndexEnum.OrbitField : this.cameraIndex,
+        fov: this.orbitFov,
+        isFTC: this.fieldConfigCache !== null && this.fieldConfigCache.isFTC
+      });
+    };
     let startPx: [number, number] | null = null;
     canvas.addEventListener("mousedown", (event) => {
       if (event.button === 2) {
@@ -186,19 +202,75 @@ export default class Field3dRendererImpl implements TabRenderer {
     });
     canvas.addEventListener("mouseup", (event) => {
       if (startPx && event.clientX === startPx[0] && event.clientY === startPx[1]) {
-        let robotConfig = window.assets?.robots.find((robotData) => robotData.name === this.primaryRobotModel);
-        let cameraList =
-          robotConfig === undefined ? [] : robotConfig.cameras.map((camera) => getAssetName(camera, window.lang));
-        window.sendMainMessage("ask-3d-camera", {
-          options: cameraList,
-          position: [event.clientX, event.clientY],
-          selectedIndex: this.cameraIndex >= cameraList.length ? CameraIndexEnum.OrbitField : this.cameraIndex,
-          fov: this.orbitFov,
-          isFTC: this.fieldConfigCache !== null && this.fieldConfigCache.isFTC
-        });
+        openCameraMenu(event.clientX, event.clientY);
       }
       startPx = null;
     });
+    let touchMenuTimer: ReturnType<typeof setTimeout> | null = null;
+    let touchMenuStart: [number, number] | null = null;
+    let touchMenuOpened = false;
+    const cancelTouchMenu = () => {
+      if (touchMenuTimer !== null) {
+        clearTimeout(touchMenuTimer);
+        touchMenuTimer = null;
+      }
+      touchMenuStart = null;
+    };
+    canvas.addEventListener(
+      "touchstart",
+      (event) => {
+        touchMenuOpened = false;
+        if (event.touches.length !== 1) {
+          cancelTouchMenu();
+          return;
+        }
+        let touch = event.touches[0];
+        let x = touch.clientX;
+        let y = touch.clientY;
+        touchMenuStart = [x, y];
+        touchMenuTimer = setTimeout(() => {
+          touchMenuTimer = null;
+          touchMenuStart = null;
+          touchMenuOpened = true;
+          openCameraMenu(x, y);
+        }, 500);
+      },
+      { passive: true }
+    );
+    canvas.addEventListener(
+      "touchmove",
+      (event) => {
+        if (touchMenuStart === null) return;
+        if (event.touches.length !== 1) {
+          cancelTouchMenu();
+          return;
+        }
+        let touch = event.touches[0];
+        if (Math.abs(touch.clientX - touchMenuStart[0]) > 8 || Math.abs(touch.clientY - touchMenuStart[1]) > 8) {
+          cancelTouchMenu();
+        }
+      },
+      { passive: true }
+    );
+    canvas.addEventListener(
+      "touchend",
+      (event) => {
+        cancelTouchMenu();
+        if (touchMenuOpened) {
+          touchMenuOpened = false;
+          event.preventDefault();
+        }
+      },
+      { passive: false }
+    );
+    canvas.addEventListener(
+      "touchcancel",
+      () => {
+        cancelTouchMenu();
+        touchMenuOpened = false;
+      },
+      { passive: true }
+    );
 
     // Create coordinate groups
     this.wpilibCoordinateGroup = new THREE.Group();
@@ -264,9 +336,8 @@ export default class Field3dRendererImpl implements TabRenderer {
       this.fixedCameraObj = new THREE.Object3D();
       this.primaryRobotGroup = new THREE.Group().add(this.fixedCameraObj);
       this.primaryRobotGroup.visible = false;
-      this.fixedCameraOverrideObj = new THREE.Object3D();
-      this.fixedCameraOverrideObj.visible = false;
-      this.wpilibFieldCoordinateGroup.add(this.primaryRobotGroup, this.fixedCameraOverrideObj);
+      this.customCameraObj = new THREE.Object3D();
+      this.wpilibFieldCoordinateGroup.add(this.primaryRobotGroup, this.customCameraObj);
     }
 
     // Create DS camera object
@@ -503,6 +574,9 @@ export default class Field3dRendererImpl implements TabRenderer {
         break;
       case "cone":
         manager = new ConeManager(...args);
+        break;
+      case "camera":
+        manager = new CameraManager(...args);
         break;
     }
     manager.setResolution(this.resolutionVector);
@@ -800,6 +874,7 @@ export default class Field3dRendererImpl implements TabRenderer {
     // Update primary robot
     let robotObjects = command.objects.filter((object) => object.type === "robot") as Field3dRendererCommand_RobotObj[];
     this.primaryRobotGroup.visible = false;
+    this.primaryRobotModel = "";
     if (robotObjects.length > 0) {
       this.primaryRobotModel = robotObjects[0].model;
       if (robotObjects[0].poses.length > 0) {
@@ -810,15 +885,17 @@ export default class Field3dRendererImpl implements TabRenderer {
       }
     }
 
-    // Update camera override
-    this.fixedCameraOverrideObj.visible = command.cameraOverride !== null;
-    if (command.cameraOverride !== null) {
-      let pose = command.cameraOverride.pose;
-      this.fixedCameraOverrideObj.position.set(...pose.translation);
-      this.fixedCameraOverrideObj.rotation.setFromQuaternion(
-        rotation3dToQuaternion(pose.rotation).multiply(this.CAMERA_ROTATION)
-      );
+    // Update camera objects
+    let cameraObjects = command.objects.filter(
+      (object) => object.type === "camera"
+    ) as Field3dRendererCommand_CameraObj[];
+    this.cameraObjectNames = cameraObjects.map((object) => object.name);
+    let robotConfig = window.assets?.robots.find((robotData) => robotData.name === this.primaryRobotModel);
+    let robotCameraCount = robotConfig === undefined ? 0 : robotConfig.cameras.length;
+    if (window.assets !== null && this.cameraIndex >= robotCameraCount + cameraObjects.length) {
+      this.cameraIndex = CameraIndexEnum.OrbitField;
     }
+    let activeCustomCameraIndex = this.cameraIndex >= robotCameraCount ? this.cameraIndex - robotCameraCount : -1;
 
     // Update staged game pieces
     if (this.fieldStagedPieces !== null) {
@@ -827,6 +904,7 @@ export default class Field3dRendererImpl implements TabRenderer {
 
     // Update object managers
     this.objectManagers.forEach((entry) => (entry.active = false));
+    let cameraObjIndex = 0;
     command.objects.forEach((object) => {
       let entry = this.objectManagers.find(
         (entry) =>
@@ -853,6 +931,10 @@ export default class Field3dRendererImpl implements TabRenderer {
       }
       if (entry.type === "heatmap") {
         (entry.manager as HeatmapManager).setIsRedAlliance(command.isRedAlliance);
+      }
+      if (entry.type === "camera") {
+        (entry.manager as CameraManager).setHidePrimaryMesh(cameraObjIndex === activeCustomCameraIndex);
+        cameraObjIndex++;
       }
       entry.manager.setObjectData(object);
     });
@@ -884,11 +966,6 @@ export default class Field3dRendererImpl implements TabRenderer {
 
     // Set camera for fixed views
     {
-      // Reset camera index if invalid
-      let robotConfig = window.assets?.robots.find((robotData) => robotData.name === this.primaryRobotModel);
-      if (robotConfig !== undefined && this.cameraIndex >= robotConfig.cameras.length)
-        this.cameraIndex = CameraIndexEnum.OrbitField;
-
       // Update camera controls
       let orbitalCamera =
         this.cameraIndex === CameraIndexEnum.OrbitField || this.cameraIndex === CameraIndexEnum.OrbitRobot;
@@ -954,29 +1031,62 @@ export default class Field3dRendererImpl implements TabRenderer {
           this.resetCamera(command, fieldConfig.isFTC, this.lastCameraIndex < 0);
         }
       } else {
-        this.canvas.classList.add("fixed");
-        this.canvasContainer.classList.add("fixed");
+        let isCustomCamera = this.cameraIndex >= robotCameraCount;
+        let selectedCustomCamera = isCustomCamera ? cameraObjects[this.cameraIndex - robotCameraCount] : undefined;
+        let cameraConfig = !isCustomCamera ? robotConfig?.cameras[this.cameraIndex] : undefined;
 
-        // Get fixed aspect ratio and FOV
-        let cameraConfig = robotConfig === undefined ? undefined : robotConfig.cameras[this.cameraIndex];
-        let aspectRatio = cameraConfig === undefined ? 4 / 3 : cameraConfig.resolution[0] / cameraConfig.resolution[1];
-        if (cameraConfig !== undefined) fov = cameraConfig.fov / aspectRatio;
-        this.aspectRatio = aspectRatio;
-        let parentAspectRatio = this.canvas.parentElement
-          ? this.canvas.parentElement.clientWidth / this.canvas.parentElement.clientHeight
-          : aspectRatio;
-        if (aspectRatio > parentAspectRatio) {
-          this.canvas.style.width = "100%";
-          this.canvas.style.height = ((parentAspectRatio / aspectRatio) * 100).toString() + "%";
+        let fixedAspectRatio: number | null = null;
+        if (isCustomCamera) {
+          fixedAspectRatio = selectedCustomCamera?.aspectRatio ?? null;
         } else {
-          this.canvas.style.width = ((aspectRatio / parentAspectRatio) * 100).toString() + "%";
-          this.canvas.style.height = "100%";
+          fixedAspectRatio =
+            cameraConfig === undefined ? 4 / 3 : cameraConfig.resolution[0] / cameraConfig.resolution[1];
+        }
+
+        if (fixedAspectRatio !== null) {
+          this.canvas.classList.add("fixed");
+          this.canvasContainer.classList.add("fixed");
+          this.aspectRatio = fixedAspectRatio;
+          let parentAspectRatio = this.canvas.parentElement
+            ? this.canvas.parentElement.clientWidth / this.canvas.parentElement.clientHeight
+            : fixedAspectRatio;
+          if (fixedAspectRatio > parentAspectRatio) {
+            this.canvas.style.width = "100%";
+            this.canvas.style.height = ((parentAspectRatio / fixedAspectRatio) * 100).toString() + "%";
+          } else {
+            this.canvas.style.width = ((fixedAspectRatio / parentAspectRatio) * 100).toString() + "%";
+            this.canvas.style.height = "100%";
+          }
+        } else {
+          this.canvas.classList.remove("fixed");
+          this.canvasContainer.classList.remove("fixed");
+          this.canvas.style.width = "";
+          this.canvas.style.height = "";
+        }
+
+        // Update FOV
+        if (isCustomCamera && selectedCustomCamera !== undefined && selectedCustomCamera.fov !== null) {
+          let effectiveAspect = fixedAspectRatio ?? (this.canvas.clientWidth / this.canvas.clientHeight || 16 / 9);
+          fov = clampValue(
+            (2 * Math.atan(Math.tan((selectedCustomCamera.fov * Math.PI) / 360) / effectiveAspect) * 180) / Math.PI,
+            5,
+            165
+          );
+        } else if (cameraConfig !== undefined && fixedAspectRatio !== null) {
+          fov = cameraConfig.fov / fixedAspectRatio;
         }
 
         // Update camera position
         let referenceObj: THREE.Object3D | null = null;
-        if (this.fixedCameraOverrideObj.visible) {
-          referenceObj = this.fixedCameraOverrideObj;
+        if (isCustomCamera) {
+          if (selectedCustomCamera !== undefined && selectedCustomCamera.poses.length > 0) {
+            let pose = selectedCustomCamera.poses[0].pose;
+            this.customCameraObj.position.set(...pose.translation);
+            this.customCameraObj.rotation.setFromQuaternion(
+              rotation3dToQuaternion(pose.rotation).multiply(this.CAMERA_ROTATION)
+            );
+            referenceObj = this.customCameraObj;
+          }
         } else if (this.primaryRobotGroup.visible && cameraConfig !== undefined) {
           this.fixedCameraObj.position.set(...cameraConfig.position);
           this.fixedCameraObj.rotation.setFromQuaternion(
@@ -999,12 +1109,19 @@ export default class Field3dRendererImpl implements TabRenderer {
         this.alert.innerHTML = t("hub.field.dsAlert");
       } else if (this.cameraIndex === CameraIndexEnum.OrbitField || dsCamera) {
         this.alert.hidden = true;
+      } else if (this.cameraIndex >= robotCameraCount) {
+        let selectedCustomCamera = cameraObjects[this.cameraIndex - robotCameraCount];
+        this.alert.hidden = selectedCustomCamera !== undefined && selectedCustomCamera.poses.length > 0;
+        this.alert.innerHTML = t("hub.field.cameraPoseAlert", {
+          name: selectedCustomCamera !== undefined ? selectedCustomCamera.name : t("hub.field.cameraUnknown")
+        });
       } else {
-        this.alert.hidden = this.primaryRobotGroup.visible || this.fixedCameraOverrideObj.visible;
+        this.alert.hidden = this.primaryRobotGroup.visible;
         this.alert.innerHTML = t("hub.field.cameraAlert", {
-          name: robotConfig
-            ? getAssetName(robotConfig.cameras[this.cameraIndex], window.lang)
-            : t("hub.field.cameraUnknown")
+          name:
+            robotConfig !== undefined
+              ? getAssetName(robotConfig.cameras[this.cameraIndex], window.lang)
+              : t("hub.field.cameraUnknown")
         });
       }
 

@@ -29,11 +29,11 @@ AdvantageScope 2027 is gebouwd voor naadloze samenwerking met de nieuwe Systemco
 
 [AdvantageScope Lite](/more-features/advantagescope-lite) brengt de visualisatie- en analysetools van AdvantageScope rechtstreeks naar je webbrowser. Het is toegankelijk vanuit zowel de Systemcore-webinterface als binnen het FIRST Driver Station, **zonder dat installatie nodig is**.
 
-<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## 🎮 FIRST Driver Station {#first-driver-station}
 
-AdvantageScope integreert nauw met het nieuwe [FIRST Driver Station](https://docs.wpilib.org/en/latest/docs/software/firstdriverstation) om wedstrijddiagnostiek te stroomlijnen:
+AdvantageScope integreert nauw met het nieuwe [FIRST Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) om wedstrijddiagnostiek te stroomlijnen:
 
 - [AdvantageScope Lite](/more-features/advantagescope-lite) is rechtstreeks toegankelijk vanuit het instellingenmenu van het FIRST Driver Station om WPILOG-bestanden van het DS te analyseren.
 - Gebruik de desktopapp om realtime wedstrijdstatus, communicatiestatistieken, batterijspanning en joystickinvoer te streamen vanaf een lokaal Driver Station zonder enige configuratie.
@@ -99,6 +99,7 @@ _Hierboven zie je de Engelstalige interface._
 Er zijn verschillende gebruiksvriendelijkheidsverbeteringen toegevoegd aan de tabbladen 🗺️ [2D-veld](/tab-reference/2d-field) en 👀 [3D-veld](/tab-reference/3d-field):
 
 - Pan en zoom over het 2D-veld, of klik met de rechtermuisknop om de camera te vergrendelen zodat deze de positie en rotatie van de robot volgt ([documentatie](/tab-reference/2d-field#camera-controls)).
+- Objecttype "Camera" toegevoegd (ter vervanging van "Camera-override") voor het visualiseren van bewegende of meerdere camera's op 2D- en 3D-velden, met ondersteuning voor het configureren van FOV/beeldverhouding en onafhankelijke visualisatie van vision-targets ([documentatie](/tab-reference/3d-field#fixed-camera)).
 - Optie toegevoegd om 2D- en 3D-ghosts te laten vervagen wanneer de velden recentelijk niet zijn bijgewerkt (handig voor het weergeven van vision-poses).
 - Tegelrasterlijnen toegevoegd op 2D- en 3D-FTC-velden voor eenvoudigere ruimtelijke oriëntatie.
 - AdvantageScope onthoudt nu of het laatst een FRC- of FTC-veld is gebruikt bij het openen van nieuwe 2D- of 3D-veldtabbladen.
@@ -116,7 +117,7 @@ De 📉 [Lijngrafiek](/tab-reference/line-graph) en tijdlijn bevatten verschille
 - Handige hints verschijnen op de lijngrafiek en tijdlijn om nieuwe gebruikers te begeleiden bij scroll- en zoomgebaren.
 - De weergave en leesbaarheid van grote tijdstempelwaarden op de tijdlijn en lijngrafiekassen zijn verbeterd.
 
-<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="Kleurgecodeerde robotmodus-overlay op de lijngrafiek" />
+<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="Kleurgecodeerde robotmodus-overlay op de lijngrafiek" />
 
 _Hierboven zie je de Engelstalige interface._
 
@@ -130,6 +131,18 @@ Het [downloadvenster voor logs](/overview/log-files#downloading-from-the-robot) 
 - Druk op `Ctrl+Shift+A` (`Cmd+Shift+A` op macOS) om snel alle wedstrijdlogs te selecteren voor download.
 
 <img src="/img/overview/log-files/open-file-2.webp" alt="Logbestanden downloaden" height="450" />
+
+_Hierboven zie je de Engelstalige interface._
+
+## 🔗 Navigatie tussen gerelateerde velden {#related-field-navigation}
+
+Het is nu makkelijker om overeenkomende velden te bekijken en te vergelijken in AdvantageKit-replaylogs (`RealOutputs` / `ReplayOutputs`), Hoot Replay-logs (`hoot_replay/`) en [samengevoegde logs](/overview/log-files#adding-new-logs) (`Log1`, `Log2`, enz.):
+
+- Klik met de rechtermuisknop op een veld of tabel in de [zijbalk](/overview/navigation#sidebar) om **Naar gerelateerde items gaan** of **Alle gerelateerde selecteren** te kiezen en ze samen naar een tabblad te slepen.
+- Klik met de rechtermuisknop op een item in een [bronlijst](/overview/navigation#control-pane) (of klik op het pictogram) om **Vervangen door gerelateerd veld** te kiezen met behoud van je bestaande kleur en instellingen, of **Gerelateerde toevoegen** om één of alle overeenkomende velden in één keer toe te voegen.
+- Gebruik **Tonen in zijbalk** vanuit het menu van elk bronlijstitem om direct naar dat veld in de zijbalk te gaan.
+
+<img src="/img/whats-new/related-fields-1.webp" alt="Contextmenu voor gerelateerde velden in AdvantageScope" height="350" />
 
 _Hierboven zie je de Engelstalige interface._
 

@@ -106,6 +106,52 @@ export function searchFields(log: Log, query: string): string[] {
     .map((field) => field.item);
 }
 
+/** Formats a raw log field metadata string (typically JSON) for display in a tooltip. */
+export function formatMetadataString(metadata: string): string {
+  if (metadata.length === 0) return "";
+  try {
+    let metadataParsed = JSON.parse(metadata);
+    if (typeof metadataParsed === "object" && metadataParsed !== null && !Array.isArray(metadataParsed)) {
+      let formatObject = (obj: Record<string, unknown>, indent = ""): string[] => {
+        let lines: string[] = [];
+        Object.keys(obj)
+          .sort()
+          .forEach((key) => {
+            let value = obj[key];
+            if (typeof value === "object" && value !== null && !Array.isArray(value)) {
+              let childLines = formatObject(value as Record<string, unknown>, indent + "  ");
+              if (childLines.length > 0) {
+                lines.push(indent + key + ":");
+                lines.push(...childLines);
+              }
+            } else if (Array.isArray(value)) {
+              lines.push(indent + key + ": " + JSON.stringify(value));
+            } else {
+              lines.push(indent + key + ": " + String(value));
+            }
+          });
+        return lines;
+      };
+      return formatObject(metadataParsed).join("\n");
+    } else {
+      return metadata;
+    }
+  } catch {
+    return metadata;
+  }
+}
+
+/** Returns the metadata string for a field, falling back to its generated parent(s) if empty. */
+export function getFieldMetadataWithParent(log: Log, key: string): string {
+  let currentKey: string | null = key;
+  while (currentKey !== null) {
+    let metadata = log.getMetadataString(currentKey);
+    if (metadata.length > 0) return metadata;
+    currentKey = log.getGeneratedParent(currentKey);
+  }
+  return "";
+}
+
 /**
  * Iterates over the values of a log field efficiently for monotonic time lookups.
  * Useful when sampling multiple subfields synchronously using a parent timeline.

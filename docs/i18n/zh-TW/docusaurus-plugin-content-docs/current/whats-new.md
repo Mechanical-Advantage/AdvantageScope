@@ -29,11 +29,11 @@ AdvantageScope 2027 專為與全新 Systemcore 機器人控制器及 WPILib 2027
 
 [AdvantageScope Lite](/more-features/advantagescope-lite) 將 AdvantageScope 的視覺化與分析工具直接帶入網頁瀏覽器，可從 Systemcore 網頁介面以及 FIRST Driver Station 內部直接存取，**無需安裝**。
 
-<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## 🎮 FIRST Driver Station {#first-driver-station}
 
-AdvantageScope 與全新 [FIRST Driver Station](https://docs.wpilib.org/en/latest/docs/software/firstdriverstation) 緊密整合，簡化賽場診斷流程：
+AdvantageScope 與全新 [FIRST Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) 緊密整合，簡化賽場診斷流程：
 
 - 可直接從 FIRST Driver Station 設定選單存取 [AdvantageScope Lite](/more-features/advantagescope-lite)，分析由 DS 產生的 WPILOG 檔案。
 - 使用桌面應用程式無需任何設定，即可從本機駕駛站即時串流比賽狀態、通訊指標、電池電壓與搖桿輸入。
@@ -99,6 +99,7 @@ _上圖所示為英文介面。_
 🗺️ [2D 場地](/tab-reference/2d-field)與 👀 [3D 場地](/tab-reference/3d-field)分頁新增了多項實用改進：
 
 - 在 2D 場地上平移與縮放，或按右鍵鎖定攝影機以跟隨機器人的位置與旋轉（[文件](/tab-reference/2d-field#camera-controls)）。
+- 新增「攝影機」物件類型（取代「攝影機覆寫」），用於在 2D 與 3D 場地上視覺化動態攝影機或多個攝影機，支援設定 FOV 與長寬比以及獨立視覺化視覺目標（[文件](/tab-reference/3d-field#fixed-camera)）。
 - 新增選項，可在欄位近期未更新時淡出 2D 與 3D 殘影（適用於視覺姿態渲染）。
 - 在 2D 與 3D FTC 場地上新增地墊格線，方便空間參考。
 - 開啟新的 2D 或 3D 場地分頁時，AdvantageScope 現在會記住上次使用的是 FRC 還是 FTC 場地。
@@ -111,12 +112,13 @@ _上圖所示為英文介面。_
 
 📉 [折線圖](/tab-reference/line-graph)與時間軸包含多項視覺化最佳化，讓分析更清晰：
 
+- 將 WPILib Commands v3 `Scheduler` 時間軸以離散欄位視覺化，支援巢狀指令階層、篩選功能與可自訂的配色方案（[文件](/tab-reference/line-graph#commands)）。
 - 啟用「顯示機器人模式」時，現在會針對自動、遙控、實用工具與停用階段繪製色彩編碼橫條。
 - 點狀圖表會依任意縮放層級自動調整點的大小，以維持最佳可視性。
 - 折線圖與時間軸上會顯示實用提示，引導新使用者操作捲動與縮放手勢。
 - 改進了時間軸與折線圖座標軸上較大時間戳記數值的渲染與可讀性。
 
-<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="折線圖上色彩編碼的機器人模式疊加顯示" />
+<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="折線圖上色彩編碼的機器人模式疊加顯示" />
 
 _上圖所示為英文介面。_
 
@@ -130,6 +132,18 @@ _上圖所示為英文介面。_
 - 按下 `Ctrl+Shift+A`（macOS 為 `Cmd+Shift+A`）即可快速選取所有比賽日誌進行下載。
 
 <img src="/img/overview/log-files/open-file-2.webp" alt="下載日誌檔案" height="450" />
+
+_上圖所示為英文介面。_
+
+## 🔗 相關欄位導覽 {#related-field-navigation}
+
+現在可以更輕鬆地在 AdvantageKit 重播日誌（`RealOutputs` / `ReplayOutputs`）、Hoot Replay 日誌（`hoot_replay/`）與[合併日誌](/overview/log-files#adding-new-logs)（`Log1`、`Log2` 等）之間導覽並比較對應欄位：
+
+- 在[側邊欄](/overview/navigation#sidebar)中的任何欄位或表格上按右鍵，即可使用**跳至相關項目**，或**選取所有相關項目**並一起拖曳至分頁。
+- 在[來源清單](/overview/navigation#control-pane)中的任何項目上按右鍵（或點擊其圖示），即可在保留原有顏色與設定的情況下**取代為相關欄位**，或使用**加入相關欄位**一次加入單一或全部對應欄位。
+- 從任何來源清單項目的選單中使用**在側邊欄中顯示**，即可直接跳至側邊欄中的該欄位。
+
+<img src="/img/whats-new/related-fields-1.webp" alt="AdvantageScope 中的相關欄位右鍵選單" height="350" />
 
 _上圖所示為英文介面。_
 

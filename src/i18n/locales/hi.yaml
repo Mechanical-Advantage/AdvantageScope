@@ -240,9 +240,40 @@ tabs:
   mechanism: "मैकेनिज्म"
   points: "पॉइंट्स"
   metadata: "मेटाडेटा"
-  communication: "कम्युनिकेशन"
+  overview: "ओवरव्यू"
   power: "पावर"
-  cpu: "CPU"
+  communication: "कम्युनिकेशन"
+  system: "सिस्टम"
+  can: "CAN"
+  batteryStats: "बैटरी आंकड़े"
+  utilizationStats: "उपयोग आंकड़े"
+
+dsLayout:
+  batteryVoltage: "बैटरी वोल्टेज"
+  robotCpu: "रोबोट CPU"
+  robotState: "रोबोट स्थिति"
+  robotConnected: "रोबोट कनेक्टेड"
+  robotCodeReady: "रोबोट कोड तैयार"
+  brownout: "ब्राउनआउट"
+  watchdogFault: "वॉचडॉग फ़ॉल्ट"
+  eStop: "E-Stop"
+  fmsConnected: "FMS कनेक्टेड"
+  alerts: "अलर्ट्स"
+  channelCurrent: "चैनल {{index}}"
+  tripTime: "ट्रिप टाइम"
+  fmsTripTime: "FMS ट्रिप टाइम"
+  lostPackets: "खोए हुए पैकेट"
+  fmsLostPackets: "FMS खोए हुए पैकेट"
+  pingRobot: "पिंग रोबोट"
+  pingRadio: "पिंग रेडियो"
+  pingFms: "पिंग FMS"
+  dsCpu: "DS CPU"
+  dsMemory: "DS मेमोरी"
+  dsBattery: "DS बैटरी"
+  robotFreeMemory: "रोबोट फ्री मेमोरी"
+  robotFreeStorage: "रोबोट फ्री स्टोरेज"
+  highVoltageBattery: "हाई-वोल्टेज बैटरी"
+  canBus: "CAN बस {{index}}"
 
 sourceList:
   editSettings: "सेटिंग्स संपादित करें"
@@ -254,13 +285,10 @@ sourceList:
   empty: "(खाली)"
   segments_one: "{{count}} सेगमेंट"
   segments_other: "{{count}} सेगमेंट्स"
-  errors_one: "{{count}} त्रुटि"
-  errors_other: "{{count}} त्रुटियाँ"
-  warnings_one: "{{count}} चेतावनी"
-  warnings_other: "{{count}} चेतावनियाँ"
-  infos_one: "{{count}} जानकारी"
-  infos_other: "{{count}} जानकारियाँ"
-  alerts: "{{errors}}, {{warnings}}, {{infos}}"
+  alertsHigh: "{{count}} उच्च"
+  alertsMedium: "{{count}} मध्यम"
+  alertsLow: "{{count}} निम्न"
+  alerts: "{{high}}, {{medium}}, {{low}}"
   values_one: "{{count}} मान"
   values_other: "{{count}} मान"
   arrayListSeparator: ", "
@@ -318,6 +346,7 @@ hub:
   updateAvailable: "अपडेट उपलब्ध है"
   shareFeedback: "प्रतिक्रिया साझा करें"
   timelineScrollToZoom: "ज़ूम करने के लिए टाइमलाइन स्क्रॉल करें"
+  timelinePinchToZoom: "ज़ूम करने के लिए टाइमलाइन पिंच करें"
 
   logs:
     statusLoading: "लोड हो रहा है"
@@ -339,12 +368,15 @@ hub:
     loadFailedContent: "कुछ एसेट फ़ाइलें लोड नहीं हो सकीं। विवरण के लिए डेवलपर कंसोल जाँचें।"
 
   live:
+    name: "लाइव"
     statusSearching: "खोजा जा रहा है"
     statusError: "त्रुटि"
     connectErrorTitle: "लाइव स्रोत के साथ समस्या"
     connectErrorContent: "लाइव स्रोत से कनेक्ट करते समय कोई समस्या हुई। कृपया अपनी कनेक्शन सेटिंग्स जाँचें और पुनः प्रयास करें।"
     nt4NoFieldsTitle: "NetworkTables कनेक्शन के साथ समस्या"
-    nt4NoFieldsContent: "सर्वर से कोई फ़ील्ड नहीं मिला। AdvantageKit मोड चुना गया है। क्या आप बिना AdvantageKit वाले सर्वर से कनेक्ट कर रहे हैं?"
+    nt4NoFieldsContent: "सर्वर से कोई फ़ील्ड नहीं मिला, और AdvantageKit मोड चुना गया है। क्या आप स्टैंडर्ड NetworkTables मोड पर स्विच करना चाहेंगे?"
+    nt4AkitDetectedTitle: "AdvantageKit फ़ील्ड्स मिले"
+    nt4AkitDetectedContent: "AdvantageKit फ़ील्ड्स मिले हैं, लेकिन स्टैंडर्ड NetworkTables मोड चुना गया है। क्या आप AdvantageKit मोड पर स्विच करना चाहेंगे?"
     cannotConnectTitle: "कनेक्ट नहीं किया जा सकता"
     cannotConnectContent: "कृपया एक्सपोर्ट समाप्त होने की प्रतीक्षा करें, फिर पुनः प्रयास करें।"
     cannotPublishTitle: "पब्लिश नहीं किया जा सकता"
@@ -397,6 +429,7 @@ hub:
     selectTitle3d: "फ़ील्ड मॉडल चुनें"
     dsAlert: "ड्राइवर स्टेशन स्थिति<br>उपलब्ध नहीं है।"
     cameraAlert: 'कैमरा "{{name}}" के लिए<br>रोबोट पोज़ उपलब्ध नहीं है।'
+    cameraPoseAlert: 'कैमरा "{{name}}" के लिए<br>पोज़ उपलब्ध नहीं है।'
     cameraUnknown: "???"
     frc: "FRC फ़ील्ड्स"
     ftc: "FTC फ़ील्ड्स"
@@ -428,7 +461,7 @@ hub:
       aprilTagIDs: "AprilTag IDs"
       axes: "एक्सिस"
       cone: "कोन"
-      cameraOverride: "कैमरा ओवरराइड"
+      camera: "कैमरा"
     options:
       bumpers: "बंपर्स"
       color: "रंग"
@@ -441,9 +474,24 @@ hub:
       plane: "प्लेन"
       variant: "वेरिएंट"
       fadeOut: "अपडेट न होने पर धुंधला करें"
+      fov: "FOV"
+      aspectRatio: "आस्पेक्ट रेशियो"
     optionValues:
       off: "बंद"
       on: "चालू"
+      fov_default: "डिफ़ॉल्ट"
+      fov_50: "50°"
+      fov_60: "60°"
+      fov_70: "70°"
+      fov_80: "80°"
+      fov_90: "90°"
+      fov_100: "100°"
+      fov_110: "110°"
+      fov_120: "120°"
+      aspectRatio_fill: "भरें"
+      aspectRatio_4x3: "4:3"
+      aspectRatio_16x9: "16:9"
+      aspectRatio_16x10: "16:10"
       gamePiece_variant_None: "कोई नहीं"
       robot_bumpers_: "एलायंस रंग"
       radians: "रेडियन्स"
@@ -482,6 +530,7 @@ hub:
     differentiated: "डिफरेंशिएटेड"
     integrated: "इंटीग्रेटेड"
     helpScrollToZoom: "ज़ूम करने के लिए स्क्रॉल करें"
+    helpPinchToZoom: "ज़ूम करने के लिए पिंच करें"
     helpDragToPan: "पैन करने के लिए ड्रैग करें"
     robotMode:
       disabled: "डिसेबल्ड"
@@ -715,6 +764,7 @@ menu:
     owletDownloadStatus: "Owlet डाउनलोड स्थिति..."
     settings: "सेटिंग्स..."
     setLanguage: "भाषा सेट करें 🌐"
+    forceEnglishNote: "ड्राइवर स्टेशन द्वारा ओवरराइड किया गया (अंग्रेज़ी लागू करें)"
     setLiveMode: "लाइव मोड सेट करें"
     services: "सेवाएँ"
     hide: "AdvantageScope छिपाएँ"
@@ -805,6 +855,17 @@ menu:
     copyToClipboard: '"{{title}}" को क्लिपबोर्ड पर कॉपी करें'
     copyTunedValues: "ट्यून किए गए मान कॉपी करें"
     exportOriginalLog: "मूल लॉग एक्सपोर्ट करें..."
+    jumpToField: '"{{key}}" पर जाएँ'
+    jumpToRelated: "संबंधित पर जाएँ"
+    selectAllRelated: "सभी संबंधित चुनें ({{count}})"
+
+  sourceList:
+    showInSidebar: "साइडबार में दिखाएँ"
+    replaceWithField: '"{{key}}" से बदलें'
+    replaceWithRelated: "संबंधित से बदलें"
+    addField: '"{{key}}" जोड़ें'
+    addRelated: "संबंधित जोड़ें"
+    addAllRelated: "सभी जोड़ें ({{count}})"
 
   help:
     heading: "सहायता"
@@ -901,6 +962,8 @@ main:
     dontShowAgain: "फिर से न दिखाएँ"
     reset: "रीसेट करें"
     documentation: "डॉक्यूमेंटेशन"
+    switchToAkit: "AdvantageKit पर स्विच करें"
+    switchToStandard: "स्टैंडर्ड पर स्विच करें"
 
   app:
     selectAssetsFolder: "कस्टम AdvantageScope एसेट्स युक्त फ़ोल्डर चुनें"

@@ -46,12 +46,14 @@ export default class JoysticksRenderer implements TabRenderer {
     let canvasWidth = this.CANVAS.clientWidth;
     let canvasHeight = this.CANVAS.clientHeight;
     let isLight = !isDarkTheme();
+    let isRtl = document.documentElement.dir === "rtl";
 
     // Exit if render state unchanged
     let renderState: any[] = [
       canvasWidth,
       canvasHeight,
       isLight,
+      isRtl,
       window.devicePixelRatio,
       command,
       this.imageLoadCount
@@ -150,6 +152,9 @@ export default class JoysticksRenderer implements TabRenderer {
           break;
         default:
           return;
+      }
+      if (isRtl) {
+        joystickRegionLeft = canvasWidth - joystickRegionLeft - joystickRegionWidth;
       }
 
       // Draw background
@@ -433,7 +438,6 @@ export default class JoysticksRenderer implements TabRenderer {
           }
         });
       } else {
-        const isRtl = document.documentElement.dir === "rtl";
         const columnCount = Math.max(
           Math.min(joystick.state.buttons.length, 6),
           Math.min(joystick.state.axes.length, 6),

@@ -21,6 +21,8 @@ Sol tarafta kullanılabilir tabloları ve alanları gösteren kenar çubuğu yer
 
 Bir alanı aramak için arama kutusuna yazmaya başlayın. Açılan listeden istediğiniz alanı seçtiğinizde, ilgili alan kenar çubuğunda vurgulanır ve liste otomatik olarak o alana kaydırılır.
 
+Kenar çubuğundaki herhangi bir alana veya tabloya sağ tıklayarak adını ya da tam yolunu panoya kopyalayabilirsiniz. Bir alanın veya tablonun AdvantageKit (`RealOutputs` / `ReplayOutputs`), Hoot Replay (`hoot_replay/`) ya da [birleştirilmiş loglar](/overview/log-files#adding-new-logs) (`Log1`, `Log2` vb.) genelinde ilgili karşılıkları varsa, sağ tık menüsünde bunları birlikte sürükleyebilmeniz için **İlgili öğelere git** ve **Tüm ilgili öğeleri seç** seçenekleri de görünür.
+
 :::info
 Kenar çubuğunun sağ kenarından tutup sürükleyerek boyutunu değiştirebilir veya gizleyebilirsiniz. Görünürlüğünü hızlıca açıp kapatmak için kenara çift tıklayın.
 :::
@@ -47,6 +49,8 @@ Görüntüleyici paneli, her sekme türü için verilerin ekrana çizildiği ala
 ## Kontrol paneli {#control-pane}
 
 Kontrol paneli, görselleştirilecek alanları seçmek ve diğer ayarları düzenlemek için kullanılır. Her sekmede hangi seçeneklerin bulunduğunu görmek için ilgili sekme belgelerini inceleyin.
+
+Bir kaynak listesindeki herhangi bir öğeye sağ tıklayarak (veya renkli simgesine tıklayarak) görünümünü özelleştirebilir; **Kenar çubuğunda göster**, **İlgili alanla değiştir** veya replay ya da birleştirilmiş loglardan **İlgili alanları ekle** seçeneklerini kullanabilirsiniz.
 
 :::info
 Kontrol panelinin üst kenarından tutup sürükleyerek boyutunu değiştirebilir veya gizleyebilirsiniz. Görünürlüğünü hızlıca açıp kapatmak için kenara çift tıklayın.

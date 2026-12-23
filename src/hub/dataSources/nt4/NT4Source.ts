@@ -20,7 +20,12 @@ import NT4Tuner from "./NT4Tuner";
 export const WPILOG_PREFIX = "NT:";
 export const DS_PREFIX = "DS:";
 export const AKIT_PREFIX = "/AdvantageKit";
-export const AKIT_TUNING_PREFIX = "/Tuning";
+export const AKIT_TUNING_PREFIXES = ["/Tunables", "/Tuning"];
+export const SCHEMA_PREFIX = "/.schema";
+
+export function isAkitTuningKey(key: string): boolean {
+  return AKIT_TUNING_PREFIXES.some((prefix) => key === prefix || key.startsWith(prefix + "/"));
+}
 
 export enum NT4Mode {
   Default,
@@ -31,19 +36,22 @@ export enum NT4Mode {
 
 export default class NT4Source extends LiveDataSource {
   private mode: NT4Mode;
+  private sourceType: "robot" | "sim" | "ds";
   private client: NT4_Client | null = null;
 
   private shouldRunOutputCallback = false;
   private connectTime: number | null = null;
   private periodicCallback: NodeJS.Timeout | null = null;
   private noFieldsTimeout: NodeJS.Timeout | null = null;
+  private akitDetected = false;
   private loggingSubscription: number | null = null;
   private lowBandwidthTopicSubscription: number | null = null;
   private lowBandwidthDataSubscriptions: { [id: string]: number } = {};
 
-  constructor(mode: NT4Mode) {
+  constructor(mode: NT4Mode, sourceType: "robot" | "sim" | "ds") {
     super();
     this.mode = mode;
+    this.sourceType = sourceType;
 
     if (window.requestIdleCallback !== undefined) {
       let periodic = () => {
@@ -81,7 +89,9 @@ export default class NT4Source extends LiveDataSource {
         }
         if (this.loggingSubscription === null) {
           this.loggingSubscription = this.client.subscribe(
-            this.mode === NT4Mode.AdvantageKit ? [AKIT_PREFIX + "/", AKIT_TUNING_PREFIX + "/"] : [""],
+            this.mode === NT4Mode.AdvantageKit
+              ? [AKIT_PREFIX + "/", ...AKIT_TUNING_PREFIXES.map((prefix) => prefix + "/"), SCHEMA_PREFIX + "/"]
+              : [""],
             true,
             true,
             0.02
@@ -95,7 +105,9 @@ export default class NT4Source extends LiveDataSource {
         }
         if (this.lowBandwidthTopicSubscription === null) {
           this.lowBandwidthTopicSubscription = this.client.subscribeTopicsOnly(
-            this.mode === NT4Mode.AdvantageKit ? [AKIT_PREFIX + "/", AKIT_TUNING_PREFIX + "/"] : [""],
+            this.mode === NT4Mode.AdvantageKit
+              ? [AKIT_PREFIX + "/", ...AKIT_TUNING_PREFIXES.map((prefix) => prefix + "/"), SCHEMA_PREFIX + "/"]
+              : [""],
             true
           );
         }
@@ -139,7 +151,10 @@ export default class NT4Source extends LiveDataSource {
               }
               if (subscribeKey !== null) {
                 if (this.mode === NT4Mode.AdvantageKit) {
-                  if (subscribeKey.startsWith(AKIT_TUNING_PREFIX)) {
+                  if (subscribeKey.startsWith(SCHEMA_PREFIX)) {
+                    activeFields.add(subscribeKey);
+                    activeFields.add(AKIT_PREFIX + subscribeKey);
+                  } else if (isAkitTuningKey(subscribeKey)) {
                     activeFields.add(subscribeKey);
                   } else {
                     activeFields.add(AKIT_PREFIX + subscribeKey);
@@ -236,6 +251,14 @@ export default class NT4Source extends LiveDataSource {
           if (!this.log) return;
           if (this.noFieldsTimeout) clearTimeout(this.noFieldsTimeout);
           if (topic.name === "") return;
+          if (this.mode === NT4Mode.Default && !this.akitDetected && topic.name.startsWith(AKIT_PREFIX + "/")) {
+            this.akitDetected = true;
+            if (!window.preferences?.skipAkitModeWarning) {
+              window.sendMainMessage("nt4-akit-detected-warning", {
+                sourceType: this.sourceType
+              });
+            }
+          }
           let modifiedKey = this.getKeyFromTopic(topic);
           let structuredType = getStructuredTypeFromRaw(topic.type);
           this.log.createBlankField(modifiedKey, this.getLogType(topic.type));
@@ -266,7 +289,7 @@ export default class NT4Source extends LiveDataSource {
           if (!this.log || !this.client || topic.name === "") return;
 
           let key = this.getKeyFromTopic(topic);
-          let timestamp = Math.max(timestamp_us, this.log.getTimestampRange()[0]) / 1000000;
+          let timestamp = Math.max(timestamp_us / 1000000, this.log.getTimestampRange()[0]);
 
           let updated = false;
           switch (topic.type) {
@@ -384,9 +407,8 @@ export default class NT4Source extends LiveDataSource {
           }
           if (this.mode === NT4Mode.AdvantageKit) {
             this.noFieldsTimeout = setTimeout(() => {
-              window.sendMainMessage("error", {
-                title: t("hub.live.nt4NoFieldsTitle"),
-                content: t("hub.live.nt4NoFieldsContent")
+              window.sendMainMessage("nt4-no-fields-warning", {
+                sourceType: this.sourceType
               });
             }, 5000);
           }
@@ -409,6 +431,7 @@ export default class NT4Source extends LiveDataSource {
     super.stop();
     this.client?.disconnect();
     if (this.periodicCallback !== null) clearInterval(this.periodicCallback);
+    if (this.noFieldsTimeout !== null) clearTimeout(this.noFieldsTimeout);
   }
 
   getTuner() {

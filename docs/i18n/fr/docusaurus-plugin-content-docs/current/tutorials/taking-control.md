@@ -4,7 +4,7 @@ sidebar_position: 3
 
 # 🕹️ Prendre le contrôle : DS et manettes
 
-Comprendre les commandes des pilotes et l'état de la communication est essentiel lors du débogage des problèmes sur le terrain. AdvantageScope offre une intégration transparente avec la [FIRST Driver Station](https://docs.wpilib.org/fr/latest/docs/software/firstdriverstation), vous permettant de suivre les diagnostics en direct, d'inspecter les journaux de la console de pilotage et de visualiser les entrées des manettes.
+Comprendre les commandes des pilotes et l'état de la communication est essentiel lors du débogage des problèmes sur le terrain. AdvantageScope offre une intégration transparente avec la [FIRST Driver Station](https://docs.wpilib.org/fr/stable/docs/software/firstdriverstation), vous permettant de suivre les diagnostics en direct, d'inspecter les journaux de la console de pilotage et de visualiser les entrées des manettes.
 
 Dans ce tutoriel, vous apprendrez à :
 

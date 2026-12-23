@@ -4,7 +4,7 @@ sidebar_position: 3
 
 # 🕹️ Preluarea controlului: DS și joystick-uri
 
-Înțelegerea intrărilor de la driver și a stării comunicației este esențială la depanarea problemelor de pe teren. AdvantageScope oferă integrare perfectă cu [FIRST Driver Station](https://docs.wpilib.org/en/latest/docs/software/firstdriverstation), permițându-ți să monitorizezi diagnosticele live, să inspectezi logurile Driver Station și să vizualizezi intrările de la controllere.
+Înțelegerea intrărilor de la driver și a stării comunicației este esențială la depanarea problemelor de pe teren. AdvantageScope oferă integrare perfectă cu [FIRST Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation), permițându-ți să monitorizezi diagnosticele live, să inspectezi logurile Driver Station și să vizualizezi intrările de la controllere.
 
 În acest tutorial vei învăța cum să:
 

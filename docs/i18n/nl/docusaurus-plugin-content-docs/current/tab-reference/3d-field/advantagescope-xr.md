@@ -2,7 +2,7 @@
 
 AdvantageScope XR brengt het 👀 [3D-veld](/tab-reference/3d-field) tot leven in augmented reality, zodat je data op een heel nieuwe manier kunt bekijken. Bekijk een gesimuleerde autonome routine op ware grootte, bespreek de wedstrijdstrategie rond een tafelmodel van het veld, projecteer diagnostische gegevens direct over je echte robot heen en nog veel meer! In de video hieronder zie je een aantal voorbeelden van wat je ermee kunt:
 
-<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube.com/embed/gWPhQyB66DQ" title="AdvantageScope XR: Feature Overview" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/gWPhQyB66DQ" title="AdvantageScope XR: Feature Overview" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## Vereisten {#requirements}
 

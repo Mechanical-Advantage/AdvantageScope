@@ -4,7 +4,7 @@ sidebar_position: 3
 
 # 🕹️ De controle nemen: DS & joysticks
 
-Inzicht in bestuurdersinvoer en communicatiestatus is cruciaal bij het opsporen van problemen op het veld. AdvantageScope biedt naadloze integratie met het [FIRST Driver Station](https://docs.wpilib.org/en/latest/docs/software/firstdriverstation), zodat je live diagnostiek kunt monitoren, Driver Station-logs kunt inspecteren en controllerinvoer kunt visualiseren.
+Inzicht in bestuurdersinvoer en communicatiestatus is cruciaal bij het opsporen van problemen op het veld. AdvantageScope biedt naadloze integratie met het [FIRST Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation), zodat je live diagnostiek kunt monitoren, Driver Station-logs kunt inspecteren en controllerinvoer kunt visualiseren.
 
 In deze tutorial leer je hoe je:
 

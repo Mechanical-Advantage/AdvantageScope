@@ -262,7 +262,7 @@ export default class StatisticsController implements TabController {
 
           // Add field
           fields.push({
-            title: source.logKey,
+            title: source.alias ?? source.logKey,
             color: source.options.color,
             sampling: isPerSample ? "samples" : "time",
             histogramCounts: histogramCounts,

@@ -252,12 +252,20 @@ function dragMove(x: number, y: number) {
     );
   }
 }
-window.addEventListener("mousemove", (event) => {
+window.addEventListener("pointermove", (event) => {
+  if (!event.isPrimary || event.pointerType === "touch") return;
   dragMove(event.clientX, event.clientY);
 });
-window.addEventListener("touchmove", (event) => {
-  dragMove(event.touches[0].clientX, event.touches[0].clientY);
-});
+window.addEventListener(
+  "touchmove",
+  (event) => {
+    if (dragActive && event.touches.length > 0) {
+      event.preventDefault();
+      dragMove(event.touches[0].clientX, event.touches[0].clientY);
+    }
+  },
+  { passive: false }
+);
 
 function dragEnd() {
   if (dragActive) {
@@ -271,10 +279,20 @@ function dragEnd() {
     );
   }
 }
-window.addEventListener("mouseup", () => {
+window.addEventListener("pointerup", (event) => {
+  if (!event.isPrimary || event.pointerType === "touch") return;
   dragEnd();
 });
-window.addEventListener("touchend", () => {
+window.addEventListener("pointercancel", (event) => {
+  if (!event.isPrimary || event.pointerType === "touch") return;
+  dragEnd();
+});
+window.addEventListener("touchend", (event) => {
+  if (event.touches.length === 0) {
+    dragEnd();
+  }
+});
+window.addEventListener("touchcancel", () => {
   dragEnd();
 });
 
@@ -434,17 +452,17 @@ function startLive(sourceType: "robot" | "sim" | "ds") {
 
   if (!window.preferences) return;
   if (sourceType === "ds") {
-    liveSource = new NT4Source(NT4Mode.DriverStation);
+    liveSource = new NT4Source(NT4Mode.DriverStation, sourceType);
   } else {
     switch (window.preferences.liveMode) {
       case "nt4":
-        liveSource = new NT4Source(NT4Mode.Default);
+        liveSource = new NT4Source(NT4Mode.Default, sourceType);
         break;
       case "nt4-akit":
-        liveSource = new NT4Source(NT4Mode.AdvantageKit);
+        liveSource = new NT4Source(NT4Mode.AdvantageKit, sourceType);
         break;
       case "nt4-systemcore":
-        liveSource = new NT4Source(NT4Mode.Systemcore);
+        liveSource = new NT4Source(NT4Mode.Systemcore, sourceType);
         break;
       case "phoenix":
         liveSource = new PhoenixDiagnosticsSource();
@@ -469,18 +487,20 @@ function startLive(sourceType: "robot" | "sim" | "ds") {
     }
   }
 
+  let displayName = DISTRIBUTION === Distribution.LiteDS ? t("hub.live.name") : address;
+
   liveSource.connect(
     address,
     (status: LiveDataSourceStatus) => {
       switch (status) {
         case LiveDataSourceStatus.Connecting:
-          setWindowTitle(address, t("hub.live.statusSearching"));
+          setWindowTitle(displayName, t("hub.live.statusSearching"));
           break;
         case LiveDataSourceStatus.Active:
-          setWindowTitle(address);
+          setWindowTitle(displayName);
           break;
         case LiveDataSourceStatus.Error:
-          setWindowTitle(address, t("hub.live.statusError"));
+          setWindowTitle(displayName, t("hub.live.statusError"));
           window.sendMainMessage("error", {
             title: t("hub.live.connectErrorTitle"),
             content: t("hub.live.connectErrorContent")
@@ -705,7 +725,7 @@ async function handleMainMessage(message: NamedMessage) {
             window.selection.finishGrabZoom();
             break;
           case "applyTimelineScroll":
-            window.selection.applyTimelineScroll(args[0], args[1], args[2]);
+            window.selection.applyTimelineScroll(args[0], args[1], args[2], args[3]);
             break;
         }
       }
@@ -894,6 +914,25 @@ async function handleMainMessage(message: NamedMessage) {
           SourceList.typePromptCallbacks[uuid](state);
         }
       }
+      break;
+
+    case "source-list-related-response":
+      {
+        let uuid: string = message.data.uuid;
+        let action: "replace" | "add" = message.data.action;
+        let keys: string[] = message.data.keys;
+        if (uuid in SourceList.relatedPromptCallbacks) {
+          SourceList.relatedPromptCallbacks[uuid](action, keys);
+        }
+      }
+      break;
+
+    case "sidebar-jump-to-field":
+      window.sidebar.jumpToField(message.data.key, message.data.isTreePath);
+      break;
+
+    case "sidebar-select-fields":
+      window.sidebar.selectFields(message.data);
       break;
 
     case "source-list-clear-response":

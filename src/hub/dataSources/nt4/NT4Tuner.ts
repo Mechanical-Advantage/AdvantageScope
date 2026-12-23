@@ -8,7 +8,7 @@
 import LoggableType from "../../../shared/log/LoggableType";
 import LiveDataTuner from "../LiveDataTuner";
 import { NT4_Client } from "./NT4";
-import { AKIT_PREFIX, AKIT_TUNING_PREFIX, NT4Mode, WPILOG_PREFIX } from "./NT4Source";
+import { AKIT_PREFIX, isAkitTuningKey, NT4Mode, WPILOG_PREFIX } from "./NT4Source";
 
 export default class NT4Tuner implements LiveDataTuner {
   private client: NT4_Client;
@@ -24,7 +24,7 @@ export default class NT4Tuner implements LiveDataTuner {
       case NT4Mode.Default:
         return true;
       case NT4Mode.AdvantageKit:
-        return !window.log.getFieldKeys().every((key) => !key.startsWith(AKIT_TUNING_PREFIX));
+        return window.log.getFieldKeys().some((key) => isAkitTuningKey(key));
       case NT4Mode.Systemcore:
       case NT4Mode.DriverStation:
         return false;
@@ -82,7 +82,7 @@ export default class NT4Tuner implements LiveDataTuner {
 
   private getRemoteKey(key: string): string {
     if (this.mode === NT4Mode.AdvantageKit) {
-      if (key.startsWith(AKIT_TUNING_PREFIX)) {
+      if (isAkitTuningKey(key)) {
         return key;
       } else {
         return AKIT_PREFIX + key;

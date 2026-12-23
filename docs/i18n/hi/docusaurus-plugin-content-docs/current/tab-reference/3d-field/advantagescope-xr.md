@@ -2,7 +2,7 @@
 
 AdvantageScope XR 👀 [3D फील्ड](/tab-reference/3d-field) व्यू को ऑगमेंटेड रियलिटी (AR) में जीवंत बना देता है, जिससे आप डेटा को बिल्कुल नए तरीकों से देख सकते हैं। रियल साइज़ में सिम्युलेटेड ऑटो देखें, टेबलटॉप फील्ड मॉडल के साथ मैच स्ट्रैटेजी रिव्यू करें, असली रोबोट पर डायग्नोस्टिक जानकारी ओवरले करें, और भी बहुत कुछ! नीचे दिया गया वीडियो इस फ़ीचर के कई उपयोग दिखाता है:
 
-<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube.com/embed/gWPhQyB66DQ" title="AdvantageScope XR: Feature Overview" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/gWPhQyB66DQ" title="AdvantageScope XR: Feature Overview" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## आवश्यकताएं {#requirements}
 

@@ -33,12 +33,9 @@ try {
       return;
     }
 
-    // Create directories
+    // Create directory
     if (!fs.existsSync("bundles")) {
       fs.mkdirSync("bundles");
-    }
-    if (!fs.existsSync("lite/static/bundles")) {
-      fs.mkdirSync("lite/static/bundles");
     }
 
     // Compile wasm
@@ -56,10 +53,6 @@ try {
         console.log(stdout);
         console.error(stderr);
         if (error === null) {
-          // Copy to Lite bundles
-          fs.copyFileSync("bundles/wpilogIndexer.js", "lite/static/bundles/wpilogIndexer.js");
-          fs.copyFileSync("bundles/wpilogIndexer.wasm", "lite/static/bundles/wpilogIndexer.wasm");
-
           // Exit successfully
           resolve();
         } else {

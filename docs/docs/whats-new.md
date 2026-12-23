@@ -29,11 +29,11 @@ AdvantageScope 2027 is built for seamless operation with the new Systemcore robo
 
 [AdvantageScope Lite](/more-features/advantagescope-lite) brings AdvantageScope's visualization and analysis tools directly to your web browser. It's accessible both from the Systemcore web interface and inside the FIRST Driver Station with **no installation required**.
 
-<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## 🎮 FIRST Driver Station {#first-driver-station}
 
-AdvantageScope integrates closely with the new [FIRST Driver Station](https://docs.wpilib.org/en/latest/docs/software/firstdriverstation) to streamline match diagnostics:
+AdvantageScope integrates closely with the new [FIRST Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) to streamline match diagnostics:
 
 - [AdvantageScope Lite](/more-features/advantagescope-lite) is accessible directly from the FIRST Driver Station settings menu to analyze WPILOG files produced by the DS.
 - Use the desktop app to stream real-time match state, comms metrics, battery voltage, and joystick inputs from a local Driver Station with zero configuration.
@@ -91,6 +91,7 @@ With [universal logging](/more-features/universal-logging), a single WPILOG file
 Several usability improvements have been added to the 🗺️ [2D Field](/tab-reference/2d-field) and 👀 [3D Field](/tab-reference/3d-field) tabs:
 
 - Pan and zoom across the 2D field, or right-click to lock the camera to follow the robot's position and rotation ([docs](/tab-reference/2d-field#camera-controls)).
+- Added a "Camera" object type (replacing "Camera Override") for visualizing moving or multiple cameras on 2D and 3D fields, with support for FOV/aspect ratio configuration and independent vision target visualization ([docs](/tab-reference/3d-field#fixed-camera)).
 - Added an option to fade out 2D and 3D ghosts when the fields have not updated recently (useful for vision pose rendering).
 - Added tile grid lines on 2D and 3D FTC fields for easier spatial reference.
 - AdvantageScope now remembers whether an FRC or FTC field was last used when opening new 2D or 3D field tabs.
@@ -101,12 +102,13 @@ Several usability improvements have been added to the 🗺️ [2D Field](/tab-re
 
 The 📉 [Line Graph](/tab-reference/line-graph) and timeline include several visual refinements for clearer analysis:
 
+- Visualize WPILib Commands v3 `Scheduler` timelines as discrete fields, with nested command hierarchies, filtering, and customizable color schemes ([docs](/tab-reference/line-graph#commands)).
 - Enabling "Show Robot Mode" now renders a color-coded bar for autonomous, teleoperated, utility, and disabled periods.
 - Point-style graphs automatically scale point sizes for better visibility at any level of zoom.
 - Helpful hints appear on the line graph and timeline to guide new users on scrolling and zooming gestures.
 - Improved the rendering and legibility of large timestamp values on the timeline and line graph axes.
 
-<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="Color-coded robot mode overlay on the line graph" />
+<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="Color-coded robot mode overlay on the line graph" />
 
 ## 📥 Log Downloading Improvements {#log-downloading-improvements}
 
@@ -118,6 +120,16 @@ The [log download window](/overview/log-files#downloading-from-the-robot) has be
 - Press `Ctrl+Shift+A` (`Cmd+Shift+A` on macOS) to quickly select all match logs for download.
 
 <img src="/img/overview/log-files/open-file-2.webp" alt="Downloading log files" height="450" />
+
+## 🔗 Related Field Navigation {#related-field-navigation}
+
+It is now easier to navigate and compare matching fields across AdvantageKit replay logs (`RealOutputs` / `ReplayOutputs`), Hoot Replay logs (`hoot_replay/`), and [merged logs](/overview/log-files#adding-new-logs) (`Log1`, `Log2`, etc.):
+
+- Right-click any field or table in the [sidebar](/overview/navigation#sidebar) to **Jump to Related** counterparts or **Select All Related** fields to drag them into a tab together.
+- Right-click any item in a [source list](/overview/navigation#control-pane) (or click its icon) to **Replace with Related** while keeping your existing color and configuration, or **Add Related** to append one or all matching fields at once.
+- Use **Show in Sidebar** from any source list item menu to jump directly to that field in the sidebar.
+
+<img src="/img/whats-new/related-fields-1.webp" alt="Related fields context menu in AdvantageScope" height="350" />
 
 ## 🤝 Accessibility Enhancements {#accessibility-enhancements}
 

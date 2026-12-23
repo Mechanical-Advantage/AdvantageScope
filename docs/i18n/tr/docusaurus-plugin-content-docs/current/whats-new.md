@@ -29,11 +29,11 @@ AdvantageScope 2027, yeni Systemcore robot kontrolcüsü ve WPILib 2027 ile soru
 
 [AdvantageScope Lite](/more-features/advantagescope-lite), AdvantageScope'un görselleştirme ve analiz araçlarını doğrudan web tarayıcınıza getirir. Hem Systemcore web arayüzünden hem de FIRST Driver Station içinden **kurulum gerektirmeden** erişilebilir.
 
-<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demosu" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demosu" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## 🎮 FIRST Driver Station {#first-driver-station}
 
-AdvantageScope, maç tanılamasını kolaylaştırmak için yeni [FIRST Driver Station](https://docs.wpilib.org/tr/latest/docs/software/firstdriverstation) ile yakından entegre olur:
+AdvantageScope, maç tanılamasını kolaylaştırmak için yeni [FIRST Driver Station](https://docs.wpilib.org/tr/stable/docs/software/firstdriverstation) ile yakından entegre olur:
 
 - DS tarafından üretilen WPILOG dosyalarını analiz etmek için FIRST Driver Station ayarlar menüsünden doğrudan [AdvantageScope Lite](/more-features/advantagescope-lite)'a erişilebilir.
 - Yerel bir Driver Station'dan gerçek zamanlı maç durumunu, iletişim metriklerini, akü voltajını ve joystick girişlerini sıfır yapılandırmayla aktarmak için masaüstü uygulamasını kullanın.
@@ -99,6 +99,7 @@ _Yukarıda İngilizce arayüz gösteriliyor._
 🗺️ [2B saha](/tab-reference/2d-field) ve 👀 [3B saha](/tab-reference/3d-field) sekmelerine çeşitli kullanılabilirlik iyileştirmeleri eklendi:
 
 - 2B sahada kaydırın ve yakınlaştırın veya kamerayı robotun konumunu ve rotasyonunu takip edecek şekilde kilitlemek için sağ tıklayın ([belgeler](/tab-reference/2d-field#camera-controls)).
+- 2B ve 3B sahalarda hareketli veya birden fazla kamerayı görselleştirmek için FOV/en boy oranı yapılandırmasını ve bağımsız kamera hedefi görselleştirmesini destekleyen “Kamera” nesne türü eklendi (“Özel kamera konumu” yerine) ([belgeler](/tab-reference/3d-field#fixed-camera)).
 - Alanlar yakın zamanda güncellenmediğinde 2B ve 3B hayaletlerin soluklaşmasını sağlayan bir seçenek eklendi (görüntü işleme pozlarını görselleştirmek için kullanışlıdır).
 - Daha kolay uzamsal referans için 2B ve 3B FTC sahalarına karo ızgara çizgileri eklendi.
 - AdvantageScope artık yeni 2B veya 3B saha sekmeleri açarken en son FRC mi yoksa FTC sahasının mı kullanıldığını hatırlar.
@@ -111,12 +112,13 @@ _Yukarıda İngilizce arayüz gösteriliyor._
 
 📉 [Çizgi grafik](/tab-reference/line-graph) ve zaman çizelgesi, daha net analiz için çeşitli görsel iyileştirmeler içerir:
 
-- “Robot modunu göster” etkinleştirildiğinde artık otonom, teleop, test ve devre dışı dönemler için renk kodlu bir çubuk görüntülenir.
+- WPILib Commands v3 `Scheduler` zaman çizelgelerini, iç içe komut hiyerarşileri, filtreleme ve özelleştirilebilir renk düzenleriyle ayrık alan olarak görselleştirin ([belgeler](/tab-reference/line-graph#commands)).
+- “Robot modunu göster” etkinleştirildiğinde artık otonom, teleop, yardımcı ve devre dışı dönemler için renk kodlu bir çubuk görüntülenir.
 - Nokta stilindeki grafikler, her yakınlaştırma düzeyinde daha iyi görünürlük için nokta boyutlarını otomatik olarak ölçekler.
 - Yeni kullanıcılara kaydırma ve yakınlaştırma hareketlerinde rehberlik etmek için çizgi grafikte ve zaman çizelgesinde faydalı ipuçları görünür.
 - Zaman çizelgesi ve çizgi grafik eksenlerindeki büyük zaman damgası değerlerinin işlenmesi ve okunabilirliği iyileştirildi.
 
-<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="Çizgi grafik üzerinde renk kodlu robot modu katmanı" />
+<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="Çizgi grafik üzerinde renk kodlu robot modu katmanı" />
 
 _Yukarıda İngilizce arayüz gösteriliyor._
 
@@ -130,6 +132,18 @@ _Yukarıda İngilizce arayüz gösteriliyor._
 - İndirmek üzere tüm maç loglarını hızlıca seçmek için `Ctrl+Shift+A` (macOS'ta `Cmd+Shift+A`) tuşlarına basın.
 
 <img src="/img/overview/log-files/open-file-2.webp" alt="Log dosyalarını indirme" height="450" />
+
+_Yukarıda İngilizce arayüz gösteriliyor._
+
+## 🔗 İlgili alanlar arasında gezinme {#related-field-navigation}
+
+AdvantageKit replay logları (`RealOutputs` / `ReplayOutputs`), Hoot Replay logları (`hoot_replay/`) ve [birleştirilmiş loglar](/overview/log-files#adding-new-logs) (`Log1`, `Log2` vb.) genelindeki eşleşen alanlar arasında gezinmek ve bunları karşılaştırmak artık daha kolay:
+
+- [Kenar çubuğundaki](/overview/navigation#sidebar) herhangi bir alana veya tabloya sağ tıklayarak **İlgili öğelere git** seçeneğiyle karşılıklarına atlayın ya da **Tüm ilgili öğeleri seç** ile hepsini birlikte bir sekmeye sürükleyin.
+- [Kaynak listesindeki](/overview/navigation#control-pane) herhangi bir öğeye sağ tıklayarak (veya simgesine tıklayarak) mevcut renginizi ve yapılandırmanızı koruyup **İlgili alanla değiştir** seçeneğini kullanın ya da **İlgili alanları ekle** ile eşleşen alanlardan birini veya tümünü tek seferde ekleyin.
+- Herhangi bir kaynak listesi öğesinin menüsünden **Kenar çubuğunda göster** seçeneğini kullanarak kenar çubuğunda doğrudan o alana gidin.
+
+<img src="/img/whats-new/related-fields-1.webp" alt="AdvantageScope'ta ilgili alanlar sağ tık menüsü" height="350" />
 
 _Yukarıda İngilizce arayüz gösteriliyor._
 

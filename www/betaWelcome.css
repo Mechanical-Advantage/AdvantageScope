@@ -13,17 +13,23 @@
   }
 }
 
+html {
+  margin: 0px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
 body {
+  margin: 0px;
   text-align: center;
   user-select: text;
-
-  padding-inline-start: 15px;
-  padding-inline-end: 15px;
+  box-sizing: border-box;
+  padding: 15px;
 }
 
 h1 {
   font-size: 40px;
-  margin: 15px;
+  margin: 0px 15px 15px 15px;
   font-weight: bolder;
 }
 
@@ -70,7 +76,7 @@ span.purple {
 button {
   height: 50px;
   width: calc(100% - 10px);
-  margin-bottom: 10px;
+  margin-bottom: 0px;
   font-size: 25px;
   color: #ffffff;
   background-color: #012be5;

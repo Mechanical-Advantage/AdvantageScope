@@ -14,6 +14,7 @@ import {
   SourceListTypeConfig,
   SourceListTypeMemoryEntry,
   getSourceListPrefix,
+  isChildOf,
   tType,
   tValue
 } from "../shared/SourceListConfig";
@@ -25,8 +26,10 @@ import {
   rotation3dTo2d,
   rotation3dToRPY
 } from "../shared/geometry";
+import { getDSAlertCounts } from "../shared/log/LogAlertState";
+import { getRelatedFieldKeys } from "../shared/log/LogKeyUtils";
 import { getMechanismState } from "../shared/log/LogMechanismState";
-import { getLogValueText, getOrDefault } from "../shared/log/LogUtil";
+import { formatMetadataString, getFieldMetadataWithParent, getLogValueText, getOrDefault } from "../shared/log/LogUtil";
 import LoggableType from "../shared/log/LoggableType";
 import { Units } from "../shared/units";
 import { createUUID, formatNumber, isDarkTheme, jsonCopy } from "../shared/util";
@@ -35,6 +38,7 @@ export default class SourceList {
   private DRAG_THRESHOLD_PX = 5;
 
   static typePromptCallbacks: { [key: string]: (state: SourceListItemState) => void } = {};
+  static relatedPromptCallbacks: { [key: string]: (action: "replace" | "add", keys: string[]) => void } = {};
   static clearPromptCallbacks: { [key: string]: () => void } = {};
 
   private UUID = createUUID();
@@ -62,6 +66,7 @@ export default class SourceList {
 
   private refreshLastFields: Set<string> = new Set();
   private refreshLastStructTypes: { [key: string]: string | null } = {};
+  private refreshLastMetadata: { [key: string]: string } = {};
 
   /**
    * Creates a new source list controller
@@ -190,79 +195,114 @@ export default class SourceList {
     });
 
     // Entry dragging support
-    this.LIST.addEventListener("mousedown", (event) => {
+    let touchDragTimer: ReturnType<typeof setTimeout> | null = null;
+    let pointerDownType: string | null = null;
+    const cancelTouchDragTimer = () => {
+      if (touchDragTimer !== null) {
+        clearTimeout(touchDragTimer);
+        touchDragTimer = null;
+      }
+    };
+    const startItemDrag = (originX: number, originY: number, currentX: number, currentY: number) => {
+      // Find item
+      let index = -1;
+      Array.from(this.LIST.children).forEach((element, i) => {
+        let rect = element.getBoundingClientRect();
+        if (originX >= rect.left && originX <= rect.right && originY >= rect.top && originY <= rect.bottom) {
+          index = i;
+        }
+      });
+      if (index === -1) return;
+
+      // Update drag item
+      while (this.DRAG_ITEM.firstChild) {
+        this.DRAG_ITEM.removeChild(this.DRAG_ITEM.firstChild);
+      }
+      let element = this.LIST.children[index];
+      let dragContainer = document.createElement("div");
+      dragContainer.style.position = "absolute";
+      dragContainer.style.width = element.clientWidth.toString() + "px";
+      dragContainer.style.height = "30px";
+      dragContainer.style.left = "0px";
+      dragContainer.style.right = "auto";
+      dragContainer.style.top = "0px";
+      dragContainer.style.pointerEvents = "none";
+      dragContainer.style.margin = "none";
+      dragContainer.style.padding = "none";
+      dragContainer.classList.add("source-list");
+      let elementClone = element.cloneNode(true) as HTMLElement;
+      {
+        // Apply icon color
+        Array.from(elementClone.getElementsByTagName("object")).forEach((objElement) => {
+          const color = objElement.getAttribute("type-color");
+          objElement.addEventListener("load", () => {
+            if (color !== null && objElement.contentDocument !== null) {
+              let svgs = objElement.contentDocument.getElementsByTagName("svg");
+              if (svgs.length > 0) {
+                svgs[0].style.color = color;
+              }
+            }
+          });
+        });
+      }
+      dragContainer.appendChild(elementClone);
+      this.DRAG_ITEM.appendChild(dragContainer);
+
+      // Start drag
+      let itemRect = element.getBoundingClientRect();
+      window.startDrag(currentX, currentY, currentX - itemRect.left, currentY - itemRect.top, {
+        sourceListUUID: this.UUID,
+        sourceListConfigStr: this.configStr,
+        sourceListIndex: index,
+        sourceListIsChild: this.isChild(index),
+        sourceListElement: this.LIST,
+        sourceListState: this.state
+      });
+    };
+    this.LIST.addEventListener("pointerdown", (event) => {
+      if (!event.isPrimary || (event.pointerType === "mouse" && event.button !== 0)) return;
+      cancelTouchDragTimer();
       this.mouseDownInfo = [event.clientX, event.clientY];
+      pointerDownType = event.pointerType;
+      if (event.pointerType === "touch") {
+        let startX = event.clientX;
+        let startY = event.clientY;
+        touchDragTimer = setTimeout(() => {
+          touchDragTimer = null;
+          this.mouseDownInfo = null;
+          pointerDownType = null;
+          startItemDrag(startX, startY, startX, startY);
+        }, 250);
+      }
     });
-    this.LIST.addEventListener("mouseup", () => {
+    const cancelPointerDown = () => {
+      cancelTouchDragTimer();
       this.mouseDownInfo = null;
-    });
-    this.LIST.addEventListener("mousemove", (event) => {
+      pointerDownType = null;
+    };
+    this.LIST.addEventListener("pointerup", cancelPointerDown);
+    this.LIST.addEventListener("pointercancel", cancelPointerDown);
+    this.LIST.addEventListener("pointermove", (event) => {
+      if (this.mouseDownInfo === null) return;
+      if (pointerDownType === "touch") {
+        if (
+          Math.abs(event.clientX - this.mouseDownInfo[0]) > 8 ||
+          Math.abs(event.clientY - this.mouseDownInfo[1]) > 8
+        ) {
+          cancelPointerDown();
+        }
+        return;
+      }
+
       // Start drag
       if (
-        this.mouseDownInfo !== null &&
-        (Math.abs(event.clientX - this.mouseDownInfo[0]) >= this.DRAG_THRESHOLD_PX ||
-          Math.abs(event.clientY - this.mouseDownInfo[1]) >= this.DRAG_THRESHOLD_PX)
+        Math.abs(event.clientX - this.mouseDownInfo[0]) >= this.DRAG_THRESHOLD_PX ||
+        Math.abs(event.clientY - this.mouseDownInfo[1]) >= this.DRAG_THRESHOLD_PX
       ) {
-        // Find item
-        let index = -1;
-        Array.from(this.LIST.children).forEach((element, i) => {
-          let rect = element.getBoundingClientRect();
-          if (
-            this.mouseDownInfo![0] >= rect.left &&
-            this.mouseDownInfo![0] <= rect.right &&
-            this.mouseDownInfo![1] >= rect.top &&
-            this.mouseDownInfo![1] <= rect.bottom
-          ) {
-            index = i;
-          }
-        });
+        let [originX, originY] = this.mouseDownInfo;
         this.mouseDownInfo = null;
-        if (index === -1) return;
-
-        // Update drag item
-        while (this.DRAG_ITEM.firstChild) {
-          this.DRAG_ITEM.removeChild(this.DRAG_ITEM.firstChild);
-        }
-        let element = this.LIST.children[index];
-        let dragContainer = document.createElement("div");
-        dragContainer.style.position = "absolute";
-        dragContainer.style.width = element.clientWidth.toString() + "px";
-        dragContainer.style.height = "30px";
-        dragContainer.style.left = "0px";
-        dragContainer.style.right = "auto";
-        dragContainer.style.top = "0px";
-        dragContainer.style.pointerEvents = "none";
-        dragContainer.style.margin = "none";
-        dragContainer.style.padding = "none";
-        dragContainer.classList.add("source-list");
-        let elementClone = element.cloneNode(true) as HTMLElement;
-        {
-          // Apply icon color
-          Array.from(elementClone.getElementsByTagName("object")).forEach((objElement) => {
-            const color = objElement.getAttribute("type-color");
-            objElement.addEventListener("load", () => {
-              if (color !== null && objElement.contentDocument !== null) {
-                let svgs = objElement.contentDocument.getElementsByTagName("svg");
-                if (svgs.length > 0) {
-                  svgs[0].style.color = color;
-                }
-              }
-            });
-          });
-        }
-        dragContainer.appendChild(elementClone);
-        this.DRAG_ITEM.appendChild(dragContainer);
-
-        // Start drag
-        let itemRect = element.getBoundingClientRect();
-        window.startDrag(event.clientX, event.clientY, event.clientX - itemRect.left, event.clientY - itemRect.top, {
-          sourceListUUID: this.UUID,
-          sourceListConfigStr: this.configStr,
-          sourceListIndex: index,
-          sourceListIsChild: this.isChild(index),
-          sourceListElement: this.LIST,
-          sourceListState: this.state
-        });
+        pointerDownType = null;
+        startItemDrag(originX, originY, event.clientX, event.clientY);
       }
     });
 
@@ -346,8 +386,10 @@ export default class SourceList {
     let displayedFields = this.state.map((item) => item.logKey);
     let currentFields = new Set(window.log.getFieldKeys().filter((field) => displayedFields.includes(field)));
     let structTypes: { [key: string]: string | null } = {};
+    let metadataStrings: { [key: string]: string } = {};
     currentFields.forEach((field) => {
       structTypes[field] = window.log.getStructuredType(field);
+      metadataStrings[field] = getFieldMetadataWithParent(window.log, field);
     });
 
     let shouldUpdate = false;
@@ -374,10 +416,20 @@ export default class SourceList {
           }
         });
       }
+
+      if (!shouldUpdate) {
+        Object.entries(metadataStrings).forEach(([key, metadata]) => {
+          if (this.refreshLastMetadata[key] !== metadata) {
+            // Metadata changed
+            shouldUpdate = true;
+          }
+        });
+      }
     }
 
     this.refreshLastFields = currentFields;
     this.refreshLastStructTypes = structTypes;
+    this.refreshLastMetadata = metadataStrings;
     if (shouldUpdate) {
       this.updateAllItems();
     }
@@ -414,11 +466,19 @@ export default class SourceList {
    *
    * @param logKey The key for the field to add
    * @param parentIndex The index of the parent item (optional)
+   * @param fallbackLogType Optional log type to use if the field is a not-yet-decoded generated subfield
    */
-  addField(logKey: string, parentIndex?: number) {
+  addField(logKey: string, parentIndex?: number, fallbackLogType?: string) {
     let logType = window.log.getType(logKey);
     let logTypeString = logType === null ? null : LoggableType[logType];
     let structuredType = window.log.getStructuredType(logKey);
+    if (logTypeString === null && structuredType === null && fallbackLogType !== undefined) {
+      if (fallbackLogType in LoggableType) {
+        logTypeString = fallbackLogType;
+      } else {
+        structuredType = fallbackLogType;
+      }
+    }
 
     // Get memory entry
     let memory: SourceListTypeMemoryEntry | null = null;
@@ -432,18 +492,20 @@ export default class SourceList {
 
     // Get all possible types
     let stateWithSupplemental = this.state.concat(...this.supplementalStateSuppliers.map((func) => func()));
-    let possibleTypes: { typeConfig: SourceListTypeConfig; logType: string; uses: number }[] = [];
+    let possibleTypes: { typeConfig: SourceListTypeConfig; logType: string; uses: number; structured: boolean }[] = [];
     for (let i = 0; i < this.config.types.length; i++) {
       let typeConfig = this.config.types[i];
       if (
         (parentIndex === undefined && typeConfig.childOf !== undefined) || // Not inserting as a child
-        (parentIndex !== undefined && typeConfig.childOf !== this.parentKeys.get(this.state[parentIndex!].type)) // Type is not the correct parent
+        (parentIndex !== undefined && !isChildOf(typeConfig, this.parentKeys.get(this.state[parentIndex!].type))) // Type is not the correct parent
       ) {
         continue;
       }
       let finalType = "";
+      let structured = false;
       if (structuredType !== null && typeConfig.sourceTypes.includes(structuredType)) {
         finalType = structuredType;
+        structured = true;
       } else if (logTypeString !== null && typeConfig.sourceTypes.includes(logTypeString)) {
         finalType = logTypeString;
       }
@@ -451,9 +513,15 @@ export default class SourceList {
         possibleTypes.push({
           typeConfig: typeConfig,
           logType: finalType,
-          uses: stateWithSupplemental.filter((itemState) => itemState.type === typeConfig.key).length
+          uses: stateWithSupplemental.filter((itemState) => itemState.type === typeConfig.key).length,
+          structured: structured
         });
       }
+    }
+
+    // Filter to structured types if any are available
+    if (possibleTypes.some((type) => type.structured)) {
+      possibleTypes = possibleTypes.filter((type) => type.structured);
     }
 
     // Find best type
@@ -681,7 +749,7 @@ export default class SourceList {
       if (parentKey === undefined) return false;
       let childAllowedTypes: Set<string> = new Set();
       this.config.types.forEach((typeConfig) => {
-        if (typeConfig.childOf === parentKey) {
+        if (isChildOf(typeConfig, parentKey)) {
           typeConfig.sourceTypes.forEach((type) => childAllowedTypes.add(type));
         }
       });
@@ -791,17 +859,86 @@ export default class SourceList {
     let typeNameElement = item.getElementsByClassName("type-name")[0] as HTMLElement;
     let promptType = (rect: ButtonRect) => {
       let index = Array.from(this.LIST.children).indexOf(item);
+      let currentState = this.state[index];
+      let parentIndex: number | undefined = undefined;
+      let parentKey: string | undefined = undefined;
+      if (isChild) {
+        let searchParentIndex = index - 1;
+        while (searchParentIndex >= 0 && this.isChild(searchParentIndex)) {
+          searchParentIndex--;
+        }
+        if (searchParentIndex >= 0) {
+          parentIndex = searchParentIndex;
+          parentKey = this.parentKeys.get(this.state[searchParentIndex].type);
+        }
+      }
+
+      // Compute compatible related fields for replace and add actions
+      let currentTypeConfig = this.config.types.find((typeConfig) => typeConfig.key === currentState.type);
+      let allowedAddSourceTypes = new Set<string>();
+      this.config.types.forEach((typeConfig) => {
+        if (isChild ? isChildOf(typeConfig, parentKey) : typeConfig.childOf === undefined) {
+          typeConfig.sourceTypes.forEach((sourceType) => allowedAddSourceTypes.add(sourceType));
+        }
+      });
+      let existingKeys = new Set<string>();
+      if (isChild && parentIndex !== undefined) {
+        let i = parentIndex + 1;
+        while (i < this.state.length && this.isChild(i)) {
+          existingKeys.add(this.state[i].logKey);
+          i++;
+        }
+      } else {
+        this.state.forEach((itemState, i) => {
+          if (!this.isChild(i)) existingKeys.add(itemState.logKey);
+        });
+      }
+
+      let relatedKeys = getRelatedFieldKeys(window.log, currentState.logKey);
+      let relatedReplaceKeys: string[] = [];
+      let relatedAddKeys: string[] = [];
+      relatedKeys.forEach((candidate) => {
+        let candidateLogType = window.log.getType(candidate);
+        let candidateLogTypeString = candidateLogType === null ? null : LoggableType[candidateLogType];
+        let candidateStructuredType = window.log.getStructuredType(candidate);
+        let isPendingGenerated = candidateLogTypeString === null && candidateStructuredType === null;
+
+        let compatibleForReplace =
+          currentTypeConfig !== undefined &&
+          (isPendingGenerated
+            ? currentTypeConfig.sourceTypes.includes(currentState.logType)
+            : (candidateStructuredType !== null && currentTypeConfig.sourceTypes.includes(candidateStructuredType)) ||
+              (candidateLogTypeString !== null && currentTypeConfig.sourceTypes.includes(candidateLogTypeString)));
+        if (compatibleForReplace) {
+          relatedReplaceKeys.push(candidate);
+        }
+
+        let compatibleForAdd = isPendingGenerated
+          ? allowedAddSourceTypes.has(currentState.logType)
+          : (candidateStructuredType !== null && allowedAddSourceTypes.has(candidateStructuredType)) ||
+            (candidateLogTypeString !== null && allowedAddSourceTypes.has(candidateLogTypeString));
+        if (compatibleForAdd && !existingKeys.has(candidate)) {
+          relatedAddKeys.push(candidate);
+        }
+      });
+
       window.sendMainMessage("source-list-type-prompt", {
         uuid: this.UUID,
         config: this.config,
-        state: this.state[index],
+        state: currentState,
+        parentKey: parentKey,
+        canShowInSidebar: this.isFieldAvailable(currentState),
+        relatedReplaceKeys: relatedReplaceKeys,
+        relatedAddKeys: relatedAddKeys,
         rect: rect,
         isRtl: document.documentElement.dir === "rtl"
       });
-      let originalType = this.state[index].type;
+      let originalType = currentState.type;
       SourceList.typePromptCallbacks[this.UUID] = (newState) => {
         delete SourceList.typePromptCallbacks[this.UUID];
+        delete SourceList.relatedPromptCallbacks[this.UUID];
         let index = Array.from(this.LIST.children).indexOf(item);
+        if (index === -1) return;
         this.state[index] = newState;
         this.updateItem(item, newState);
 
@@ -809,20 +946,60 @@ export default class SourceList {
           let originalParentKey = this.config.types.find((typeConfig) => typeConfig.key === originalType)?.parentKey;
           let newParentKey = this.config.types.find((typeConfig) => typeConfig.key === newState.type)?.parentKey;
           if (originalParentKey !== newParentKey) {
-            // Changed parent key, remove children
-            index++;
-            if (!this.isChild(index)) return;
-            let childCount = 0;
-            while (index + childCount < this.state.length) {
-              childCount++;
-              if (!this.isChild(index + childCount)) break;
-            }
-            this.state.splice(index, childCount);
-            for (let i = 0; i < childCount; i++) {
-              this.LIST.removeChild(this.LIST.children[index]);
-              this.updateHandIcon();
+            // Changed parent key, remove incompatible children
+            let childIndex = index + 1;
+            while (childIndex < this.state.length && this.isChild(childIndex)) {
+              let childTypeConfig = this.config.types.find(
+                (typeConfig) => typeConfig.key === this.state[childIndex].type
+              );
+              if (childTypeConfig === undefined || !isChildOf(childTypeConfig, newParentKey)) {
+                this.state.splice(childIndex, 1);
+                this.LIST.removeChild(this.LIST.children[childIndex]);
+                this.updateHandIcon();
+              } else {
+                childIndex++;
+              }
             }
           }
+        }
+      };
+      SourceList.relatedPromptCallbacks[this.UUID] = (action, keys) => {
+        delete SourceList.typePromptCallbacks[this.UUID];
+        delete SourceList.relatedPromptCallbacks[this.UUID];
+        let index = Array.from(this.LIST.children).indexOf(item);
+        if (index === -1 || keys.length === 0) return;
+
+        if (action === "replace") {
+          let newKey = keys[0];
+          let itemState = this.state[index];
+          itemState.logKey = newKey;
+          let typeConfig = this.config.types.find((typeConfig) => typeConfig.key === itemState.type);
+          if (typeConfig !== undefined) {
+            let newStructuredType = window.log.getStructuredType(newKey);
+            let newLogType = window.log.getType(newKey);
+            let newLogTypeString = newLogType === null ? null : LoggableType[newLogType];
+            if (newStructuredType !== null && typeConfig.sourceTypes.includes(newStructuredType)) {
+              itemState.logType = newStructuredType;
+            } else if (newLogTypeString !== null && typeConfig.sourceTypes.includes(newLogTypeString)) {
+              itemState.logType = newLogTypeString;
+            }
+          }
+          this.updateItem(item, itemState);
+        } else if (action === "add") {
+          let targetParentIndex: number | undefined = undefined;
+          if (isChild) {
+            let searchParentIndex = index - 1;
+            while (searchParentIndex >= 0 && this.isChild(searchParentIndex)) {
+              searchParentIndex--;
+            }
+            if (searchParentIndex >= 0) {
+              targetParentIndex = searchParentIndex;
+            }
+          }
+          let fallbackType = this.state[index].logType;
+          keys.forEach((key) => {
+            this.addField(key, targetParentIndex, fallbackType);
+          });
         }
       };
     };
@@ -1009,9 +1186,10 @@ export default class SourceList {
     // Update log key
     let keyContainer = item.getElementsByClassName("key-container")[0] as HTMLElement;
     let keySpan = keyContainer.firstElementChild as HTMLElement;
-    keySpan.innerText = state.logKey;
+    keySpan.innerText = state.alias ?? state.logKey;
     keySpan.style.textDecoration = this.isFieldAvailable(state) ? "" : "line-through";
-    keyContainer.title = state.logKey;
+    let metadata = formatMetadataString(getFieldMetadataWithParent(window.log, state.logKey));
+    keyContainer.title = metadata.length > 0 ? state.logKey + "\n\n" + metadata : state.logKey;
 
     // Update type width, cloning to a new node in case the controls aren't visible
     let mockTypeName = typeNameElement.cloneNode(true) as HTMLElement;
@@ -1215,37 +1393,35 @@ export default class SourceList {
               text = t("sourceList.segments", { count: count });
             }
           } else if (structuredType === "Alerts") {
-            let errorCount: number = getOrDefault(
-              window.log,
-              state.logKey + "/errors",
-              LoggableType.StringArray,
-              time,
-              []
-            ).length;
-            let warningCount: number = getOrDefault(
-              window.log,
-              state.logKey + "/warnings",
-              LoggableType.StringArray,
-              time,
-              []
-            ).length;
-            let infoCount: number = getOrDefault(
-              window.log,
-              state.logKey + "/infos",
-              LoggableType.StringArray,
-              time,
-              []
-            ).length;
-            let errorsText = t("sourceList.errors", { count: errorCount });
-            let warningsText = t("sourceList.warnings", { count: warningCount });
-            let infosText = t("sourceList.infos", { count: infoCount });
+            let dsCounts = getDSAlertCounts(window.log, state.logKey, time);
+            let errorCount: number =
+              getOrDefault(window.log, state.logKey + "/errors", LoggableType.StringArray, time, []).length +
+              dsCounts.error;
+            let warningCount: number =
+              getOrDefault(window.log, state.logKey + "/warnings", LoggableType.StringArray, time, []).length +
+              dsCounts.warning;
+            let infoCount: number =
+              getOrDefault(window.log, state.logKey + "/infos", LoggableType.StringArray, time, []).length +
+              dsCounts.info;
+            let highText = t("sourceList.alertsHigh", { count: errorCount });
+            let mediumText = t("sourceList.alertsMedium", { count: warningCount });
+            let lowText = t("sourceList.alertsLow", { count: infoCount });
             text = isolateListComponents(
               t("sourceList.alerts", {
-                errors: errorsText,
-                warnings: warningsText,
-                infos: infosText
+                high: highText,
+                medium: mediumText,
+                low: lowText
               })
             );
+          } else if (structuredType === "Scheduler") {
+            let commandCount: number = getOrDefault(
+              window.log,
+              state.logKey + "/runningCount",
+              LoggableType.Number,
+              time,
+              0
+            );
+            text = t("sourceList.commands", { count: commandCount });
           } else if (
             logType === LoggableType.BooleanArray ||
             logType === LoggableType.NumberArray ||

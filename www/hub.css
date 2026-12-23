@@ -278,6 +278,31 @@ div.side-bar-handle {
 
   z-index: 8;
   cursor: col-resize;
+  touch-action: none;
+}
+
+@media (pointer: coarse) {
+  div.side-bar-handle {
+    inset-inline-start: calc(var(--side-bar-width) - (var(--show-side-bar) * 12px));
+    width: calc(28px - (var(--show-side-bar) * 4px));
+  }
+
+  div.side-bar-handle::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    inset-inline-start: calc(6px + (var(--show-side-bar) * 4px));
+    width: 4px;
+    height: 36px;
+    transform: translateY(-50%);
+    border-radius: 2px;
+    background-color: rgba(128, 128, 128, 0.45);
+    pointer-events: none;
+  }
+
+  div.side-bar-handle:active::after {
+    background-color: rgba(128, 128, 128, 0.8);
+  }
 }
 
 /* FPS indicator */
@@ -333,6 +358,7 @@ div.viewer {
   bottom: 0px;
   z-index: 4;
   overflow: hidden;
+  transform: translateZ(0); /* Prevent Safari compositing flash during sidebar shadow transition */
 }
 
 body.fancy-title-bar-mac div.viewer,
@@ -508,7 +534,6 @@ div.field-value svg.tunable:hover {
 
 div.field-value input {
   width: 50px;
-  background-color: #ffffff;
   border: 1px solid #888888;
   border-radius: 2px;
   -moz-appearance: textfield;
@@ -516,6 +541,12 @@ div.field-value input {
 
 div.field-value input:focus {
   background-color: #ffffaa;
+}
+
+:where(html.dark) {
+  div.field-value input:focus {
+    background-color: #554815;
+  }
 }
 
 div.field-value input::-webkit-outer-spin-button,
@@ -1100,6 +1131,31 @@ div.controls-handle {
 
   z-index: 9;
   cursor: row-resize;
+  touch-action: none;
+}
+
+@media (pointer: coarse) {
+  div.controls-handle {
+    bottom: calc(var(--tab-controls-height) - (var(--show-tab-controls) * 12px));
+    height: calc(28px - (var(--show-tab-controls) * 4px));
+  }
+
+  div.controls-handle::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: calc(6px + (var(--show-tab-controls) * 4px));
+    width: 36px;
+    height: 4px;
+    transform: translateX(-50%);
+    border-radius: 2px;
+    background-color: rgba(128, 128, 128, 0.45);
+    pointer-events: none;
+  }
+
+  div.controls-handle:active::after {
+    background-color: rgba(128, 128, 128, 0.8);
+  }
 }
 
 /* Source list */

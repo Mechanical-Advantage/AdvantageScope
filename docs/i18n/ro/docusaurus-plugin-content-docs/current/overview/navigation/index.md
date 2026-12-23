@@ -21,6 +21,8 @@ Pentru a vizualiza mai multe fișiere log simultan, dă clic pe `Fișier` > `Fer
 
 Pentru a căuta un câmp, începe să tastezi în caseta de căutare. Se va afișa un meniu derulant cu câmpuri, iar câmpul selectat va fi evidențiat în bara laterală și adus în zona vizibilă.
 
+Dă clic dreapta pe orice câmp sau tabel din bara laterală pentru a-i copia numele sau calea completă în clipboard. Când un câmp sau tabel are echivalente asociate în AdvantageKit (`RealOutputs` / `ReplayOutputs`), Hoot Replay (`hoot_replay/`) sau [loguri combinate](/overview/log-files#adding-new-logs) (`Log1`, `Log2` etc.), meniul contextual include și opțiunile **Sari la elemente asociate** sau **Selectează toate elementele asociate**, astfel încât să le poți trage împreună.
+
 :::info
 Dă clic și trage de marginea din dreapta pentru a redimensiona sau ascunde bara laterală. Dă dublu clic pentru a comuta vizibilitatea barei laterale.
 :::
@@ -47,6 +49,8 @@ Panoul de vizualizare este locul unde sunt prezentate datele pentru fiecare tip 
 ## Panoul de control {#control-pane}
 
 Panoul de control este folosit pentru a selecta câmpuri pentru vizualizare și pentru a gestiona alte opțiuni. Consultă documentația de referință a filelor pentru detalii despre opțiunile disponibile pentru fiecare filă.
+
+Dă clic dreapta pe orice element dintr-o listă de surse (sau dă clic pe pictograma sa colorată) pentru a-i personaliza aspectul sau pentru a alege **Afișează în bara laterală**, **Înlocuiește cu un câmp asociat** ori **Adaugă câmpuri asociate** din loguri de replay sau loguri combinate.
 
 :::info
 Dă clic și trage de marginea de sus pentru a redimensiona sau ascunde panoul de control. Dă dublu clic pentru a comuta vizibilitatea panoului de control.

@@ -20,14 +20,14 @@ Het tijdsverschil (delta) tussen het geselecteerde tijdstip en de plek van je cu
 
 Sleep een veld naar een van de drie secties (links, rechts of discreet) om te beginnen. Met het kruisje verwijder je een veld weer, en met het oogpictogram (of door te dubbelklikken op de veldnaam) verberg je het tijdelijk. Wil je alle velden tegelijk weghalen? Klik dan op de drie stippen naast de astitel en kies `Alles wissen`. De volgorde van de velden pas je aan door ze te verslepen.
 
-De kleur en lijnstijl van elk veld stel je in door op het gekleurde pictogram te klikken of met de rechtermuisknop op de veldnaam te klikken. Data uit de [persistent alerts](https://docs.wpilib.org/en/latest/docs/software/telemetry/persistent-alerts.html)-API van WPILib visualiseer je door de waarschuwingsgroep toe te voegen als discreet veld. Hieronder zie je hoe dat eruitziet.
+De kleur en lijnstijl van elk veld stel je in door op het gekleurde pictogram te klikken of met de rechtermuisknop op de veldnaam te klikken. Data uit de [persistent alerts](https://docs.wpilib.org/en/stable/docs/software/telemetry/persistent-alerts.html)-API van WPILib visualiseer je door de waarschuwingsgroep toe te voegen als discreet veld. Hieronder zie je hoe dat eruitziet.
 
-<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="Visualisatie van waarschuwingen" />
+<img src="/img/tab-reference/line-graph/line-graph-4.webp" alt="Visualisatie van waarschuwingen" />
 
 :::tip
 Wil je de robotmodus (autonoom, tele-operated of utility) als achtergrondlaag over de grafiek heen zien? Klik dan op de drie stippen naast "Discrete velden" en kies "Robotmodus tonen".
 
-<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="Overlay robotmodus" />
+<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="Overlay robotmodus" />
 
 _De Engelstalige interface wordt hierboven weergegeven._
 :::
@@ -36,7 +36,7 @@ _De Engelstalige interface wordt hierboven weergegeven._
 
 Standaard past elke as het bereik automatisch aan op de zichtbare data. Wil je dat uitzetten en het bereik vastzetten op het huidige minimum en maximum? Klik dan op de drie stippen naast de astitel en kies `As vergrendelen`. Om zelf waarden in te vullen, kies je `Bereik bewerken` en typ je het gewenste bereik in.
 
-<img src="/img/tab-reference/line-graph/line-graph-4.webp" alt="Asbereik bewerken" height="250" />
+<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="Asbereik bewerken" height="250" />
 
 _De Engelstalige interface wordt hierboven weergegeven._
 

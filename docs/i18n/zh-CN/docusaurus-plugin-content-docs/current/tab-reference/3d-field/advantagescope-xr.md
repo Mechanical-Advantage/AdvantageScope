@@ -2,7 +2,7 @@
 
 AdvantageScope XR 将 👀 [3D 场地](/tab-reference/3d-field)视图带入增强现实 (AR)，为你提供全新的数据可视化方式。你可以按真实比例查看自动阶段仿真效果、借助桌面微缩场地模型复盘比赛策略，或在真实机器人上直接叠加诊断信息等。以下视频展示了该功能的多种应用场景：
 
-<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube.com/embed/gWPhQyB66DQ" title="AdvantageScope XR: Feature Overview" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/gWPhQyB66DQ" title="AdvantageScope XR: Feature Overview" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## 要求 {#requirements}
 

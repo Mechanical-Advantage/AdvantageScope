@@ -4,7 +4,7 @@ sidebar_position: 3
 
 # 🕹️ Taking Control: DS & Joysticks
 
-Understanding driver inputs and communication health is critical when debugging on-field issues. AdvantageScope provides seamless integration with the [FIRST Driver Station](https://docs.wpilib.org/en/latest/docs/software/firstdriverstation), allowing you to monitor live diagnostics, inspect Driver Station logs, and visualize controller inputs.
+Understanding driver inputs and communication health is critical when debugging on-field issues. AdvantageScope provides seamless integration with the [FIRST Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation), allowing you to monitor live diagnostics, inspect Driver Station logs, and visualize controller inputs.
 
 In this tutorial, you will learn how to:
 

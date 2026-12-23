@@ -774,6 +774,9 @@ export namespace Units {
       stall_current: "amps",
       free_current: "amps",
       free_speed: "radiansPerSecond"
+    },
+    ControlData: {
+      MatchTime: "seconds"
     }
   };
 

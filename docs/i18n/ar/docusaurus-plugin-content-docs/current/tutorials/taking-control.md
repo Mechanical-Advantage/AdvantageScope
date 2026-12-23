@@ -4,7 +4,7 @@ sidebar_position: 3
 
 # 🕹️ تولي التحكم: DS وأذرع التحكم
 
-يعد فهم مدخلات السائق وصحة الاتصال أمرًا بالغ الأهمية عند تصحيح المشكلات على الملعب. يوفر AdvantageScope تكاملًا سلسًا مع [FIRST Driver Station](https://docs.wpilib.org/en/latest/docs/software/firstdriverstation)، مما يتيح لك مراقبة التشخيصات المباشرة وفحص سجلات محطة السائق وعرض مدخلات وحدات التحكم.
+يعد فهم مدخلات السائق وصحة الاتصال أمرًا بالغ الأهمية عند تصحيح المشكلات على الملعب. يوفر AdvantageScope تكاملًا سلسًا مع [FIRST Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation)، مما يتيح لك مراقبة التشخيصات المباشرة وفحص سجلات محطة السائق وعرض مدخلات وحدات التحكم.
 
 في هذا الدرس التعليمي، ستتعلم كيفية:
 

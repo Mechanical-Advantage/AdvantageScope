@@ -4,9 +4,9 @@ sidebar_position: 2
 
 # 💡 AdvantageScope Lite {#advantagescope-lite}
 
-AdvantageScope Lite, FIRST Sürücü İstasyonu'ndan ve Systemcore web arayüzünden erişilebilen AdvantageScope'un tarayıcı tabanlı bir sürümüdür. AdvantageScope masaüstü uygulamasındaki temel özelliklerin çoğu AdvantageScope Lite'ta da bulunur. Ancak uyumluluk kısıtlamaları nedeniyle bazı sekme türleri, loglama formatları ve bunlara bağlı birkaç özellik burada yer almaz.
+AdvantageScope Lite, FIRST Driver Station'dan ve Systemcore web arayüzünden erişilebilen AdvantageScope'un tarayıcı tabanlı bir sürümüdür. AdvantageScope masaüstü uygulamasındaki temel özelliklerin çoğu AdvantageScope Lite'ta da bulunur. Ancak uyumluluk kısıtlamaları nedeniyle bazı sekme türleri, loglama formatları ve bunlara bağlı birkaç özellik burada yer almaz.
 
-<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 _Yukarıda İngilizce arayüz gösteriliyor._
 
@@ -26,5 +26,5 @@ Sık kullanılan varlık paketlerini içeren zip dosyalarını aşağıdaki bağ
 :::
 
 :::tip
-FIRST Sürücü İstasyonu'nda AdvantageScope Lite'ı kullanmak için kurulum yapmanız gerekmez. Canlı bağlanmak veya log dosyalarını incelemek için http://localhost:6768/ascope adresine gidin. Harici Sürücü İstasyonu log dosyalarını pencereye sürükleyip bırakarak da açabilirsiniz.
+FIRST Driver Station'da AdvantageScope Lite'ı kullanmak için kurulum yapmanız gerekmez. Canlı bağlanmak veya log dosyalarını incelemek için http://localhost:6768/ascope adresine gidin. Harici Driver Station log dosyalarını pencereye sürükleyip bırakarak da açabilirsiniz. DS entegrasyonu ve varsayılan sekmeler hakkında ayrıntılar için [FIRST Driver Station](/more-features/driver-station) sayfasına bakın.
 :::

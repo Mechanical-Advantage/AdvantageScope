@@ -6,7 +6,7 @@ sidebar_position: 2
 
 يُعدّ AdvantageScope Lite إصدارًا يعمل عبر المتصفح من AdvantageScope، ويمكن الوصول إليه من واجهة الويب في FIRST Driver Station وSystemcore. يتضمن هذا الإصدار معظم الميزات الأساسية لتطبيق سطح المكتب AdvantageScope، غير أن بعض الميزات غير متوفرة فيه بسبب قيود التوافق (بما في ذلك بعض أنواع علامات التبويب وتنسيقات السجلات والميزات المرتبطة بها).
 
-<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 _تظهر الواجهة في الفيديو أعلاه باللغة الإنجليزية._
 
@@ -26,5 +26,5 @@ _تظهر الواجهة في الفيديو أعلاه باللغة الإنج�
 :::
 
 :::tip
-لا تحتاج إلى أي تثبيت لاستخدام AdvantageScope Lite في FIRST Driver Station؛ انتقل إلى http://localhost:6768/ascope للاتصال المباشر أو عرض ملفات السجل. يمكنك أيضًا فتح ملفات السجل الخارجية الخاصة بمحطة السائق عن طريق سحبها وإفلاتها داخل النافذة.
+لا تحتاج إلى أي تثبيت لاستخدام AdvantageScope Lite في FIRST Driver Station؛ انتقل إلى http://localhost:6768/ascope للاتصال المباشر أو عرض ملفات السجل. يمكنك أيضًا فتح ملفات السجل الخارجية الخاصة بمحطة السائق عن طريق سحبها وإفلاتها داخل النافذة. راجع صفحة [محطة السائق FIRST](/more-features/driver-station) للحصول على تفاصيل حول التكامل مع DS وعلامات التبويب الافتراضية.
 :::

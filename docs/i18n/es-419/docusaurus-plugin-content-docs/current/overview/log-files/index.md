@@ -32,9 +32,13 @@ Una vez que ya tienes un registro abierto, puedes sumar otros archivos a la mism
 
 Haz clic en `Archivo` > `Agregar nuevo(s) registro(s)...` en la barra de menú y selecciona los archivos que quieras incorporar. Los campos de cada archivo nuevo aparecerán agrupados en tablas llamadas `Log0`, `Log1`, etc.
 
+:::tip
+Para comparar rápidamente campos coincidentes entre registros combinados (o registros de reproducción), haz clic derecho en un campo de la [barra lateral](/overview/navigation#sidebar) o de una [lista de fuentes](/overview/navigation#control-pane) para saltar entre sus equivalentes relacionados, seleccionarlos, reemplazarlos o agregarlos.
+:::
+
 ## Disposición de la Driver Station {#driver-station-layout}
 
-AdvantageScope incluye una disposición integrada diseñada para ver registros y datos en vivo de la Driver Station de FIRST, con pestañas preconfiguradas para la salida de consola, métricas de comunicación, voltaje de batería, uso de CPU y entradas de joysticks.
+AdvantageScope incluye una disposición integrada diseñada para ver registros y datos en vivo de la Driver Station de FIRST, con pestañas preconfiguradas para métricas de resumen, salida de consola, energía, comunicación, recursos del sistema, uso del bus CAN, joysticks y estadísticas. Consulta la página de [Driver Station de FIRST](/more-features/driver-station) para ver un desglose completo de cada pestaña.
 
 Al abrir un archivo WPILOG generado por la Driver Station de FIRST en la versión de escritorio, AdvantageScope te preguntará si deseas abrir el registro en una ventana separada usando la disposición de la Driver Station. También puedes cambiar cualquier ventana a esta disposición manualmente haciendo clic en `Archivo` > `Restablecer a la disposición de DS`. En [AdvantageScope Lite](/more-features/advantagescope-lite) para la Driver Station de FIRST, esta disposición se usa de forma predeterminada (y se puede restaurar haciendo clic en `Pestañas` > `Restablecer disposición predeterminada`).
 

@@ -4,7 +4,7 @@ sidebar_position: 3
 
 # 🕹️ לוקחים שליטה: DS וג'ויסטיקים
 
-הבנת קלט הנהגים ותקינות התקשורת היא קריטית בעת ניפוי תקלות על המגרש. AdvantageScope מספקת אינטגרציה חלקה עם [FIRST Driver Station](https://docs.wpilib.org/en/latest/docs/software/firstdriverstation), המאפשרת לנטר דיאגנוסטיקה חיה, לבדוק יומני Driver Station ולהציג קלט בקרים.
+הבנת קלט הנהגים ותקינות התקשורת היא קריטית בעת ניפוי תקלות על המגרש. AdvantageScope מספקת אינטגרציה חלקה עם [FIRST Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation), המאפשרת לנטר דיאגנוסטיקה חיה, לבדוק יומני Driver Station ולהציג קלט בקרים.
 
 במדריך זה תלמדו כיצד:
 

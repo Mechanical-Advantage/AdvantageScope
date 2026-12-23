@@ -193,10 +193,10 @@ Cada modelo de robô pode ter câmeras fixas configuradas, como câmeras de vis�
 
 <img src="/img/tab-reference/3d-field/3d-field-5.webp" alt="Câmera fixa" />
 
-Se você fornecer uma pose de "Substituição de câmera", ela passa a definir a posição de todas as câmeras fixas, mantendo o FOV e a proporção originais. Assim, o código do robô pode informar a posição de uma câmera móvel, como uma montada em uma torreta ou no hood (defletor) de um lançador.
+Também é possível adicionar objetos "Câmera" à lista "Poses" usando campos `Pose3d` ou `Transform3d` (como câmeras móveis montadas em uma torreta ou no hood (defletor) de um lançador, ou várias câmeras de visão). Cada câmera aparece no menu de câmera (botão direito) com FOV e proporção de tela configuráveis, e aceita itens filhos do tipo "Alvo de visão".
 
 :::info
-Assim como os outros dados de pose, a pose de "Substituição de câmera" precisa ser _relativa à arena_, e não relativa ao robô.
+Assim como os outros dados de pose, as poses de "Câmera" precisam ser _relativas à arena_, e não relativas ao robô.
 :::
 
 ## Configuração {#configuration}

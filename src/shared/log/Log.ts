@@ -9,6 +9,8 @@ import { Decoder } from "@msgpack/msgpack";
 import { Pose2d, Translation2d } from "../geometry";
 import { Units } from "../units";
 import { arraysEqual, checkArrayType, lowerBound, upperBound } from "../util";
+import { CommandsV3Normalizer } from "./CommandsV3";
+import { V3LogCommand, V3SchedulerProto } from "./LogCommandState";
 import LogField, { getTimestampRangeIndices, LogReadOptions } from "./LogField";
 import LogFieldTree from "./LogFieldTree";
 import { applyKeyPrefix, getSchemaType, isChildLog, PHOTON_PREFIX, splitLogKey, STRUCT_PREFIX } from "./LogKeyUtils";
@@ -38,6 +40,7 @@ export default class Log {
   private structDecoder = new StructDecoder();
   private protoDecoder = new ProtoDecoder();
   private photonDecoder = new PhotonStructDecoder();
+  private commandsNormalizer = new CommandsV3Normalizer();
 
   private fields: { [id: string]: LogField } = {};
   private childLogKeys: Set<string> = new Set();
@@ -63,6 +66,7 @@ export default class Log {
     this.fields[key] = new LogField(type);
     this.changedFields.add(key);
     this.checkDSConsoleField(key);
+    this.checkDSAlertsField(key);
   }
 
   /** Special case for DS console info so that the top-level console table can be dragged to the console tab. */
@@ -91,6 +95,22 @@ export default class Log {
     }
   }
 
+  /** Special case for DS alerts so that the alerts root and group tables can be dragged to the line graph. */
+  private checkDSAlertsField(key: string) {
+    const match = key.match(/^((?:.*\/)?DS:\/Dscomm\/Alerts)\/([^/]+)\/([012])\/.+\/(active|text)$/);
+    if (match === null) return;
+    const alertsRootKey = match[1];
+    const groupKey = alertsRootKey + "/" + match[2];
+    if (!(alertsRootKey in this.fields)) {
+      this.createBlankField(alertsRootKey, LoggableType.Empty);
+      this.setStructuredType(alertsRootKey, "Alerts");
+    }
+    if (!(groupKey in this.fields)) {
+      this.createBlankField(groupKey, LoggableType.Empty);
+      this.setStructuredType(groupKey, "Alerts");
+    }
+  }
+
   /** Removes all data for a field. */
   deleteField(key: string) {
     if (key in this.fields) {
@@ -99,6 +119,7 @@ export default class Log {
       this.childLogKeys.delete(key);
       this.generatedParents.delete(key);
       this.changedFields.delete(key);
+      this.commandsNormalizer.reset(key);
 
       // Update timestamp cache
       Object.entries(this.timestampSetCache).forEach(([uuid, cacheValues]) => {
@@ -139,6 +160,7 @@ export default class Log {
     Object.values(this.fields).forEach((field) => {
       field.clearBeforeTime(timestamp);
     });
+    this.commandsNormalizer.handleClearBeforeTime(this, timestamp);
   }
 
   /** Adjusts the timestamp range based on a known timestamp. */
@@ -216,6 +238,18 @@ export default class Log {
   /** Returns the cached set of child log keys. */
   getChildLogKeys(): ReadonlySet<string> {
     return this.childLogKeys;
+  }
+
+  /**
+   * Gets all commands for a scheduler key within the given timestamp window.
+   * Delegates to CommandsV3Normalizer to reconstruct intervals and hierarchies from standard slot fields.
+   *
+   * @param schedulerKey The key of the logged scheduler data
+   * @param start The start time of the range to search for commands
+   * @param end The end time of the range to search for commands
+   */
+  getV3Commands(schedulerKey: string, start: number, end: number): V3LogCommand[] {
+    return this.commandsNormalizer.getCommands(this, schedulerKey, start, end);
   }
 
   /** Adds an existing log field to this log. */
@@ -326,11 +360,26 @@ export default class Log {
       // Parse from metadata JSON
       try {
         let metadataParsed = JSON.parse(this.fields[key].metadataString);
-        if (typeof metadataParsed === "object") {
-          let unitValue = "";
-          ["unit", "units", "Unit", "Units"].forEach((key) => {
-            if (key in metadataParsed) unitValue = metadataParsed[key].toLowerCase();
-          });
+        if (typeof metadataParsed === "object" && metadataParsed !== null && !Array.isArray(metadataParsed)) {
+          let getUnitFromObj = (obj: Record<string, unknown>): string => {
+            let unitValue = "";
+            ["unit", "units", "Unit", "Units"].forEach((unitKey) => {
+              if (unitKey in obj && typeof obj[unitKey] === "string") {
+                unitValue = obj[unitKey].toLowerCase();
+              }
+            });
+            return unitValue;
+          };
+          let unitValue = getUnitFromObj(metadataParsed);
+          if (
+            unitValue === "" &&
+            "properties" in metadataParsed &&
+            typeof metadataParsed.properties === "object" &&
+            metadataParsed.properties !== null &&
+            !Array.isArray(metadataParsed.properties)
+          ) {
+            unitValue = getUnitFromObj(metadataParsed.properties);
+          }
           if (unitValue !== "" && unitValue in Units.UNIT_SUFFIXES) return Units.UNIT_SUFFIXES[unitValue];
         }
       } catch {}
@@ -566,6 +615,7 @@ export default class Log {
     queuedStructArrays.forEach((item) => {
       this.putStruct(item.key, item.timestamp, item.value, item.schemaType, true);
     });
+    queuedProtos.sort((a, b) => a.timestamp - b.timestamp);
     queuedProtos.forEach((item) => {
       this.putProto(item.key, item.timestamp, item.value, item.schemaType);
     });
@@ -1021,7 +1071,6 @@ export default class Log {
       return;
     }
 
-    // Not a schema, continue normally
     this.putRaw(key, timestamp, value);
     if (this.fields[key].getType() === LoggableType.Raw) {
       this.setGeneratedParent(key);
@@ -1031,21 +1080,37 @@ export default class Log {
         decodedData = this.protoDecoder.decode(schemaType, value);
       } catch {}
       if (decodedData !== null) {
-        this.putUnknownStruct(key, timestamp, decodedData.data);
-        Object.entries(decodedData.schemaTypes).forEach(([childKey, schemaType]) => {
-          // Create the key so it can be dragged even though it doesn't have data
-          let fullChildKey = key + "/" + childKey;
-          this.createBlankField(fullChildKey, LoggableType.Empty);
-          this.processTimestamp(fullChildKey, timestamp);
-          this.setStructuredType(fullChildKey, schemaType);
-        });
+        if (schemaType === "wpi.proto.ProtobufScheduler") {
+          // Normalize Commands v3 scheduler data into slot fields
+          this.commandsNormalizer.processSnapshot(
+            this,
+            key,
+            timestamp,
+            decodedData.data as V3SchedulerProto,
+            this.protoDecoder
+          );
+        } else {
+          this.putUnknownStruct(key, timestamp, decodedData.data);
+          Object.entries(decodedData.schemaTypes).forEach(([childKey, schemaType]) => {
+            // Create the key so it can be dragged even though it doesn't have data
+            let fullChildKey = key + "/" + childKey;
+            this.createBlankField(fullChildKey, LoggableType.Empty);
+            this.processTimestamp(fullChildKey, timestamp);
+            this.setStructuredType(fullChildKey, schemaType);
+          });
+        }
       } else {
-        this.queuedProtos.push({
-          key: key,
-          timestamp: timestamp,
-          value: value,
-          schemaType: schemaType
-        });
+        const alreadyQueued = this.queuedProtos.some(
+          (q) => q.key === key && q.timestamp === timestamp && q.schemaType === schemaType
+        );
+        if (!alreadyQueued) {
+          this.queuedProtos.push({
+            key: key,
+            timestamp: timestamp,
+            value: value,
+            schemaType: schemaType
+          });
+        }
       }
     }
   }
@@ -1163,6 +1228,7 @@ export default class Log {
       protoDescriptors.push(descriptor);
     });
     this.protoDecoder = ProtoDecoder.fromSerialized(protoDescriptors);
+
     return offset;
   }
 

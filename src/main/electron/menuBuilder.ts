@@ -5,7 +5,36 @@
 // license that can be found in the LICENSE file
 // at the root directory of this project.
 
-import { BrowserWindow, MenuItemConstructorOptions } from "electron";
+import { BrowserWindow, Menu, MenuItem, MenuItemConstructorOptions } from "electron";
+
+/**
+ * Escapes literal ampersands in menu item labels so Electron does not
+ * interpret them as keyboard mnemonics. Returns a shallow copy without
+ * mutating the input options.
+ */
+function escapeMenuItemOptions(options: MenuItemConstructorOptions): MenuItemConstructorOptions {
+  return {
+    ...options,
+    ...(options.label !== undefined ? { label: options.label.replaceAll("&", "&&") } : {}),
+    ...(Array.isArray(options.submenu) ? { submenu: options.submenu.map(escapeMenuItemOptions) } : {})
+  };
+}
+
+/**
+ * Creates a MenuItem with ampersands in labels escaped.
+ */
+export function createMenuItem(options: MenuItemConstructorOptions): MenuItem {
+  return new MenuItem(escapeMenuItemOptions(options));
+}
+
+/**
+ * Builds a Menu from a template with ampersands in labels escaped.
+ */
+export function buildMenuFromTemplate(template: (MenuItemConstructorOptions | MenuItem)[]): Menu {
+  return Menu.buildFromTemplate(
+    template.map((item) => (item instanceof MenuItem ? item : escapeMenuItemOptions(item)))
+  );
+}
 
 /**
  * Builds the edit menu item based on language mode.

@@ -29,11 +29,11 @@ AdvantageScope 2027 создан для бесперебойной работы 
 
 [AdvantageScope Lite](/more-features/advantagescope-lite) переносит инструменты визуализации и анализа AdvantageScope прямо в Ваш веб-браузер. Он доступен как из веб-интерфейса Systemcore, так и внутри FIRST Driver Station **без необходимости установки**.
 
-<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube.com/embed/lHsak9Mmx2M" title="Демонстрация AdvantageScope Lite" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/lHsak9Mmx2M" title="Демонстрация AdvantageScope Lite" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## 🎮 FIRST Driver Station {#first-driver-station}
 
-AdvantageScope тесно интегрируется с новой [FIRST Driver Station](https://docs.wpilib.org/en/latest/docs/software/firstdriverstation) для упрощения диагностики матчей:
+AdvantageScope тесно интегрируется с новой [FIRST Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) для упрощения диагностики матчей:
 
 - [AdvantageScope Lite](/more-features/advantagescope-lite) доступен непосредственно из меню настроек FIRST Driver Station для анализа файлов WPILOG, созданных DS.
 - Используйте настольное приложение для потоковой передачи в реальном времени состояния матча, метрик связи, напряжения батареи и ввода с джойстиков из локальной Driver Station без какой-либо настройки.
@@ -99,6 +99,7 @@ _Выше показан интерфейс на английском языке
 На вкладки 🗺️ [2D-поле](/tab-reference/2d-field) и 👀 [3D-поле](/tab-reference/3d-field) добавлено несколько улучшений удобства использования:
 
 - Панорамируйте и масштабируйте 2D-поле, или нажмите правой кнопкой мыши, чтобы зафиксировать камеру для слежения за положением и вращением робота ([документация](/tab-reference/2d-field#camera-controls)).
+- Добавлен тип объекта «Камера» (заменяющий «Переопределение камеры») для визуализации подвижных или нескольких камер на 2D- и 3D-полях с поддержкой настройки поля зрения (FOV) / соотношения сторон и независимой визуализации целевых точек ([документация](/tab-reference/3d-field#fixed-camera)).
 - Добавлена возможность плавного затухания 2D- и 3D-призраков, если поля давно не обновлялись (полезно при отображении поз компьютерного зрения).
 - Добавлены линии сетки плиток на 2D- и 3D-полях FTC для более удобной пространственной ориентации.
 - AdvantageScope теперь запоминает, какое поле — FRC или FTC — использовалось последним при открытии новых вкладок 2D- или 3D-поля.
@@ -111,12 +112,13 @@ _Выше показан интерфейс на английском языке
 
 📉 [Линейный график](/tab-reference/line-graph) и шкала времени получили ряд визуальных улучшений для более наглядного анализа:
 
+- Визуализируйте шкалы времени `Scheduler` из WPILib Commands v3 как дискретные поля с поддержкой вложенных иерархий команд, фильтрации и настраиваемых цветовых схем ([документация](/tab-reference/line-graph#commands)).
 - При включении «Показывать режим робота» теперь отображается цветная полоса для автономного, управляемого, служебного (utility) и отключённого периодов.
 - Графики в виде точек автоматически масштабируют размер точек для лучшей видимости при любом уровне приближения.
 - На линейном графике и шкале времени появляются полезные подсказки, помогающие новым пользователям освоить жесты прокрутки и масштабирования.
 - Улучшена отрисовка и читаемость больших значений временных меток на осях шкалы времени и линейного графика.
 
-<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="Цветное наложение режима робота на линейном графике" />
+<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="Цветное наложение режима робота на линейном графике" />
 
 _Выше показан интерфейс на английском языке._
 
@@ -130,6 +132,18 @@ _Выше показан интерфейс на английском языке
 - Нажмите `Ctrl+Shift+A` (`Cmd+Shift+A` на macOS), чтобы быстро выбрать все логи матчей для загрузки.
 
 <img src="/img/overview/log-files/open-file-2.webp" alt="Загрузка файлов логов" height="450" />
+
+_Выше показан интерфейс на английском языке._
+
+## 🔗 Навигация по связанным полям {#related-field-navigation}
+
+Теперь стало проще переходить между совпадающими полями и сравнивать их в логах повторного воспроизведения AdvantageKit (`RealOutputs` / `ReplayOutputs`), логах Hoot Replay (`hoot_replay/`) и [объединённых логах](/overview/log-files#adding-new-logs) (`Log1`, `Log2` и т. д.):
+
+- Щёлкните правой кнопкой мыши по любому полю или таблице на [боковой панели](/overview/navigation#sidebar), чтобы выбрать **Перейти к связанным** или **Выбрать все связанные** и перетащить их вместе на вкладку.
+- Щёлкните правой кнопкой мыши по любому элементу в [списке источников](/overview/navigation#control-pane) (или нажмите на его значок), чтобы выбрать **Заменить на связанное** с сохранением текущего цвета и настроек, или **Добавить связанные**, чтобы добавить одно либо сразу все совпадающие поля.
+- Используйте пункт **Показать на боковой панели** в меню любого элемента списка источников, чтобы сразу перейти к этому полю на боковой панели.
+
+<img src="/img/whats-new/related-fields-1.webp" alt="Контекстное меню связанных полей в AdvantageScope" height="350" />
 
 _Выше показан интерфейс на английском языке._
 

@@ -36,6 +36,7 @@ import Preferences, {
 } from "../../shared/Preferences";
 import {
   getSourceListPrefix,
+  isChildOf,
   SourceListConfig,
   SourceListItemState,
   SourceListTypeMemory,
@@ -62,6 +63,7 @@ import {
 import { GITHUB_REPOSITORY } from "../github";
 import { loadAssets } from "./assetLoader";
 import { isAlpha, isBeta, isBetaExpired, isBetaWelcomeComplete, saveBetaWelcomeComplete } from "./betaUtil";
+import { fetchDsForceEnglish, watchDsForceEnglish } from "./dsInterface";
 import { getDefaultDsLayout } from "./dsLayout";
 import { LocalStorageKeys } from "./localStorageKeys";
 
@@ -72,15 +74,19 @@ let TOO_SMALL_WARNING: HTMLElement;
 let MOBILE_WARNING: HTMLElement;
 let MENU_ANCHOR: HTMLElement;
 
-let lang = getLocale();
+let lang = "en-US";
 let isRtl = false;
+let dsForceEnglish = false;
+let isLanguagePromptOpen = false;
 let hubPort: MessagePort | null = null;
+const dsForceEnglishPromise = DISTRIBUTION === Distribution.LiteDS ? fetchDsForceEnglish() : Promise.resolve(false);
 
 // Global variables
 declare global {
   interface Window {
     t: TFunction;
     lang: string;
+    checkServerBuildId?: (force?: boolean) => Promise<boolean>;
   }
 }
 
@@ -88,13 +94,17 @@ let popupMenu = new TinyPopupMenu();
 let assetsPromise: Promise<AdvantageScopeAssets>;
 let downloadInterval: number | null = null;
 let popupRequiresForceClose = false;
+let popupResizeObserver: ResizeObserver | null = null;
 let isReloading = false;
 let localFiles: Map<string, File> = new Map();
 
 // Set up locale
 function getLocale(prefs: Preferences | null = null): string {
+  if (DISTRIBUTION === Distribution.LiteDS && dsForceEnglish) {
+    return "en-US";
+  }
   if (prefs === null) {
-    prefs = DISTRIBUTION === Distribution.LiteDS ? DEFAULT_PREFS_LITEDS : DEFAULT_PREFS;
+    prefs = Object.assign({}, DISTRIBUTION === Distribution.LiteDS ? DEFAULT_PREFS_LITEDS : DEFAULT_PREFS);
     let prefsRaw = localStorage.getItem(LocalStorageKeys.PREFS);
     if (prefsRaw !== null) mergePreferences(prefs, JSON.parse(prefsRaw));
   }
@@ -104,25 +114,37 @@ function getLocale(prefs: Preferences | null = null): string {
   return getBestLanguage(navigator.languages || (navigator.language ? [navigator.language] : []));
 }
 
-window.t = setupI18n(lang);
-window.lang = lang;
-document.documentElement.lang = lang;
-translateHTML(document, t);
-
-// Set up RTL layout
-try {
-  const locale = new Intl.Locale(lang) as any;
-  const direction = locale.textInfo
-    ? locale.textInfo.direction
-    : locale.getTextInfo
-      ? locale.getTextInfo().direction
-      : undefined;
-  if (direction === "rtl") {
-    isRtl = true;
+function initLocale() {
+  lang = getLocale();
+  if (DISTRIBUTION === Distribution.LiteDS) {
+    let lastLang = localStorage.getItem(LocalStorageKeys.LAST_LANG);
+    if (lastLang !== null && lastLang !== lang) {
+      // Reset layout so default DS tab names are updated for the new language
+      localStorage.removeItem(LocalStorageKeys.STATE);
+    }
+    localStorage.setItem(LocalStorageKeys.LAST_LANG, lang);
   }
-} catch (e) {}
-document.documentElement.dir = isRtl ? "rtl" : "ltr";
-localStorage.setItem(LocalStorageKeys.DIRECTION, document.documentElement.dir);
+  isRtl = false;
+  window.t = setupI18n(lang);
+  window.lang = lang;
+  document.documentElement.lang = lang;
+  translateHTML(document, t);
+
+  // Set up RTL layout
+  try {
+    const locale = new Intl.Locale(lang) as any;
+    const direction = locale.textInfo
+      ? locale.textInfo.direction
+      : locale.getTextInfo
+        ? locale.getTextInfo().direction
+        : undefined;
+    if (direction === "rtl") {
+      isRtl = true;
+    }
+  } catch (e) {}
+  document.documentElement.dir = isRtl ? "rtl" : "ltr";
+  localStorage.setItem(LocalStorageKeys.DIRECTION, document.documentElement.dir);
+}
 
 // Set up theme
 function getTheme(prefs: Preferences | null = null): "light" | "dark" | "system" {
@@ -174,11 +196,14 @@ function openMenu(rect: ButtonRect, items: (MenuItem | Submenu | "-")[]) {
   };
   MENU_ANCHOR.click();
 }
+let pointerDownOnBlock = false;
 window.addEventListener("resize", () => popupMenu.close());
 popupMenu.on("open", () => {
+  pointerDownOnBlock = false;
   POINTER_BLOCK.hidden = false;
 });
 popupMenu.on("close", () => {
+  pointerDownOnBlock = false;
   POINTER_BLOCK.hidden = true;
 });
 
@@ -192,7 +217,7 @@ popupMenu.on("close", () => {
  */
 function openPopupWindow(
   path: string,
-  size: [number, number],
+  size: [number, number | "auto"],
   type: "pixels" | "percent",
   messageCallback?: (message: NamedMessage | any, port: MessagePort) => void,
   requireForceClose = false
@@ -203,14 +228,23 @@ function openPopupWindow(
     if (downloadInterval !== null) {
       window.clearInterval(downloadInterval);
     }
+    if (popupResizeObserver !== null) {
+      popupResizeObserver.disconnect();
+      popupResizeObserver = null;
+    }
 
+    const isAutoHeight = size[1] === "auto";
     POPUP_FRAME.style.width = size[0].toString() + (type === "pixels" ? "px" : "%");
-    POPUP_FRAME.style.height = size[1].toString() + (type === "pixels" ? "px" : "%");
+    POPUP_FRAME.style.height = isAutoHeight ? "1px" : size[1].toString() + (type === "pixels" ? "px" : "%");
+    POPUP_FRAME.style.maxHeight = isAutoHeight ? "85vh" : "";
     POPUP_FRAME.onload = () => {
       if (POPUP_FRAME.contentDocument?.documentElement) {
         POPUP_FRAME.contentDocument.documentElement.lang = lang;
         POPUP_FRAME.contentDocument.documentElement.dir = isRtl ? "rtl" : "ltr";
         POPUP_FRAME.contentDocument.documentElement.classList.toggle("dark", isDarkThemeEnabled());
+      }
+      if (isAutoHeight) {
+        POPUP_FRAME.style.visibility = "hidden";
       }
       POPUP_FRAME.hidden = false;
       HUB_FRAME.classList.add("background");
@@ -245,7 +279,33 @@ function openPopupWindow(
           { capture: true }
         );
       }
-      POPUP_FRAME.contentWindow?.focus();
+
+      if (isAutoHeight) {
+        const doc = POPUP_FRAME.contentDocument;
+        const updateHeight = () => {
+          if (!doc?.body || POPUP_FRAME.hidden) return;
+          const height = Math.ceil(doc.body.getBoundingClientRect().height);
+          if (height > 0) {
+            POPUP_FRAME.style.height = height.toString() + "px";
+          }
+        };
+        const reveal = () => {
+          if (!doc?.body || POPUP_FRAME.hidden) return;
+          updateHeight();
+          popupResizeObserver = new ResizeObserver(updateHeight);
+          popupResizeObserver.observe(doc.body);
+          POPUP_FRAME.style.visibility = "";
+          POPUP_FRAME.contentWindow?.focus();
+        };
+        const fontsReady = doc?.fonts?.ready ?? Promise.resolve();
+        fontsReady.then(() => {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(reveal);
+          });
+        });
+      } else {
+        POPUP_FRAME.contentWindow?.focus();
+      }
     };
     POPUP_FRAME.src = path;
   });
@@ -254,8 +314,14 @@ function openPopupWindow(
 /** Close any open popup windows */
 function closePopupWindow(forceClose = false) {
   if (popupRequiresForceClose && !forceClose) return;
+  if (popupResizeObserver !== null) {
+    popupResizeObserver.disconnect();
+    popupResizeObserver = null;
+  }
   window.onclick = null;
   POPUP_FRAME.onload = null;
+  POPUP_FRAME.style.visibility = "";
+  POPUP_FRAME.style.maxHeight = "";
   POPUP_FRAME.hidden = true;
   POPUP_FRAME.src = "";
   HUB_FRAME.classList.remove("background");
@@ -299,11 +365,7 @@ function openSourceListHelp(config: SourceListConfig) {
 
 /** Opens a popup window for preferences. */
 function openPreferences() {
-  const width = 400;
-  const optionRows = 10;
-  const titleRows = 2;
-  const height = optionRows * 27 + titleRows * 34 + 54;
-  openPopupWindow("www/preferences.html", [width, height], "pixels", (message) => {
+  openPopupWindow("www/preferences.html", [400, "auto"], "pixels", (message) => {
     // Check if language has changed
     let newLang = getLocale(message);
     let reload = false;
@@ -342,7 +404,9 @@ function openDownload() {
         let updateList = async () => {
           let response: Response;
           try {
-            response = await fetch(`logs?folder=${encodeURIComponent(path)}`);
+            response = await fetch(new URL(`logs?folder=${encodeURIComponent(path)}`, window.location.href), {
+              cache: "no-store"
+            });
           } catch (e) {
             sendMessage(port, "show-error", "Fetch failed");
             return;
@@ -382,7 +446,7 @@ function openDownload() {
 
 /** Opens a popup window for uploading assets. */
 async function openUploadAsset() {
-  let port = await openPopupWindow("www/uploadAsset.html", [360, 120], "pixels", async () => {
+  let port = await openPopupWindow("www/uploadAsset.html", [360, "auto"], "pixels", async () => {
     closePopupWindow();
     sendMessage(hubPort, "set-assets", await loadAssets());
   });
@@ -423,6 +487,7 @@ async function initHub() {
   // Set up locale
   if (HUB_FRAME.contentWindow) {
     (HUB_FRAME.contentWindow as any).t = window.t;
+    (HUB_FRAME.contentWindow as any).lang = window.lang;
     translateHTML(HUB_FRAME.contentWindow.document, window.t);
   }
 
@@ -477,6 +542,17 @@ async function initHub() {
       return;
     }
     event.preventDefault();
+    const activeElement = HUB_FRAME.contentDocument?.activeElement;
+    if (
+      activeElement !== null &&
+      activeElement !== undefined &&
+      "tagName" in activeElement &&
+      typeof activeElement.tagName === "string" &&
+      activeElement.tagName.toLowerCase() === "iframe"
+    ) {
+      (activeElement as HTMLElement).blur();
+    }
+    HUB_FRAME.contentWindow?.focus();
   });
   HUB_FRAME.contentWindow?.addEventListener("mousemove", (event) => event.preventDefault());
 
@@ -484,6 +560,42 @@ async function initHub() {
   HUB_FRAME.contentWindow?.addEventListener("keydown", (event) => processKeydown(event as KeyboardEvent), {
     capture: true
   });
+
+  // Forward keyboard shortcuts from nested iframes (e.g., documentation)
+  const attachedIframeDocuments = new WeakSet<Document>();
+  const attachIframeKeydown = (iframe: HTMLIFrameElement) => {
+    try {
+      const contentDocument = iframe.contentDocument;
+      const contentWindow = iframe.contentWindow;
+      if (contentDocument && contentWindow && !attachedIframeDocuments.has(contentDocument)) {
+        attachedIframeDocuments.add(contentDocument);
+        contentWindow.addEventListener("keydown", (event) => processKeydown(event as KeyboardEvent), {
+          capture: true
+        });
+      }
+    } catch {
+      // Cross-origin iframe
+    }
+  };
+  HUB_FRAME.contentDocument?.querySelectorAll("iframe").forEach((iframe) => {
+    attachIframeKeydown(iframe);
+  });
+  HUB_FRAME.contentDocument?.addEventListener(
+    "load",
+    (event) => {
+      const target = event.target;
+      if (
+        target !== null &&
+        typeof target === "object" &&
+        "tagName" in target &&
+        typeof target.tagName === "string" &&
+        target.tagName.toLowerCase() === "iframe"
+      ) {
+        attachIframeKeydown(target as HTMLIFrameElement);
+      }
+    },
+    { capture: true }
+  );
 }
 
 async function handleHubMessage(message: NamedMessage) {
@@ -606,6 +718,35 @@ async function handleHubMessage(message: NamedMessage) {
       }
       break;
 
+    case "nt4-akit-detected-warning":
+      {
+        let prefs = Object.assign({}, DISTRIBUTION === Distribution.LiteDS ? DEFAULT_PREFS_LITEDS : DEFAULT_PREFS);
+        let prefsRaw = localStorage.getItem(LocalStorageKeys.PREFS);
+        if (prefsRaw !== null) mergePreferences(prefs, JSON.parse(prefsRaw));
+        if (prefs.skipAkitModeWarning) return;
+        if (confirm(window.t("hub.live.nt4AkitDetectedContent"))) {
+          prefs.liveMode = "nt4-akit";
+          localStorage.setItem(LocalStorageKeys.PREFS, JSON.stringify(prefs));
+          sendMessage(hubPort, "set-preferences", prefs);
+          sendMessage(hubPort, "start-live", message.data.sourceType);
+        }
+      }
+      break;
+
+    case "nt4-no-fields-warning":
+      {
+        if (confirm(window.t("hub.live.nt4NoFieldsContent"))) {
+          let prefs = Object.assign({}, DISTRIBUTION === Distribution.LiteDS ? DEFAULT_PREFS_LITEDS : DEFAULT_PREFS);
+          let prefsRaw = localStorage.getItem(LocalStorageKeys.PREFS);
+          if (prefsRaw !== null) mergePreferences(prefs, JSON.parse(prefsRaw));
+          prefs.liveMode = "nt4";
+          localStorage.setItem(LocalStorageKeys.PREFS, JSON.stringify(prefs));
+          sendMessage(hubPort, "set-preferences", prefs);
+          sendMessage(hubPort, "start-live", message.data.sourceType);
+        }
+      }
+      break;
+
     case "historical-start":
       {
         const uuid: string = message.data.uuid;
@@ -647,7 +788,15 @@ async function handleHubMessage(message: NamedMessage) {
 
         let response: Response;
         try {
-          response = await fetch(`logs/${encodeURIComponent(path)}?folder=${encodeURIComponent(prefs.remotePath)}`);
+          response = await fetch(
+            new URL(
+              `logs/${encodeURIComponent(path)}?folder=${encodeURIComponent(prefs.remotePath)}`,
+              window.location.href
+            ),
+            {
+              cache: "no-store"
+            }
+          );
         } catch (e) {
           sendMessage(hubPort, "historical-data", {
             files: [null],
@@ -713,7 +862,57 @@ async function handleHubMessage(message: NamedMessage) {
       break;
 
     case "ask-open-sidebar-context-menu":
-      // Sidebar context menu is currently not implemented in the Lite version since the only current options require HTTPS APIs (navigator.clipboard APIs).
+      {
+        const relatedKeys: string[] = message.data.relatedKeys ?? [];
+        const relatedIsTreePath: boolean = message.data.relatedIsTreePath ?? false;
+        if (relatedKeys.length > 0) {
+          let menuItems: (MenuItem | Submenu | "-")[] = [];
+          if (relatedKeys.length === 1) {
+            menuItems.push({
+              content: t("menu.sidebar.jumpToField", { key: relatedKeys[0] }),
+              callback() {
+                sendMessage(hubPort, "sidebar-jump-to-field", {
+                  key: relatedKeys[0],
+                  isTreePath: relatedIsTreePath
+                });
+              }
+            });
+          } else {
+            menuItems.push({
+              content: t("menu.sidebar.jumpToRelated"),
+              items: relatedKeys.map((relatedKey) => {
+                return {
+                  content: relatedKey,
+                  callback() {
+                    sendMessage(hubPort, "sidebar-jump-to-field", {
+                      key: relatedKey,
+                      isTreePath: relatedIsTreePath
+                    });
+                  }
+                };
+              })
+            });
+          }
+          if (message.data.fullKey !== null && message.data.fullKey !== undefined) {
+            const allKeys: string[] = [message.data.fullKey, ...relatedKeys];
+            menuItems.push({
+              content: t("menu.sidebar.selectAllRelated", { count: allKeys.length }),
+              callback() {
+                sendMessage(hubPort, "sidebar-select-fields", allKeys);
+              }
+            });
+          }
+          openMenu(
+            {
+              x: Math.round(message.data.position[0]),
+              y: Math.round(message.data.position[1]),
+              width: 0,
+              height: 0
+            },
+            menuItems
+          );
+        }
+      }
       break;
 
     case "ask-open-tuning-context-menu":
@@ -753,55 +952,62 @@ async function handleHubMessage(message: NamedMessage) {
                   ? [
                       {
                         content: t("menu.app.setLanguage"),
-                        items: [
-                          { name: t("preferences.languageSystemDefault"), value: "" },
-                          { name: "English (US)", value: "en-US" },
-                          { name: "Español (Latinoamérica)", value: "es-419" },
-                          { name: "Français", value: "fr" },
-                          { name: "Nederlands", value: "nl" },
-                          { name: "Português (Brasil)", value: "pt-BR" },
-                          { name: "Românǎ", value: "ro" },
-                          { name: "Türkçe", value: "tr" },
-                          { name: "Русский", value: "ru" },
-                          { name: "Қазақ тілі", value: "kk" },
-                          { name: "עִברִית", value: "he" },
-                          { name: "العربية", value: "ar" },
-                          { name: "हिन्दी", value: "hi" },
-                          { name: "简体中文", value: "zh-CN" },
-                          { name: "繁體中文", value: "zh-TW" }
-                        ].map((langOpt) => {
-                          let isSelected = prefs.language === langOpt.value;
-                          return {
-                            content: (isSelected ? "\u2714 " : "") + langOpt.name,
-                            callback() {
-                              let newPrefs = Object.assign({}, prefs);
-                              newPrefs.language = langOpt.value;
-                              let newLang = getLocale(newPrefs);
-                              let reload = false;
-                              if (newLang !== lang) {
-                                if (
-                                  confirm(
-                                    t("main.language.reloadResetLite", { lng: newLang }) +
-                                      "\n\n" +
-                                      t("main.language.reloadResetLite")
-                                  )
-                                ) {
-                                  reload = true;
-                                } else {
-                                  return;
+                        items: dsForceEnglish
+                          ? [
+                              {
+                                content: t("menu.app.forceEnglishNote"),
+                                className: "disabled"
+                              }
+                            ]
+                          : [
+                              { name: t("preferences.languageSystemDefault"), value: "" },
+                              { name: "English (US)", value: "en-US" },
+                              { name: "Español (Latinoamérica)", value: "es-419" },
+                              { name: "Français", value: "fr" },
+                              { name: "Nederlands", value: "nl" },
+                              { name: "Português (Brasil)", value: "pt-BR" },
+                              { name: "Românǎ", value: "ro" },
+                              { name: "Türkçe", value: "tr" },
+                              { name: "Русский", value: "ru" },
+                              { name: "Қазақ тілі", value: "kk" },
+                              { name: "עִברִית", value: "he" },
+                              { name: "العربية", value: "ar" },
+                              { name: "हिन्दी", value: "hi" },
+                              { name: "简体中文", value: "zh-CN" },
+                              { name: "繁體中文", value: "zh-TW" }
+                            ].map((langOpt) => {
+                              let isSelected = prefs.language === langOpt.value;
+                              return {
+                                content: (isSelected ? "\u2714 " : "") + langOpt.name,
+                                callback() {
+                                  let newPrefs = Object.assign({}, prefs);
+                                  newPrefs.language = langOpt.value;
+                                  let newLang = getLocale(newPrefs);
+                                  let reload = false;
+                                  if (newLang !== lang) {
+                                    if (
+                                      confirm(
+                                        t("main.language.reloadResetLite", { lng: newLang }) +
+                                          "\n\n" +
+                                          t("main.language.reloadResetLite")
+                                      )
+                                    ) {
+                                      reload = true;
+                                    } else {
+                                      return;
+                                    }
+                                  }
+                                  localStorage.setItem(LocalStorageKeys.PREFS, JSON.stringify(newPrefs));
+                                  sendMessage(hubPort, "set-preferences", newPrefs);
+                                  if (reload) {
+                                    // Reset layout so the tab names are updated for the new language
+                                    isReloading = true;
+                                    localStorage.removeItem(LocalStorageKeys.STATE);
+                                    location.reload();
+                                  }
                                 }
-                              }
-                              localStorage.setItem(LocalStorageKeys.PREFS, JSON.stringify(newPrefs));
-                              sendMessage(hubPort, "set-preferences", newPrefs);
-                              if (reload) {
-                                // Reset layout so the tab names are updated for the new language
-                                isReloading = true;
-                                localStorage.removeItem(LocalStorageKeys.STATE);
-                                location.reload();
-                              }
-                            }
-                          };
-                        })
+                              };
+                            })
                       }
                     ]
                   : [
@@ -1080,6 +1286,7 @@ async function handleHubMessage(message: NamedMessage) {
         let uuid: string = message.data.uuid;
         let config: SourceListConfig = message.data.config;
         let state: SourceListItemState = message.data.state;
+        let parentKey: string | undefined = message.data.parentKey;
         let rect: ButtonRect = message.data.rect;
         let menuItems: (MenuItem | Submenu | "-")[] = [];
 
@@ -1144,7 +1351,10 @@ async function handleHubMessage(message: NamedMessage) {
         // Add type options
         let validTypes = config.types.filter(
           (typeConfig) =>
-            typeConfig.sourceTypes.includes(state.logType) && typeConfig.childOf === currentTypeConfig.childOf
+            typeConfig.sourceTypes.includes(state.logType) &&
+            (currentTypeConfig.childOf === undefined
+              ? typeConfig.childOf === undefined
+              : isChildOf(typeConfig, parentKey))
         );
         if (validTypes.length > 1) {
           if (menuItems.length > 0) {
@@ -1207,6 +1417,81 @@ async function handleHubMessage(message: NamedMessage) {
               });
             }
           });
+        }
+
+        let canShowInSidebar: boolean = message.data.canShowInSidebar ?? false;
+        let relatedReplaceKeys: string[] = message.data.relatedReplaceKeys ?? [];
+        let relatedAddKeys: string[] = message.data.relatedAddKeys ?? [];
+        if (canShowInSidebar || relatedReplaceKeys.length > 0 || relatedAddKeys.length > 0) {
+          if (menuItems.length > 0) {
+            menuItems.push("-");
+          }
+          if (canShowInSidebar) {
+            menuItems.push({
+              content: t("menu.sourceList.showInSidebar"),
+              callback() {
+                sendMessage(hubPort, "sidebar-jump-to-field", {
+                  key: state.logKey,
+                  isTreePath: false
+                });
+              }
+            });
+          }
+          let respondRelated = (action: "replace" | "add", keys: string[]) => {
+            sendMessage(hubPort, "source-list-related-response", {
+              uuid: uuid,
+              action: action,
+              keys: keys
+            });
+          };
+          if (relatedReplaceKeys.length === 1) {
+            menuItems.push({
+              content: t("menu.sourceList.replaceWithField", { key: relatedReplaceKeys[0] }),
+              callback() {
+                respondRelated("replace", [relatedReplaceKeys[0]]);
+              }
+            });
+          } else if (relatedReplaceKeys.length > 1) {
+            menuItems.push({
+              content: t("menu.sourceList.replaceWithRelated"),
+              items: relatedReplaceKeys.map((key) => {
+                return {
+                  content: key,
+                  callback() {
+                    respondRelated("replace", [key]);
+                  }
+                };
+              })
+            });
+          }
+          if (relatedAddKeys.length === 1) {
+            menuItems.push({
+              content: t("menu.sourceList.addField", { key: relatedAddKeys[0] }),
+              callback() {
+                respondRelated("add", [relatedAddKeys[0]]);
+              }
+            });
+          } else if (relatedAddKeys.length > 1) {
+            menuItems.push({
+              content: t("menu.sourceList.addRelated"),
+              items: [
+                {
+                  content: t("menu.sourceList.addAllRelated", { count: relatedAddKeys.length }),
+                  callback() {
+                    respondRelated("add", relatedAddKeys);
+                  }
+                },
+                ...relatedAddKeys.map((key) => {
+                  return {
+                    content: key,
+                    callback() {
+                      respondRelated("add", [key]);
+                    }
+                  };
+                })
+              ]
+            });
+          }
         }
 
         if (menuItems.length === 0) {
@@ -1283,7 +1568,7 @@ async function handleHubMessage(message: NamedMessage) {
             content: t("menu.lineGraph.editRange"),
             className: lockedRange !== null ? "" : "disabled",
             async callback() {
-              let port = await openPopupWindow("www/editRange.html", [300, 108], "pixels", (message) => {
+              let port = await openPopupWindow("www/editRange.html", [300, "auto"], "pixels", (message) => {
                 closePopupWindow();
                 sendMessage(hubPort, "edit-axis", {
                   legend: legend,
@@ -1354,7 +1639,7 @@ async function handleHubMessage(message: NamedMessage) {
               {
                 content: t("menu.lineGraph.editConversion"),
                 async callback() {
-                  let port = await openPopupWindow("www/unitConversion.html", [300, 162], "pixels", (message) => {
+                  let port = await openPopupWindow("www/unitConversion.html", [300, "auto"], "pixels", (message) => {
                     closePopupWindow();
                     if (message === null) return;
                     unitConversion.autoTarget = null;
@@ -1498,7 +1783,7 @@ async function handleHubMessage(message: NamedMessage) {
             content: t("menu.tabs.renameTab"),
 
             async callback() {
-              let port = await openPopupWindow("www/renameTab.html", [300, 81], "pixels", (renameMessage) => {
+              let port = await openPopupWindow("www/renameTab.html", [300, "auto"], "pixels", (renameMessage) => {
                 closePopupWindow();
                 const newName: string = renameMessage;
                 sendMessage(hubPort, "rename-tab", {
@@ -1611,7 +1896,7 @@ async function handleHubMessage(message: NamedMessage) {
           {
             content: t("menu.field3d.setFov"),
             async callback() {
-              let port = await openPopupWindow("www/editFov.html", [300, 81], "pixels", (message) => {
+              let port = await openPopupWindow("www/editFov.html", [300, "auto"], "pixels", (message) => {
                 closePopupWindow();
                 sendMessage(hubPort, "edit-fov", message);
               });
@@ -1731,7 +2016,42 @@ function processKeydown(event: KeyboardEvent): boolean {
 }
 
 // Get elements on page load
-window.addEventListener("load", () => {
+window.addEventListener("load", async () => {
+  // Check for a newer server build before initializing
+  if (await window.checkServerBuildId?.()) return;
+
+  // Initialize locale (awaiting DS force English preference in Lite DS)
+  dsForceEnglish = await dsForceEnglishPromise;
+  initLocale();
+
+  // Watch for live force English updates from Driver Station
+  if (DISTRIBUTION === Distribution.LiteDS) {
+    watchDsForceEnglish(
+      (newForceEnglish) => {
+        if (newForceEnglish === dsForceEnglish) return;
+        dsForceEnglish = newForceEnglish;
+        let newLang = getLocale();
+        if (newLang !== lang && !isReloading && !isLanguagePromptOpen) {
+          isLanguagePromptOpen = true;
+          let shouldReload = confirm(
+            t("main.language.reloadResetLite", { lng: newLang }) + "\n\n" + t("main.language.reloadResetLite")
+          );
+          isLanguagePromptOpen = false;
+          if (shouldReload) {
+            isReloading = true;
+            localStorage.removeItem(LocalStorageKeys.STATE);
+            location.reload();
+          }
+        }
+      },
+      () => {
+        window.checkServerBuildId?.(true).then((reloading) => {
+          if (reloading) isReloading = true;
+        });
+      }
+    );
+  }
+
   // Set tab title
   if (DISTRIBUTION === Distribution.LiteDS) {
     document.title = t("hub.titleLiteDs");
@@ -1759,7 +2079,15 @@ window.addEventListener("load", () => {
   updateTooSmallWarning();
 
   // Set up pointer block
-  POINTER_BLOCK.addEventListener("click", () => {
+  POINTER_BLOCK.addEventListener("pointerdown", () => {
+    pointerDownOnBlock = true;
+  });
+  POINTER_BLOCK.addEventListener("click", (event) => {
+    if (!pointerDownOnBlock) {
+      event.stopPropagation();
+      return;
+    }
+    pointerDownOnBlock = false;
     popupMenu.close();
   });
 
@@ -1806,14 +2134,11 @@ window.addEventListener("load", () => {
     { capture: true }
   );
 
-  // Handle hub loading
-  if (HUB_FRAME.contentWindow?.document.readyState === "complete") {
+  // Load hub after locale is initialized
+  HUB_FRAME.addEventListener("load", () => {
     initHub();
-  } else {
-    HUB_FRAME.addEventListener("load", () => {
-      initHub();
-    });
-  }
+  });
+  HUB_FRAME.src = "www/hub.html";
 
   // Beta init
   let allowLocalizationPopup = true;
@@ -1831,7 +2156,7 @@ window.addEventListener("load", () => {
       if (lang === "en-US") {
         openPopupWindow(
           "www/betaWelcome.html",
-          [450, 490],
+          [450, "auto"],
           "pixels",
           () => {
             closePopupWindow(true); // Force close

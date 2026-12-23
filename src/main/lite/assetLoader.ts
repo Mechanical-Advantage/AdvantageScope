@@ -19,9 +19,9 @@ export async function loadAssets(): Promise<AdvantageScopeAssets> {
   };
 
   // Request asset index
-  let response = await fetch("assets");
+  let response = await fetch(new URL("assets", window.location.href), { cache: "no-store" });
   let assetIndex = await response.json();
-  let currentPath = window.location.pathname;
+  let assetBasePath = new URL("assets/", window.location.href).pathname;
 
   // Filter and sort index
   let configPaths = Object.keys(assetIndex)
@@ -36,7 +36,7 @@ export async function loadAssets(): Promise<AdvantageScopeAssets> {
       // We need to load configRaw from the path
       // We need to make sure this doesn't error, and instead continues.
       try {
-        let configResponse = await fetch(`assets/${configPath}`);
+        let configResponse = await fetch(new URL(`assets/${configPath}`, window.location.href), { cache: "no-store" });
         configRaw = await configResponse.json();
       } catch (e) {
         continue;
@@ -57,7 +57,7 @@ export async function loadAssets(): Promise<AdvantageScopeAssets> {
       } else if (config === "invalid") {
         continue;
       }
-      config.path = currentPath + `assets/${encodeURIComponent(name)}/image.png`;
+      config.path = assetBasePath + `${encodeURIComponent(name)}/image.png`;
       if (`${name}/image.png` in assetIndex) {
         assets.field2ds.push(config);
         assets.loadFailures.splice(assets.loadFailures.indexOf(name), 1);
@@ -71,7 +71,7 @@ export async function loadAssets(): Promise<AdvantageScopeAssets> {
       } else if (config === "invalid") {
         continue;
       }
-      config.path = currentPath + `assets/${encodeURIComponent(name)}/model.glb`;
+      config.path = assetBasePath + `${encodeURIComponent(name)}/model.glb`;
       if (
         `${name}/model.glb` in assetIndex &&
         config.gamePieces.every((_, index) => `${name}/model_${index}.glb` in assetIndex)
@@ -83,7 +83,7 @@ export async function loadAssets(): Promise<AdvantageScopeAssets> {
       // ***** 3D ROBOT *****
       let config = parseRobot(configRaw);
       if (config === "invalid") continue;
-      config.path = currentPath + `assets/${encodeURIComponent(name)}/model.glb`;
+      config.path = assetBasePath + `${encodeURIComponent(name)}/model.glb`;
       if (
         `${name}/model.glb` in assetIndex &&
         config.components.every((_, index) => `${name}/model_${index}.glb` in assetIndex)
@@ -95,7 +95,7 @@ export async function loadAssets(): Promise<AdvantageScopeAssets> {
       // ***** JOYSTICK *****
       let config = parseJoystick(configRaw);
       if (config === "invalid") continue;
-      config.path = currentPath + `assets/${encodeURIComponent(name)}/image.png`;
+      config.path = assetBasePath + `${encodeURIComponent(name)}/image.png`;
       if (`${name}/image.png` in assetIndex) {
         assets.joysticks.push(config);
         assets.loadFailures.splice(assets.loadFailures.indexOf(name), 1);

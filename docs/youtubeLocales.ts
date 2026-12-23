@@ -5,7 +5,7 @@
 // license that can be found in the LICENSE file
 // at the root directory of this project.
 
-// Custom rehype plugin to append language query parameters to YouTube iframe embeds
+// Custom rehype plugin to enforce privacy-enhanced YouTube embeds and append language query parameters
 const youtubeLocaleRehypePlugin = () => {
   return (tree: any) => {
     const traverse = (node: any) => {
@@ -40,22 +40,24 @@ const youtubeLocaleRehypePlugin = () => {
             lang = "en";
           }
 
+          let modifiedSrc = srcAttr.replace("youtube.com/embed/", "youtube-nocookie.com/embed/");
           if (lang !== "en") {
-            let modifiedSrc = srcAttr;
             try {
-              const url = new URL(srcAttr);
+              const url = new URL(modifiedSrc);
               url.searchParams.set("hl", lang);
               url.searchParams.set("cc_lang_pref", lang);
               url.searchParams.set("cc_load_policy", "1");
               modifiedSrc = url.toString();
             } catch (e) {
-              if (!srcAttr.includes("?")) {
-                modifiedSrc = `${srcAttr}?hl=${lang}&cc_lang_pref=${lang}&cc_load_policy=1`;
-              } else if (!srcAttr.includes("hl=")) {
-                modifiedSrc = `${srcAttr}&hl=${lang}&cc_lang_pref=${lang}&cc_load_policy=1`;
+              if (!modifiedSrc.includes("?")) {
+                modifiedSrc = `${modifiedSrc}?hl=${lang}&cc_lang_pref=${lang}&cc_load_policy=1`;
+              } else if (!modifiedSrc.includes("hl=")) {
+                modifiedSrc = `${modifiedSrc}&hl=${lang}&cc_lang_pref=${lang}&cc_load_policy=1`;
               }
             }
+          }
 
+          if (modifiedSrc !== srcAttr) {
             if (node.type === "element" && node.properties) {
               node.properties.src = modifiedSrc;
             } else if (attrObj) {

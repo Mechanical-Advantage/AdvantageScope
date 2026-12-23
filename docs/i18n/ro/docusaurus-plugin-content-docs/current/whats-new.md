@@ -29,11 +29,11 @@ AdvantageScope 2027 este construit pentru o funcționare fluidă cu noul control
 
 [AdvantageScope Lite](/more-features/advantagescope-lite) aduce instrumentele de vizualizare și analiză ale AdvantageScope direct în browserul tău web. Este accesibil atât din interfața web Systemcore, cât și din interiorul FIRST Driver Station, **fără a necesita instalare**.
 
-<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube.com/embed/lHsak9Mmx2M" title="Demonstrație AdvantageScope Lite" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/lHsak9Mmx2M" title="Demonstrație AdvantageScope Lite" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## 🎮 FIRST Driver Station {#first-driver-station}
 
-AdvantageScope se integrează strâns cu noua [FIRST Driver Station](https://docs.wpilib.org/en/latest/docs/software/firstdriverstation) pentru a simplifica diagnosticarea meciurilor:
+AdvantageScope se integrează strâns cu noua [FIRST Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) pentru a simplifica diagnosticarea meciurilor:
 
 - [AdvantageScope Lite](/more-features/advantagescope-lite) este accesibil direct din meniul de setări al FIRST Driver Station pentru a analiza fișierele WPILOG produse de DS.
 - Folosește aplicația desktop pentru a transmite în timp real starea meciului, metricile de comunicare, tensiunea bateriei și intrările de la joystick-uri dintr-un Driver Station local fără nicio configurare.
@@ -99,6 +99,7 @@ _Mai sus este prezentată interfața în limba engleză._
 Câteva îmbunătățiri de utilizare au fost adăugate filelor 🗺️ [Teren 2D](/tab-reference/2d-field) și 👀 [Teren 3D](/tab-reference/3d-field):
 
 - Deplasează și fă zoom pe terenul 2D sau dă clic dreapta pentru a bloca camera să urmărească poziția și rotația robotului ([documentație](/tab-reference/2d-field#camera-controls)).
+- A fost adăugat tipul de obiect „Cameră” (care înlocuiește „Suprascriere cameră”) pentru vizualizarea camerelor mobile sau a mai multor camere pe terenurile 2D și 3D, cu suport pentru configurarea FOV/raportului de aspect și vizualizare independentă a țintelor vizuale ([documentație](/tab-reference/3d-field#fixed-camera)).
 - A fost adăugată o opțiune pentru estomparea fantomelor 2D și 3D atunci când câmpurile nu s-au actualizat recent (util pentru randarea pose-urilor de viziune).
 - Au fost adăugate linii de grilă pentru plăcile terenurilor FTC 2D și 3D pentru o referință spațială mai ușoară.
 - AdvantageScope reține acum dacă a fost folosit ultima dată un teren FRC sau FTC la deschiderea de noi file de teren 2D sau 3D.
@@ -111,12 +112,13 @@ _Mai sus este prezentată interfața în limba engleză._
 
 📉 [Graficul liniar](/tab-reference/line-graph) și axa timpului includ câteva rafinări vizuale pentru o analiză mai clară:
 
+- Vizualizează axele timpului pentru `Scheduler`-ul WPILib Commands v3 drept câmpuri discrete, cu ierarhii imbricate de comenzi, filtrare și scheme de culori personalizabile ([documentație](/tab-reference/line-graph#commands)).
 - Activarea „Afișează modul robotului” afișează acum o bară codificată pe culori pentru perioadele autonom, teleoperat, utilitar și dezactivat.
 - Graficele de tip puncte scalează automat dimensiunea punctelor pentru o vizibilitate mai bună la orice nivel de zoom.
 - Sugestii utile apar pe graficul liniar și pe axa timpului pentru a ghida utilizatorii noi privind gesturile de derulare și zoom.
 - S-au îmbunătățit randarea și lizibilitatea valorilor mari ale marcajelor de timp pe axa timpului și pe axele graficului liniar.
 
-<img src="/img/tab-reference/line-graph/line-graph-3.webp" alt="Suprapunerea modului robotului codificată pe culori pe graficul liniar" />
+<img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="Suprapunerea modului robotului codificată pe culori pe graficul liniar" />
 
 _Mai sus este prezentată interfața în limba engleză._
 
@@ -130,6 +132,18 @@ _Mai sus este prezentată interfața în limba engleză._
 - Apasă `Ctrl+Shift+A` (`Cmd+Shift+A` pe macOS) pentru a selecta rapid toate logurile de meci pentru descărcare.
 
 <img src="/img/overview/log-files/open-file-2.webp" alt="Descărcarea fișierelor log" height="450" />
+
+_Mai sus este prezentată interfața în limba engleză._
+
+## 🔗 Navigarea între câmpuri asociate {#related-field-navigation}
+
+Acum este mai ușor să navighezi și să compari câmpurile corespondente între logurile de replay AdvantageKit (`RealOutputs` / `ReplayOutputs`), logurile Hoot Replay (`hoot_replay/`) și [logurile combinate](/overview/log-files#adding-new-logs) (`Log1`, `Log2` etc.):
+
+- Dă clic dreapta pe orice câmp sau tabel din [bara laterală](/overview/navigation#sidebar) pentru a alege **Sari la elemente asociate** sau **Selectează toate elementele asociate** și a le trage împreună într-o filă.
+- Dă clic dreapta pe orice element dintr-o [listă de surse](/overview/navigation#control-pane) (sau dă clic pe pictograma sa) pentru a alege **Înlocuiește cu un câmp asociat**, păstrând culoarea și configurația existentă, sau **Adaugă câmpuri asociate** pentru a adăuga unul ori toate câmpurile corespondente simultan.
+- Folosește **Afișează în bara laterală** din meniul oricărui element din lista de surse pentru a sări direct la acel câmp în bara laterală.
+
+<img src="/img/whats-new/related-fields-1.webp" alt="Meniul contextual pentru câmpuri asociate în AdvantageScope" height="350" />
 
 _Mai sus este prezentată interfața în limba engleză._
 
