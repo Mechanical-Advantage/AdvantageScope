@@ -464,7 +464,7 @@ export default class LineGraphController implements TabController {
 
       // Process fields
       source.forEach((fieldItem) => {
-        const includeDuplicates = fieldItem.type !== "stepped" || filter !== LineGraphFilter.None;
+        const includeDuplicates = fieldItem.type !== "stepped" || filter === LineGraphFilter.Differentiate;
         let data = window.log.getNumber(
           fieldItem.logKey,
           filter === LineGraphFilter.Integrate ? -Infinity : timeRange[0],
@@ -504,9 +504,13 @@ export default class LineGraphController implements TabController {
                   startIndex = Math.max(0, i - 1);
                 }
 
-                // Trapezoidal integration
-                integral +=
-                  (data.timestamps[i] - data.timestamps[prevIndex]) * (data.values[i] + data.values[prevIndex]) * 0.5;
+                // Left-Riemann integration for stepped fields, trapezoidal for smooth/points
+                const dt = data.timestamps[i] - data.timestamps[prevIndex];
+                if (fieldItem.type === "stepped") {
+                  integral += dt * data.values[prevIndex];
+                } else {
+                  integral += dt * (data.values[i] + data.values[prevIndex]) * 0.5;
+                }
                 newValues.push(integral);
               }
               data.values = newValues.slice(startIndex);
