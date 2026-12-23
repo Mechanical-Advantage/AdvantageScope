@@ -342,6 +342,7 @@ hub:
   updateAvailable: "Güncelleme mevcut"
   shareFeedback: "Geri bildirim gönder"
   timelineScrollToZoom: "Yakınlaştırmak için zaman çizelgesini kaydırın"
+  timelinePinchToZoom: "Yakınlaştırmak için zaman çizelgesinde kıstırıp açın"
 
   logs:
     statusLoading: "Yükleniyor"
@@ -520,6 +521,7 @@ hub:
     differentiated: "Türevi alındı"
     integrated: "İntegrali alındı"
     helpScrollToZoom: "Yakınlaştırmak için kaydırın"
+    helpPinchToZoom: "Yakınlaştırmak için kıstırıp açın"
     helpDragToPan: "Kaydırmak için sürükleyin"
     robotMode:
       disabled: "Devre dışı"

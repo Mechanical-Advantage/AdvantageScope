@@ -38,23 +38,32 @@ export default class Timeline {
     this.SCROLL_OVERLAY = container.getElementsByClassName("timeline-scroll")[0] as HTMLCanvasElement;
 
     // Hover handling
-    window.addEventListener("mousemove", (event) => {
+    window.addEventListener("pointermove", (event) => {
+      if (event.pointerType === "touch") return;
       if (this.CONTAINER.hidden || !this.grabZoomActive) return;
       this.lastCursorX = event.clientX - this.SCROLL_OVERLAY.getBoundingClientRect().x;
     });
-    this.SCROLL_OVERLAY.addEventListener("mousemove", (event) => {
+    this.SCROLL_OVERLAY.addEventListener("pointermove", (event) => {
+      if (event.pointerType === "touch") return;
       this.lastCursorX = event.clientX - this.SCROLL_OVERLAY.getBoundingClientRect().x;
       this.lastCursorInRect = true;
     });
-    this.SCROLL_OVERLAY.addEventListener("mouseleave", () => {
+    this.SCROLL_OVERLAY.addEventListener("pointerleave", (event) => {
+      if (event.pointerType === "touch") return;
       this.lastCursorX = null;
       this.lastCursorInRect = false;
       window.selection.setHoveredTime(null);
     });
 
     // Selection handling
-    this.SCROLL_OVERLAY.addEventListener("mousedown", (event) => {
+    this.SCROLL_OVERLAY.addEventListener("pointerdown", (event) => {
       this.mouseDownX = event.clientX - this.SCROLL_OVERLAY.getBoundingClientRect().x;
+      if (event.pointerType === "touch") {
+        this.lastCursorX = null;
+        this.lastCursorInRect = false;
+        window.selection.setHoveredTime(null);
+        return;
+      }
       let hoveredTime = window.selection.getHoveredTime();
       if (event.shiftKey && hoveredTime !== null) {
         this.grabZoomActive = true;
@@ -80,10 +89,15 @@ export default class Timeline {
       }
     });
     this.SCROLL_OVERLAY.addEventListener("click", (event) => {
-      if (Math.abs(event.clientX - this.SCROLL_OVERLAY.getBoundingClientRect().x - this.mouseDownX) <= 5) {
+      let clickX = event.clientX - this.SCROLL_OVERLAY.getBoundingClientRect().x;
+      if (Math.abs(clickX - this.mouseDownX) <= 8) {
         let hoveredTime = window.selection.getHoveredTime();
-        if (hoveredTime) {
+        if (hoveredTime !== null) {
           window.selection.setSelectedTime(hoveredTime);
+        } else if (this.SCROLL_OVERLAY.clientWidth > 0) {
+          let timeRange = window.selection.getTimelineRange();
+          let selectedTime = scaleValue(clickX, [0, this.SCROLL_OVERLAY.clientWidth], timeRange);
+          window.selection.setSelectedTime(selectedTime);
         }
       }
     });
@@ -92,23 +106,28 @@ export default class Timeline {
     });
 
     // Scroll handling
-    this.scrollSensor = new ScrollSensor(this.SCROLL_OVERLAY, (dx: number, dy: number) => {
-      if (this.isHidden()) return;
-      window.selection.applyTimelineScroll(dx, dy, this.SCROLL_OVERLAY.clientWidth);
+    this.scrollSensor = new ScrollSensor(
+      this.SCROLL_OVERLAY,
+      (dx: number, dy: number, _isPan: boolean, cursorX: number) => {
+        if (this.isHidden()) return;
+        let width = this.SCROLL_OVERLAY.clientWidth;
+        let zoomCenterPercent = this.lastCursorX === null && width > 0 ? clampValue(cursorX / width, 0, 1) : null;
+        window.selection.applyTimelineScroll(dx, dy, width, zoomCenterPercent);
 
-      // Handle help overlay scrolling
-      if (window.preferences && !window.preferences.hasScrolledTimeline && this.scrollTime === null) {
-        if (dy < 0) {
-          this.zoomInAccumulator += dy;
-          if (this.zoomInAccumulator <= -200) {
-            this.scrollTime = Date.now();
-            setTimeout(() => {
-              window.sendMainMessage("update-preferences", { hasScrolledTimeline: true });
-            }, 1000);
+        // Handle help overlay scrolling
+        if (window.preferences && !window.preferences.hasScrolledTimeline && this.scrollTime === null) {
+          if (dy < 0) {
+            this.zoomInAccumulator += dy;
+            if (this.zoomInAccumulator <= -200) {
+              this.scrollTime = Date.now();
+              setTimeout(() => {
+                window.sendMainMessage("update-preferences", { hasScrolledTimeline: true });
+              }, 1000);
+            }
           }
         }
       }
-    });
+    );
   }
 
   private isHidden() {
@@ -241,7 +260,9 @@ export default class Timeline {
     if (selectedTime !== null) markTime(selectedTime, 1);
 
     // Draw tick marks
-    let helpText = t("hub.timelineScrollToZoom");
+    let helpText = t(
+      window.matchMedia("(pointer: coarse)").matches ? "hub.timelinePinchToZoom" : "hub.timelineScrollToZoom"
+    );
     context.font = helpFont;
     let helpTextWidth = context.measureText(helpText).width;
 

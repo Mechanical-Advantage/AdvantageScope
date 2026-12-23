@@ -46,6 +46,9 @@ export default class LineGraphRenderer implements TabRenderer {
   private lastHoveredTime: number | null = null;
   private lastCursorInRect = false;
   private didClearHoveredTime = false;
+  private lastGraphLeft = 0;
+  private lastGraphWidth = 0;
+  private lastTimeRange: [number, number] | null = null;
 
   constructor(root: HTMLElement, hasController: boolean) {
     this.hasController = hasController;
@@ -54,23 +57,33 @@ export default class LineGraphRenderer implements TabRenderer {
     this.SCROLL_OVERLAY = root.getElementsByClassName("line-graph-scroll")[0] as HTMLCanvasElement;
 
     // Hover handling
-    window.addEventListener("mousemove", (event) => {
+    window.addEventListener("pointermove", (event) => {
+      if (event.pointerType === "touch") return;
       if (this.ROOT.hidden || !this.grabZoomActive) return;
       this.lastCursorX = event.clientX - this.ROOT.getBoundingClientRect().x;
     });
-    this.SCROLL_OVERLAY.addEventListener("mousemove", (event) => {
+    this.SCROLL_OVERLAY.addEventListener("pointermove", (event) => {
+      if (event.pointerType === "touch") return;
       this.lastCursorX = event.clientX - this.ROOT.getBoundingClientRect().x;
       this.lastCursorInRect = true;
     });
-    this.SCROLL_OVERLAY.addEventListener("mouseleave", () => {
+    this.SCROLL_OVERLAY.addEventListener("pointerleave", (event) => {
+      if (event.pointerType === "touch") return;
       this.lastCursorX = null;
       this.lastCursorInRect = false;
       window.selection.setHoveredTime(null);
     });
 
     // Selection handling
-    this.SCROLL_OVERLAY.addEventListener("mousedown", (event) => {
+    this.SCROLL_OVERLAY.addEventListener("pointerdown", (event) => {
       this.mouseDownX = event.clientX - this.SCROLL_OVERLAY.getBoundingClientRect().x;
+      if (event.pointerType === "touch") {
+        this.lastCursorX = null;
+        this.lastCursorInRect = false;
+        this.lastHoveredTime = null;
+        window.selection.setHoveredTime(null);
+        return;
+      }
       if (event.shiftKey && this.lastHoveredTime !== null) {
         this.grabZoomActive = true;
         this.grabZoomStartTime = this.lastHoveredTime;
@@ -94,10 +107,21 @@ export default class LineGraphRenderer implements TabRenderer {
       }
     });
     this.SCROLL_OVERLAY.addEventListener("click", (event) => {
-      if (Math.abs(event.clientX - this.SCROLL_OVERLAY.getBoundingClientRect().x - this.mouseDownX) <= 5) {
+      let clickX = event.clientX - this.SCROLL_OVERLAY.getBoundingClientRect().x;
+      if (Math.abs(clickX - this.mouseDownX) <= 8) {
         let hoveredTime = this.lastHoveredTime;
-        if (hoveredTime) {
+        if (hoveredTime !== null) {
           window.selection.setSelectedTime(hoveredTime);
+        } else if (this.lastTimeRange !== null && this.lastGraphWidth > 0) {
+          let graphClickX = event.clientX - this.ROOT.getBoundingClientRect().x;
+          if (graphClickX >= this.lastGraphLeft && graphClickX <= this.lastGraphLeft + this.lastGraphWidth) {
+            let selectedTime = scaleValue(
+              graphClickX,
+              [this.lastGraphLeft, this.lastGraphLeft + this.lastGraphWidth],
+              this.lastTimeRange
+            );
+            window.selection.setSelectedTime(selectedTime);
+          }
         }
       }
     });
@@ -110,9 +134,15 @@ export default class LineGraphRenderer implements TabRenderer {
     // Scroll handling
     this.scrollSensor = new ScrollSensor(
       this.SCROLL_OVERLAY,
-      (dx: number, dy: number, isPan: boolean, _cursorX: number, _cursorY: number) => {
+      (dx: number, dy: number, isPan: boolean, cursorX: number, _cursorY: number) => {
         if (root.hidden) return;
-        window.selection.applyTimelineScroll(dx, isPan ? 0 : dy, this.SCROLL_OVERLAY.clientWidth);
+        let zoomCenterPercent: number | null = null;
+        if (this.lastCursorX === null && this.lastGraphWidth > 0) {
+          let graphCursorX =
+            cursorX + this.SCROLL_OVERLAY.getBoundingClientRect().x - this.ROOT.getBoundingClientRect().x;
+          zoomCenterPercent = clampValue((graphCursorX - this.lastGraphLeft) / this.lastGraphWidth, 0, 1);
+        }
+        window.selection.applyTimelineScroll(dx, isPan ? 0 : dy, this.SCROLL_OVERLAY.clientWidth, zoomCenterPercent);
 
         if (window.preferences && !window.preferences.hasScrolledLineGraph && !this.isFadingOut) {
           if (dy < 0) {
@@ -612,6 +642,9 @@ export default class LineGraphRenderer implements TabRenderer {
     }
 
     // Update hovered time based on graph layout
+    this.lastGraphLeft = graphLeft;
+    this.lastGraphWidth = graphWidth;
+    this.lastTimeRange = command.timeRange;
     if (this.lastCursorX === null || this.lastCursorX < graphLeft || this.lastCursorX > graphLeft + graphWidth) {
       if (!this.didClearHoveredTime) {
         window.selection.setHoveredTime(null);

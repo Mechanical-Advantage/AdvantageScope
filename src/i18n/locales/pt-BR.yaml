@@ -351,6 +351,7 @@ hub:
   updateAvailable: "Atualização disponível"
   shareFeedback: "Compartilhar feedback"
   timelineScrollToZoom: "Role a linha do tempo para dar zoom"
+  timelinePinchToZoom: "Pince a linha do tempo para dar zoom"
 
   logs:
     statusLoading: "Carregando"
@@ -534,6 +535,7 @@ hub:
     differentiated: "Diferenciado"
     integrated: "Integrado"
     helpScrollToZoom: "Role para dar zoom"
+    helpPinchToZoom: "Pince para dar zoom"
     helpDragToPan: "Arraste para mover"
     robotMode:
       disabled: "Desabilitado"

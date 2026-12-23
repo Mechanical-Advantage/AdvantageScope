@@ -10,6 +10,7 @@ import Selection, { SelectionMode } from "../shared/Selection";
 import TabType from "../shared/TabType";
 import { findKey } from "../shared/log/LogKeyUtils";
 import { AKIT_TIMESTAMP_KEYS } from "../shared/log/RobotState";
+import { clampValue } from "../shared/util";
 
 export default class SelectionImpl implements Selection {
   private STEP_SIZE = 0.02; // When using left-right arrows keys on non-AdvantageKit logs
@@ -385,7 +386,7 @@ export default class SelectionImpl implements Selection {
   }
 
   /** Updates the timeline range based on a scroll event. */
-  applyTimelineScroll(dx: number, dy: number, widthPixels: number) {
+  applyTimelineScroll(dx: number, dy: number, widthPixels: number, zoomCenterPercent?: number | null) {
     // Find available timestamp range
     let availableRange = window.log.getTimestampRange();
     availableRange = [availableRange[0], availableRange[1]];
@@ -417,11 +418,17 @@ export default class SelectionImpl implements Selection {
       if (newZoom < this.TIMELINE_MIN_ZOOM_TIME) newZoom = this.TIMELINE_MIN_ZOOM_TIME;
       if (newZoom > availableRange[1] - availableRange[0]) newZoom = availableRange[1] - availableRange[0];
 
-      let hoveredTime = this.getHoveredTime();
-      if (hoveredTime === null) {
-        hoveredTime = (this.timelineRange[0] + this.timelineRange[1]) / 2;
+      let hoveredPercent: number;
+      if (zoomCenterPercent !== undefined && zoomCenterPercent !== null) {
+        hoveredPercent = clampValue(zoomCenterPercent, 0, 1);
+      } else {
+        let hoveredTime = this.getHoveredTime();
+        if (hoveredTime === null) {
+          hoveredTime = (this.timelineRange[0] + this.timelineRange[1]) / 2;
+        }
+        hoveredPercent = (hoveredTime - this.timelineRange[0]) / (this.timelineRange[1] - this.timelineRange[0]);
       }
-      let hoveredPercent = (hoveredTime - this.timelineRange[0]) / (this.timelineRange[1] - this.timelineRange[0]);
+      let hoveredTime = this.timelineRange[0] + (this.timelineRange[1] - this.timelineRange[0]) * hoveredPercent;
       this.timelineRange[0] = hoveredTime - newZoom * hoveredPercent;
       this.timelineRange[1] = hoveredTime + newZoom * (1 - hoveredPercent);
     } else if (this.timelineMaxZoom) {

@@ -195,79 +195,114 @@ export default class SourceList {
     });
 
     // Entry dragging support
-    this.LIST.addEventListener("mousedown", (event) => {
+    let touchDragTimer: ReturnType<typeof setTimeout> | null = null;
+    let pointerDownType: string | null = null;
+    const cancelTouchDragTimer = () => {
+      if (touchDragTimer !== null) {
+        clearTimeout(touchDragTimer);
+        touchDragTimer = null;
+      }
+    };
+    const startItemDrag = (originX: number, originY: number, currentX: number, currentY: number) => {
+      // Find item
+      let index = -1;
+      Array.from(this.LIST.children).forEach((element, i) => {
+        let rect = element.getBoundingClientRect();
+        if (originX >= rect.left && originX <= rect.right && originY >= rect.top && originY <= rect.bottom) {
+          index = i;
+        }
+      });
+      if (index === -1) return;
+
+      // Update drag item
+      while (this.DRAG_ITEM.firstChild) {
+        this.DRAG_ITEM.removeChild(this.DRAG_ITEM.firstChild);
+      }
+      let element = this.LIST.children[index];
+      let dragContainer = document.createElement("div");
+      dragContainer.style.position = "absolute";
+      dragContainer.style.width = element.clientWidth.toString() + "px";
+      dragContainer.style.height = "30px";
+      dragContainer.style.left = "0px";
+      dragContainer.style.right = "auto";
+      dragContainer.style.top = "0px";
+      dragContainer.style.pointerEvents = "none";
+      dragContainer.style.margin = "none";
+      dragContainer.style.padding = "none";
+      dragContainer.classList.add("source-list");
+      let elementClone = element.cloneNode(true) as HTMLElement;
+      {
+        // Apply icon color
+        Array.from(elementClone.getElementsByTagName("object")).forEach((objElement) => {
+          const color = objElement.getAttribute("type-color");
+          objElement.addEventListener("load", () => {
+            if (color !== null && objElement.contentDocument !== null) {
+              let svgs = objElement.contentDocument.getElementsByTagName("svg");
+              if (svgs.length > 0) {
+                svgs[0].style.color = color;
+              }
+            }
+          });
+        });
+      }
+      dragContainer.appendChild(elementClone);
+      this.DRAG_ITEM.appendChild(dragContainer);
+
+      // Start drag
+      let itemRect = element.getBoundingClientRect();
+      window.startDrag(currentX, currentY, currentX - itemRect.left, currentY - itemRect.top, {
+        sourceListUUID: this.UUID,
+        sourceListConfigStr: this.configStr,
+        sourceListIndex: index,
+        sourceListIsChild: this.isChild(index),
+        sourceListElement: this.LIST,
+        sourceListState: this.state
+      });
+    };
+    this.LIST.addEventListener("pointerdown", (event) => {
+      if (!event.isPrimary || (event.pointerType === "mouse" && event.button !== 0)) return;
+      cancelTouchDragTimer();
       this.mouseDownInfo = [event.clientX, event.clientY];
+      pointerDownType = event.pointerType;
+      if (event.pointerType === "touch") {
+        let startX = event.clientX;
+        let startY = event.clientY;
+        touchDragTimer = setTimeout(() => {
+          touchDragTimer = null;
+          this.mouseDownInfo = null;
+          pointerDownType = null;
+          startItemDrag(startX, startY, startX, startY);
+        }, 250);
+      }
     });
-    this.LIST.addEventListener("mouseup", () => {
+    const cancelPointerDown = () => {
+      cancelTouchDragTimer();
       this.mouseDownInfo = null;
-    });
-    this.LIST.addEventListener("mousemove", (event) => {
+      pointerDownType = null;
+    };
+    this.LIST.addEventListener("pointerup", cancelPointerDown);
+    this.LIST.addEventListener("pointercancel", cancelPointerDown);
+    this.LIST.addEventListener("pointermove", (event) => {
+      if (this.mouseDownInfo === null) return;
+      if (pointerDownType === "touch") {
+        if (
+          Math.abs(event.clientX - this.mouseDownInfo[0]) > 8 ||
+          Math.abs(event.clientY - this.mouseDownInfo[1]) > 8
+        ) {
+          cancelPointerDown();
+        }
+        return;
+      }
+
       // Start drag
       if (
-        this.mouseDownInfo !== null &&
-        (Math.abs(event.clientX - this.mouseDownInfo[0]) >= this.DRAG_THRESHOLD_PX ||
-          Math.abs(event.clientY - this.mouseDownInfo[1]) >= this.DRAG_THRESHOLD_PX)
+        Math.abs(event.clientX - this.mouseDownInfo[0]) >= this.DRAG_THRESHOLD_PX ||
+        Math.abs(event.clientY - this.mouseDownInfo[1]) >= this.DRAG_THRESHOLD_PX
       ) {
-        // Find item
-        let index = -1;
-        Array.from(this.LIST.children).forEach((element, i) => {
-          let rect = element.getBoundingClientRect();
-          if (
-            this.mouseDownInfo![0] >= rect.left &&
-            this.mouseDownInfo![0] <= rect.right &&
-            this.mouseDownInfo![1] >= rect.top &&
-            this.mouseDownInfo![1] <= rect.bottom
-          ) {
-            index = i;
-          }
-        });
+        let [originX, originY] = this.mouseDownInfo;
         this.mouseDownInfo = null;
-        if (index === -1) return;
-
-        // Update drag item
-        while (this.DRAG_ITEM.firstChild) {
-          this.DRAG_ITEM.removeChild(this.DRAG_ITEM.firstChild);
-        }
-        let element = this.LIST.children[index];
-        let dragContainer = document.createElement("div");
-        dragContainer.style.position = "absolute";
-        dragContainer.style.width = element.clientWidth.toString() + "px";
-        dragContainer.style.height = "30px";
-        dragContainer.style.left = "0px";
-        dragContainer.style.right = "auto";
-        dragContainer.style.top = "0px";
-        dragContainer.style.pointerEvents = "none";
-        dragContainer.style.margin = "none";
-        dragContainer.style.padding = "none";
-        dragContainer.classList.add("source-list");
-        let elementClone = element.cloneNode(true) as HTMLElement;
-        {
-          // Apply icon color
-          Array.from(elementClone.getElementsByTagName("object")).forEach((objElement) => {
-            const color = objElement.getAttribute("type-color");
-            objElement.addEventListener("load", () => {
-              if (color !== null && objElement.contentDocument !== null) {
-                let svgs = objElement.contentDocument.getElementsByTagName("svg");
-                if (svgs.length > 0) {
-                  svgs[0].style.color = color;
-                }
-              }
-            });
-          });
-        }
-        dragContainer.appendChild(elementClone);
-        this.DRAG_ITEM.appendChild(dragContainer);
-
-        // Start drag
-        let itemRect = element.getBoundingClientRect();
-        window.startDrag(event.clientX, event.clientY, event.clientX - itemRect.left, event.clientY - itemRect.top, {
-          sourceListUUID: this.UUID,
-          sourceListConfigStr: this.configStr,
-          sourceListIndex: index,
-          sourceListIsChild: this.isChild(index),
-          sourceListElement: this.LIST,
-          sourceListState: this.state
-        });
+        pointerDownType = null;
+        startItemDrag(originX, originY, event.clientX, event.clientY);
       }
     });
 

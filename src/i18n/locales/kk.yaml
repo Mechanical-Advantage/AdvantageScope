@@ -349,6 +349,7 @@ hub:
   updateAvailable: "Жаңарту қолжетімді"
   shareFeedback: "Пікір қалдыру"
   timelineScrollToZoom: "Масштабтау үшін хронологияны дөңгелекпен айналдыру"
+  timelinePinchToZoom: "Масштабтау үшін хронологияны екі саусақпен созу/қысу"
 
   logs:
     statusLoading: "Жүктелуде"
@@ -529,6 +530,7 @@ hub:
     differentiated: "Дифференциалданған"
     integrated: "Интегралданған"
     helpScrollToZoom: "Масштабтау үшін айналдырыңыз"
+    helpPinchToZoom: "Масштабтау үшін екі саусақпен созыңыз"
     helpDragToPan: "Жылжыту үшін сүйреңіз"
     robotMode:
       disabled: "Өшірілген"

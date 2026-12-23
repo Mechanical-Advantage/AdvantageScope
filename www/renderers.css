@@ -101,6 +101,20 @@ div.line-graph-help-row {
   }
 }
 
+div.line-graph-help-pointer-coarse {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  div.line-graph-help-pointer-fine {
+    display: none;
+  }
+
+  div.line-graph-help-pointer-coarse {
+    display: flex;
+  }
+}
+
 img.line-graph-help-icon {
   width: 30px;
   height: 30px;

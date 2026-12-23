@@ -371,6 +371,7 @@ hub:
   updateAvailable: "Доступно обновление"
   shareFeedback: "Оставить отзыв"
   timelineScrollToZoom: "Прокручивайте шкалу времени для масштабирования"
+  timelinePinchToZoom: "Сводите и разводите пальцы на шкале времени для масштабирования"
 
   logs:
     statusLoading: "Загрузка"
@@ -568,6 +569,7 @@ hub:
     differentiated: "Дифференцировано"
     integrated: "Интегрировано"
     helpScrollToZoom: "Прокрутите для масштабирования"
+    helpPinchToZoom: "Сводите и разводите пальцы для масштабирования"
     helpDragToPan: "Потяните для панорамирования"
     robotMode:
       disabled: "Отключён"

@@ -341,6 +341,7 @@ hub:
   updateAvailable: "有可用更新"
   shareFeedback: "分享反馈"
   timelineScrollToZoom: "滚动时间轴以缩放"
+  timelinePinchToZoom: "双指捏合时间轴以缩放"
 
   logs:
     statusLoading: "加载中"
@@ -517,6 +518,7 @@ hub:
     differentiated: "已求导"
     integrated: "已积分"
     helpScrollToZoom: "滚动以缩放"
+    helpPinchToZoom: "双指捏合以缩放"
     helpDragToPan: "拖动以平移"
     robotMode:
       disabled: "禁用"

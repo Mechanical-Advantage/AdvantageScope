@@ -252,12 +252,20 @@ function dragMove(x: number, y: number) {
     );
   }
 }
-window.addEventListener("mousemove", (event) => {
+window.addEventListener("pointermove", (event) => {
+  if (!event.isPrimary || event.pointerType === "touch") return;
   dragMove(event.clientX, event.clientY);
 });
-window.addEventListener("touchmove", (event) => {
-  dragMove(event.touches[0].clientX, event.touches[0].clientY);
-});
+window.addEventListener(
+  "touchmove",
+  (event) => {
+    if (dragActive && event.touches.length > 0) {
+      event.preventDefault();
+      dragMove(event.touches[0].clientX, event.touches[0].clientY);
+    }
+  },
+  { passive: false }
+);
 
 function dragEnd() {
   if (dragActive) {
@@ -271,10 +279,20 @@ function dragEnd() {
     );
   }
 }
-window.addEventListener("mouseup", () => {
+window.addEventListener("pointerup", (event) => {
+  if (!event.isPrimary || event.pointerType === "touch") return;
   dragEnd();
 });
-window.addEventListener("touchend", () => {
+window.addEventListener("pointercancel", (event) => {
+  if (!event.isPrimary || event.pointerType === "touch") return;
+  dragEnd();
+});
+window.addEventListener("touchend", (event) => {
+  if (event.touches.length === 0) {
+    dragEnd();
+  }
+});
+window.addEventListener("touchcancel", () => {
   dragEnd();
 });
 
@@ -707,7 +725,7 @@ async function handleMainMessage(message: NamedMessage) {
             window.selection.finishGrabZoom();
             break;
           case "applyTimelineScroll":
-            window.selection.applyTimelineScroll(args[0], args[1], args[2]);
+            window.selection.applyTimelineScroll(args[0], args[1], args[2], args[3]);
             break;
         }
       }

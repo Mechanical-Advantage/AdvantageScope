@@ -47,70 +47,97 @@ export default class TableController implements TabController {
     });
 
     // Column dragging
-    let mouseDownInfo: [number, number] | null = null;
-    root.addEventListener("mousedown", (event) => {
+    let pointerDownInfo: { x: number; y: number; pointerType: string } | null = null;
+    let touchDragTimer: ReturnType<typeof setTimeout> | null = null;
+    const cancelTouchDragTimer = () => {
+      if (touchDragTimer !== null) {
+        clearTimeout(touchDragTimer);
+        touchDragTimer = null;
+      }
+    };
+    const startColumnDrag = (originX: number, originY: number, currentX: number, currentY: number) => {
+      // Find item
+      let index = -1;
+      Array.from(this.HEADER.children).forEach((element, i) => {
+        if (i === 0) return;
+        let rect = element.getBoundingClientRect();
+        if (originX >= rect.left && originX <= rect.right && originY >= rect.top && originY <= rect.bottom) {
+          index = i;
+        }
+      });
+      if (index === -1) return;
+
+      // Update drag item
+      while (this.DRAG_ITEM.firstChild) {
+        this.DRAG_ITEM.removeChild(this.DRAG_ITEM.firstChild);
+      }
+      let element = this.HEADER.children[index];
+      let keyContainer = element.firstElementChild as HTMLElement;
+      let dragContainerWidth = Math.min(
+        keyContainer.clientWidth,
+        (keyContainer.firstElementChild as HTMLElement).offsetWidth
+      );
+      let dragContainer = document.createElement("div");
+      dragContainer.style.position = "absolute";
+      dragContainer.style.width = dragContainerWidth.toString() + "px";
+      dragContainer.style.height = "30px";
+      let isRtl = document.documentElement.dir === "rtl";
+      let itemRect = element.getBoundingClientRect();
+      dragContainer.style.left = isRtl ? (itemRect.width - dragContainerWidth).toString() + "px" : "0px";
+      dragContainer.style.top = "0px";
+      dragContainer.style.margin = "none";
+      dragContainer.style.padding = "none";
+      let keyContainerClone = keyContainer.cloneNode(true) as HTMLElement;
+      keyContainerClone.style.width = "100%";
+      keyContainerClone.style.fontWeight = "bold";
+      keyContainerClone.style.fontSize = "14px";
+      dragContainer.appendChild(keyContainerClone);
+      this.DRAG_ITEM.appendChild(dragContainer);
+
+      // Start drag
+      window.startDrag(currentX, currentY, currentX - itemRect.left, currentY - itemRect.top, {
+        tableIndex: index - 1
+      });
+    };
+    root.addEventListener("pointerdown", (event) => {
+      if (!event.isPrimary || (event.pointerType === "mouse" && event.button !== 0)) return;
       if (event.clientY < this.HEADER.firstElementChild!.getBoundingClientRect().bottom) {
-        mouseDownInfo = [event.clientX, event.clientY];
+        cancelTouchDragTimer();
+        pointerDownInfo = { x: event.clientX, y: event.clientY, pointerType: event.pointerType };
+        if (event.pointerType === "touch") {
+          let startX = event.clientX;
+          let startY = event.clientY;
+          touchDragTimer = setTimeout(() => {
+            touchDragTimer = null;
+            pointerDownInfo = null;
+            startColumnDrag(startX, startY, startX, startY);
+          }, 250);
+        }
       }
     });
-    root.addEventListener("mouseup", () => {
-      mouseDownInfo = null;
-    });
-    root.addEventListener("mousemove", (event) => {
+    const cancelColumnPointer = () => {
+      cancelTouchDragTimer();
+      pointerDownInfo = null;
+    };
+    root.addEventListener("pointerup", cancelColumnPointer);
+    root.addEventListener("pointercancel", cancelColumnPointer);
+    root.addEventListener("pointermove", (event) => {
+      if (pointerDownInfo === null) return;
+      if (pointerDownInfo.pointerType === "touch") {
+        if (Math.abs(event.clientX - pointerDownInfo.x) > 8 || Math.abs(event.clientY - pointerDownInfo.y) > 8) {
+          cancelColumnPointer();
+        }
+        return;
+      }
+
       // Start drag
       if (
-        mouseDownInfo !== null &&
-        (Math.abs(event.clientX - mouseDownInfo[0]) >= this.DRAG_THRESHOLD_PX ||
-          Math.abs(event.clientY - mouseDownInfo[1]) >= this.DRAG_THRESHOLD_PX)
+        Math.abs(event.clientX - pointerDownInfo.x) >= this.DRAG_THRESHOLD_PX ||
+        Math.abs(event.clientY - pointerDownInfo.y) >= this.DRAG_THRESHOLD_PX
       ) {
-        // Find item
-        let index = -1;
-        Array.from(this.HEADER.children).forEach((element, i) => {
-          if (i === 0) return;
-          let rect = element.getBoundingClientRect();
-          if (
-            mouseDownInfo![0] >= rect.left &&
-            mouseDownInfo![0] <= rect.right &&
-            mouseDownInfo![1] >= rect.top &&
-            mouseDownInfo![1] <= rect.bottom
-          ) {
-            index = i;
-          }
-        });
-        mouseDownInfo = null;
-        if (index === -1) return;
-
-        // Update drag item
-        while (this.DRAG_ITEM.firstChild) {
-          this.DRAG_ITEM.removeChild(this.DRAG_ITEM.firstChild);
-        }
-        let element = this.HEADER.children[index];
-        let keyContainer = element.firstElementChild as HTMLElement;
-        let dragContainerWidth = Math.min(
-          keyContainer.clientWidth,
-          (keyContainer.firstElementChild as HTMLElement).offsetWidth
-        );
-        let dragContainer = document.createElement("div");
-        dragContainer.style.position = "absolute";
-        dragContainer.style.width = dragContainerWidth.toString() + "px";
-        dragContainer.style.height = "30px";
-        let isRtl = document.documentElement.dir === "rtl";
-        let itemRect = element.getBoundingClientRect();
-        dragContainer.style.left = isRtl ? (itemRect.width - dragContainerWidth).toString() + "px" : "0px";
-        dragContainer.style.top = "0px";
-        dragContainer.style.margin = "none";
-        dragContainer.style.padding = "none";
-        let keyContainerClone = keyContainer.cloneNode(true) as HTMLElement;
-        keyContainerClone.style.width = "100%";
-        keyContainerClone.style.fontWeight = "bold";
-        keyContainerClone.style.fontSize = "14px";
-        dragContainer.appendChild(keyContainerClone);
-        this.DRAG_ITEM.appendChild(dragContainer);
-
-        // Start drag
-        window.startDrag(event.clientX, event.clientY, event.clientX - itemRect.left, event.clientY - itemRect.top, {
-          tableIndex: index - 1
-        });
+        let { x: originX, y: originY } = pointerDownInfo;
+        pointerDownInfo = null;
+        startColumnDrag(originX, originY, event.clientX, event.clientY);
       }
     });
   }

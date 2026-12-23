@@ -180,6 +180,19 @@ export default class Field3dRendererImpl implements TabRenderer {
     }
 
     // Change camera menu
+    const openCameraMenu = (clientX: number, clientY: number) => {
+      let robotConfig = window.assets?.robots.find((robotData) => robotData.name === this.primaryRobotModel);
+      let cameraList = (
+        robotConfig === undefined ? [] : robotConfig.cameras.map((camera) => getAssetName(camera, window.lang))
+      ).concat(this.cameraObjectNames);
+      window.sendMainMessage("ask-3d-camera", {
+        options: cameraList,
+        position: [clientX, clientY],
+        selectedIndex: this.cameraIndex >= cameraList.length ? CameraIndexEnum.OrbitField : this.cameraIndex,
+        fov: this.orbitFov,
+        isFTC: this.fieldConfigCache !== null && this.fieldConfigCache.isFTC
+      });
+    };
     let startPx: [number, number] | null = null;
     canvas.addEventListener("mousedown", (event) => {
       if (event.button === 2) {
@@ -189,20 +202,75 @@ export default class Field3dRendererImpl implements TabRenderer {
     });
     canvas.addEventListener("mouseup", (event) => {
       if (startPx && event.clientX === startPx[0] && event.clientY === startPx[1]) {
-        let robotConfig = window.assets?.robots.find((robotData) => robotData.name === this.primaryRobotModel);
-        let cameraList = (
-          robotConfig === undefined ? [] : robotConfig.cameras.map((camera) => getAssetName(camera, window.lang))
-        ).concat(this.cameraObjectNames);
-        window.sendMainMessage("ask-3d-camera", {
-          options: cameraList,
-          position: [event.clientX, event.clientY],
-          selectedIndex: this.cameraIndex >= cameraList.length ? CameraIndexEnum.OrbitField : this.cameraIndex,
-          fov: this.orbitFov,
-          isFTC: this.fieldConfigCache !== null && this.fieldConfigCache.isFTC
-        });
+        openCameraMenu(event.clientX, event.clientY);
       }
       startPx = null;
     });
+    let touchMenuTimer: ReturnType<typeof setTimeout> | null = null;
+    let touchMenuStart: [number, number] | null = null;
+    let touchMenuOpened = false;
+    const cancelTouchMenu = () => {
+      if (touchMenuTimer !== null) {
+        clearTimeout(touchMenuTimer);
+        touchMenuTimer = null;
+      }
+      touchMenuStart = null;
+    };
+    canvas.addEventListener(
+      "touchstart",
+      (event) => {
+        touchMenuOpened = false;
+        if (event.touches.length !== 1) {
+          cancelTouchMenu();
+          return;
+        }
+        let touch = event.touches[0];
+        let x = touch.clientX;
+        let y = touch.clientY;
+        touchMenuStart = [x, y];
+        touchMenuTimer = setTimeout(() => {
+          touchMenuTimer = null;
+          touchMenuStart = null;
+          touchMenuOpened = true;
+          openCameraMenu(x, y);
+        }, 500);
+      },
+      { passive: true }
+    );
+    canvas.addEventListener(
+      "touchmove",
+      (event) => {
+        if (touchMenuStart === null) return;
+        if (event.touches.length !== 1) {
+          cancelTouchMenu();
+          return;
+        }
+        let touch = event.touches[0];
+        if (Math.abs(touch.clientX - touchMenuStart[0]) > 8 || Math.abs(touch.clientY - touchMenuStart[1]) > 8) {
+          cancelTouchMenu();
+        }
+      },
+      { passive: true }
+    );
+    canvas.addEventListener(
+      "touchend",
+      (event) => {
+        cancelTouchMenu();
+        if (touchMenuOpened) {
+          touchMenuOpened = false;
+          event.preventDefault();
+        }
+      },
+      { passive: false }
+    );
+    canvas.addEventListener(
+      "touchcancel",
+      () => {
+        cancelTouchMenu();
+        touchMenuOpened = false;
+      },
+      { passive: true }
+    );
 
     // Create coordinate groups
     this.wpilibCoordinateGroup = new THREE.Group();

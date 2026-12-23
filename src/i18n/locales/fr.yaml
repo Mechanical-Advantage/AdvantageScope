@@ -351,6 +351,7 @@ hub:
   updateAvailable: "Mise à jour disponible"
   shareFeedback: "Donner votre avis"
   timelineScrollToZoom: "Faites défiler la chronologie pour zoomer"
+  timelinePinchToZoom: "Pincez la chronologie pour zoomer"
 
   logs:
     statusLoading: "Chargement"
@@ -534,6 +535,7 @@ hub:
     differentiated: "Différencié"
     integrated: "Intégré"
     helpScrollToZoom: "Faites défiler pour zoomer"
+    helpPinchToZoom: "Pincez pour zoomer"
     helpDragToPan: "Faites glisser pour déplacer la vue"
     robotMode:
       disabled: "Désactivé"

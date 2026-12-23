@@ -85,6 +85,7 @@ export default class Sidebar {
   private tuningValueCache: { [key: string]: string } = {};
   private updateMetadataCallbacks: (() => void)[] = [];
   private updateLoadingCallbacks: ((loadingFields: Set<string>) => void)[] = [];
+  private cancelActiveTouchDrag: (() => void) | null = null;
 
   constructor(getFilenames: () => string[]) {
     this.getFilenames = getFilenames;
@@ -95,47 +96,77 @@ export default class Sidebar {
         iframe.style.pointerEvents = enabled ? "initial" : "none";
       });
     };
-    this.SIDEBAR_HANDLE.addEventListener("mousedown", () => {
+    let sidebarHandlePointerId: number | null = null;
+    let sidebarHandleStartX = 0;
+    let sidebarHandleMoved = false;
+    let lastClick = 0;
+    this.SIDEBAR_HANDLE.addEventListener("pointerdown", (event) => {
+      if (!event.isPrimary || (event.pointerType === "mouse" && event.button !== 0)) return;
       this.sidebarHandleActive = true;
+      sidebarHandlePointerId = event.pointerId;
+      sidebarHandleStartX = event.clientX;
+      sidebarHandleMoved = false;
+      this.SIDEBAR_HANDLE.setPointerCapture(event.pointerId);
       document.body.style.cursor = "col-resize";
       enableIframes(false);
     });
-    window.addEventListener("mouseup", () => {
+    this.SIDEBAR_HANDLE.addEventListener("pointermove", (event) => {
+      if (!this.sidebarHandleActive || event.pointerId !== sidebarHandlePointerId) return;
+      const moveThreshold = event.pointerType === "touch" ? 6 : 2;
+      if (!sidebarHandleMoved && Math.abs(event.clientX - sidebarHandleStartX) < moveThreshold) return;
+      sidebarHandleMoved = true;
+
+      let width = document.documentElement.dir === "rtl" ? window.innerWidth - event.clientX : event.clientX;
+      if (width > 500) width = 500;
+      if (width >= 80 && width < 160) width = 160;
+      if (width < 80) {
+        if (this.sidebarWidth > 0) {
+          width = 0;
+        } else {
+          width = this.sidebarWidth;
+        }
+      }
+      this.sidebarWidth = width;
+      this.updateWidth();
+    });
+    const endSidebarHandle = (event: PointerEvent) => {
+      if (!this.sidebarHandleActive || event.pointerId !== sidebarHandlePointerId) return;
       this.sidebarHandleActive = false;
+      sidebarHandlePointerId = null;
+      if (this.SIDEBAR_HANDLE.hasPointerCapture(event.pointerId)) {
+        this.SIDEBAR_HANDLE.releasePointerCapture(event.pointerId);
+      }
       document.body.style.cursor = "initial";
       enableIframes(true);
-    });
-    window.addEventListener("mousemove", (event) => {
-      if (this.sidebarHandleActive) {
-        let width = document.documentElement.dir === "rtl" ? window.innerWidth - event.clientX : event.clientX;
-        if (width > 500) width = 500;
-        if (width >= 80 && width < 160) width = 160;
-        if (width < 80) {
-          if (this.sidebarWidth > 0) {
-            width = 0;
+
+      if (!sidebarHandleMoved && event.type === "pointerup") {
+        if (event.pointerType === "touch" && this.sidebarWidth <= 0) {
+          this.toggleVisible();
+          lastClick = 0;
+        } else {
+          let now = new Date().getTime();
+          if (now - lastClick < 400) {
+            this.toggleVisible();
+            lastClick = 0;
           } else {
-            width = this.sidebarWidth;
+            lastClick = now;
           }
         }
-        this.sidebarWidth = width;
-        this.updateWidth();
       }
-    });
-    let lastClick = 0;
-    this.SIDEBAR_HANDLE.addEventListener("click", () => {
-      let now = new Date().getTime();
-      if (now - lastClick < 400) {
-        this.toggleVisible();
-        lastClick = 0;
-      } else {
-        lastClick = now;
-      }
-    });
+    };
+    this.SIDEBAR_HANDLE.addEventListener("pointerup", endSidebarHandle);
+    this.SIDEBAR_HANDLE.addEventListener("pointercancel", endSidebarHandle);
     this.updateWidth();
 
     // Set up shadow when scrolling
     this.SIDEBAR.addEventListener("scroll", () => {
       this.SIDEBAR_SHADOW.style.opacity = this.SIDEBAR.scrollTop === 0 ? "0" : "1";
+      this.cancelActiveTouchDrag?.();
+    });
+    window.addEventListener("drag-update", (event) => {
+      if ((event as CustomEvent).detail.end) {
+        this.SIDEBAR.style.overflow = "";
+      }
     });
 
     // Menu bar
@@ -322,11 +353,8 @@ export default class Sidebar {
       this.SEARCH_RESULTS.appendChild(div);
       div.classList.add("search-results-item");
       div.innerText = field;
-      div.addEventListener("mousedown", () => {
-        this.searchHoveredIndex = index;
-        this.runSearch();
-      });
-      div.addEventListener("touchdown", () => {
+      div.addEventListener("pointerdown", (event) => {
+        if (event.pointerType === "mouse" && event.button !== 0) return;
         this.searchHoveredIndex = index;
         this.runSearch();
       });
@@ -826,15 +854,63 @@ export default class Sidebar {
             mouseDownInfo = null;
           }
         });
-        label.addEventListener("touchstart", (event) => {
-          let touch = event.targetTouches[0];
-          dragEvent(
-            touch.clientX,
-            touch.clientY,
-            touch.clientX - label.getBoundingClientRect().x,
-            touch.clientY - label.getBoundingClientRect().y
-          );
-        });
+        let touchDragTimer: ReturnType<typeof setTimeout> | null = null;
+        let touchStartPos: [number, number] | null = null;
+        const cancelTouchDragTimer = () => {
+          if (touchDragTimer !== null) {
+            clearTimeout(touchDragTimer);
+            touchDragTimer = null;
+          }
+          touchStartPos = null;
+          if (this.cancelActiveTouchDrag === cancelTouchDragTimer) {
+            this.cancelActiveTouchDrag = null;
+          }
+        };
+        label.addEventListener(
+          "touchstart",
+          (event) => {
+            cancelTouchDragTimer();
+            if (event.targetTouches.length !== 1) {
+              return;
+            }
+            let touch = event.targetTouches[0];
+            let rect = label.getBoundingClientRect();
+            let startX = touch.clientX;
+            let startY = touch.clientY;
+            let offsetX = startX - rect.x;
+            let offsetY = startY - rect.y;
+            let startScrollTop = this.SIDEBAR.scrollTop;
+            let startScrollLeft = this.SIDEBAR.scrollLeft;
+            touchStartPos = [startX, startY];
+            this.cancelActiveTouchDrag = cancelTouchDragTimer;
+            touchDragTimer = setTimeout(() => {
+              touchDragTimer = null;
+              touchStartPos = null;
+              if (this.cancelActiveTouchDrag === cancelTouchDragTimer) {
+                this.cancelActiveTouchDrag = null;
+              }
+              if (this.SIDEBAR.scrollTop !== startScrollTop || this.SIDEBAR.scrollLeft !== startScrollLeft) {
+                return;
+              }
+              this.SIDEBAR.style.overflow = "hidden";
+              dragEvent(startX, startY, offsetX, offsetY);
+            }, 250);
+          },
+          { passive: true }
+        );
+        label.addEventListener(
+          "touchmove",
+          (event) => {
+            if (touchStartPos === null || event.targetTouches.length !== 1) return;
+            let touch = event.targetTouches[0];
+            if (Math.abs(touch.clientX - touchStartPos[0]) > 8 || Math.abs(touch.clientY - touchStartPos[1]) > 8) {
+              cancelTouchDragTimer();
+            }
+          },
+          { passive: true }
+        );
+        label.addEventListener("touchend", cancelTouchDragTimer, { passive: true });
+        label.addEventListener("touchcancel", cancelTouchDragTimer, { passive: true });
       }
 
       // Select update callback

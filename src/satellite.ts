@@ -360,8 +360,11 @@ class MockSelection implements Selection {
     throw new Error("Method not implemented.");
   }
 
-  applyTimelineScroll(dx: number, dy: number, widthPixels: number): void {
-    window.sendMainMessage("call-selection-setter", { name: "applyTimelineScroll", args: [dx, dy, widthPixels] });
+  applyTimelineScroll(dx: number, dy: number, widthPixels: number, zoomCenterPercent?: number | null): void {
+    window.sendMainMessage("call-selection-setter", {
+      name: "applyTimelineScroll",
+      args: [dx, dy, widthPixels, zoomCenterPercent]
+    });
   }
 }
 
