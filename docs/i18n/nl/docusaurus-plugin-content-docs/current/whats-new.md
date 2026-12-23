@@ -146,6 +146,19 @@ Het is nu makkelijker om overeenkomende velden te bekijken en te vergelijken in 
 
 _Hierboven zie je de Engelstalige interface._
 
+## ⏱️ Verwerking van meetpunten en dubbele waarden {#sample-and-duplicate-value-handling}
+
+AdvantageScope houdt nu volledige tijdstempels van meetpunten bij, inclusief herhaalde waarden en gesynchroniseerde luscycli voor AdvantageKit-logs. Dit maakt verschillende belangrijke verbeteringen mogelijk:
+
+- Discrete velden op het tabblad 📉 [Lijngrafiek](/tab-reference/line-graph) ondersteunen nu de stijl **Meetpunten**, die voor elk geregistreerd meetpunt een verticaal streepje tekent (volledige hoogte bij waardewijzigingen, kortere streepjes bij herhaalde waarden), waardoor publicatiefrequentie en uitval makkelijk te herkennen zijn.
+- Op het tabblad 📊 [Statistieken](/tab-reference/statistics) kun je nu per veld kiezen tussen **Tijdgewogen** (standaard, waarbij waarden worden gewogen naar duur) en **Per meetpunt** (waarbij elk geregistreerd meetpunt even zwaar meetelt).
+- Het [exportvenster](/overview/log-files/export) bevat nu de tijdstempelmodus **Alle meetpunten** voor alle formaten (CSV, WPILOG, MCAP) om herhaalde tijdstempels te behouden voor verliesvrije conversie en tools zoals SysId.
+- Opeenvolgende herhaalde logberichten op het tabblad 💬 [Console](/tab-reference/console) blijven nu behouden in plaats van te worden ontdubbeld.
+
+<img src="/img/whats-new/sample-handling-1.webp" alt="Weergavestijl Meetpunten op het tabblad Lijngrafiek met waardewijzigingen en herhaalde meetpunten" />
+
+_Hierboven zie je de Engelstalige interface._
+
 ## 🤝 Toegankelijkheidsverbeteringen {#accessibility-enhancements}
 
 AdvantageScope 2027 bevat verschillende updates om de applicatie toegankelijker te maken:

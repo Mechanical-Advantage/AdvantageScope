@@ -147,6 +147,19 @@ Agora ficou mais fácil navegar e comparar campos correspondentes entre logs de 
 
 _A interface em inglês é exibida acima._
 
+## ⏱️ Tratamento de amostras e valores duplicados {#sample-and-duplicate-value-handling}
+
+O AdvantageScope agora acompanha os timestamps completos de cada amostra, incluindo valores repetidos e ciclos de loop sincronizados para logs do AdvantageKit. Isso possibilita várias melhorias importantes:
+
+- Campos discretos na guia 📉 [Gráfico de linha](/tab-reference/line-graph) agora oferecem o estilo **Amostras**, que desenha um traço vertical para cada amostra registrada (traços de altura completa para mudanças de valor e traços menores para valores repetidos), facilitando identificar a cadência de publicação e falhas de envio.
+- A guia 📊 [Estatísticas](/tab-reference/statistics) agora permite escolher entre **Ponderado pelo tempo** (padrão, ponderando os valores pela duração) e **Por amostra** (ponderando cada amostra registrada igualmente) para cada campo.
+- A [janela de exportação](/overview/log-files/export) agora inclui o modo de timestamps **Todas as amostras** em todos os formatos (CSV, WPILOG, MCAP) para preservar timestamps de amostras repetidas em conversões sem perdas e ferramentas como o SysId.
+- Mensagens de log consecutivas repetidas na guia 💬 [Console](/tab-reference/console) agora são preservadas em vez de deduplicadas.
+
+<img src="/img/whats-new/sample-handling-1.webp" alt="Estilo de exibição Amostras na guia Gráfico de linha mostrando mudanças de valor e amostras repetidas" />
+
+_A interface em inglês é exibida acima._
+
 ## 🤝 Melhorias de acessibilidade {#accessibility-enhancements}
 
 O AdvantageScope 2027 inclui várias atualizações para tornar o aplicativo mais acessível:

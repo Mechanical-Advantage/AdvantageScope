@@ -147,6 +147,19 @@ _上图所示为英文界面。_
 
 _上图所示为英文界面。_
 
+## ⏱️ 采样点与重复值处理 {#sample-and-duplicate-value-handling}
+
+AdvantageScope 现在会追踪完整的采样点时间戳，包括重复值以及 AdvantageKit 日志中的同步循环周期。这带来了几项重要改进：
+
+- 📉 [折线图](/tab-reference/line-graph) 选项卡中的离散字段现在支持**采样点**样式，会为每个记录的采样点绘制一条垂直刻度线（数值变化时为全高刻度线，重复值时为较短刻度线），方便观察发布频率和丢包中断情况。
+- 📊 [统计](/tab-reference/statistics) 选项卡现在允许你为每个字段在**按时间加权**（默认，按持续时间对数值加权）和**按采样点**（对每个记录的采样点赋予相同权重）之间自由选择。
+- [导出对话框](/overview/log-files/export) 现已在所有格式（CSV、WPILOG、MCAP）中新增**所有采样点**时间戳模式，以保留重复采样点的时间戳，满足无损转换及 SysId 等工具的需求。
+- 💬 [控制台](/tab-reference/console) 选项卡中连续重复的日志消息现在会完整保留，不再合并去重。
+
+<img src="/img/whats-new/sample-handling-1.webp" alt="折线图选项卡上的采样点显示样式，展示数值变化和重复采样点" />
+
+_上图所示为英文界面。_
+
 ## 🤝 无障碍功能增强 {#accessibility-enhancements}
 
 AdvantageScope 2027 包含多项更新，提升应用的无障碍体验：

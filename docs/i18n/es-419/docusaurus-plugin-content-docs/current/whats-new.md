@@ -147,6 +147,19 @@ Ahora es más fácil navegar y comparar campos coincidentes entre registros de r
 
 _La imagen de arriba muestra la interfaz en inglés._
 
+## ⏱️ Manejo de muestras y valores duplicados {#sample-and-duplicate-value-handling}
+
+AdvantageScope ahora registra las marcas de tiempo completas de cada muestra, incluidos los valores repetidos y los ciclos de bucle sincronizados para registros de AdvantageKit. Esto habilita varias mejoras clave:
+
+- Los campos discretos en la pestaña 📉 [Gráfico de líneas](/tab-reference/line-graph) ahora admiten un estilo **Muestras** que dibuja una marca vertical por cada muestra registrada (marcas de altura completa para cambios de valor y marcas más cortas para valores repetidos), lo que facilita detectar la frecuencia de publicación y las pérdidas de datos.
+- La pestaña 📊 [Estadísticas](/tab-reference/statistics) ahora te permite elegir entre **Ponderado por tiempo** (predeterminado, que pondera los valores según su duración) y **Por muestra** (que pondera cada muestra registrada por igual) para cada campo.
+- El [cuadro de diálogo de exportación](/overview/log-files/export) ahora incluye el modo de marcas de tiempo **Todas las muestras** en todos los formatos (CSV, WPILOG, MCAP) para conservar las marcas de tiempo de muestras repetidas y lograr conversiones sin pérdida de datos para herramientas como SysId.
+- Los mensajes de registro consecutivos repetidos en la pestaña 💬 [Consola](/tab-reference/console) ahora se conservan en lugar de eliminarse como duplicados.
+
+<img src="/img/whats-new/sample-handling-1.webp" alt="Estilo de visualización Muestras en la pestaña Gráfico de líneas que muestra cambios de valor y muestras repetidas" />
+
+_La imagen de arriba muestra la interfaz en inglés._
+
 ## 🤝 Mejoras de accesibilidad {#accessibility-enhancements}
 
 AdvantageScope 2027 incluye varias actualizaciones para hacer la aplicación más accesible:

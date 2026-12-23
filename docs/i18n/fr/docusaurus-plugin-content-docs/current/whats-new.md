@@ -147,6 +147,19 @@ Il est désormais plus facile de naviguer et de comparer les champs correspondan
 
 _L'interface en anglais est illustrée ci-dessus._
 
+## ⏱️ Gestion des échantillons et des valeurs dupliquées {#sample-and-duplicate-value-handling}
+
+AdvantageScope suit désormais l'ensemble des horodatages d'échantillons, y compris les valeurs répétées et les cycles de boucle synchronisés pour les journaux AdvantageKit. Cela permet plusieurs améliorations majeures :
+
+- Les champs discrets de l'onglet 📉 [Graphique linéaire](/tab-reference/line-graph) prennent désormais en charge le style **Échantillons**, qui trace un trait vertical pour chaque échantillon enregistré (traits pleine hauteur pour les changements de valeur, traits plus courts pour les valeurs répétées), facilitant le repérage de la cadence de publication et des pertes de données.
+- L'onglet 📊 [Statistiques](/tab-reference/statistics) vous permet désormais de choisir entre **Pondéré dans le temps** (par défaut, pondérant les valeurs selon leur durée) et **Par échantillon** (accordant le même poids à chaque échantillon enregistré) pour chaque champ.
+- La [fenêtre d'exportation](/overview/log-files/export) inclut désormais le mode d'horodatage **Tous les échantillons** dans tous les formats (CSV, WPILOG, MCAP) afin de préserver les horodatages des échantillons répétés pour des conversions sans perte et des outils tels que SysId.
+- Les messages de journal consécutifs identiques dans l'onglet 💬 [Console](/tab-reference/console) sont désormais conservés au lieu d'être dédupliqués.
+
+<img src="/img/whats-new/sample-handling-1.webp" alt="Style d'affichage Échantillons dans l'onglet Graphique linéaire montrant les changements de valeur et les échantillons répétés" />
+
+_L'interface en anglais est illustrée ci-dessus._
+
 ## 🤝 Améliorations d'accessibilité {#accessibility-enhancements}
 
 AdvantageScope 2027 inclut plusieurs mises à jour pour rendre l'application plus accessible :

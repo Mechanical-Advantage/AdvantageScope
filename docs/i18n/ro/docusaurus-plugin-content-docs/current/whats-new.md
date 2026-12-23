@@ -147,6 +147,19 @@ Acum este mai ușor să navighezi și să compari câmpurile corespondente într
 
 _Mai sus este prezentată interfața în limba engleză._
 
+## ⏱️ Gestionarea eșantioanelor și a valorilor duplicate {#sample-and-duplicate-value-handling}
+
+AdvantageScope urmărește acum marcajele de timp complete ale eșantioanelor, inclusiv valorile repetate și ciclurile de buclă sincronizate pentru logurile AdvantageKit. Acest lucru aduce câteva îmbunătățiri importante:
+
+- Câmpurile discrete din fila 📉 [Grafic liniar](/tab-reference/line-graph) suportă acum stilul **Eșantioane**, care desenează o liniuță verticală pentru fiecare eșantion înregistrat (liniuțe pe toată înălțimea pentru modificări de valoare, liniuțe mai scurte pentru valori repetate), făcând ușor de observat cadența de publicare și pierderile de date.
+- Fila 📊 [Statistici](/tab-reference/statistics) îți permite acum să alegi între **Ponderat în timp** (implicit, ponderând valorile după durată) și **Per eșantion** (ponderând în mod egal fiecare eșantion înregistrat) pentru fiecare câmp.
+- [Dialogul de export](/overview/log-files/export) include acum modul de marcaje de timp **Toate eșantioanele** în toate formatele (CSV, WPILOG, MCAP) pentru a păstra marcajele de timp ale eșantioanelor repetate, util pentru conversii fără pierderi și instrumente precum SysId.
+- Mesajele de log consecutive identice din fila 💬 [Consolă](/tab-reference/console) sunt acum păstrate în loc să fie deduplicate.
+
+<img src="/img/whats-new/sample-handling-1.webp" alt="Stilul de afișare Eșantioane în fila Grafic liniar, prezentând modificările de valoare și eșantioanele repetate" />
+
+_Mai sus este prezentată interfața în limba engleză._
+
 ## 🤝 Îmbunătățiri de accesibilitate {#accessibility-enhancements}
 
 AdvantageScope 2027 include câteva actualizări pentru a face aplicația mai accesibilă:

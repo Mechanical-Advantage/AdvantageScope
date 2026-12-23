@@ -147,6 +147,19 @@ AdvantageKit replay logları (`RealOutputs` / `ReplayOutputs`), Hoot Replay logl
 
 _Yukarıda İngilizce arayüz gösteriliyor._
 
+## ⏱️ Örnek ve yinelenen değer işleme {#sample-and-duplicate-value-handling}
+
+AdvantageScope artık AdvantageKit logları için yinelenen değerler ve senkronize döngü çevrimleri dahil olmak üzere tüm örnek zaman damgalarını takip eder. Bu sayede birkaç önemli iyileştirme sunar:
+
+- 📉 [Çizgi grafik](/tab-reference/line-graph) sekmesindeki ayrık alanlar artık kaydedilen her örnek için dikey bir işaret çizen (değer değişiklikleri için tam boy, tekrarlanan değerler için daha kısa işaretler) **Örnekler** stilini destekler; böylece yayın sıklığını ve kopmaları kolayca fark edebilirsiniz.
+- 📊 [İstatistikler](/tab-reference/statistics) sekmesi artık her alan için **Zaman ağırlıklı** (varsayılan, değerleri süreye göre ağırlıklandırır) ve **Örnek başına** (kaydedilen her örneği eşit ağırlıklandırır) seçenekleri arasında tercih yapmanıza olanak tanır.
+- [Dışa aktarma penceresi](/overview/log-files/export) artık kayıpsız dönüştürme ve SysId gibi araçlar için yinelenen örnek zaman damgalarını korumak üzere tüm biçimlerde (CSV, WPILOG, MCAP) **Tüm örnekler** zaman damgası modunu içerir.
+- 💬 [Konsol](/tab-reference/console) sekmesindeki ardışık yinelenen log mesajları artık tekilleştirilmek yerine korunur.
+
+<img src="/img/whats-new/sample-handling-1.webp" alt="Çizgi grafik sekmesinde değer değişikliklerini ve yinelenen örnekleri gösteren Örnekler görüntüleme stili" />
+
+_Yukarıda İngilizce arayüz gösteriliyor._
+
 ## 🤝 Erişilebilirlik iyileştirmeleri {#accessibility-enhancements}
 
 AdvantageScope 2027, uygulamayı daha erişilebilir kılmak için çeşitli güncellemeler içerir:

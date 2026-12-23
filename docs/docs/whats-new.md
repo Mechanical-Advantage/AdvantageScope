@@ -131,6 +131,17 @@ It is now easier to navigate and compare matching fields across AdvantageKit rep
 
 <img src="/img/whats-new/related-fields-1.webp" alt="Related fields context menu in AdvantageScope" height="350" />
 
+## ⏱️ Sample & Duplicate Value Handling {#sample-and-duplicate-value-handling}
+
+AdvantageScope now tracks full sample timestamps, including repeated values and synchronized loop cycles for AdvantageKit logs. This enables several key improvements:
+
+- Discrete fields on the 📉 [Line Graph](/tab-reference/line-graph) tab now support a **Samples** style that draws a vertical tick mark for every recorded sample (full-height ticks for value changes, shorter ticks for repeated values), making publish cadence and dropouts easy to spot.
+- The 📊 [Statistics](/tab-reference/statistics) tab now lets you choose between **Time-Weighted** (default, weighting values by duration) and **Per-Sample** (weighting every recorded sample equally) for each field.
+- The [export dialog](/overview/log-files/export) now includes an **All Samples** timestamp mode across all formats (CSV, WPILOG, MCAP) to preserve repeated sample timestamps for lossless conversion and tools like SysId.
+- Repeated consecutive log messages on the 💬 [Console](/tab-reference/console) tab are now preserved instead of deduplicated.
+
+<img src="/img/whats-new/sample-handling-1.webp" alt="Samples display style on the line graph tab showing value changes and repeated samples" />
+
 ## 🤝 Accessibility Enhancements {#accessibility-enhancements}
 
 AdvantageScope 2027 includes several updates to make the application more accessible:

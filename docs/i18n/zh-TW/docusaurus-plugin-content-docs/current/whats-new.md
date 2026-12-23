@@ -147,6 +147,19 @@ _上圖所示為英文介面。_
 
 _上圖所示為英文介面。_
 
+## ⏱️ 取樣與重複數值處理 {#sample-and-duplicate-value-handling}
+
+AdvantageScope 現在會完整追蹤所有取樣的時間戳記，包含重複數值以及 AdvantageKit 日誌中的同步迴圈週期。這帶來了幾項重要改進：
+
+- 📉 [折線圖](/tab-reference/line-graph)分頁中的離散欄位現在支援**取樣**樣式，會為每筆記錄的取樣繪製一條垂直刻度線（數值變更時為全高刻度線，重複數值時為較短刻度線），方便觀察發布頻率與資料中斷情況。
+- 在📊 [統計資料](/tab-reference/statistics)分頁中，現在可針對每個欄位選擇**時間加權**（預設，依持續時間對數值加權）或**逐筆取樣**（對每筆記錄的取樣賦予相同權重）。
+- [匯出對話方塊](/overview/log-files/export)現已在所有格式（CSV、WPILOG、MCAP）中加入**所有取樣**時間戳記模式，以保留重複取樣的時間戳記，滿足無損轉換以及 SysId 等工具的需求。
+- 💬 [主控台](/tab-reference/console)分頁中連續重複的日誌訊息現在會完整保留，不再自動去除重複項目。
+
+<img src="/img/whats-new/sample-handling-1.webp" alt="折線圖分頁上的取樣顯示樣式，展示數值變更與重複取樣" />
+
+_上圖所示為英文介面。_
+
 ## 🤝 無障礙功能強化 {#accessibility-enhancements}
 
 AdvantageScope 2027 包含多項更新，提升應用程式的無障礙體驗：
