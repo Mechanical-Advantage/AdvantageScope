@@ -260,7 +260,9 @@ export default class Timeline {
     if (selectedTime !== null) markTime(selectedTime, 1);
 
     // Draw tick marks
-    let helpText = t("hub.timelineScrollToZoom");
+    let helpText = t(
+      window.matchMedia("(pointer: coarse)").matches ? "hub.timelinePinchToZoom" : "hub.timelineScrollToZoom"
+    );
     context.font = helpFont;
     let helpTextWidth = context.measureText(helpText).width;
 

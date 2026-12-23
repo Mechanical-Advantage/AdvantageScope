@@ -361,6 +361,7 @@ hub:
   updateAvailable: "Actualizare disponibilă"
   shareFeedback: "Trimite feedback"
   timelineScrollToZoom: "Derulează cronologia pentru a mări"
+  timelinePinchToZoom: "Ciupește cronologia pentru a mări"
 
   logs:
     statusLoading: "Se încarcă"
@@ -551,6 +552,7 @@ hub:
     differentiated: "Derivat"
     integrated: "Integrat"
     helpScrollToZoom: "Derulează pentru a mări"
+    helpPinchToZoom: "Ciupește pentru a mări"
     helpDragToPan: "Trage pentru a panorama"
     robotMode:
       disabled: "Dezactivat"

@@ -346,6 +346,7 @@ hub:
   updateAvailable: "अपडेट उपलब्ध है"
   shareFeedback: "प्रतिक्रिया साझा करें"
   timelineScrollToZoom: "ज़ूम करने के लिए टाइमलाइन स्क्रॉल करें"
+  timelinePinchToZoom: "ज़ूम करने के लिए टाइमलाइन पिंच करें"
 
   logs:
     statusLoading: "लोड हो रहा है"
@@ -529,6 +530,7 @@ hub:
     differentiated: "डिफरेंशिएटेड"
     integrated: "इंटीग्रेटेड"
     helpScrollToZoom: "ज़ूम करने के लिए स्क्रॉल करें"
+    helpPinchToZoom: "ज़ूम करने के लिए पिंच करें"
     helpDragToPan: "पैन करने के लिए ड्रैग करें"
     robotMode:
       disabled: "डिसेबल्ड"

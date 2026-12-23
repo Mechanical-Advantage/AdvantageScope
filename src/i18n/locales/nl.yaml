@@ -346,6 +346,7 @@ hub:
   updateAvailable: "Update beschikbaar"
   shareFeedback: "Feedback geven"
   timelineScrollToZoom: "Scrol tijdlijn om te zoomen"
+  timelinePinchToZoom: "Knijp op tijdlijn om te zoomen"
 
   logs:
     statusLoading: "Laden"
@@ -529,6 +530,7 @@ hub:
     differentiated: "Gedifferentieerd"
     integrated: "Geïntegreerd"
     helpScrollToZoom: "Scrol om te zoomen"
+    helpPinchToZoom: "Knijp om te zoomen"
     helpDragToPan: "Sleep om te pannen"
     robotMode:
       disabled: "Uitgeschakeld"

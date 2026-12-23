@@ -361,6 +361,7 @@ hub:
   updateAvailable: "עדכון זמין"
   shareFeedback: "שיתוף משוב"
   timelineScrollToZoom: "יש לגלול על ציר הזמן כדי להתקרב/להתרחק"
+  timelinePinchToZoom: "יש לצבוט על ציר הזמן כדי להתקרב/להתרחק"
 
   logs:
     statusLoading: "טוען"
@@ -551,6 +552,7 @@ hub:
     differentiated: "נגזר"
     integrated: "עבר אינטגרציה"
     helpScrollToZoom: "יש לגלול כדי להתקרב/להתרחק"
+    helpPinchToZoom: "יש לצבוט כדי להתקרב/להתרחק"
     helpDragToPan: "יש לגרור כדי להזיז"
     robotMode:
       disabled: "מושבת"

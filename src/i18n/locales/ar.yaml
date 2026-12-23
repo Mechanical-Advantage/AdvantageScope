@@ -376,6 +376,7 @@ hub:
   updateAvailable: "تحديث متاح"
   shareFeedback: "مشاركة الملاحظات"
   timelineScrollToZoom: "مرّر على المخطط الزمني للتكبير/التصغير"
+  timelinePinchToZoom: "قرّب أو باعد بأصابعك على المخطط الزمني للتكبير/التصغير"
 
   logs:
     statusLoading: "جاري التحميل"
@@ -587,6 +588,7 @@ hub:
     differentiated: "مُشتق"
     integrated: "مُكامل"
     helpScrollToZoom: "التمرير للتكبير/التصغير"
+    helpPinchToZoom: "الضم والتبعيد للتكبير/التصغير"
     helpDragToPan: "السحب للتحريك"
     robotMode:
       disabled: "معطّل"
