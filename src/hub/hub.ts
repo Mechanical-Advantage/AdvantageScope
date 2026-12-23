@@ -253,6 +253,7 @@ function dragMove(x: number, y: number) {
   }
 }
 window.addEventListener("pointermove", (event) => {
+  if (!event.isPrimary || event.pointerType === "touch") return;
   dragMove(event.clientX, event.clientY);
 });
 window.addEventListener(
@@ -278,14 +279,18 @@ function dragEnd() {
     );
   }
 }
-window.addEventListener("pointerup", () => {
+window.addEventListener("pointerup", (event) => {
+  if (!event.isPrimary || event.pointerType === "touch") return;
   dragEnd();
 });
-window.addEventListener("pointercancel", () => {
+window.addEventListener("pointercancel", (event) => {
+  if (!event.isPrimary || event.pointerType === "touch") return;
   dragEnd();
 });
-window.addEventListener("touchend", () => {
-  dragEnd();
+window.addEventListener("touchend", (event) => {
+  if (event.touches.length === 0) {
+    dragEnd();
+  }
 });
 window.addEventListener("touchcancel", () => {
   dragEnd();
@@ -720,7 +725,7 @@ async function handleMainMessage(message: NamedMessage) {
             window.selection.finishGrabZoom();
             break;
           case "applyTimelineScroll":
-            window.selection.applyTimelineScroll(args[0], args[1], args[2]);
+            window.selection.applyTimelineScroll(args[0], args[1], args[2], args[3]);
             break;
         }
       }

@@ -85,6 +85,7 @@ export default class Sidebar {
   private tuningValueCache: { [key: string]: string } = {};
   private updateMetadataCallbacks: (() => void)[] = [];
   private updateLoadingCallbacks: ((loadingFields: Set<string>) => void)[] = [];
+  private cancelActiveTouchDrag: (() => void) | null = null;
 
   constructor(getFilenames: () => string[]) {
     this.getFilenames = getFilenames;
@@ -160,6 +161,12 @@ export default class Sidebar {
     // Set up shadow when scrolling
     this.SIDEBAR.addEventListener("scroll", () => {
       this.SIDEBAR_SHADOW.style.opacity = this.SIDEBAR.scrollTop === 0 ? "0" : "1";
+      this.cancelActiveTouchDrag?.();
+    });
+    window.addEventListener("drag-update", (event) => {
+      if ((event as CustomEvent).detail.end) {
+        this.SIDEBAR.style.overflow = "";
+      }
     });
 
     // Menu bar
@@ -855,12 +862,15 @@ export default class Sidebar {
             touchDragTimer = null;
           }
           touchStartPos = null;
+          if (this.cancelActiveTouchDrag === cancelTouchDragTimer) {
+            this.cancelActiveTouchDrag = null;
+          }
         };
         label.addEventListener(
           "touchstart",
           (event) => {
+            cancelTouchDragTimer();
             if (event.targetTouches.length !== 1) {
-              cancelTouchDragTimer();
               return;
             }
             let touch = event.targetTouches[0];
@@ -869,10 +879,20 @@ export default class Sidebar {
             let startY = touch.clientY;
             let offsetX = startX - rect.x;
             let offsetY = startY - rect.y;
+            let startScrollTop = this.SIDEBAR.scrollTop;
+            let startScrollLeft = this.SIDEBAR.scrollLeft;
             touchStartPos = [startX, startY];
+            this.cancelActiveTouchDrag = cancelTouchDragTimer;
             touchDragTimer = setTimeout(() => {
               touchDragTimer = null;
               touchStartPos = null;
+              if (this.cancelActiveTouchDrag === cancelTouchDragTimer) {
+                this.cancelActiveTouchDrag = null;
+              }
+              if (this.SIDEBAR.scrollTop !== startScrollTop || this.SIDEBAR.scrollLeft !== startScrollLeft) {
+                return;
+              }
+              this.SIDEBAR.style.overflow = "hidden";
               dragEvent(startX, startY, offsetX, offsetY);
             }, 250);
           },
