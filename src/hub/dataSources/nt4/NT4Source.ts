@@ -289,7 +289,7 @@ export default class NT4Source extends LiveDataSource {
           if (!this.log || !this.client || topic.name === "") return;
 
           let key = this.getKeyFromTopic(topic);
-          let timestamp = Math.max(timestamp_us, this.log.getTimestampRange()[0]) / 1000000;
+          let timestamp = Math.max(timestamp_us / 1000000, this.log.getTimestampRange()[0]);
 
           let updated = false;
           switch (topic.type) {
