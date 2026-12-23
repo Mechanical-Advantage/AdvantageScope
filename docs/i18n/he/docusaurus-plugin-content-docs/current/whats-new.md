@@ -33,7 +33,7 @@ AdvantageScope 2027 בנויה לפעולה חלקה עם בקר הרובוט ה
 
 ## 🎮 FIRST Driver Station {#first-driver-station}
 
-AdvantageScope משתלבת באופן הדוק עם [FIRST Driver Station](https://docs.wpilib.org/en/latest/docs/software/firstdriverstation) החדשה כדי לייעל את אבחון המשחקים:
+AdvantageScope משתלבת באופן הדוק עם [FIRST Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) החדשה כדי לייעל את אבחון המשחקים:
 
 - [AdvantageScope Lite](/more-features/advantagescope-lite) נגישה ישירות מתפריט ההגדרות של FIRST Driver Station לניתוח קובצי WPILOG שנוצרו על ידי ה-DS.
 - השתמשו באפליקציית שולחן העבודה כדי להזרים בזמן אמת את מצב המשחק, מדדי תקשורת, מתח סוללה וקלט ג'ויסטיקים מ-Driver Station מקומי ללא כל הגדרה.

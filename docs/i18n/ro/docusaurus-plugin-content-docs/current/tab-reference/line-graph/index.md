@@ -51,7 +51,7 @@ Derivatele sunt calculate folosind [diferența finită](https://ro.wikipedia.org
 
 ## Alerte {#alerts}
 
-Poți vizualiza datele din API-ul WPILib pentru [alerte](https://docs.wpilib.org/en/latest/docs/software/telemetry/persistent-alerts.html) trăgând grupul de alerte în secțiunea „Câmpuri discrete”. Mai jos este prezentat un exemplu de vizualizare.
+Poți vizualiza datele din API-ul WPILib pentru [alerte](https://docs.wpilib.org/en/stable/docs/software/telemetry/persistent-alerts.html) trăgând grupul de alerte în secțiunea „Câmpuri discrete”. Mai jos este prezentat un exemplu de vizualizare.
 
 <img src="/img/tab-reference/line-graph/line-graph-4.webp" alt="Vizualizare alerte" />
 

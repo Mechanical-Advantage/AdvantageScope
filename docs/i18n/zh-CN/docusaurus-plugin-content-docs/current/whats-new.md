@@ -33,7 +33,7 @@ AdvantageScope 2027 专为与全新 Systemcore 机器人控制器和 WPILib 2027
 
 ## 🎮 FIRST Driver Station {#first-driver-station}
 
-AdvantageScope 与全新 [FIRST Driver Station](https://docs.wpilib.org/en/latest/docs/software/firstdriverstation) 深度集成，简化赛场诊断流程：
+AdvantageScope 与全新 [FIRST Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) 深度集成，简化赛场诊断流程：
 
 - 可直接从 FIRST Driver Station 设置菜单打开 [AdvantageScope Lite](/more-features/advantagescope-lite)，分析由 DS 生成的 WPILOG 文件。
 - 使用桌面应用无需任何配置即可从本地操控站实时串流比赛状态、通信指标、电池电压和控制器输入。

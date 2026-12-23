@@ -51,7 +51,7 @@ AdvantageScope 可自動對數值進行積分或微分，時間差一律以秒�
 
 ## 警示 {#alerts}
 
-將警示群組拖曳到「離散欄位」區段，即可將 WPILib [警示 (Alerts)](https://docs.wpilib.org/en/latest/docs/software/telemetry/persistent-alerts.html) API 的資料視覺化，範例如下所示。
+將警示群組拖曳到「離散欄位」區段，即可將 WPILib [警示 (Alerts)](https://docs.wpilib.org/en/stable/docs/software/telemetry/persistent-alerts.html) API 的資料視覺化，範例如下所示。
 
 <img src="/img/tab-reference/line-graph/line-graph-4.webp" alt="警示視覺化" />
 

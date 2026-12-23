@@ -4,7 +4,7 @@ sidebar_position: 3
 
 # 🕹️ Kontrolü ele alma: DS ve joystickler
 
-Sürücü girişlerini ve iletişim sağlığını anlamak, sahadaki sorunları ayıklarken kritik öneme sahiptir. AdvantageScope, [FIRST Driver Station](https://docs.wpilib.org/tr/latest/docs/software/firstdriverstation) ile sorunsuz entegrasyon sunarak canlı tanılamayı izlemenize, Driver Station loglarını incelemenize ve kontrolcü girişlerini görselleştirmenize olanak tanır.
+Sürücü girişlerini ve iletişim sağlığını anlamak, sahadaki sorunları ayıklarken kritik öneme sahiptir. AdvantageScope, [FIRST Driver Station](https://docs.wpilib.org/tr/stable/docs/software/firstdriverstation) ile sorunsuz entegrasyon sunarak canlı tanılamayı izlemenize, Driver Station loglarını incelemenize ve kontrolcü girişlerini görselleştirmenize olanak tanır.
 
 Bu eğitimde şunları öğreneceksiniz:
 

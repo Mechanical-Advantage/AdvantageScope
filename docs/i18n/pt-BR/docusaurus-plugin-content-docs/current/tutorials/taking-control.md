@@ -4,7 +4,7 @@ sidebar_position: 3
 
 # 🕹️ Assumindo o controle: DS e joysticks
 
-Entender as entradas do piloto e a integridade da comunicação é fundamental ao depurar problemas em campo. O AdvantageScope oferece integração direta com a [FIRST Driver Station](https://docs.wpilib.org/pt/latest/docs/software/firstdriverstation), permitindo monitorar diagnósticos ao vivo, inspecionar logs da Driver Station e visualizar entradas de controles.
+Entender as entradas do piloto e a integridade da comunicação é fundamental ao depurar problemas em campo. O AdvantageScope oferece integração direta com a [FIRST Driver Station](https://docs.wpilib.org/pt/stable/docs/software/firstdriverstation), permitindo monitorar diagnósticos ao vivo, inspecionar logs da Driver Station e visualizar entradas de controles.
 
 Neste tutorial, você aprenderá a:
 

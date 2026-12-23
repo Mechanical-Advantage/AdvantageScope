@@ -33,7 +33,7 @@ AdvantageScope 2027, yeni Systemcore robot kontrolcüsü ve WPILib 2027 ile soru
 
 ## 🎮 FIRST Driver Station {#first-driver-station}
 
-AdvantageScope, maç tanılamasını kolaylaştırmak için yeni [FIRST Driver Station](https://docs.wpilib.org/tr/latest/docs/software/firstdriverstation) ile yakından entegre olur:
+AdvantageScope, maç tanılamasını kolaylaştırmak için yeni [FIRST Driver Station](https://docs.wpilib.org/tr/stable/docs/software/firstdriverstation) ile yakından entegre olur:
 
 - DS tarafından üretilen WPILOG dosyalarını analiz etmek için FIRST Driver Station ayarlar menüsünden doğrudan [AdvantageScope Lite](/more-features/advantagescope-lite)'a erişilebilir.
 - Yerel bir Driver Station'dan gerçek zamanlı maç durumunu, iletişim metriklerini, akü voltajını ve joystick girişlerini sıfır yapılandırmayla aktarmak için masaüstü uygulamasını kullanın.

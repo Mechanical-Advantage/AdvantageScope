@@ -51,7 +51,7 @@ As derivadas são calculadas pela [diferença finita](https://pt.wikipedia.org/w
 
 ## Alertas {#alerts}
 
-Os dados da API de [alertas](https://docs.wpilib.org/pt/latest/docs/software/telemetry/persistent-alerts.html) da WPILib podem ser visualizados arrastando o grupo de alertas para a seção "Campos discretos". Um exemplo de visualização é exibido abaixo.
+Os dados da API de [alertas](https://docs.wpilib.org/pt/stable/docs/software/telemetry/persistent-alerts.html) da WPILib podem ser visualizados arrastando o grupo de alertas para a seção "Campos discretos". Um exemplo de visualização é exibido abaixo.
 
 <img src="/img/tab-reference/line-graph/line-graph-4.webp" alt="Visualização de alertas" />
 

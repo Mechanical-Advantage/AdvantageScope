@@ -51,7 +51,7 @@ AdvantageScope мәндерді автоматты түрде интегралд
 
 ## Ескертулер {#alerts}
 
-WPILib [ескертулер](https://docs.wpilib.org/en/latest/docs/software/telemetry/persistent-alerts.html) API деректерін ескертулер тобын «Дискретті өрістер» бөліміне сүйреп апару арқылы визуализациялауға болады. Мысал төменде көрсетілген.
+WPILib [ескертулер](https://docs.wpilib.org/en/stable/docs/software/telemetry/persistent-alerts.html) API деректерін ескертулер тобын «Дискретті өрістер» бөліміне сүйреп апару арқылы визуализациялауға болады. Мысал төменде көрсетілген.
 
 <img src="/img/tab-reference/line-graph/line-graph-4.webp" alt="Ескертулер визуализациясы" />
 

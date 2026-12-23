@@ -33,7 +33,7 @@ AdvantageScope 2027 is gebouwd voor naadloze samenwerking met de nieuwe Systemco
 
 ## 🎮 FIRST Driver Station {#first-driver-station}
 
-AdvantageScope integreert nauw met het nieuwe [FIRST Driver Station](https://docs.wpilib.org/en/latest/docs/software/firstdriverstation) om wedstrijddiagnostiek te stroomlijnen:
+AdvantageScope integreert nauw met het nieuwe [FIRST Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) om wedstrijddiagnostiek te stroomlijnen:
 
 - [AdvantageScope Lite](/more-features/advantagescope-lite) is rechtstreeks toegankelijk vanuit het instellingenmenu van het FIRST Driver Station om WPILOG-bestanden van het DS te analyseren.
 - Gebruik de desktopapp om realtime wedstrijdstatus, communicatiestatistieken, batterijspanning en joystickinvoer te streamen vanaf een lokaal Driver Station zonder enige configuratie.

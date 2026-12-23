@@ -33,7 +33,7 @@ AdvantageScope 2027 नए Systemcore रोबोट कंट्रोलर �
 
 ## 🎮 FIRST ड्राइवर स्टेशन {#first-driver-station}
 
-मैच डायग्नोस्टिक्स को सुव्यवस्थित करने के लिए AdvantageScope नए [FIRST ड्राइवर स्टेशन](https://docs.wpilib.org/en/latest/docs/software/firstdriverstation) के साथ गहराई से एकीकृत होता है:
+मैच डायग्नोस्टिक्स को सुव्यवस्थित करने के लिए AdvantageScope नए [FIRST ड्राइवर स्टेशन](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) के साथ गहराई से एकीकृत होता है:
 
 - DS द्वारा बनाई गई WPILOG फ़ाइलों का विश्लेषण करने के लिए [AdvantageScope लाइट](/more-features/advantagescope-lite) सीधे FIRST ड्राइवर स्टेशन सेटिंग्स मेनू से उपलब्ध है।
 - बिना किसी कॉन्फ़िगरेशन के लोकल ड्राइवर स्टेशन से रीयल-टाइम मैच स्टेट, कॉम्स मेट्रिक्स, बैटरी वोल्टेज और जॉयस्टिक इनपुट स्ट्रीम करने के लिए डेस्कटॉप ऐप का उपयोग करें।

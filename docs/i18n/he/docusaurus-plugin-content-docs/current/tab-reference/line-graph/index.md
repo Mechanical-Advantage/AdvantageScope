@@ -51,7 +51,7 @@ AdvantageScope יכולה לחשב אינטגרציה או גזירה של ער�
 
 ## התראות {#alerts}
 
-ניתן להציג נתונים מ-API [ההתראות](https://docs.wpilib.org/en/latest/docs/software/telemetry/persistent-alerts.html) של WPILib על ידי גרירת קבוצת ההתראות לאזור "שדות בדידים". דוגמה לתצוגה מופיעה למטה.
+ניתן להציג נתונים מ-API [ההתראות](https://docs.wpilib.org/en/stable/docs/software/telemetry/persistent-alerts.html) של WPILib על ידי גרירת קבוצת ההתראות לאזור "שדות בדידים". דוגמה לתצוגה מופיעה למטה.
 
 <img src="/img/tab-reference/line-graph/line-graph-4.webp" alt="הצגת התראות בגרף" />
 

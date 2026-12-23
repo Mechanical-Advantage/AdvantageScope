@@ -4,7 +4,7 @@ sidebar_position: 3
 
 # 🎮 FIRST Driver Station {#first-driver-station}
 
-AdvantageScope משתלבת באופן הדוק עם [FIRST Driver Station](https://docs.wpilib.org/en/latest/docs/software/firstdriverstation) כדי לפשט את הניטור החי במהלך משחקים ואת ניתוח קובצי היומן לאחר המשחק. אפשר להשתמש בה הן ישירות בתוך FIRST Driver Station (באמצעות [AdvantageScope Lite](/more-features/advantagescope-lite)) והן דרך אפליקציית שולחן העבודה של AdvantageScope.
+AdvantageScope משתלבת באופן הדוק עם [FIRST Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) כדי לפשט את הניטור החי במהלך משחקים ואת ניתוח קובצי היומן לאחר המשחק. אפשר להשתמש בה הן ישירות בתוך FIRST Driver Station (באמצעות [AdvantageScope Lite](/more-features/advantagescope-lite)) והן דרך אפליקציית שולחן העבודה של AdvantageScope.
 
 ## גישה ל-AdvantageScope מתוך Driver Station {#accessing-from-ds}
 

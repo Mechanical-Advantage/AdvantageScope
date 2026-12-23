@@ -4,7 +4,7 @@ sidebar_position: 3
 
 # 🎮 FIRST ड्राइवर स्टेशन {#first-driver-station}
 
-लाइव मैच मॉनिटरिंग और मैच के बाद लॉग विश्लेषण को आसान बनाने के लिए AdvantageScope, [FIRST ड्राइवर स्टेशन](https://docs.wpilib.org/en/latest/docs/software/firstdriverstation) के साथ गहराई से एकीकृत है। आप इसका उपयोग सीधे FIRST ड्राइवर स्टेशन के अंदर ([AdvantageScope लाइट](/more-features/advantagescope-lite) के माध्यम से) और AdvantageScope डेस्कटॉप ऐप दोनों के ज़रिए कर सकते हैं।
+लाइव मैच मॉनिटरिंग और मैच के बाद लॉग विश्लेषण को आसान बनाने के लिए AdvantageScope, [FIRST ड्राइवर स्टेशन](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) के साथ गहराई से एकीकृत है। आप इसका उपयोग सीधे FIRST ड्राइवर स्टेशन के अंदर ([AdvantageScope लाइट](/more-features/advantagescope-lite) के माध्यम से) और AdvantageScope डेस्कटॉप ऐप दोनों के ज़रिए कर सकते हैं।
 
 ## ड्राइवर स्टेशन से AdvantageScope खोलना {#accessing-from-ds}
 

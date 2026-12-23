@@ -33,7 +33,7 @@ O [AdvantageScope Lite](/more-features/advantagescope-lite) leva as ferramentas 
 
 ## 🎮 FIRST Driver Station {#first-driver-station}
 
-O AdvantageScope integra-se perfeitamente com a nova [FIRST Driver Station](https://docs.wpilib.org/pt/latest/docs/software/firstdriverstation) para agilizar o diagnóstico de partidas:
+O AdvantageScope integra-se perfeitamente com a nova [FIRST Driver Station](https://docs.wpilib.org/pt/stable/docs/software/firstdriverstation) para agilizar o diagnóstico de partidas:
 
 - O [AdvantageScope Lite](/more-features/advantagescope-lite) pode ser acessado diretamente no menu de configurações da FIRST Driver Station para analisar arquivos WPILOG produzidos pela DS.
 - Use o aplicativo para desktop para transmitir em tempo real o estado da partida, métricas de comunicação, tensão da bateria e entradas de joysticks de uma Driver Station local sem nenhuma configuração.

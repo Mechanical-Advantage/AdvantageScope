@@ -4,7 +4,7 @@ sidebar_position: 3
 
 # 🎮 FIRST 操控站 {#first-driver-station}
 
-AdvantageScope 与 [FIRST 操控站 (FIRST Driver Station)](https://docs.wpilib.org/en/latest/docs/software/firstdriverstation) 深度集成，可简化比赛实时监控与赛后日志分析。你既可以直接在 FIRST 操控站内使用（通过 [AdvantageScope Lite](/more-features/advantagescope-lite)），也可以通过 AdvantageScope 桌面应用使用。
+AdvantageScope 与 [FIRST 操控站 (FIRST Driver Station)](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) 深度集成，可简化比赛实时监控与赛后日志分析。你既可以直接在 FIRST 操控站内使用（通过 [AdvantageScope Lite](/more-features/advantagescope-lite)），也可以通过 AdvantageScope 桌面应用使用。
 
 ## 从操控站访问 AdvantageScope {#accessing-from-ds}
 

@@ -45,7 +45,7 @@ Derivatives are calculated using the [finite difference](https://en.wikipedia.or
 
 ## Alerts {#alerts}
 
-Data from the WPILib [alerts](https://docs.wpilib.org/en/latest/docs/software/telemetry/persistent-alerts.html) API can be visualized by dragging the alerts group into the "Discrete Fields" section. An example visualization is shown below.
+Data from the WPILib [alerts](https://docs.wpilib.org/en/stable/docs/software/telemetry/persistent-alerts.html) API can be visualized by dragging the alerts group into the "Discrete Fields" section. An example visualization is shown below.
 
 <img src="/img/tab-reference/line-graph/line-graph-4.webp" alt="Alerts visualization" />
 

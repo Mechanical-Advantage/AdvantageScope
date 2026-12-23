@@ -33,7 +33,7 @@ AdvantageScope 2027 is built for seamless operation with the new Systemcore robo
 
 ## 🎮 FIRST Driver Station {#first-driver-station}
 
-AdvantageScope integrates closely with the new [FIRST Driver Station](https://docs.wpilib.org/en/latest/docs/software/firstdriverstation) to streamline match diagnostics:
+AdvantageScope integrates closely with the new [FIRST Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) to streamline match diagnostics:
 
 - [AdvantageScope Lite](/more-features/advantagescope-lite) is accessible directly from the FIRST Driver Station settings menu to analyze WPILOG files produced by the DS.
 - Use the desktop app to stream real-time match state, comms metrics, battery voltage, and joystick inputs from a local Driver Station with zero configuration.

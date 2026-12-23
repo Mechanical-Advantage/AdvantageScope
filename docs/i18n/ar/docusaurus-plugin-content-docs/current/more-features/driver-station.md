@@ -4,7 +4,7 @@ sidebar_position: 3
 
 # 🎮 محطة السائق FIRST {#first-driver-station}
 
-يتكامل AdvantageScope بشكل وثيق مع [محطة السائق FIRST (FIRST Driver Station)](https://docs.wpilib.org/en/latest/docs/software/firstdriverstation) لتبسيط مراقبة المباريات المباشرة وتحليل السجلات بعد المباراة. يمكنك استخدامه مباشرة داخل محطة السائق FIRST (عبر [AdvantageScope Lite](/more-features/advantagescope-lite)) أو من خلال تطبيق سطح المكتب AdvantageScope.
+يتكامل AdvantageScope بشكل وثيق مع [محطة السائق FIRST (FIRST Driver Station)](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) لتبسيط مراقبة المباريات المباشرة وتحليل السجلات بعد المباراة. يمكنك استخدامه مباشرة داخل محطة السائق FIRST (عبر [AdvantageScope Lite](/more-features/advantagescope-lite)) أو من خلال تطبيق سطح المكتب AdvantageScope.
 
 ## الوصول إلى AdvantageScope من محطة السائق {#accessing-from-ds}
 

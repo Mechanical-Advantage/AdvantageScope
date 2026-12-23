@@ -51,7 +51,7 @@ _Выше показан интерфейс на английском языке
 
 ## Оповещения {#alerts}
 
-Данные из API [оповещений (alerts)](https://docs.wpilib.org/en/latest/docs/software/telemetry/persistent-alerts.html) WPILib можно визуализировать, перетащив группу оповещений в раздел «Дискретные поля». Пример визуализации показан ниже.
+Данные из API [оповещений (alerts)](https://docs.wpilib.org/en/stable/docs/software/telemetry/persistent-alerts.html) WPILib можно визуализировать, перетащив группу оповещений в раздел «Дискретные поля». Пример визуализации показан ниже.
 
 <img src="/img/tab-reference/line-graph/line-graph-4.webp" alt="Визуализация оповещений" />
 

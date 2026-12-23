@@ -4,7 +4,7 @@ sidebar_position: 3
 
 # 🎮 FIRST Driver Station {#first-driver-station}
 
-AdvantageScope integrates closely with the [FIRST Driver Station](https://docs.wpilib.org/en/latest/docs/software/firstdriverstation) to simplify live match monitoring and post-match log analysis. It can be used both directly inside the FIRST Driver Station (via [AdvantageScope Lite](/more-features/advantagescope-lite)) and through the AdvantageScope desktop application.
+AdvantageScope integrates closely with the [FIRST Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) to simplify live match monitoring and post-match log analysis. It can be used both directly inside the FIRST Driver Station (via [AdvantageScope Lite](/more-features/advantagescope-lite)) and through the AdvantageScope desktop application.
 
 ## Accessing AdvantageScope from the Driver Station {#accessing-from-ds}
 

@@ -4,7 +4,7 @@ sidebar_position: 3
 
 # 🎮 Console de pilotage FIRST {#first-driver-station}
 
-AdvantageScope s'intègre étroitement à la [console de pilotage FIRST](https://docs.wpilib.org/en/latest/docs/software/firstdriverstation) afin de simplifier la surveillance en direct des matchs et l'analyse des journaux après match. Vous pouvez l'utiliser aussi bien directement dans la console de pilotage FIRST (via [AdvantageScope Lite](/more-features/advantagescope-lite)) que dans l'application de bureau d'AdvantageScope.
+AdvantageScope s'intègre étroitement à la [console de pilotage FIRST](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) afin de simplifier la surveillance en direct des matchs et l'analyse des journaux après match. Vous pouvez l'utiliser aussi bien directement dans la console de pilotage FIRST (via [AdvantageScope Lite](/more-features/advantagescope-lite)) que dans l'application de bureau d'AdvantageScope.
 
 ## Accéder à AdvantageScope depuis la console de pilotage {#accessing-from-ds}
 

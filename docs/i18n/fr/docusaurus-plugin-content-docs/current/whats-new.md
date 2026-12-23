@@ -33,7 +33,7 @@ AdvantageScope 2027 est conçu pour fonctionner de manière fluide avec le nouve
 
 ## 🎮 FIRST Driver Station {#first-driver-station}
 
-AdvantageScope s'intègre étroitement avec la nouvelle [FIRST Driver Station](https://docs.wpilib.org/fr/latest/docs/software/firstdriverstation) pour simplifier les diagnostics de match :
+AdvantageScope s'intègre étroitement avec la nouvelle [FIRST Driver Station](https://docs.wpilib.org/fr/stable/docs/software/firstdriverstation) pour simplifier les diagnostics de match :
 
 - [AdvantageScope Lite](/more-features/advantagescope-lite) est accessible directement depuis le menu des paramètres de la FIRST Driver Station pour analyser les fichiers WPILOG produits par la DS.
 - Utilisez l'application de bureau pour diffuser en temps réel l'état du match, les métriques de communication, la tension de la batterie et les entrées des manettes depuis une console de pilotage locale sans aucune configuration.

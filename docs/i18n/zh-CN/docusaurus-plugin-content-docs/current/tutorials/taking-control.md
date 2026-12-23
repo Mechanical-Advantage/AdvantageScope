@@ -4,7 +4,7 @@ sidebar_position: 3
 
 # 🕹️ 掌握控制：DS 与控制器
 
-在排查赛场上的问题时，了解驾驶员输入与通信健康状况至关重要。AdvantageScope 与 [FIRST Driver Station](https://docs.wpilib.org/en/latest/docs/software/firstdriverstation) 无缝集成，让你可以监控实时诊断数据、检查操控站日志并可视化控制器输入。
+在排查赛场上的问题时，了解驾驶员输入与通信健康状况至关重要。AdvantageScope 与 [FIRST Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) 无缝集成，让你可以监控实时诊断数据、检查操控站日志并可视化控制器输入。
 
 在本教程中，你将学习如何：
 

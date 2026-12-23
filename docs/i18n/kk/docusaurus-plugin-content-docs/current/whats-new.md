@@ -33,7 +33,7 @@ AdvantageScope 2027 жаңа Systemcore робот контроллерімен 
 
 ## 🎮 FIRST Driver Station {#first-driver-station}
 
-AdvantageScope матч диагностикасын жеңілдету үшін жаңа [FIRST Driver Station](https://docs.wpilib.org/en/latest/docs/software/firstdriverstation) қолданбасымен тығыз біріктірілген:
+AdvantageScope матч диагностикасын жеңілдету үшін жаңа [FIRST Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) қолданбасымен тығыз біріктірілген:
 
 - DS жасаған WPILOG файлдарын талдау үшін [AdvantageScope Lite](/more-features/advantagescope-lite) нұсқасына тікелей FIRST Driver Station параметрлер мәзірінен кіруге болады.
 - Ешқандай баптаусыз жергілікті Driver Station қолданбасынан нақты уақыттағы матч күйін, байланыс көрсеткіштерін, батарея кернеуін және джойстик кірістерін трансляциялау үшін жұмыс үстелі қолданбасын пайдаланыңыз.

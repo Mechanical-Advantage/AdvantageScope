@@ -51,7 +51,7 @@ _تظهر في الصورة أعلاه الواجهة باللغة الإنجل�
 
 ## التنبيهات {#alerts}
 
-يمكنك عرض بيانات واجهة برمجة تطبيقات [التنبيهات](https://docs.wpilib.org/en/latest/docs/software/telemetry/persistent-alerts.html) في WPILib بسحب مجموعة التنبيهات إلى قسم «حقول منفصلة». يظهر مثال على ذلك أدناه.
+يمكنك عرض بيانات واجهة برمجة تطبيقات [التنبيهات](https://docs.wpilib.org/en/stable/docs/software/telemetry/persistent-alerts.html) في WPILib بسحب مجموعة التنبيهات إلى قسم «حقول منفصلة». يظهر مثال على ذلك أدناه.
 
 <img src="/img/tab-reference/line-graph/line-graph-4.webp" alt="عرض التنبيهات" />
 

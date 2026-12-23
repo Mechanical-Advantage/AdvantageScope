@@ -4,7 +4,7 @@ sidebar_position: 3
 
 # 🎮 FIRST Driver Station {#first-driver-station}
 
-AdvantageScope тесно интегрируется с [FIRST Driver Station](https://docs.wpilib.org/en/latest/docs/software/firstdriverstation), упрощая мониторинг матчей в реальном времени и анализ логов после матча. Приложение можно использовать как непосредственно внутри FIRST Driver Station (через [AdvantageScope Lite](/more-features/advantagescope-lite)), так и через настольное приложение AdvantageScope.
+AdvantageScope тесно интегрируется с [FIRST Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation), упрощая мониторинг матчей в реальном времени и анализ логов после матча. Приложение можно использовать как непосредственно внутри FIRST Driver Station (через [AdvantageScope Lite](/more-features/advantagescope-lite)), так и через настольное приложение AdvantageScope.
 
 ## Доступ к AdvantageScope из Driver Station {#accessing-from-ds}
 

@@ -33,7 +33,7 @@ sidebar_position: 2
 
 ## 🎮 FIRST Driver Station {#first-driver-station}
 
-يتكامل AdvantageScope بشكل وثيق مع [FIRST Driver Station](https://docs.wpilib.org/en/latest/docs/software/firstdriverstation) الجديد لتبسيط تشخيص المباريات:
+يتكامل AdvantageScope بشكل وثيق مع [FIRST Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) الجديد لتبسيط تشخيص المباريات:
 
 - يمكن الوصول إلى [AdvantageScope Lite](/more-features/advantagescope-lite) مباشرة من قائمة إعدادات FIRST Driver Station لتحليل ملفات WPILOG التي ينتجها DS.
 - استخدم تطبيق سطح المكتب لبث حالة المباراة ومقاييس الاتصال وجهد البطارية ومدخلات أذرع التحكم في الوقت الفعلي من Driver Station محلي دون أي إعداد.

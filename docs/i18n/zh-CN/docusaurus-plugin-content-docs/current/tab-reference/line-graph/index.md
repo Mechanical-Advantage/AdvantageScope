@@ -51,7 +51,7 @@ AdvantageScope 可以自动对数值进行积分或求导，时间差值始终�
 
 ## 警告 {#alerts}
 
-将警告组拖入“离散字段”区域，即可可视化来自 WPILib [警告](https://docs.wpilib.org/zh-cn/latest/docs/software/telemetry/persistent-alerts.html) API 的数据，效果如下图所示。
+将警告组拖入“离散字段”区域，即可可视化来自 WPILib [警告](https://docs.wpilib.org/zh-cn/stable/docs/software/telemetry/persistent-alerts.html) API 的数据，效果如下图所示。
 
 <img src="/img/tab-reference/line-graph/line-graph-4.webp" alt="警告可视化" />
 

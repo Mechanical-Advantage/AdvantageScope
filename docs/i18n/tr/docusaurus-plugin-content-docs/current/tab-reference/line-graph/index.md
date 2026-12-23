@@ -51,7 +51,7 @@ Türevler bitişik örneklerin [sonlu farkı](https://tr.wikipedia.org/wiki/Sonl
 
 ## Uyarılar {#alerts}
 
-WPILib [uyarılar](https://docs.wpilib.org/tr/latest/docs/software/telemetry/persistent-alerts.html) API'sinden gelen verileri, uyarı grubunu “Ayrık alanlar” bölümüne sürükleyerek görselleştirebilirsiniz. Aşağıda örnek bir görselleştirme görebilirsiniz.
+WPILib [uyarılar](https://docs.wpilib.org/tr/stable/docs/software/telemetry/persistent-alerts.html) API'sinden gelen verileri, uyarı grubunu “Ayrık alanlar” bölümüne sürükleyerek görselleştirebilirsiniz. Aşağıda örnek bir görselleştirme görebilirsiniz.
 
 <img src="/img/tab-reference/line-graph/line-graph-4.webp" alt="Uyarılar görselleştirmesi" />
 

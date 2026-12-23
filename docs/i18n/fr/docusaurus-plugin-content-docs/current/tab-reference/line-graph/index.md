@@ -51,7 +51,7 @@ Les dérivées sont calculées par [différence finie](https://fr.wikipedia.org/
 
 ## Alertes {#alerts}
 
-Les données de l'API d'[alertes](https://docs.wpilib.org/fr/latest/docs/software/telemetry/persistent-alerts.html) de WPILib peuvent être visualisées en faisant glisser le groupe d'alertes dans la section « Champs discrets ». Voici un exemple d'affichage ci-dessous.
+Les données de l'API d'[alertes](https://docs.wpilib.org/fr/stable/docs/software/telemetry/persistent-alerts.html) de WPILib peuvent être visualisées en faisant glisser le groupe d'alertes dans la section « Champs discrets ». Voici un exemple d'affichage ci-dessous.
 
 <img src="/img/tab-reference/line-graph/line-graph-4.webp" alt="Visualisation des alertes" />
 

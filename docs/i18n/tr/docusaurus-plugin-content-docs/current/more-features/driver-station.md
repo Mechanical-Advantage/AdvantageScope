@@ -4,7 +4,7 @@ sidebar_position: 3
 
 # 🎮 FIRST Driver Station {#first-driver-station}
 
-AdvantageScope, canlı maç takibini ve maç sonrası log analizini kolaylaştırmak için [FIRST Driver Station](https://docs.wpilib.org/en/latest/docs/software/firstdriverstation) ile sıkı bir entegrasyon sunar. Hem doğrudan FIRST Driver Station içinde ([AdvantageScope Lite](/more-features/advantagescope-lite) aracılığıyla) hem de AdvantageScope masaüstü uygulamasında kullanabilirsiniz.
+AdvantageScope, canlı maç takibini ve maç sonrası log analizini kolaylaştırmak için [FIRST Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) ile sıkı bir entegrasyon sunar. Hem doğrudan FIRST Driver Station içinde ([AdvantageScope Lite](/more-features/advantagescope-lite) aracılığıyla) hem de AdvantageScope masaüstü uygulamasında kullanabilirsiniz.
 
 ## Driver Station üzerinden AdvantageScope'a erişme {#accessing-from-ds}
 
