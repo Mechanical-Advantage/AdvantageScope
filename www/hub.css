@@ -333,6 +333,7 @@ div.viewer {
   bottom: 0px;
   z-index: 4;
   overflow: hidden;
+  transform: translateZ(0); /* Prevent Safari compositing flash during sidebar shadow transition */
 }
 
 body.fancy-title-bar-mac div.viewer,
