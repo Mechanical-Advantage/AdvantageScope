@@ -25,6 +25,18 @@ Pour commencer, faites glisser un champ vers l'une des trois sections (axe gauch
 
 Personnalisez la couleur et le style de ligne de chaque champ en cliquant sur l'icône colorée ou en faisant un clic droit sur son nom.
 
+Les champs numériques prennent en charge trois styles d'affichage :
+
+- **En escalier (par défaut) :** maintient chaque valeur constante jusqu'au changement suivant.
+- **Lissé :** relie les échantillons enregistrés par des segments linéaires.
+- **Points :** trace chaque échantillon enregistré comme un point individuel. Notez que les sources qui ne publient des données que lorsque les valeurs changent (comme NetworkTables par défaut) n'afficheront des points qu'aux endroits où une valeur a changé.
+
+Les champs discrets prennent en charge trois styles d'affichage :
+
+- **Bandes (par défaut) :** affiche chaque valeur sous forme de barre horizontale ombrée avec son étiquette de texte.
+- **Graphique :** trace un contour binaire ou d'état en escalier avec des étiquettes de texte.
+- **Échantillons :** trace un trait vertical pour chaque échantillon enregistré (traits pleine hauteur pour les changements de valeur, traits plus courts pour les valeurs répétées), ce qui permet de repérer facilement la cadence de publication et les pertes de données.
+
 :::tip
 Pour superposer le mode du robot (autonome, téléopéré ou utilitaire), cliquez sur les trois points à côté de « Champs discrets », puis sur `Afficher le mode du robot`.
 

@@ -76,8 +76,8 @@ export:
   timestamps: "Метки времени"
   samplingSelectTitle: "Выбрать режим выборки меток времени"
   samplingAllChanges: "Все изменения"
+  samplingAllSamples: "Все отсчёты"
   samplingFixedPeriod: "Фиксированный период"
-  samplingAkit: "Циклы AdvantageKit"
   period: "Период (мс)"
   periodInputTitle: "Введите период выборки в миллисекундах"
   prefixes: "Префиксы"
@@ -582,6 +582,7 @@ hub:
       points: "Точки"
       stripes: "Полосы"
       graph: "График"
+      samples: "Отсчёты"
       alerts: "Оповещения"
       commandsV3: "Команды"
     options:
@@ -626,6 +627,7 @@ hub:
       percentiles: "Перцентили"
     metrics:
       count: "Количество"
+      duration: "Длительность (с)"
       min: "Мин."
       max: "Макс."
       mean: "Среднее"
@@ -652,6 +654,12 @@ hub:
       reference: "Эталонный"
       relativeError: "Относительная ошибка"
       absoluteError: "Абсолютная ошибка"
+    options:
+      color: "Цвет"
+      sampling: "Выборка"
+    optionValues:
+      time: "Взвешенный по времени"
+      samples: "По отсчётам"
     timeRange: "Временной диапазон"
     timeRangeSelectTitle: "Выбрать временной диапазон"
     timeRangeVisible: "Видимый диапазон"
@@ -667,6 +675,7 @@ hub:
     stepSize: "Размер шага"
     stepSizeTitle: "Размер шага гистограммы"
     histogramRange: "от {{min}} до {{max}}"
+    histogramLabel: "{{label}}: {{value}}"
 
   video:
     local: "Открыть локальный видеофайл"

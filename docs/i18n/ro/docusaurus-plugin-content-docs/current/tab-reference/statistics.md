@@ -17,8 +17,11 @@ Pentru a începe, trage un câmp în secțiunea „Măsurători”. Șterge un c
 Pentru a analiza diferența dintre câmpuri, comută un câmp în modul „Referință” și adaugă alte câmpuri ca elemente copil. Elementele copil pot fi comutate între modurile „Eroare relativă” și „Eroare absolută”.
 
 :::info
-Poți personaliza culoarea fiecărui câmp dând clic pe pictograma colorată sau clic dreapta pe numele câmpului.
-:::
+Poți personaliza culoarea și modul de eșantionare al fiecărui câmp dând clic pe pictograma colorată sau clic dreapta pe numele câmpului:
+
+- **Ponderat în timp (implicit):** Ponderează fiecare valoare în funcție de durata exactă în care a fost menținută în intervalul de timp selectat. Ideal pentru semnale fizice (tensiune, curent, viteză, eroare de urmărire), unde mediile și percentilele trebuie să reflecte timpul petrecut la fiecare valoare.
+- **Per eșantion:** Ponderează în mod egal fiecare eșantion înregistrat (inclusiv valorile duplicate și toate ciclurile de buclă pentru logurile AdvantageKit). Ideal pentru metrici per ciclu sau per pachet (cum ar fi timpul unui ciclu de buclă sau latența rețelei), unde fiecare eșantion trebuie să conteze o singură dată, indiferent cât a durat.
+  :::
 
 ### Configurare {#configuration}
 
@@ -40,7 +43,7 @@ Opțiunea **Dimensiune pas** stabilește dimensiunea fiecărei categorii (bin) d
 
 ### Histograma {#histogram}
 
-Histograma arată numărul de eșantioane care intră în fiecare categorie (bin), în cadrul intervalului specificat. Reține că datele din afara acestui interval sunt eliminate (nu sunt grupate într-o categorie separată).
+Histograma arată durata totală (în secunde pentru câmpurile **Ponderat în timp**) sau numărul de eșantioane (pentru câmpurile **Per eșantion**) care intră în fiecare categorie (bin), în cadrul intervalului specificat. Reține că datele din afara acestui interval sunt eliminate (nu sunt grupate într-o categorie separată).
 
 ### Măsurători statistice {#statistical-measures}
 
@@ -48,7 +51,8 @@ Tabelul de măsurători statistice afișează valorile calculate pentru fiecare 
 
 #### Rezumat {#summary}
 
-- **Număr:** Numărul de eșantioane discrete generate.
+- **Număr:** Numărul de eșantioane discrete analizate (pentru câmpurile **Per eșantion**).
+- **Durată (s):** Durata totală a datelor analizate, în secunde (pentru câmpurile **Ponderat în timp**).
 - **Min:** Cea mai mică valoare din date.
 - **Max:** Cea mai mare valoare din date.
 

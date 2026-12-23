@@ -25,6 +25,18 @@ Para começar, arraste um campo para uma das três seções (eixo esquerdo, eixo
 
 Personalize a cor e o estilo da linha de cada campo clicando no ícone colorido ou clicando com o botão direito no nome do campo.
 
+Os campos numéricos oferecem três estilos de exibição:
+
+- **Em degraus (padrão):** Mantém cada valor constante até a próxima alteração.
+- **Suave:** Conecta as amostras registradas com segmentos de reta.
+- **Pontos:** Exibe cada amostra registrada como um ponto individual. Note que fontes que publicam dados apenas quando os valores mudam (como o NetworkTables por padrão) exibirão pontos somente onde houve mudança de valor.
+
+Os campos discretos oferecem três estilos de exibição:
+
+- **Listras (padrão):** Exibe cada valor como uma barra horizontal sombreada com seu rótulo de texto.
+- **Gráfico:** Desenha um contorno em degraus binário ou de estado com rótulos de texto.
+- **Amostras:** Desenha um traço vertical para cada amostra registrada (traços de altura completa para mudanças de valor e traços menores para valores repetidos), facilitando identificar a cadência de publicação e falhas de envio.
+
 :::tip
 Para sobrepor o modo do robô (autônomo, teleoperado ou utility), clique nos três pontinhos ao lado de "Campos discretos" e selecione `Mostrar modo do robô`.
 

@@ -17,8 +17,11 @@ Pour commencer, faites glisser un champ vers la section « Mesures ». Vous po
 Pour comparer des champs entre eux, passez l'un d'eux en mode « Référence » et ajoutez d'autres champs comme enfants. Chaque enfant peut ensuite basculer entre les modes « Erreur relative » et « Erreur absolue ».
 
 :::info
-Vous pouvez personnaliser la couleur de chaque champ en cliquant sur son icône colorée ou en faisant un clic droit sur son nom.
-:::
+Vous pouvez personnaliser la couleur et le mode d'échantillonnage de chaque champ en cliquant sur son icône colorée ou en faisant un clic droit sur son nom :
+
+- **Pondéré dans le temps (par défaut) :** pondère chaque valeur selon la durée exacte pendant laquelle elle a été maintenue dans la plage de temps sélectionnée. Idéal pour les signaux physiques (tension, courant, vitesse, erreur de suivi), où les moyennes et les centiles doivent refléter le temps passé à chaque valeur.
+- **Par échantillon :** pondère de manière égale chaque échantillon enregistré (y compris les valeurs en double et tous les cycles de boucle pour les journaux d'AdvantageKit). Idéal pour les métriques par cycle ou par paquet (comme la durée de cycle de boucle ou la latence réseau) où chaque échantillon doit compter une fois, quelle que soit sa durée.
+  :::
 
 ### Configuration {#configuration}
 
@@ -40,7 +43,7 @@ L'option **Taille du pas** règle la largeur de chaque barre de l'histogramme. U
 
 ### Histogramme {#histogram}
 
-L'histogramme indique le nombre d'échantillons contenus dans chaque intervalle à l'intérieur de la plage choisie. Notez que les données situées hors de cette plage sont ignorées (plutôt que regroupées dans une barre séparée).
+L'histogramme indique la durée totale (en secondes pour les champs **Pondéré dans le temps**) ou le nombre d'échantillons (pour les champs **Par échantillon**) contenus dans chaque intervalle à l'intérieur de la plage choisie. Notez que les données situées hors de cette plage sont ignorées (plutôt que regroupées dans une barre séparée).
 
 ### Mesures statistiques {#statistical-measures}
 
@@ -48,7 +51,8 @@ Le tableau des mesures statistiques présente les valeurs calculées pour chacun
 
 #### Résumé {#summary}
 
-- **Nombre :** le nombre total d'échantillons discrets enregistrés.
+- **Nombre :** le nombre d'échantillons discrets analysés (pour les champs **Par échantillon**).
+- **Durée (s) :** la durée totale des données analysées en secondes (pour les champs **Pondéré dans le temps**).
 - **Min :** la plus petite valeur observée.
 - **Max :** la plus grande valeur observée.
 

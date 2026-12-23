@@ -67,8 +67,8 @@ export:
   timestamps: "時間戳記"
   samplingSelectTitle: "選擇時間戳記取樣模式"
   samplingAllChanges: "所有變更"
+  samplingAllSamples: "所有取樣"
   samplingFixedPeriod: "固定週期"
-  samplingAkit: "AdvantageKit 週期"
   period: "週期（毫秒）"
   periodInputTitle: "輸入取樣週期（毫秒）"
   prefixes: "前綴"
@@ -532,6 +532,7 @@ hub:
       points: "點圖"
       stripes: "條紋"
       graph: "圖表"
+      samples: "取樣"
       alerts: "警示"
       commandsV3: "指令"
     options:
@@ -576,6 +577,7 @@ hub:
       percentiles: "百分位數"
     metrics:
       count: "計數"
+      duration: "持續時間（秒）"
       min: "最小值"
       max: "最大值"
       mean: "平均數"
@@ -602,6 +604,12 @@ hub:
       reference: "參考"
       relativeError: "相對誤差"
       absoluteError: "絕對誤差"
+    options:
+      color: "顏色"
+      sampling: "取樣"
+    optionValues:
+      time: "時間加權"
+      samples: "逐筆取樣"
     timeRange: "時間範圍"
     timeRangeSelectTitle: "選擇時間範圍"
     timeRangeVisible: "可見範圍"
@@ -617,6 +625,7 @@ hub:
     stepSize: "組距"
     stepSizeTitle: "直方圖組距"
     histogramRange: "{{min}} 至 {{max}}"
+    histogramLabel: "{{label}}：{{value}}"
 
   video:
     local: "開啟本機影片檔案"

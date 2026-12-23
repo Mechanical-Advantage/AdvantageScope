@@ -16,12 +16,8 @@ _L'interface en anglais est illustrée ci-dessus._
 En plus de l'exportation complète décrite ici, l'onglet 💬 [Console](/tab-reference/console) permet d'exporter les messages de la console dans un fichier texte.
 :::
 
-:::warning
-**Exporter des données pour SysId**
-
-Nous déconseillons d'utiliser cette fonction pour exporter vers [SysId](https://docs.wpilib.org/fr/stable/docs/software/advanced-controls/system-identification/introduction.html) des données **générées en simulation**, car SysId a besoin d'informations d'horodatage supplémentaires incompatibles avec les options d'exportation par défaut d'AdvantageScope. En revanche, les données **enregistrées _hors_ simulation** peuvent être exportées pour SysId avec une perte minimale (même si vous obtiendrez la meilleure précision en ouvrant directement le fichier journal _d'origine_ dans SysId).
-
-_Cet avertissement **ne concerne pas** les journaux produits par AdvantageKit, qui s'exportent sans aucune perte en choisissant l'option « Cycles AdvantageKit ». Consultez [cette page](https://docs.advantagekit.org/data-flow/sysid-compatibility) pour en savoir plus._
+:::tip
+Lorsque vous exportez des données pour [SysId](https://docs.wpilib.org/fr/stable/docs/software/advanced-controls/system-identification/introduction.html), sélectionnez **Tous les échantillons** afin de conserver les horodatages des échantillons répétés. Consultez [cette page](https://docs.advantagekit.org/data-flow/sysid-compatibility) pour les détails concernant AdvantageKit.
 :::
 
 ## Options {#options}
@@ -33,10 +29,10 @@ Les options suivantes sont disponibles lors de l'exportation :
   - _CSV (Liste) :_ valeurs séparées par des virgules où chaque ligne contient une seule mesure, avec trois colonnes : horodatage, clé et valeur.
   - _WPILOG :_ fichier WPILOG standard, directement réouvrable dans AdvantageScope.
   - _MCAP :_ fichier [MCAP](https://mcap.dev) standard compatible avec [Foxglove](https://foxglove.dev).
-- **Horodatages :** disponible uniquement pour « CSV (Tableau) ». Définit quand créer une nouvelle ligne dans le tableau.
-  - _Tous les changements :_ n'ajoute une ligne que lorsqu'au moins un champ change de valeur, ce qui réduit au maximum la taille du fichier.
-  - _Période fixe :_ crée une ligne à intervalle régulier. C'est utile pour les journaux dont les horodatages ne sont pas synchronisés (lorsque plusieurs champs sont enregistrés à des instants très proches mais pas identiques). Toutes les valeurs sont écrites à chaque pas, qu'elles aient changé ou non.
-  - _Cycles AdvantageKit :_ crée une ligne pour chaque cycle de boucle synchronisé d'AdvantageKit. Toutes les valeurs sont incluses, même si elles n'ont pas changé d'un cycle à l'autre.
+- **Horodatages :** définit comment créer de nouvelles lignes ou entrées. Voir les options ci-dessous.
+  - _Tous les changements :_ n'ajoute une ligne ou une entrée que lorsqu'au moins un champ change de valeur, ce qui réduit au maximum la taille du fichier.
+  - _Tous les échantillons :_ inclut chaque échantillon enregistré avec son horodatage d'origine, y compris les valeurs en double (ainsi que tous les cycles de boucle pour les journaux d'AdvantageKit). Utile pour les conversions sans perte et les outils d'analyse externes comme SysId.
+  - _Période fixe :_ crée une ligne ou une entrée à intervalle régulier. C'est utile pour les journaux dont les horodatages ne sont pas synchronisés (lorsque plusieurs champs sont enregistrés à des instants très proches mais pas identiques). Toutes les valeurs sont écrites à chaque pas, qu'elles aient changé ou non.
 - **Période :** disponible uniquement lorsque « Période fixe » est sélectionné. Définit l'intervalle en millisecondes entre chaque échantillon. En général, choisissez la durée d'un cycle de boucle de votre code robot.
 - **Préfixes :** laissez ce champ vide pour exporter tous les champs, ou indiquez une liste de préfixes séparés par des virgules pour filtrer l'exportation. Exemples :
   - « _/DriverStation/Joystick0_ » : inclut tous les champs commençant par « /DriverStation/Joystick0 » (les données de la première manette).

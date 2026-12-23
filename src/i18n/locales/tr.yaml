@@ -67,8 +67,8 @@ export:
   timestamps: "Zaman damgaları"
   samplingSelectTitle: "Zaman damgası örnekleme modunu seçin"
   samplingAllChanges: "Tüm değişiklikler"
+  samplingAllSamples: "Tüm örnekler"
   samplingFixedPeriod: "Sabit periyot"
-  samplingAkit: "AdvantageKit döngüleri"
   period: "Periyot (ms)"
   periodInputTitle: "Örnekleme periyodunu milisaniye cinsinden girin"
   prefixes: "Ön ekler"
@@ -534,6 +534,7 @@ hub:
       points: "Noktalar"
       stripes: "Çizgiler"
       graph: "Grafik"
+      samples: "Örnekler"
       alerts: "Uyarılar"
       commandsV3: "Komutlar"
     options:
@@ -578,6 +579,7 @@ hub:
       percentiles: "Yüzdelikler"
     metrics:
       count: "Sayı"
+      duration: "Süre (s)"
       min: "Min"
       max: "Maks"
       mean: "Ortalama"
@@ -604,6 +606,12 @@ hub:
       reference: "Referans"
       relativeError: "Bağıl hata"
       absoluteError: "Mutlak hata"
+    options:
+      color: "Renk"
+      sampling: "Örnekleme"
+    optionValues:
+      time: "Zaman ağırlıklı"
+      samples: "Örnek başına"
     timeRange: "Zaman aralığı"
     timeRangeSelectTitle: "Zaman aralığını seçin"
     timeRangeVisible: "Görünür aralık"
@@ -619,6 +627,7 @@ hub:
     stepSize: "Adım boyutu"
     stepSizeTitle: "Histogram adım boyutu"
     histogramRange: "{{min}} ile {{max}} arası"
+    histogramLabel: "{{label}}: {{value}}"
 
   video:
     local: "Yerel video dosyasını aç"

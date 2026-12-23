@@ -25,6 +25,18 @@ Para empezar, arrastra un campo hacia una de las tres secciones (izquierda, dere
 
 Puedes reordenar los campos en la lista arrastrándolos. Para personalizar el color y el estilo de línea de cada campo, haz clic en su ícono de color o haz clic derecho sobre su nombre.
 
+Los campos numéricos admiten tres estilos de visualización:
+
+- **Escalonado (predeterminado):** Mantiene cada valor constante hasta el siguiente cambio.
+- **Suave:** Conecta las muestras registradas con segmentos rectos.
+- **Puntos:** Traza cada muestra registrada como un punto individual. Ten en cuenta que las fuentes que solo publican datos cuando cambian los valores (como NetworkTables de forma predeterminada) solo mostrarán puntos donde hubo un cambio.
+
+Los campos discretos admiten tres estilos de visualización:
+
+- **Franjas (predeterminado):** Muestra cada valor como una barra horizontal sombreada con su etiqueta de texto.
+- **Gráfico:** Dibuja un contorno escalonado binario o de estado con etiquetas de texto.
+- **Muestras:** Dibuja una marca vertical por cada muestra registrada (marcas de altura completa para cambios de valor y marcas más cortas para valores repetidos), lo que facilita detectar la frecuencia de publicación y las pérdidas de datos.
+
 :::tip
 Para superponer el modo del robot (autónomo, teleoperado o utilidad), haz clic en los tres puntos junto a "Campos discretos" y selecciona "Mostrar modo del robot".
 

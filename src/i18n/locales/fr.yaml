@@ -70,8 +70,8 @@ export:
   timestamps: "Horodatages"
   samplingSelectTitle: "Sélectionner le mode d'échantillonnage des horodatages"
   samplingAllChanges: "Tous les changements"
+  samplingAllSamples: "Tous les échantillons"
   samplingFixedPeriod: "Période fixe"
-  samplingAkit: "Cycles AdvantageKit"
   period: "Période (ms)"
   periodInputTitle: "Saisir la période d'échantillonnage en millisecondes"
   prefixes: "Préfixes"
@@ -548,6 +548,7 @@ hub:
       points: "Points"
       stripes: "Bandes"
       graph: "Graphique"
+      samples: "Échantillons"
       alerts: "Alertes"
       commandsV3: "Commandes"
     options:
@@ -592,6 +593,7 @@ hub:
       percentiles: "Centiles"
     metrics:
       count: "Nombre"
+      duration: "Durée (s)"
       min: "Min"
       max: "Max"
       mean: "Moyenne"
@@ -618,6 +620,12 @@ hub:
       reference: "Référence"
       relativeError: "Erreur relative"
       absoluteError: "Erreur absolue"
+    options:
+      color: "Couleur"
+      sampling: "Échantillonnage"
+    optionValues:
+      time: "Pondéré dans le temps"
+      samples: "Par échantillon"
     timeRange: "Plage de temps"
     timeRangeSelectTitle: "Sélectionner la plage de temps"
     timeRangeVisible: "Plage visible"
@@ -633,6 +641,7 @@ hub:
     stepSize: "Taille du pas"
     stepSizeTitle: "Taille du pas de l'histogramme"
     histogramRange: "{{min}} à {{max}}"
+    histogramLabel: "{{label}} : {{value}}"
 
   video:
     local: "Ouvrir un fichier vidéo local"

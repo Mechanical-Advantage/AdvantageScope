@@ -70,8 +70,8 @@ export:
   timestamps: "Уақыт белгілері"
   samplingSelectTitle: "Уақыт белгілерін іріктеу режимін таңдау"
   samplingAllChanges: "Барлық өзгерістер"
+  samplingAllSamples: "Барлық үлгілер"
   samplingFixedPeriod: "Бекітілген кезең"
-  samplingAkit: "AdvantageKit циклдері"
   period: "Кезең (мс)"
   periodInputTitle: "Іріктеу кезеңін миллисекундпен енгізу"
   prefixes: "Префикстер"
@@ -543,6 +543,7 @@ hub:
       points: "Нүктелер"
       stripes: "Жолақтар"
       graph: "График"
+      samples: "Үлгілер"
       alerts: "Ескертулер"
       commandsV3: "Пәрмендер"
     options:
@@ -587,6 +588,7 @@ hub:
       percentiles: "Процентильдер"
     metrics:
       count: "Саны"
+      duration: "Ұзақтық (с)"
       min: "Мин"
       max: "Макс"
       mean: "Орташа"
@@ -613,6 +615,12 @@ hub:
       reference: "Эталондық"
       relativeError: "Салыстырмалы қате"
       absoluteError: "Абсолютті қате"
+    options:
+      color: "Түс"
+      sampling: "Іріктеу"
+    optionValues:
+      time: "Уақыт бойынша өлшенген"
+      samples: "Әр үлгі бойынша"
     timeRange: "Уақыт ауқымы"
     timeRangeSelectTitle: "Уақыт ауқымын таңдау"
     timeRangeVisible: "Көрінетін ауқым"
@@ -628,6 +636,7 @@ hub:
     stepSize: "Қадам өлшемі"
     stepSizeTitle: "Гистограмманың қадам өлшемі"
     histogramRange: "{{min}} бастап {{max}} дейін"
+    histogramLabel: "{{label}}: {{value}}"
 
   video:
     local: "Жергілікті бейне файлын ашу"

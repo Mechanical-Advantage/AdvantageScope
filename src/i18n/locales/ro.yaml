@@ -73,8 +73,8 @@ export:
   timestamps: "Marcaje de timp"
   samplingSelectTitle: "Selectează modul de eșantionare a marcajelor de timp"
   samplingAllChanges: "Toate modificările"
+  samplingAllSamples: "Toate eșantioanele"
   samplingFixedPeriod: "Perioadă fixă"
-  samplingAkit: "Cicluri AdvantageKit"
   period: "Perioadă (ms)"
   periodInputTitle: "Introdu perioada de eșantionare în milisecunde"
   prefixes: "Prefixuri"
@@ -565,6 +565,7 @@ hub:
       points: "Puncte"
       stripes: "Dungi"
       graph: "Grafic"
+      samples: "Eșantioane"
       alerts: "Alerte"
       commandsV3: "Comenzi"
     options:
@@ -609,6 +610,7 @@ hub:
       percentiles: "Percentile"
     metrics:
       count: "Număr"
+      duration: "Durată (s)"
       min: "Min"
       max: "Max"
       mean: "Medie"
@@ -635,6 +637,12 @@ hub:
       reference: "Referință"
       relativeError: "Eroare relativă"
       absoluteError: "Eroare absolută"
+    options:
+      color: "Culoare"
+      sampling: "Eșantionare"
+    optionValues:
+      time: "Ponderat în timp"
+      samples: "Per eșantion"
     timeRange: "Interval de timp"
     timeRangeSelectTitle: "Selectează intervalul de timp"
     timeRangeVisible: "Interval vizibil"
@@ -650,6 +658,7 @@ hub:
     stepSize: "Dimensiune pas"
     stepSizeTitle: "Dimensiune pas histogramă"
     histogramRange: "{{min}} la {{max}}"
+    histogramLabel: "{{label}}: {{value}}"
 
   video:
     local: "Deschide fișier video local"

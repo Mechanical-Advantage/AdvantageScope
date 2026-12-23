@@ -73,8 +73,8 @@ export:
   timestamps: "חותמות זמן"
   samplingSelectTitle: "בחירת מצב דגימת חותמות זמן"
   samplingAllChanges: "כל השינויים"
+  samplingAllSamples: "כל הדגימות"
   samplingFixedPeriod: "פרק זמן קבוע"
-  samplingAkit: "מחזורי AdvantageKit"
   period: "פרק זמן (אלפיות שנייה)"
   periodInputTitle: "הזנת פרק זמן לדגימה באלפיות השנייה"
   prefixes: "קידומות"
@@ -565,6 +565,7 @@ hub:
       points: "נקודות"
       stripes: "פסים"
       graph: "גרף"
+      samples: "דגימות"
       alerts: "התראות"
       commandsV3: "פקודות"
     options:
@@ -609,6 +610,7 @@ hub:
       percentiles: "אחוזונים"
     metrics:
       count: "ספירה"
+      duration: "משך (שניות)"
       min: "מינימום"
       max: "מקסימום"
       mean: "ממוצע"
@@ -635,6 +637,12 @@ hub:
       reference: "ייחוס"
       relativeError: "שגיאה יחסית"
       absoluteError: "שגיאה מוחלטת"
+    options:
+      color: "צבע"
+      sampling: "דגימה"
+    optionValues:
+      time: "משוקלל לפי זמן"
+      samples: "לפי דגימה"
     timeRange: "טווח זמן"
     timeRangeSelectTitle: "בחירת טווח זמן"
     timeRangeVisible: "טווח גלוי"
@@ -650,6 +658,7 @@ hub:
     stepSize: "גודל צעד"
     stepSizeTitle: "גודל צעד של היסטוגרמה"
     histogramRange: "{{min}} עד {{max}}"
+    histogramLabel: "{{label}}: {{value}}"
 
   video:
     local: "פתיחת קובץ וידאו מקומי"
