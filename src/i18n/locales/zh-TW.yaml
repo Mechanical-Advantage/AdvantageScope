@@ -528,8 +528,11 @@ hub:
       utility: "實用工具"
     types:
       stepped: "階梯線"
+      steppedIntegrated: "階梯線（左黎曼）"
       smooth: "平滑曲線"
+      smoothIntegrated: "平滑曲線（梯形法）"
       points: "點圖"
+      pointsIntegrated: "點圖（梯形法）"
       stripes: "條紋"
       graph: "圖表"
       samples: "取樣"

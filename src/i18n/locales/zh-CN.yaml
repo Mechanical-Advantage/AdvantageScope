@@ -527,8 +527,11 @@ hub:
       utility: "测试模式"
     types:
       stepped: "阶梯线"
+      steppedIntegrated: "阶梯线（左黎曼）"
       smooth: "平滑线"
+      smoothIntegrated: "平滑线（梯形法）"
       points: "散点"
+      pointsIntegrated: "散点（梯形法）"
       stripes: "条纹"
       graph: "图表"
       samples: "采样点"

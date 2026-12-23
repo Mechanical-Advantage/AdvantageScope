@@ -59,5 +59,5 @@ _De Engelstalige interface wordt hierboven weergegeven._
 AdvantageScope kan waarden automatisch voor je integreren of differentiëren, waarbij het tijdsverschil altijd in seconden wordt gerekend. Klik op de drie stippen naast de astitel en kies `Differentiëren` of `Integreren`.
 
 :::info
-Afgeleiden worden berekend met [eindige differenties](https://en.wikipedia.org/wiki/Finite_difference) tussen opeenvolgende meetpunten. Integralen worden berekend via [trapeziumintegratie](https://nl.wikipedia.org/wiki/Trapeziumregel).
+Afgeleiden worden berekend met [eindige differenties](https://en.wikipedia.org/wiki/Finite_difference) tussen opeenvolgende meetpunten. Integralen berekenen de oppervlakte onder de weergegeven curve: `Getrapt`-velden gebruiken [linker-Riemannintegratie](https://nl.wikipedia.org/wiki/Riemannsom) (exact, zelfs wanneer dubbele meetpunten worden weggelaten), terwijl `Vloeiend`- en `Punten`-velden [trapeziumintegratie](https://nl.wikipedia.org/wiki/Trapeziumregel) gebruiken.
 :::

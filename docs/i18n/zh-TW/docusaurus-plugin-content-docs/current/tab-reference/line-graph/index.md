@@ -58,7 +58,7 @@ _上圖所示為英文介面。_
 AdvantageScope 可自動對數值進行積分或微分，時間差一律以秒為單位計算。點擊軸標題旁的三個點後，選擇 `微分` 或 `積分` 即可套用。
 
 :::info
-導數是利用相鄰取樣的[有限差分](https://zh.wikipedia.org/wiki/%E5%B7%AE%E5%88%86)計算；積分則是使用[梯形積分](https://zh.wikipedia.org/wiki/%E6%A2%AF%E5%BD%A2%E5%85%AC%E5%BC%8F)計算。
+導數是利用相鄰取樣的[有限差分](https://zh.wikipedia.org/wiki/%E5%B7%AE%E5%88%86)計算。積分會計算所顯示曲線下方的面積：`階梯線`欄位採用[左黎曼積分](https://zh.wikipedia.org/wiki/%E9%BB%8E%E6%9B%BC%E5%92%8C)（即使省略了重複取樣也能得到精確結果），而`平滑曲線`與`點圖`欄位則採用[梯形法積分](https://zh.wikipedia.org/wiki/%E6%A2%AF%E5%BD%A2%E5%85%AC%E5%BC%8F)。
 :::
 
 ## 警示 {#alerts}

@@ -597,8 +597,11 @@ hub:
       utility: "اختبار"
     types:
       stepped: "خط متدرج"
+      steppedIntegrated: "خط متدرج (ريمان الأيسر)"
       smooth: "سلس"
+      smoothIntegrated: "سلس (شبه منحرف)"
       points: "نقاط"
+      pointsIntegrated: "نقاط (شبه منحرف)"
       stripes: "خطوط"
       graph: "رسم بياني"
       samples: "عينات"

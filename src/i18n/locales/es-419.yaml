@@ -544,8 +544,11 @@ hub:
       utility: "Utilidad"
     types:
       stepped: "Escalonado"
+      steppedIntegrated: "Escalonado (Riemann por la izquierda)"
       smooth: "Suave"
+      smoothIntegrated: "Suave (trapezoidal)"
       points: "Puntos"
+      pointsIntegrated: "Puntos (trapezoidal)"
       stripes: "Franjas"
       graph: "Gráfico"
       samples: "Muestras"

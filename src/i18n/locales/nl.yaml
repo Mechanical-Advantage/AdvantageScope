@@ -539,8 +539,11 @@ hub:
       utility: "Utility"
     types:
       stepped: "Getrapt"
+      steppedIntegrated: "Getrapt (linker-Riemann)"
       smooth: "Vloeiend"
+      smoothIntegrated: "Vloeiend (trapezium)"
       points: "Punten"
+      pointsIntegrated: "Punten (trapezium)"
       stripes: "Strepen"
       graph: "Grafiek"
       samples: "Meetpunten"

@@ -58,7 +58,7 @@ _L'interface en anglais est illustrée ci-dessus._
 AdvantageScope peut calculer automatiquement l'intégrale ou la dérivée de vos valeurs, le pas de temps étant toujours mesuré en secondes. Cliquez sur les trois points à côté du titre de l'axe, puis sélectionnez `Différencier` ou `Intégrer`.
 
 :::info
-Les dérivées sont calculées par [différence finie](https://fr.wikipedia.org/wiki/Diff%C3%A9rence_finie) entre échantillons adjacents, et les intégrales par la [méthode des trapèzes](https://fr.wikipedia.org/wiki/M%C3%A9thode_des_trap%C3%A8zes).
+Les dérivées sont calculées par [différence finie](https://fr.wikipedia.org/wiki/Diff%C3%A9rence_finie) entre échantillons adjacents. Les intégrales calculent l'aire sous la courbe affichée : les champs `En escalier` utilisent l'[intégration de Riemann à gauche](https://fr.wikipedia.org/wiki/Somme_de_Riemann) (exacte même lorsque des échantillons en double sont omis), tandis que les champs `Lissé` et `Points` utilisent la [méthode des trapèzes](https://fr.wikipedia.org/wiki/M%C3%A9thode_des_trap%C3%A8zes).
 :::
 
 ## Alertes {#alerts}

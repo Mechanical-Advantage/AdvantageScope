@@ -544,8 +544,11 @@ hub:
       utility: "Utilitaire"
     types:
       stepped: "En escalier"
+      steppedIntegrated: "En escalier (Riemann à gauche)"
       smooth: "Lissé"
+      smoothIntegrated: "Lissé (méthode des trapèzes)"
       points: "Points"
+      pointsIntegrated: "Points (méthode des trapèzes)"
       stripes: "Bandes"
       graph: "Graphique"
       samples: "Échantillons"

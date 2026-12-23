@@ -561,8 +561,11 @@ hub:
       utility: "שירות"
     types:
       stepped: "מדורג"
+      steppedIntegrated: "מדורג (רימן שמאלי)"
       smooth: "חלק"
+      smoothIntegrated: "חלק (שיטת הטרפז)"
       points: "נקודות"
+      pointsIntegrated: "נקודות (שיטת הטרפז)"
       stripes: "פסים"
       graph: "גרף"
       samples: "דגימות"

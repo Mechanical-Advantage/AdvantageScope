@@ -436,6 +436,15 @@ export default class SourceList {
   }
 
   /**
+   * Updates the display title override for a type in the context menu.
+   */
+  setTypeTitle(type: string, title?: string) {
+    let typeConfig = this.config.types.find((typeConfig) => typeConfig.key === type);
+    if (typeConfig === undefined) return;
+    typeConfig.title = title;
+  }
+
+  /**
    * Updates a set of option values and validates that all items are valid.
    */
   setOptionValues(type: string, option: string, values: string[], titles?: (string | null)[]) {

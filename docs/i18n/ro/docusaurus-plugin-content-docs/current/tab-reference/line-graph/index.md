@@ -58,7 +58,7 @@ _Mai sus este prezentată interfața în limba engleză._
 AdvantageScope poate integra sau deriva automat valorile. Timpul delta este măsurat întotdeauna în secunde. Dă clic pe cele trei puncte de lângă titlul axei și selectează `Derivează` sau `Integrează`.
 
 :::info
-Derivatele sunt calculate folosind [diferența finită](https://ro.wikipedia.org/wiki/Diferen%C8%9B%C4%83_finit%C4%83) a eșantioanelor adiacente. Integralele sunt calculate folosind [integrarea trapezoidală](https://en.wikipedia.org/wiki/Trapezoidal_rule).
+Derivatele sunt calculate folosind [diferența finită](https://ro.wikipedia.org/wiki/Diferen%C8%9B%C4%83_finit%C4%83) a eșantioanelor adiacente. Integralele calculează aria de sub curba afișată: câmpurile `În trepte` folosesc [integrarea Riemann la stânga](https://en.wikipedia.org/wiki/Riemann_sum#Left_rule) (exactă chiar și atunci când eșantioanele duplicate sunt omise), în timp ce câmpurile `Netezit` și `Puncte` folosesc [integrarea trapezoidală](https://en.wikipedia.org/wiki/Trapezoidal_rule).
 :::
 
 ## Alerte {#alerts}

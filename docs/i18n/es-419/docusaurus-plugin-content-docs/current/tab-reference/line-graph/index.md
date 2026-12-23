@@ -58,7 +58,7 @@ _En la imagen de arriba se muestra la interfaz en inglés._
 AdvantageScope puede integrar o diferenciar valores automáticamente (el delta de tiempo siempre se mide en segundos). Para hacerlo, haz clic en los tres puntos junto al título del eje y selecciona `Diferenciar` o `Integrar`.
 
 :::info
-Las derivadas se calculan mediante la [diferencia finita](https://es.wikipedia.org/wiki/Diferencia_finita) entre muestras adyacentes, y las integrales mediante la [regla del trapecio](https://es.wikipedia.org/wiki/Regla_del_trapecio).
+Las derivadas se calculan mediante la [diferencia finita](https://es.wikipedia.org/wiki/Diferencia_finita) entre muestras adyacentes. Las integrales calculan el área bajo la curva mostrada: los campos `Escalonado` usan la [integración de Riemann por la izquierda](https://es.wikipedia.org/wiki/Suma_de_Riemann) (exacta incluso cuando se omiten muestras duplicadas), mientras que los campos `Suave` y `Puntos` usan la [integración trapezoidal](https://es.wikipedia.org/wiki/Regla_del_trapecio).
 :::
 
 ## Alertas {#alerts}

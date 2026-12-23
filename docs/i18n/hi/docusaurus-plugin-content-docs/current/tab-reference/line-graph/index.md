@@ -59,5 +59,5 @@ _ऊपर अंग्रेजी इंटरफ़ेस दिखाया 
 AdvantageScope मानों को अपने आप इंटीग्रेट या डिफरेंशिएट कर सकता है। डेल्टा समय हमेशा सेकंड में मापा जाता है। एक्सिस शीर्षक के पास तीन बिंदुओं पर क्लिक करें और फिर `डिफरेंशिएट करें` या `इंटीग्रेट करें` चुनें।
 
 :::info
-डेरिवेटिव की गणना पास-पास के सैंपल्स के [finite difference](https://en.wikipedia.org/wiki/Finite_difference) से की जाती है। इंटीग्रल की गणना [trapezoidal integration](https://en.wikipedia.org/wiki/Trapezoidal_rule) से की जाती है।
+डेरिवेटिव की गणना पास-पास के सैंपल्स के [finite difference](https://en.wikipedia.org/wiki/Finite_difference) से की जाती है। इंटीग्रल दिखाए गए वक्र के नीचे का क्षेत्रफल निकालते हैं: `स्टेप्ड` फील्ड्स [लेफ्ट-रीमान इंटीग्रेशन (left-Riemann integration)](https://en.wikipedia.org/wiki/Riemann_sum#Left_rule) का उपयोग करते हैं (डुप्लिकेट सैंपल्स छूटने पर भी सटीक), जबकि `स्मूथ` और `पॉइंट्स` फील्ड्स [ट्रैपेज़ॉइडल इंटीग्रेशन (trapezoidal integration)](https://en.wikipedia.org/wiki/Trapezoidal_rule) का उपयोग करते हैं।
 :::

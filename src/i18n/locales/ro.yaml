@@ -561,8 +561,11 @@ hub:
       utility: "Utilitar"
     types:
       stepped: "În trepte"
+      steppedIntegrated: "În trepte (Riemann la stânga)"
       smooth: "Netezit"
+      smoothIntegrated: "Netezit (trapezoidală)"
       points: "Puncte"
+      pointsIntegrated: "Puncte (trapezoidală)"
       stripes: "Dungi"
       graph: "Grafic"
       samples: "Eșantioane"

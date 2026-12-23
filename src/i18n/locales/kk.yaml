@@ -539,8 +539,11 @@ hub:
       utility: "Утилита"
     types:
       stepped: "Сатылы"
+      steppedIntegrated: "Сатылы (сол жақ Риман)"
       smooth: "Біркелкі"
+      smoothIntegrated: "Біркелкі (трапеция әдісі)"
       points: "Нүктелер"
+      pointsIntegrated: "Нүктелер (трапеция әдісі)"
       stripes: "Жолақтар"
       graph: "График"
       samples: "Үлгілер"

@@ -58,7 +58,7 @@ _上图所示为英文界面。_
 AdvantageScope 可以自动对数值进行积分或求导，时间差值始终以秒为单位。点击坐标轴标题旁的三个点，然后选择 `求导` 或 `积分`。
 
 :::info
-导数通过相邻采样点的 [有限差分](https://zh.wikipedia.org/wiki/%E5%B7%AE%E5%88%86) 计算得出，积分则采用 [梯形法则](https://zh.wikipedia.org/wiki/%E6%A2%AF%E5%BD%A2%E5%85%AC%E5%BC%8F) 计算。
+导数通过相邻采样点的 [有限差分](https://zh.wikipedia.org/wiki/%E5%B7%AE%E5%88%86) 计算得出。积分用于计算所显示曲线下方的面积：`阶梯线` 字段采用 [左黎曼积分](https://zh.wikipedia.org/wiki/%E9%BB%8E%E6%9B%BC%E5%92%8C)（即使省略了重复采样点也能得到精确结果），而 `平滑线` 和 `散点` 字段采用 [梯形法积分](https://zh.wikipedia.org/wiki/%E6%A2%AF%E5%BD%A2%E5%85%AC%E5%BC%8F)。
 :::
 
 ## 警告 {#alerts}

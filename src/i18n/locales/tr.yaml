@@ -530,8 +530,11 @@ hub:
       utility: "Yardımcı"
     types:
       stepped: "Basamaklı"
+      steppedIntegrated: "Basamaklı (sol Riemann)"
       smooth: "Yumuşak"
+      smoothIntegrated: "Yumuşak (yamuk)"
       points: "Noktalar"
+      pointsIntegrated: "Noktalar (yamuk)"
       stripes: "Çizgiler"
       graph: "Grafik"
       samples: "Örnekler"

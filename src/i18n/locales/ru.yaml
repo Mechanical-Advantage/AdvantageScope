@@ -578,8 +578,11 @@ hub:
       utility: "Служебный"
     types:
       stepped: "Ступенчатый"
+      steppedIntegrated: "Ступенчатый (левая сумма Римана)"
       smooth: "Сглаженный"
+      smoothIntegrated: "Сглаженный (метод трапеций)"
       points: "Точки"
+      pointsIntegrated: "Точки (метод трапеций)"
       stripes: "Полосы"
       graph: "График"
       samples: "Отсчёты"

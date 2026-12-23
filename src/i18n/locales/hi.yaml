@@ -539,8 +539,11 @@ hub:
       utility: "यूटिलिटी"
     types:
       stepped: "स्टेप्ड"
+      steppedIntegrated: "स्टेप्ड (लेफ्ट-रीमान)"
       smooth: "स्मूथ"
+      smoothIntegrated: "स्मूथ (ट्रैपेज़ॉइडल)"
       points: "पॉइंट्स"
+      pointsIntegrated: "पॉइंट्स (ट्रैपेज़ॉइडल)"
       stripes: "स्ट्राइप्स"
       graph: "ग्राफ"
       samples: "सैंपल्स"

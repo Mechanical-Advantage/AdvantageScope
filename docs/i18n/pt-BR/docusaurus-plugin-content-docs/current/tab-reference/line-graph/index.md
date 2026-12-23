@@ -58,7 +58,7 @@ _A interface em inglês é exibida acima._
 O AdvantageScope também calcula integrais e derivadas automaticamente, sempre medindo o delta de tempo em segundos. Clique nos três pontinhos ao lado do título do eixo e selecione `Diferenciar` ou `Integrar`.
 
 :::info
-As derivadas são calculadas pela [diferença finita](https://pt.wikipedia.org/wiki/Operador_de_diferen%C3%A7a) entre amostras adjacentes, e as integrais usam a [regra dos trapézios](https://en.wikipedia.org/wiki/Trapezoidal_rule).
+As derivadas são calculadas pela [diferença finita](https://pt.wikipedia.org/wiki/Operador_de_diferen%C3%A7a) entre amostras adjacentes. As integrais calculam a área sob a curva exibida: campos `Em degraus` usam a [integração de Riemann à esquerda](https://pt.wikipedia.org/wiki/Soma_de_Riemann) (exata mesmo quando amostras duplicadas são omitidas), enquanto campos `Suave` e `Pontos` usam a [integração trapezoidal](https://pt.wikipedia.org/wiki/Regra_do_trap%C3%A9zio).
 :::
 
 ## Alertas {#alerts}

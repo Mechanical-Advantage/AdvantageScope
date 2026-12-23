@@ -58,7 +58,7 @@ _Yukarıda İngilizce arayüz gösteriliyor._
 AdvantageScope, değerlerin integralini veya türevini otomatik olarak alabilir. Zaman farkı her zaman saniye cinsinden ölçülür. Eksen başlığının yanındaki üç noktaya tıklayıp `Türevini al` veya `İntegralini al` seçeneğini seçin.
 
 :::info
-Türevler bitişik örneklerin [sonlu farkı](https://tr.wikipedia.org/wiki/Sonlu_fark) kullanılarak, integraller ise [yamuk integrali](https://en.wikipedia.org/wiki/Trapezoidal_rule) yöntemiyle hesaplanır.
+Türevler bitişik örneklerin [sonlu farkı](https://tr.wikipedia.org/wiki/Sonlu_fark) kullanılarak hesaplanır. İntegraller, görüntülenen eğrinin altında kalan alanı hesaplar: `Basamaklı` alanlar [sol Riemann integrali](https://en.wikipedia.org/wiki/Riemann_sum#Left_rule) (yinelenen örnekler atlansa bile kesin sonuç verir), `Yumuşak` ve `Noktalar` alanları ise [yamuk integrali](https://en.wikipedia.org/wiki/Trapezoidal_rule) kullanır.
 :::
 
 ## Uyarılar {#alerts}

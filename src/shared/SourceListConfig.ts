@@ -18,6 +18,7 @@ export type SourceListConfig = {
 
 export type SourceListTypeConfig = {
   key: string;
+  title?: string;
   symbol: string;
   showInTypeName: boolean;
   /** Option key or hex (starting with #) */

@@ -544,8 +544,11 @@ hub:
       utility: "Utility"
     types:
       stepped: "Em degraus"
+      steppedIntegrated: "Em degraus (Riemann à esquerda)"
       smooth: "Suave"
+      smoothIntegrated: "Suave (trapezoidal)"
       points: "Pontos"
+      pointsIntegrated: "Pontos (trapezoidal)"
       stripes: "Listras"
       graph: "Gráfico"
       samples: "Amostras"

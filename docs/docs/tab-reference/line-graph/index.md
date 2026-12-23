@@ -52,7 +52,7 @@ By default, each axis adjusts its range based on the visible data. To disable au
 Values can be automatically integrated or differentiated by AdvantageScope. Delta time is always measured in seconds. Click the three dots near the axis title and then select `Differentiate` or `Integrate`.
 
 :::info
-Derivatives are calculated using the [finite difference](https://en.wikipedia.org/wiki/Finite_difference) of adjacent samples. Integrals are calculated using [trapezoidal integration](https://en.wikipedia.org/wiki/Trapezoidal_rule).
+Derivatives are calculated using the [finite difference](https://en.wikipedia.org/wiki/Finite_difference) of adjacent samples. Integrals calculate the area under the displayed curve: `Stepped` fields use [left-Riemann integration](https://en.wikipedia.org/wiki/Riemann_sum#Left_rule) (exact even when duplicate samples are omitted), while `Smooth` and `Points` fields use [trapezoidal integration](https://en.wikipedia.org/wiki/Trapezoidal_rule).
 :::
 
 ## Alerts {#alerts}

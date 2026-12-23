@@ -264,6 +264,21 @@ export default class LineGraphController implements TabController {
     } else {
       this.rightSourceList.setTitle(t("hub.lineGraph.rightAxis"));
     }
+
+    // Annotate field type labels with integration method when integrating
+    const updateIntegrationTypeTitles = (sourceList: SourceList, filter: LineGraphFilter) => {
+      if (filter === LineGraphFilter.Integrate) {
+        sourceList.setTypeTitle("stepped", t("hub.lineGraph.types.steppedIntegrated"));
+        sourceList.setTypeTitle("smooth", t("hub.lineGraph.types.smoothIntegrated"));
+        sourceList.setTypeTitle("points", t("hub.lineGraph.types.pointsIntegrated"));
+      } else {
+        sourceList.setTypeTitle("stepped", undefined);
+        sourceList.setTypeTitle("smooth", undefined);
+        sourceList.setTypeTitle("points", undefined);
+      }
+    };
+    updateIntegrationTypeTitles(this.leftSourceList, this.leftFilter);
+    updateIntegrationTypeTitles(this.rightSourceList, this.rightFilter);
   }
 
   /** Adjusts the locked range and unit conversion for an axis. */

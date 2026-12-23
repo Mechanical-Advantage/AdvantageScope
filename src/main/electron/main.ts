@@ -1071,7 +1071,7 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
               : typeConfig.options.find((optionConfig) => optionConfig.key === typeConfig.initialSelectionOption);
             menu.append(
               createMenuItem({
-                label: tType(prefix, typeConfig.key),
+                label: typeConfig.title ?? tType(prefix, typeConfig.key),
                 type: current ? "checkbox" : optionConfig !== undefined ? "submenu" : "normal",
                 checked: current,
                 submenu:
