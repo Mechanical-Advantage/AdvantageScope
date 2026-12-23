@@ -14,7 +14,7 @@ _Yukarıda İngilizce arayüz gösteriliyor._
 
 Systemcore için AdvantageScope Lite'ı kurmak veya güncellemek için GitHub sürümler sayfasından AdvantageScope'un “Systemcore” sürümünü indirin. Ardından paketi robota yüklemek için Systemcore web arayüzündeki “Paket Ekle” (Add Package) kartını seçin.
 
-Saha veya robot modelleri gibi varlık dosyalarını `Dosya` > `Varlık yükle` menüsünden yükleyebilirsiniz. Seçtiğiniz dosya tek bir varlığa ait bir zip dosyası ya da içinde birden fazla varlık zip'i barındıran bir arşiv olabilir. Varlık formatları hakkında daha fazla bilgi için [özel varlıklar](/more-features/custom-assets/) sayfasına göz atın.
+Saha veya robot modelleri gibi varlık dosyalarını `Dosya` > `Varlık yükle` menüsünden ekleyebilirsiniz. Seçtiğiniz dosya tek bir varlığa ait bir zip dosyası ya da içinde birden fazla varlık zip'i barındıran bir arşiv olabilir. Varlık formatları hakkında daha fazla bilgi için [özel varlıklar](/more-features/custom-assets/) sayfasına göz atın.
 
 :::info
 Sık kullanılan varlık paketlerini içeren zip dosyalarını aşağıdaki bağlantılardan indirebilirsiniz:

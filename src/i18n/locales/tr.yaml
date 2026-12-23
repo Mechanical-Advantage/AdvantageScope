@@ -12,7 +12,7 @@ betaWelcome:
   continue: "Devam et"
 
 download:
-  title: "Logları indir — AdvantageScope"
+  title: "Logları indirme — AdvantageScope"
   cancel: "İptal et"
   download: "İndir"
   errorNoFolder: "<u>{{path}}</u> konumundaki log klasörü açılamadı"
@@ -40,14 +40,14 @@ download:
   selectedSummary: "{{count}} log seçildi {{size}}"
 
 editFov:
-  title: "FOV düzenle — AdvantageScope"
+  title: "FOV düzenleme — AdvantageScope"
   label: "Kamera FOV"
   inputTitle: "Kamera görüş alanını (derece) ayarla"
   cancel: "İptal et"
   confirm: "Onayla"
 
 editRange:
-  title: "Aralığı düzenle — AdvantageScope"
+  title: "Aralığı düzenleme — AdvantageScope"
   labelMax: "Maksimum değer"
   inputMaxTitle: "Maksimum değer"
   labelMin: "Minimum değer"
@@ -57,7 +57,7 @@ editRange:
   alertError: "Maksimum değer minimum değerden büyük olmalıdır."
 
 export:
-  title: "Dışa aktar — AdvantageScope"
+  title: "Dışa aktarma — AdvantageScope"
   format: "Format"
   formatSelectTitle: "Dışa aktarma formatını seçin"
   formatCsvTable: "CSV (Tablo)"
@@ -142,7 +142,7 @@ preferences:
   confirm: "Onayla"
 
 renameTab:
-  title: "Sekmeyi yeniden adlandır — AdvantageScope"
+  title: "Sekmeyi yeniden adlandırma — AdvantageScope"
   label: "Sekme adı"
   inputTitle: "Sekme adını girin"
   cancel: "İptal et"
@@ -192,7 +192,7 @@ unitConversion:
   alertError: "Girilen ek çarpan geçersiz."
 
 uploadAsset:
-  title: "Varlık yükle — AdvantageScope"
+  title: "Varlık yükleme — AdvantageScope"
   menuTitle: "Varlık yükle"
   inputTitle: "Varlıkları içeren zip dosyasını seçin"
   progressDefault: "AdvantageScope varlıklarını içeren bir zip dosyası seçin.<br />Desteklenen dosya formatları hakkında daha fazla bilgi için AdvantageScope Lite belgelerine bakın."
@@ -355,7 +355,7 @@ hub:
     waitExport: "Lütfen dışa aktarmanın bitmesini bekleyin, ardından tekrar deneyin."
     cannotInsertTitle_one: "Dosya eklenemiyor"
     cannotInsertTitle_other: "Dosyalar eklenemiyor"
-    noLogsLoaded: "Şu anda yüklü log dosyası yok. Yeni dosyalar yüklemek için “Log aç” seçeneğini kullanın."
+    noLogsLoaded: "Şu anda yüklü log dosyası yok. Yeni dosyalar açmak için “Log aç” seçeneğini kullanın."
     multipleFiles: "{{count}} log dosyası"
 
   assets:
@@ -1047,7 +1047,7 @@ main:
     textFilter: "Metin dosyaları"
     openQuery: "Log açılsın mı?"
     openDetail: "“{{name}}” log dosyasını açmak ister misiniz?"
-    openDsLogTitle: "DS logunu aç"
+    openDsLogTitle: "DS logunu açma"
     openDsLogQuery: "Bu log DS düzeni kullanılarak açılsın mı?"
     openDsLogDetail: "Driver Station düzeni, mevcut düzeninizi değiştirmeden ayrı bir pencerede açılabilir."
     openDsInDsWindow: "DS penceresinde aç"

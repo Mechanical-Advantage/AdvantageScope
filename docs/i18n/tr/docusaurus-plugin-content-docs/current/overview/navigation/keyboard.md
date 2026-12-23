@@ -29,7 +29,7 @@ AdvantageScope, uygulamada daha hızlı gezinmenizi sağlayan pek çok klavye k�
 <tr><td>`Ctrl+Shift+N`</td><td>Mevcut pencereyi kapat</td></tr>
 <tr><td>`Ctrl+Virgül`</td><td>Tercihler penceresini aç</td></tr>
 <tr><td>`Ctrl+Nokta`</td><td>Kenar çubuğu görünürlüğünü aç/kapat</td></tr>
-<tr><td>`Ctrl+Slaş`</td><td>Kontrol paneli görünürlüğünü aç/kapat</td></tr>
+<tr><td>`Ctrl+Eğik Çizgi`</td><td>Kontrol paneli görünürlüğünü aç/kapat</td></tr>
 </table>
 
 ### Sekme kontrolleri {#tab-controls}
