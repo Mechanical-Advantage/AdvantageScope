@@ -114,9 +114,16 @@ export default class LogField {
     return this.data.timestamps;
   }
 
-  /** Returns the full set of ordered sample timestamps, including duplicates if recorded. */
-  getSampleTimestamps(): number[] {
-    return this.sampleTimestamps !== null ? this.sampleTimestamps : this.data.timestamps;
+  /** Returns the ordered sample timestamps, including duplicates if recorded. */
+  getSampleTimestamps(start?: number, end?: number): number[] {
+    const timestamps = this.sampleTimestamps !== null ? this.sampleTimestamps : this.data.timestamps;
+    if (start === undefined && end === undefined) return timestamps;
+    const rangeStart = start ?? -Infinity;
+    const rangeEnd = end ?? Infinity;
+    if (timestamps.length === 0 || rangeEnd < rangeStart) return [];
+    const startIndex = lowerBound(timestamps, rangeStart);
+    const endIndexExclusive = upperBound(timestamps, rangeEnd, startIndex);
+    return timestamps.slice(startIndex, endIndexExclusive);
   }
 
   /** Shifts all timestamps in this field by the provided offset. */

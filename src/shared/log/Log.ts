@@ -8,7 +8,7 @@
 import { Decoder } from "@msgpack/msgpack";
 import { Pose2d, Translation2d } from "../geometry";
 import { Units } from "../units";
-import { arraysEqual, checkArrayType, lowerBound } from "../util";
+import { arraysEqual, checkArrayType, lowerBound, upperBound } from "../util";
 import LogField, { getTimestampRangeIndices, LogReadOptions } from "./LogField";
 import LogFieldTree from "./LogFieldTree";
 import { applyKeyPrefix, getSchemaType, isChildLog, PHOTON_PREFIX, splitLogKey, STRUCT_PREFIX } from "./LogKeyUtils";
@@ -442,8 +442,31 @@ export default class Log {
     return output;
   }
 
-  /** Returns the combined sample timestamps (including duplicates and AdvantageKit cycles) from a set of fields. */
-  getSampleTimestamps(keys: string[]): number[] {
+  /** Returns the combined sample timestamps from a set of fields within `[start, end]`. */
+  getSampleTimestamps(keys: string[], start = -Infinity, end = Infinity): number[] {
+    if (keys.length === 0 || end < start) return [];
+
+    // Single-field fast path
+    if (keys.length === 1) {
+      const key = keys[0];
+      if (!(key in this.fields)) return [];
+      const field = this.fields[key];
+      const akitKey = getAkitTimestampKeyForField(this, key);
+      if (akitKey !== undefined && akitKey !== key && akitKey in this.fields) {
+        const akitTs = this.fields[akitKey].getTimestamps();
+        const fieldTs = field.getTimestamps();
+        if (akitTs.length > 0 && fieldTs.length > 0) {
+          const effectiveStart = Math.max(start, fieldTs[0]);
+          if (end < effectiveStart) return [];
+          const startIndex = lowerBound(akitTs, effectiveStart);
+          const endIndexExclusive = upperBound(akitTs, end, startIndex);
+          return akitTs.slice(startIndex, endIndexExclusive);
+        }
+      }
+      return field.getSampleTimestamps(start, end);
+    }
+
+    // Multiple fields: union timestamps and walk each AdvantageKit timestamp array only once
     let timestampSet = new Set<number>();
     let akitMinStart = new Map<string, number>();
     for (let i = 0; i < keys.length; i++) {
@@ -461,13 +484,18 @@ export default class Log {
         }
       } else {
         let ts = field.getSampleTimestamps();
-        for (let j = 0; j < ts.length; j++) timestampSet.add(ts[j]);
+        let startIndex = start === -Infinity ? 0 : lowerBound(ts, start);
+        let endIndexExclusive = end === Infinity ? ts.length : upperBound(ts, end, startIndex);
+        for (let j = startIndex; j < endIndexExclusive; j++) timestampSet.add(ts[j]);
       }
     }
     akitMinStart.forEach((minStart, akitKey) => {
+      let effectiveStart = Math.max(start, minStart);
+      if (end < effectiveStart) return;
       let akitTs = this.fields[akitKey].getTimestamps();
-      let startIndex = lowerBound(akitTs, minStart);
-      for (let j = startIndex; j < akitTs.length; j++) timestampSet.add(akitTs[j]);
+      let startIndex = lowerBound(akitTs, effectiveStart);
+      let endIndexExclusive = end === Infinity ? akitTs.length : upperBound(akitTs, end, startIndex);
+      for (let j = startIndex; j < endIndexExclusive; j++) timestampSet.add(akitTs[j]);
     });
     let output = Array.from(timestampSet);
     output.sort((a, b) => a - b);

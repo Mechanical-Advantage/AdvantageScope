@@ -696,27 +696,10 @@ export default class LineGraphController implements TabController {
       if (!fieldItem.visible || fieldItem.type === "alerts") return;
 
       if (fieldItem.type === "samples") {
-        let sampleData = window.log.getRange(fieldItem.logKey, timeRange[0], timeRange[1], {
-          includeDuplicates: true
-        });
-        if (sampleData === undefined) return;
-        let changeData = window.log.getRange(fieldItem.logKey, timeRange[0], timeRange[1]);
         let logType = window.log.getType(fieldItem.logKey);
         if (logType === null) return;
-
-        // Keep only actual samples strictly inside the visible range
-        let sampleStartIdx = 0;
-        while (sampleStartIdx < sampleData.timestamps.length && sampleData.timestamps[sampleStartIdx] < timeRange[0]) {
-          sampleStartIdx++;
-        }
-        let sampleEndIdx = sampleData.timestamps.length;
-        while (sampleEndIdx > sampleStartIdx && sampleData.timestamps[sampleEndIdx - 1] > timeRange[1]) {
-          sampleEndIdx--;
-        }
-        const sampleTimestamps =
-          sampleStartIdx === 0 && sampleEndIdx === sampleData.timestamps.length
-            ? sampleData.timestamps
-            : sampleData.timestamps.slice(sampleStartIdx, sampleEndIdx);
+        const sampleTimestamps = window.log.getSampleTimestamps([fieldItem.logKey], timeRange[0], timeRange[1]);
+        let changeData = window.log.getRange(fieldItem.logKey, timeRange[0], timeRange[1]);
 
         // Keep deduplicated changes (including the active value at timeRange[0] for text display)
         let changeTimestamps = changeData !== undefined ? changeData.timestamps : [];
