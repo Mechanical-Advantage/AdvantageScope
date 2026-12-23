@@ -70,8 +70,8 @@ export:
   timestamps: "Timestamps"
   samplingSelectTitle: "Selecionar modo de amostragem de timestamps"
   samplingAllChanges: "Todas as alterações"
+  samplingAllSamples: "Todas as amostras"
   samplingFixedPeriod: "Período fixo"
-  samplingAkit: "Ciclos do AdvantageKit"
   period: "Período (ms)"
   periodInputTitle: "Inserir período de amostragem em milissegundos"
   prefixes: "Prefixos"
@@ -544,10 +544,14 @@ hub:
       utility: "Utility"
     types:
       stepped: "Em degraus"
+      steppedIntegrated: "Em degraus (Riemann à esquerda)"
       smooth: "Suave"
+      smoothIntegrated: "Suave (trapezoidal)"
       points: "Pontos"
+      pointsIntegrated: "Pontos (trapezoidal)"
       stripes: "Listras"
       graph: "Gráfico"
+      samples: "Amostras"
       alerts: "Alertas"
       commandsV3: "Comandos"
     options:
@@ -592,6 +596,7 @@ hub:
       percentiles: "Percentis"
     metrics:
       count: "Contagem"
+      duration: "Duração (s)"
       min: "Mínimo"
       max: "Máximo"
       mean: "Média"
@@ -618,6 +623,12 @@ hub:
       reference: "Referência"
       relativeError: "Erro relativo"
       absoluteError: "Erro absoluto"
+    options:
+      color: "Cor"
+      sampling: "Amostragem"
+    optionValues:
+      time: "Ponderado pelo tempo"
+      samples: "Por amostra"
     timeRange: "Intervalo de tempo"
     timeRangeSelectTitle: "Selecionar intervalo de tempo"
     timeRangeVisible: "Intervalo visível"
@@ -633,6 +644,7 @@ hub:
     stepSize: "Largura do intervalo"
     stepSizeTitle: "Largura do intervalo do histograma"
     histogramRange: "{{min}} a {{max}}"
+    histogramLabel: "{{label}}: {{value}}"
 
   video:
     local: "Abrir arquivo de vídeo local"

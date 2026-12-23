@@ -70,8 +70,8 @@ export:
   timestamps: "Tijdstempels"
   samplingSelectTitle: "Bemonsteringsmodus voor tijdstempels selecteren"
   samplingAllChanges: "Alle wijzigingen"
+  samplingAllSamples: "Alle meetpunten"
   samplingFixedPeriod: "Vaste periode"
-  samplingAkit: "AdvantageKit-cycli"
   period: "Periode (ms)"
   periodInputTitle: "Voer bemonsteringsperiode in milliseconden in"
   prefixes: "Prefixes"
@@ -539,10 +539,14 @@ hub:
       utility: "Utility"
     types:
       stepped: "Getrapt"
+      steppedIntegrated: "Getrapt (linker-Riemann)"
       smooth: "Vloeiend"
+      smoothIntegrated: "Vloeiend (trapezium)"
       points: "Punten"
+      pointsIntegrated: "Punten (trapezium)"
       stripes: "Strepen"
       graph: "Grafiek"
+      samples: "Meetpunten"
       alerts: "Waarschuwingen"
     options:
       color: "Kleur"
@@ -557,6 +561,7 @@ hub:
       percentiles: "Percentielen"
     metrics:
       count: "Aantal"
+      duration: "Duur (s)"
       min: "Min"
       max: "Max"
       mean: "Gemiddelde"
@@ -583,6 +588,12 @@ hub:
       reference: "Referentie"
       relativeError: "Relatieve fout"
       absoluteError: "Absolute fout"
+    options:
+      color: "Kleur"
+      sampling: "Bemonstering"
+    optionValues:
+      time: "Tijdgewogen"
+      samples: "Per meetpunt"
     timeRange: "Tijdsbereik"
     timeRangeSelectTitle: "Tijdsbereik selecteren"
     timeRangeVisible: "Zichtbaar bereik"
@@ -598,6 +609,7 @@ hub:
     stepSize: "Stapgrootte"
     stepSizeTitle: "Stapgrootte histogram"
     histogramRange: "{{min}} tot {{max}}"
+    histogramLabel: "{{label}}: {{value}}"
 
   video:
     local: "Lokaal videobestand openen"

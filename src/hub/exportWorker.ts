@@ -10,10 +10,9 @@ import { IReadable } from "@mcap/core/dist/esm/src/types";
 import ExportOptions from "../shared/ExportOptions";
 import Log from "../shared/log/Log";
 import LogFieldTree from "../shared/log/LogFieldTree";
-import { filterFieldByPrefixes, findKey } from "../shared/log/LogKeyUtils";
+import { filterFieldByPrefixes } from "../shared/log/LogKeyUtils";
 import { getLogValueText } from "../shared/log/LogUtil";
 import LoggableType from "../shared/log/LoggableType";
-import { AKIT_TIMESTAMP_KEYS } from "../shared/log/RobotState";
 import { cleanFloat, upperBound } from "../shared/util";
 import { WPILOGEncoder, WPILOGEncoderRecord } from "./dataSources/wpilog/WPILOGEncoder";
 
@@ -59,44 +58,29 @@ self.onmessage = async (event) => {
 
     // Get timestamps based on sampling mode
     let timestamps: number[] | undefined = undefined;
-    switch (options.samplingMode) {
-      case "fixed":
-        let samplingPeriodSecs = options.samplingPeriod / 1000;
-        let range = log.getTimestampRange();
-        timestamps = [];
-        for (let timestamp = range[0]; timestamp <= range[1]; timestamp += samplingPeriodSecs) {
-          timestamps.push(cleanFloat(timestamp));
-        }
-        break;
-
-      case "akit":
-        let timestampField = findKey(log, AKIT_TIMESTAMP_KEYS);
-        if (timestampField === undefined) {
-          reject();
-          return;
-        }
-        let timestampData = log.getNumber(timestampField, -Infinity, Infinity);
-        if (timestampData === undefined) {
-          reject();
-          return;
-        }
-        timestamps = timestampData.timestamps;
-        break;
+    if (options.samplingMode === "fixed") {
+      let samplingPeriodSecs = options.samplingPeriod / 1000;
+      let range = log.getTimestampRange();
+      timestamps = [];
+      for (let timestamp = range[0]; timestamp <= range[1]; timestamp += samplingPeriodSecs) {
+        timestamps.push(cleanFloat(timestamp));
+      }
     }
 
     // Convert to requested format
+    const includeDuplicates = options.samplingMode === "samples";
     switch (options.format) {
       case "csv-table":
-        resolve(generateCsvTable(log, fields, progress, timestamps));
+        resolve(generateCsvTable(log, fields, progress, timestamps, includeDuplicates));
         break;
       case "csv-list":
-        resolve(generateCsvList(log, fields, progress, timestamps));
+        resolve(generateCsvList(log, fields, progress, timestamps, includeDuplicates));
         break;
       case "wpilog":
-        resolve(generateWPILOG(log, fields, progress, timestamps));
+        resolve(generateWPILOG(log, fields, progress, timestamps, includeDuplicates));
         break;
       case "mcap":
-        resolve(await generateMCAP(log, fields, progress, timestamps));
+        resolve(await generateMCAP(log, fields, progress, timestamps, includeDuplicates));
         break;
     }
   } catch {
@@ -109,11 +93,12 @@ function generateCsvTable(
   log: Log,
   fields: string[],
   progress: (progress: number) => void,
-  timestamps?: number[]
+  timestamps?: number[],
+  includeDuplicates = false
 ): string {
-  // Generate timestamps for changes
+  // Generate timestamps for changes or all samples
   if (timestamps === undefined) {
-    timestamps = log.getTimestamps(fields);
+    timestamps = includeDuplicates ? log.getSampleTimestamps(fields) : log.getTimestamps(fields);
   }
 
   // Record timestamps
@@ -152,12 +137,13 @@ function generateCsvList(
   log: Log,
   fields: string[],
   progress: (progress: number) => void,
-  timestamps?: number[]
+  timestamps?: number[],
+  includeDuplicates = false
 ): string {
   // Retrieve data
   let rows: (number | string)[][] = [];
   fields.forEach((field, fieldIndex) => {
-    let fieldData = log.getRange(field, -Infinity, Infinity);
+    let fieldData = log.getRange(field, -Infinity, Infinity, { includeDuplicates });
     let fieldType = log.getType(field);
     if (fieldData === undefined) return;
     let addValue = (timestamp: number, value: any) => {
@@ -200,11 +186,12 @@ function generateWPILOG(
   log: Log,
   fields: string[],
   progress: (progress: number) => void,
-  timestamps?: number[]
+  timestamps?: number[],
+  includeDuplicates = false
 ): Uint8Array {
   let encoder = new WPILOGEncoder("AdvantageScope");
   fields.forEach((field, fieldIndex) => {
-    let fieldData = log.getRange(field, -Infinity, Infinity);
+    let fieldData = log.getRange(field, -Infinity, Infinity, { includeDuplicates });
     let fieldType = log.getType(field);
     let wpilibType = log.getWpilibType(field);
     let metadata = log.getMetadataString(field);
@@ -336,7 +323,8 @@ async function generateMCAP(
   log: Log,
   fields: string[],
   progress: (progress: number) => void,
-  timestamps?: number[]
+  timestamps?: number[],
+  includeDuplicates = false
 ): Promise<Uint8Array> {
   // Create MCAP writer
   const textEncoder = new TextEncoder();
@@ -379,7 +367,7 @@ async function generateMCAP(
   });
   for (let fieldIndex = 0; fieldIndex < fields.length; fieldIndex++) {
     let field = filteredFields[fieldIndex];
-    let fieldData = log.getRange(field, -Infinity, Infinity);
+    let fieldData = log.getRange(field, -Infinity, Infinity, { includeDuplicates });
     let fieldType = log.getType(field);
     if (fieldData === undefined || fieldType === null) {
       continue;

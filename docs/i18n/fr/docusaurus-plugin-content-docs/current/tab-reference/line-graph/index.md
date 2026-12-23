@@ -25,6 +25,18 @@ Pour commencer, faites glisser un champ vers l'une des trois sections (axe gauch
 
 Personnalisez la couleur et le style de ligne de chaque champ en cliquant sur l'icône colorée ou en faisant un clic droit sur son nom.
 
+Les champs numériques prennent en charge trois styles d'affichage :
+
+- **En escalier (par défaut) :** maintient chaque valeur constante jusqu'au changement suivant.
+- **Lissé :** relie les échantillons enregistrés par des segments linéaires.
+- **Points :** trace chaque échantillon enregistré comme un point individuel. Notez que les sources qui ne publient des données que lorsque les valeurs changent (comme NetworkTables par défaut) n'afficheront des points qu'aux endroits où une valeur a changé.
+
+Les champs discrets prennent en charge trois styles d'affichage :
+
+- **Bandes (par défaut) :** affiche chaque valeur sous forme de barre horizontale ombrée avec son étiquette de texte.
+- **Graphique :** trace un contour binaire ou d'état en escalier avec des étiquettes de texte.
+- **Échantillons :** trace un trait vertical pour chaque échantillon enregistré (traits pleine hauteur pour les changements de valeur, traits plus courts pour les valeurs répétées), ce qui permet de repérer facilement la cadence de publication et les pertes de données.
+
 :::tip
 Pour superposer le mode du robot (autonome, téléopéré ou utilitaire), cliquez sur les trois points à côté de « Champs discrets », puis sur `Afficher le mode du robot`.
 
@@ -46,7 +58,7 @@ _L'interface en anglais est illustrée ci-dessus._
 AdvantageScope peut calculer automatiquement l'intégrale ou la dérivée de vos valeurs, le pas de temps étant toujours mesuré en secondes. Cliquez sur les trois points à côté du titre de l'axe, puis sélectionnez `Différencier` ou `Intégrer`.
 
 :::info
-Les dérivées sont calculées par [différence finie](https://fr.wikipedia.org/wiki/Diff%C3%A9rence_finie) entre échantillons adjacents, et les intégrales par la [méthode des trapèzes](https://fr.wikipedia.org/wiki/M%C3%A9thode_des_trap%C3%A8zes).
+Les dérivées sont calculées par [différence finie](https://fr.wikipedia.org/wiki/Diff%C3%A9rence_finie) entre échantillons adjacents. Les intégrales calculent l'aire sous la courbe affichée : les champs `En escalier` utilisent l'[intégration de Riemann à gauche](https://fr.wikipedia.org/wiki/Somme_de_Riemann) (exacte même lorsque des échantillons en double sont omis), tandis que les champs `Lissé` et `Points` utilisent la [méthode des trapèzes](https://fr.wikipedia.org/wiki/M%C3%A9thode_des_trap%C3%A8zes).
 :::
 
 ## Alertes {#alerts}

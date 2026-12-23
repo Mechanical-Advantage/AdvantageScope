@@ -16,12 +16,8 @@ _上图所示为英文界面。_
 除了此处介绍的完整日志导出功能，💬 [控制台](/tab-reference/console) 选项卡还支持将控制台日志单独导出为文本文件。
 :::
 
-:::warning
-**为 SysId 导出数据**
-
-我们不建议将**在仿真中生成的**日志数据导出后用于 [SysId](https://docs.wpilib.org/zh-cn/stable/docs/software/advanced-controls/system-identification/introduction.html)，因为 SysId 需要额外的时间戳信息，而这与 AdvantageScope 的默认导出格式并不一致。不过，**非仿真环境**生成的日志数据仍可导出供 SysId 使用，且几乎不会损失数据（当然，直接在 SysId 中导入**原始**日志文件依然能获得最高精度）。
-
-_此警告**不适用于** AdvantageKit 生成的日志——导出时只需选择“AdvantageKit 周期”选项，即可无损导出。详情请参阅 [此页面](https://docs.advantagekit.org/data-flow/sysid-compatibility)。_
+:::tip
+为 [SysId](https://docs.wpilib.org/zh-cn/stable/docs/software/advanced-controls/system-identification/introduction.html) 导出数据时，请选择**所有采样点**以保留重复采样点的时间戳。有关 AdvantageKit 的详情，请参阅 [此页面](https://docs.advantagekit.org/data-flow/sysid-compatibility)。
 :::
 
 ## 选项 {#options}
@@ -33,10 +29,10 @@ _此警告**不适用于** AdvantageKit 生成的日志——导出时只需选�
   - _CSV (列表)：_ 逗号分隔值格式，每行仅记录单个字段的一次取值，包含时间戳、键名和数值三列。
   - _WPILOG：_ 标准 WPILOG 文件，可在 AdvantageScope 中再次打开。
   - _MCAP：_ 标准 [MCAP](https://mcap.dev) 文件，可在 [Foxglove](https://foxglove.dev) 中打开。
-- **时间戳：** 仅在“CSV (表格)”格式下可用，用于设置生成新行的方式：
-  - _所有变化：_ 仅当字段值发生变化时才创建新行，可最大限度减小导出文件的体积。
-  - _固定周期：_ 按固定时间间隔生成新行，适用于未进行时间戳同步的日志（例如多个字段记录在相近但不完全相同的时间戳上）。注意：无论相邻采样点之间数值是否变化，都会输出所有字段的值。
-  - _AdvantageKit 周期：_ 为每个 AdvantageKit 同步循环周期生成一行。同样，无论循环周期之间数值是否变化，都会输出所有字段的值。
+- **时间戳：** 设置生成新行或新条目的方式，具体如下：
+  - _所有变化：_ 仅当字段值发生变化时才创建新行或新条目，可最大限度减小导出文件的体积。
+  - _所有采样点：_ 包含每个已记录的采样点及其原始时间戳，包括重复值（以及 AdvantageKit 日志中的所有循环周期）。适用于无损转换及 SysId 等外部分析工具。
+  - _固定周期：_ 按固定时间间隔生成新行或新条目，适用于未进行时间戳同步的日志（例如多个字段记录在相近但不完全相同的时间戳上）。注意：无论相邻采样点之间数值是否变化，都会输出所有字段的值。
 - **周期：** 仅在选择“固定周期”时可用，用于设置相邻采样点之间的间隔（单位为毫秒），通常应与机器人代码的循环周期一致。
 - **前缀：** 留空表示导出所有字段；否则仅导出匹配指定前缀的字段（多个前缀以逗号分隔）。示例如下：
   - “_/DriverStation/Joystick0_”：包含所有以“/DriverStation/Joystick0”开头的字段（即第一个控制器的数据）。

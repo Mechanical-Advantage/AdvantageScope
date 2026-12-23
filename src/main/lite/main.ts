@@ -1367,7 +1367,7 @@ async function handleHubMessage(message: NamedMessage) {
               : typeConfig.options.find((optionConfig) => optionConfig.key === typeConfig.initialSelectionOption);
             if (optionConfig === undefined) {
               menuItems.push({
-                content: (current ? "\u2714 " : "") + tType(prefix, typeConfig.key),
+                content: (current ? "\u2714 " : "") + (typeConfig.title ?? tType(prefix, typeConfig.key)),
                 callback() {
                   state.type = typeConfig.key;
                   let newOptions: { [key: string]: string } = {};
@@ -1387,7 +1387,7 @@ async function handleHubMessage(message: NamedMessage) {
               });
             } else {
               menuItems.push({
-                content: (current ? "\u2714 " : "") + tType(prefix, typeConfig.key),
+                content: (current ? "\u2714 " : "") + (typeConfig.title ?? tType(prefix, typeConfig.key)),
                 items: optionConfig.values.map((valueKey, index) => {
                   return {
                     content:

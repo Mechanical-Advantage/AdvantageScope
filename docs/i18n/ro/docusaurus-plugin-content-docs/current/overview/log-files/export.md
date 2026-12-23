@@ -16,12 +16,8 @@ _Mai sus este prezentată interfața în limba engleză._
 Pe lângă exportul complet de log descris aici, fila 💬 [Consolă](/tab-reference/console) permite exportul datelor din consolă într-un fișier text.
 :::
 
-:::warning
-**Exportarea datelor pentru SysId**
-
-Nu recomandăm folosirea acestei funcționalități pentru a exporta date de log **generate în simulare** pentru utilizare în [SysId](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/system-identification/introduction.html), deoarece SysId necesită date suplimentare despre marcajele de timp incompatibile cu opțiunile implicite de export ale AdvantageScope. Reține că datele de log **generate _în afara_ simulării** pot fi exportate pentru utilizare în SysId cu o pierdere minimă de date (deși precizia maximă se obține folosind direct logul de date _original_ în SysId).
-
-_Acest avertisment **nu se aplică** logurilor produse de AdvantageKit, care pot fi exportate fără pierderi de date selectând opțiunea „Cicluri AdvantageKit”. Consultă [această pagină](https://docs.advantagekit.org/data-flow/sysid-compatibility) pentru detalii._
+:::tip
+Când exporți date pentru [SysId](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/system-identification/introduction.html), selectează **Toate eșantioanele** astfel încât marcajele de timp ale eșantioanelor repetate să fie păstrate. Consultă [această pagină](https://docs.advantagekit.org/data-flow/sysid-compatibility) pentru detalii despre AdvantageKit.
 :::
 
 ## Opțiuni {#options}
@@ -33,10 +29,10 @@ La export sunt disponibile următoarele opțiuni:
   - _CSV (listă):_ Valori separate prin virgulă, unde fiecare rând reprezintă o valoare într-un singur câmp, cu coloane pentru marcajul de timp, cheie și valoare.
   - _WPILOG:_ Fișier standard WPILOG care poate fi redeschis în AdvantageScope.
   - _MCAP:_ Fișier standard [MCAP](https://mcap.dev) care poate fi deschis în [Foxglove](https://foxglove.dev).
-- **Marcaje de timp:** Doar pentru „CSV (tabel)”. Setează metoda de creare a rândurilor noi. Consultă opțiunile de mai jos.
+- **Marcaje de timp:** Setează metoda de creare a rândurilor/intrărilor noi. Consultă opțiunile de mai jos.
   - _Toate modificările:_ Creează rânduri/intrări noi doar când valorile câmpurilor se actualizează. Minimizează dimensiunea fișierului exportat.
+  - _Toate eșantioanele:_ Include fiecare eșantion înregistrat cu marcajul său de timp original, inclusiv valorile duplicate (și toate ciclurile de buclă pentru logurile AdvantageKit). Util pentru conversii fără pierderi și instrumente externe de analiză precum SysId.
   - _Perioadă fixă:_ Creează rânduri/intrări noi la un interval fix, util pentru loguri fără sincronizare a marcajelor de timp (când multe câmpuri sunt înregistrate cu marcaje de timp similare, dar nu identice). Reține că toate valorile sunt incluse, indiferent dacă a existat o modificare între punctele de eșantionare.
-  - _Cicluri AdvantageKit:_ Creează un rând nou / o intrare nouă pentru fiecare ciclu de buclă sincronizat AdvantageKit. Reține că toate valorile sunt incluse, indiferent dacă a existat o modificare între ciclurile de buclă.
 - **Perioadă (ms):** Doar când este selectată opțiunea „Perioadă fixă”. Setează perioada în milisecunde între fiecare eșantion. De obicei, aceasta ar trebui să corespundă cu perioada ciclului de buclă al codului robotului.
 - **Prefixuri:** Dacă este lăsat necompletat, include toate câmpurile. În caz contrar, include doar câmpurile care se potrivesc cu prefixurile furnizate (separate prin virgulă). Consultă exemplele de mai jos.
   - „_/DriverStation/Joystick0_”: Include toate câmpurile care încep cu „/DriverStation/Joystick0” (date de la primul joystick).

@@ -17,8 +17,11 @@ Para começar, arraste um campo para a seção "Medições". Para excluir um cam
 Para analisar a diferença entre campos, mude um campo para o modo "Referência" e adicione outros campos como filhos dele. Nos campos filhos, você pode alternar entre os modos "Erro relativo" e "Erro absoluto".
 
 :::info
-Para personalizar a cor de cada campo, clique no ícone colorido ou clique com o botão direito no nome do campo.
-:::
+Para personalizar a cor e o modo de amostragem de cada campo, clique no ícone colorido ou clique com o botão direito no nome do campo:
+
+- **Ponderado pelo tempo (padrão):** Pondera cada valor pela duração exata em que ele permaneceu ativo dentro do intervalo de tempo selecionado. Ideal para sinais físicos (tensão, corrente, velocidade, erro de rastreamento), em que médias e percentis devem refletir o tempo gasto em cada valor.
+- **Por amostra:** Pondera igualmente cada amostra registrada (incluindo valores duplicados e todos os ciclos de loop em logs do AdvantageKit). Ideal para métricas por ciclo ou por pacote (como tempo de ciclo de loop ou latência de rede), em que cada amostra deve contar uma vez independentemente de quanto tempo durou.
+  :::
 
 ### Configuração {#configuration}
 
@@ -40,7 +43,7 @@ A opção **Largura do intervalo** define a largura de cada barra do histograma.
 
 ### Histograma {#histogram}
 
-O histograma mostra quantas amostras caem em cada barra dentro do intervalo configurado. Vale notar que os dados fora desse intervalo são descartados do gráfico (em vez de serem agrupados em uma barra separada).
+O histograma mostra a duração total (em segundos para campos **Ponderado pelo tempo**) ou a quantidade de amostras (para campos **Por amostra**) que caem em cada barra dentro do intervalo configurado. Vale notar que os dados fora desse intervalo são descartados do gráfico (em vez de serem agrupados em uma barra separada).
 
 ### Medidas estatísticas {#statistical-measures}
 
@@ -48,7 +51,8 @@ A tabela de medidas estatísticas mostra os valores calculados para cada campo a
 
 #### Resumo {#summary}
 
-- **Contagem:** Quantidade total de amostras discretas analisadas.
+- **Contagem:** Quantidade de amostras discretas analisadas (para campos **Por amostra**).
+- **Duração (s):** Duração total dos dados analisados em segundos (para campos **Ponderado pelo tempo**).
 - **Mínimo:** O menor valor encontrado nos dados.
 - **Máximo:** O maior valor encontrado nos dados.
 

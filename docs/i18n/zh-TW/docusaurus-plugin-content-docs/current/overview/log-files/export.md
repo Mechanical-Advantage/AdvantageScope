@@ -16,12 +16,8 @@ _上圖所示為英文介面。_
 除了這裡介紹的完整日誌匯出功能，你也可以在 💬 [主控台](/tab-reference/console)分頁中將主控台資料匯出為文字檔。
 :::
 
-:::warning
-**為 SysId 匯出資料**
-
-我們不建議使用此功能匯出**在模擬中產生**的日誌資料來給 [SysId](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/system-identification/introduction.html) 使用，因為 SysId 需要額外的時間戳記資料，與 AdvantageScope 預設的匯出選項不相容。在**非模擬環境（實際機器人）**中產生的日誌資料則可匯出供 SysId 使用，且資料損失極小（不過若想獲得最高準確度，建議直接在 SysId 中使用*原始*日誌檔案）。
-
-_此警告**不適用**於 AdvantageKit 產生的日誌，只要選擇「AdvantageKit 週期」選項即可無損匯出。詳情請參閱[此頁面](https://docs.advantagekit.org/data-flow/sysid-compatibility)。_
+:::tip
+為 [SysId](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/system-identification/introduction.html) 匯出資料時，請選擇**所有取樣**以保留重複取樣的時間戳記。有關 AdvantageKit 的詳情，請參閱[此頁面](https://docs.advantagekit.org/data-flow/sysid-compatibility)。
 :::
 
 ## 選項 {#options}
@@ -33,10 +29,10 @@ _此警告**不適用**於 AdvantageKit 產生的日誌，只要選擇「Advanta
   - _CSV（清單）：_ 逗號分隔值檔案，每一列代表單一欄位的一筆數值，包含時間戳記、鍵名與數值三欄。
   - _WPILOG：_ 標準 WPILOG 檔案，可重新在 AdvantageScope 中開啟。
   - _MCAP：_ 標準 [MCAP](https://mcap.dev) 檔案，可在 [Foxglove](https://foxglove.dev) 中開啟。
-- **時間戳記：** 僅適用於「CSV（表格）」，用來設定建立新資料列的方式。請參閱下方選項。
+- **時間戳記：** 設定建立新資料列／項目的方式。請參閱下方選項。
   - _所有變更：_ 僅在欄位數值更新時建立新列／項目，可將匯出檔案縮到最小。
+  - _所有取樣：_ 包含每筆已記錄的取樣及其原始時間戳記，包括重複數值（以及 AdvantageKit 日誌的所有迴圈週期）。適合無損轉換及 SysId 等外部分析工具。
   - _固定週期：_ 以固定時間間隔建立新列／項目，適合未進行時間戳記同步的日誌（例如許多欄位以相近但不完全相同的時間戳記記錄時）。請注意，無論取樣點之間數值是否變更，都會包含所有數值。
-  - _AdvantageKit 週期：_ 為每個 AdvantageKit 同步迴圈週期建立一筆新列／項目。請注意，無論週期之間數值是否變更，都會包含所有數值。
 - **週期：** 僅在選擇「固定週期」時可用，用來設定每次取樣之間的毫秒間隔。通常應與機器人程式碼的迴圈週期一致。
 - **前綴：** 若留空則匯出所有欄位；否則僅匯出符合指定前綴的欄位（以逗號分隔），範例如下：
   - 「_/DriverStation/Joystick0_」：包含所有以「/DriverStation/Joystick0」開頭的欄位（第一個搖桿的資料）。

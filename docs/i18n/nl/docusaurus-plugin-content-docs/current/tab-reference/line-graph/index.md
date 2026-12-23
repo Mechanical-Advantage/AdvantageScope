@@ -20,7 +20,21 @@ Het tijdsverschil (delta) tussen het geselecteerde tijdstip en de plek van je cu
 
 Sleep een veld naar een van de drie secties (links, rechts of discreet) om te beginnen. Met het kruisje verwijder je een veld weer, en met het oogpictogram (of door te dubbelklikken op de veldnaam) verberg je het tijdelijk. Wil je alle velden tegelijk weghalen? Klik dan op de drie stippen naast de astitel en kies `Alles wissen`. De volgorde van de velden pas je aan door ze te verslepen.
 
-De kleur en lijnstijl van elk veld stel je in door op het gekleurde pictogram te klikken of met de rechtermuisknop op de veldnaam te klikken. Data uit de [persistent alerts](https://docs.wpilib.org/en/stable/docs/software/telemetry/persistent-alerts.html)-API van WPILib visualiseer je door de waarschuwingsgroep toe te voegen als discreet veld. Hieronder zie je hoe dat eruitziet.
+De kleur en lijnstijl van elk veld stel je in door op het gekleurde pictogram te klikken of met de rechtermuisknop op de veldnaam te klikken.
+
+Numerieke velden ondersteunen drie weergavestijlen:
+
+- **Getrapt (standaard):** Houdt elke waarde constant tot de volgende wijziging.
+- **Vloeiend:** Verbindt geregistreerde meetpunten met rechte lijnstukken.
+- **Punten:** Tekent elk geregistreerd meetpunt als een afzonderlijk punt. Let op: bronnen die alleen data publiceren wanneer waarden veranderen (zoals NetworkTables standaard doet) tonen alleen punten op momenten waarop een waarde is veranderd.
+
+Discrete velden ondersteunen drie weergavestijlen:
+
+- **Strepen (standaard):** Toont elke waarde als een gearceerde horizontale balk met het bijbehorende tekstlabel.
+- **Grafiek:** Tekent een getrapte binaire of statuslijn met tekstlabels.
+- **Meetpunten:** Tekent een verticaal streepje voor elk geregistreerd meetpunt (volledige hoogte bij waardewijzigingen, kortere streepjes bij herhaalde waarden), waardoor publicatiefrequentie en uitval makkelijk te herkennen zijn.
+
+Data uit de [persistent alerts](https://docs.wpilib.org/en/stable/docs/software/telemetry/persistent-alerts.html)-API van WPILib visualiseer je door de waarschuwingsgroep toe te voegen als discreet veld. Hieronder zie je hoe dat eruitziet.
 
 <img src="/img/tab-reference/line-graph/line-graph-4.webp" alt="Visualisatie van waarschuwingen" />
 
@@ -45,5 +59,5 @@ _De Engelstalige interface wordt hierboven weergegeven._
 AdvantageScope kan waarden automatisch voor je integreren of differentiëren, waarbij het tijdsverschil altijd in seconden wordt gerekend. Klik op de drie stippen naast de astitel en kies `Differentiëren` of `Integreren`.
 
 :::info
-Afgeleiden worden berekend met [eindige differenties](https://en.wikipedia.org/wiki/Finite_difference) tussen opeenvolgende meetpunten. Integralen worden berekend via [trapeziumintegratie](https://nl.wikipedia.org/wiki/Trapeziumregel).
+Afgeleiden worden berekend met [eindige differenties](https://en.wikipedia.org/wiki/Finite_difference) tussen opeenvolgende meetpunten. Integralen berekenen de oppervlakte onder de weergegeven curve: `Getrapt`-velden gebruiken [linker-Riemannintegratie](https://nl.wikipedia.org/wiki/Riemannsom) (exact, zelfs wanneer dubbele meetpunten worden weggelaten), terwijl `Vloeiend`- en `Punten`-velden [trapeziumintegratie](https://nl.wikipedia.org/wiki/Trapeziumregel) gebruiken.
 :::

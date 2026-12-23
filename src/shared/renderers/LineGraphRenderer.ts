@@ -46,6 +46,9 @@ export default class LineGraphRenderer implements TabRenderer {
   private lastHoveredTime: number | null = null;
   private lastCursorInRect = false;
   private didClearHoveredTime = false;
+  // Reusable per-Y-pixel generation buffer for O(1) column deduplication in "points" mode
+  private pointYGenBuffer = new Int32Array(0);
+  private pointYGenCounter = 0;
   private lastGraphLeft = 0;
   private lastGraphWidth = 0;
   private lastTimeRange: [number, number] | null = null;
@@ -233,6 +236,8 @@ export default class LineGraphRenderer implements TabRenderer {
       command.displayOffset,
       command.leftFields.map((field) => [field.values.length, field.color, field.type, field.size]),
       command.discreteFields.map((field) => [
+        field.timestamps.length,
+        field.changeTimestamps?.length ?? 0,
         field.values.length,
         field.color,
         field.type,
@@ -331,6 +336,13 @@ export default class LineGraphRenderer implements TabRenderer {
     context.lineWidth = 1;
     context.lineCap = "round";
     command.discreteFields.forEach((field, renderIndex) => {
+      let topY = graphTop + graphHeight - 20 - renderIndex * 20;
+      if (field.type === "samples") {
+        discreteBorders = discreteBorders.concat(field.changeTimestamps ?? field.timestamps);
+        this.drawDiscreteSamples(context, field, timeRange, graphLeft, graphWidth, topY, devicePixelRatio);
+        return;
+      }
+
       context.beginPath();
       let toggle = field.toggleReference;
       let skippedSamples = 0;
@@ -358,7 +370,6 @@ export default class LineGraphRenderer implements TabRenderer {
           endX = graphLeft + graphWidth;
         }
         if (endX > graphLeft + graphWidth) endX = graphLeft + graphWidth;
-        let topY = graphTop + graphHeight - 20 - renderIndex * 20;
 
         // Draw shape
         toggle = !toggle;
@@ -570,65 +581,23 @@ export default class LineGraphRenderer implements TabRenderer {
 
         switch (field.type) {
           case "stepped":
-            context.beginPath();
-            context.moveTo(graphLeft + graphWidth, yScaler.calculate(field.values[field.values.length - 1]));
-            let i = field.values.length - 1;
-            while (true) {
-              let x = xScaler.calculate(field.timestamps[i]);
-
-              // Render start of current data point
-              let value = field.values[i];
-              context.lineTo(x, yScaler.calculate(value));
-
-              // Find previous data point and vertical range
-              let currentX = Math.floor(x * devicePixelRatio);
-              let newX = currentX;
-              let vertRange = [value, value];
-              do {
-                i--;
-                let value = field.values[i];
-                if (value < vertRange[0]) vertRange[0] = value;
-                if (value > vertRange[1]) vertRange[1] = value;
-                newX = Math.floor(xScaler.calculate(field.timestamps[i]) * devicePixelRatio);
-              } while (i >= 0 && newX >= currentX); // Compile values to vertical range until the pixel changes
-              if (i < 0) break;
-
-              // Render vertical range
-              context.moveTo(x, yScaler.calculate(vertRange[0]));
-              context.lineTo(x, yScaler.calculate(vertRange[1]));
-
-              // Move to end of previous data point
-              context.moveTo(x, yScaler.calculate(field.values[i]));
-            }
-            context.stroke();
+            this.drawSteppedLine(context, field, xScaler, yScaler, graphLeft, graphWidth, devicePixelRatio);
             break;
-
           case "smooth":
-            context.beginPath();
-            for (let i = 0; i < field.timestamps.length; i++) {
-              let x = xScaler.calculate(field.timestamps[i]);
-              let y = yScaler.calculate(field.values[i]);
-              if (i === 0) {
-                context.moveTo(x, y);
-              } else {
-                context.lineTo(x, y);
-              }
-            }
-            context.stroke();
+            this.drawSmoothLine(context, field, xScaler, yScaler, devicePixelRatio);
             break;
-
           case "points":
-            let deltaX = graphWidth / Math.max(1, field.timestamps.length - 1);
-            console.log(deltaX);
-            let radius = clampValue(Math.log(deltaX * 3.0), 1.0, 5.0);
-            context.beginPath();
-            for (let i = 0; i < field.timestamps.length; i++) {
-              let x = xScaler.calculate(field.timestamps[i]);
-              let y = yScaler.calculate(field.values[i]);
-              context.moveTo(x + radius, y);
-              context.arc(x, y, radius, 0, Math.PI * 2);
-            }
-            context.fill();
+            this.drawPoints(
+              context,
+              field,
+              xScaler,
+              yScaler,
+              graphLeft,
+              graphWidth,
+              graphTop,
+              graphHeightOpen,
+              devicePixelRatio
+            );
             break;
         }
       });
@@ -950,6 +919,259 @@ export default class LineGraphRenderer implements TabRenderer {
     }
   }
 
+  /**
+   * Renders a stepped numeric series, collapsing samples within the same physical
+   * X pixel column into a single vertical min/max segment.
+   */
+  private drawSteppedLine(
+    context: CanvasRenderingContext2D,
+    field: LineGraphRendererCommand_NumericField,
+    xScaler: ValueScaler,
+    yScaler: ValueScaler,
+    graphLeft: number,
+    graphWidth: number,
+    devicePixelRatio: number
+  ) {
+    context.beginPath();
+    context.moveTo(graphLeft + graphWidth, yScaler.calculate(field.values[field.values.length - 1]));
+    let i = field.values.length - 1;
+    while (true) {
+      let x = xScaler.calculate(field.timestamps[i]);
+
+      // Render start of current data point
+      let value = field.values[i];
+      context.lineTo(x, yScaler.calculate(value));
+
+      // Collapse all samples in this pixel column into a vertical range
+      let currentX = Math.floor(x * devicePixelRatio);
+      let newX = currentX;
+      let vertRange = [value, value];
+      do {
+        i--;
+        let value = field.values[i];
+        if (value < vertRange[0]) vertRange[0] = value;
+        if (value > vertRange[1]) vertRange[1] = value;
+        newX = Math.floor(xScaler.calculate(field.timestamps[i]) * devicePixelRatio);
+      } while (i >= 0 && newX >= currentX);
+      if (i < 0) break;
+
+      // Render vertical range and move to end of previous data point
+      context.moveTo(x, yScaler.calculate(vertRange[0]));
+      context.lineTo(x, yScaler.calculate(vertRange[1]));
+      context.moveTo(x, yScaler.calculate(field.values[i]));
+    }
+    context.stroke();
+  }
+
+  /**
+   * Renders a smooth numeric series using per-pixel-column first/min/max/last
+   * decimation so zoomed-out high-rate series cap path complexity to O(width)
+   * without losing spikes or entry/exit slopes.
+   */
+  private drawSmoothLine(
+    context: CanvasRenderingContext2D,
+    field: LineGraphRendererCommand_NumericField,
+    xScaler: ValueScaler,
+    yScaler: ValueScaler,
+    devicePixelRatio: number
+  ) {
+    context.beginPath();
+    let started = false;
+    let colPx = NaN;
+    let colCount = 0;
+    let firstX = 0;
+    let firstY = 0;
+    let minX = 0;
+    let minY = 0;
+    let maxX = 0;
+    let maxY = 0;
+    let lastX = 0;
+    let lastY = 0;
+    let minBeforeMax = true;
+
+    const flushColumn = () => {
+      if (colCount === 0) return;
+      if (!started) {
+        context.moveTo(firstX, firstY);
+        started = true;
+      } else {
+        context.lineTo(firstX, firstY);
+      }
+      if (colCount > 1) {
+        if (minBeforeMax) {
+          if (minY !== firstY) context.lineTo(minX, minY);
+          if (maxY !== minY) context.lineTo(maxX, maxY);
+        } else {
+          if (maxY !== firstY) context.lineTo(maxX, maxY);
+          if (minY !== maxY) context.lineTo(minX, minY);
+        }
+        if (lastY !== (minBeforeMax ? maxY : minY) || lastX !== firstX) {
+          context.lineTo(lastX, lastY);
+        }
+      }
+      colCount = 0;
+    };
+
+    for (let i = 0; i < field.timestamps.length; i++) {
+      const x = xScaler.calculate(field.timestamps[i]);
+      const y = yScaler.calculate(field.values[i]);
+      const px = Math.floor(x * devicePixelRatio);
+      if (colCount === 0 || px !== colPx) {
+        flushColumn();
+        colPx = px;
+        colCount = 1;
+        firstX = minX = maxX = lastX = x;
+        firstY = minY = maxY = lastY = y;
+        minBeforeMax = true;
+      } else {
+        colCount++;
+        lastX = x;
+        lastY = y;
+        if (y < minY) {
+          minY = y;
+          minX = x;
+          minBeforeMax = false;
+        }
+        if (y > maxY) {
+          maxY = y;
+          maxX = x;
+          minBeforeMax = true;
+        }
+      }
+    }
+    flushColumn();
+    context.stroke();
+  }
+
+  /**
+   * Renders individual sample points with viewport clipping and per-column
+   * Y-pixel deduplication (via `pointYGenBuffer`) so repeated samples at the
+   * same pixel don't emit redundant `arc()` calls.
+   */
+  private drawPoints(
+    context: CanvasRenderingContext2D,
+    field: LineGraphRendererCommand_NumericField,
+    xScaler: ValueScaler,
+    yScaler: ValueScaler,
+    graphLeft: number,
+    graphWidth: number,
+    graphTop: number,
+    graphHeightOpen: number,
+    devicePixelRatio: number
+  ) {
+    const deltaX = graphWidth / Math.max(1, field.timestamps.length - 1);
+    const radius = clampValue(Math.log(deltaX * 3.0), 1.0, 5.0);
+    const bufferHeight = this.CANVAS.height + 1;
+    if (this.pointYGenBuffer.length < bufferHeight) {
+      this.pointYGenBuffer = new Int32Array(bufferHeight);
+      this.pointYGenCounter = 0;
+    }
+    const minXClip = graphLeft - radius;
+    const maxXClip = graphLeft + graphWidth + radius;
+    const minYClip = graphTop - radius;
+    const maxYClip = graphTop + graphHeightOpen + radius;
+
+    let lastPx = NaN;
+    context.beginPath();
+    for (let i = 0; i < field.timestamps.length; i++) {
+      const x = xScaler.calculate(field.timestamps[i]);
+      if (x < minXClip || x > maxXClip) continue;
+      const y = yScaler.calculate(field.values[i]);
+      if (y < minYClip || y > maxYClip) continue;
+
+      // Advance generation counter on each new X pixel column for O(1) reset
+      const px = Math.floor(x * devicePixelRatio);
+      if (px !== lastPx) {
+        lastPx = px;
+        this.pointYGenCounter++;
+        if (this.pointYGenCounter >= 0x7fffffff) {
+          this.pointYGenBuffer.fill(0);
+          this.pointYGenCounter = 1;
+        }
+      }
+
+      const py = Math.round(y * devicePixelRatio);
+      if (py >= 0 && py < this.pointYGenBuffer.length) {
+        if (this.pointYGenBuffer[py] === this.pointYGenCounter) continue;
+        this.pointYGenBuffer[py] = this.pointYGenCounter;
+      }
+
+      context.moveTo(x + radius, y);
+      context.arc(x, y, radius, 0, Math.PI * 2);
+    }
+    context.fill();
+  }
+
+  /**
+   * Renders a discrete "samples" row as vertical ticks along a subtle bottom
+   * baseline, with inline value text above the duplicate sample ticks.
+   * Duplicate samples render as short bottom ticks (deduplicated per physical
+   * X pixel column), while value changes render as full-height ticks with labels.
+   */
+  private drawDiscreteSamples(
+    context: CanvasRenderingContext2D,
+    field: LineGraphRendererCommand_DiscreteField,
+    timeRange: [number, number],
+    graphLeft: number,
+    graphWidth: number,
+    topY: number,
+    devicePixelRatio: number
+  ) {
+    const xScaler = new ValueScaler(timeRange, [graphLeft, graphLeft + graphWidth]);
+    const bottomY = topY + 15;
+
+    // Subtle baseline along the bottom edge so gaps/dropouts stand out clearly
+    context.strokeStyle = field.color;
+    context.globalAlpha = 0.2;
+    context.lineWidth = 1;
+    context.beginPath();
+    context.moveTo(graphLeft, bottomY);
+    context.lineTo(graphLeft + graphWidth, bottomY);
+    context.stroke();
+
+    const drawTicks = (timestamps: number[], y0: number, y1: number, alpha: number, lineWidth: number) => {
+      if (timestamps.length === 0) return;
+      context.globalAlpha = alpha;
+      context.lineWidth = lineWidth;
+      context.beginPath();
+      let lastPx = NaN;
+      for (let i = 0; i < timestamps.length; i++) {
+        const x = xScaler.calculate(timestamps[i]);
+        if (x < graphLeft || x > graphLeft + graphWidth) continue;
+        const px = Math.floor(x * devicePixelRatio);
+        if (px === lastPx) continue;
+        lastPx = px;
+        context.moveTo(x, y0);
+        context.lineTo(x, y1);
+      }
+      context.stroke();
+    };
+
+    // Draw short bottom ticks for all samples, and full-height ticks for value changes
+    drawTicks(field.timestamps, bottomY - 3.5, bottomY, 0.7, 1.5);
+    const changeTimestamps = field.changeTimestamps ?? [];
+    drawTicks(changeTimestamps, topY, bottomY, 1, 1.5);
+
+    // Draw inline text labels for each value-change span (above the bottom sample ticks)
+    if (field.values.length > 0 && changeTimestamps.length > 0) {
+      context.globalAlpha = 1;
+      context.fillStyle = field.color;
+      for (let i = 0; i < changeTimestamps.length; i++) {
+        const startX = Math.max(graphLeft, xScaler.calculate(changeTimestamps[i]));
+        const endX =
+          i + 1 < changeTimestamps.length
+            ? Math.min(graphLeft + graphWidth, xScaler.calculate(changeTimestamps[i + 1]))
+            : graphLeft + graphWidth;
+        if (endX - startX > 10) {
+          context.fillText(field.values[i], startX + 5, topY + 5.5, endX - startX - 10);
+        }
+      }
+    }
+
+    context.globalAlpha = 1;
+    context.lineWidth = 1;
+  }
+
   saveState(): unknown {
     return null;
   }
@@ -1006,9 +1228,10 @@ export type LineGraphRendererCommand_NumericField = {
 export type LineGraphRendererCommand_DiscreteField = {
   timestamps: number[];
   values: string[];
+  changeTimestamps?: number[];
   color: string;
   colorMap?: { [key: string]: string };
-  type: "stripes" | "graph";
+  type: "stripes" | "graph" | "samples";
   toggleReference: boolean;
 };
 

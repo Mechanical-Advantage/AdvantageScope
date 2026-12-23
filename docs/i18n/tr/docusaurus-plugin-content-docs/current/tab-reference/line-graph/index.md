@@ -25,6 +25,18 @@ Başlamak için bir alanı üç bölümden birine (sol, sağ veya ayrık) sürü
 
 Her alanın rengini ve çizgi stilini renkli simgeye tıklayarak veya alan adına sağ tıklayarak özelleştirebilirsiniz.
 
+Sayısal alanlar üç görüntüleme stilini destekler:
+
+- **Basamaklı (Varsayılan):** Her değeri bir sonraki değişikliğe kadar sabit tutar.
+- **Yumuşak:** Kaydedilen örnekleri doğrusal çizgilerle birleştirir.
+- **Noktalar:** Kaydedilen her örneği ayrı bir nokta olarak çizer. Yalnızca değerler değiştiğinde veri yayınlayan kaynakların (varsayılan olarak NetworkTables gibi) yalnızca değerin değiştiği noktalarda işaret göstereceğini unutmayın.
+
+Ayrık alanlar üç görüntüleme stilini destekler:
+
+- **Çizgiler (Varsayılan):** Her değeri metin etiketiyle birlikte gölgeli yatay bir çubuk olarak gösterir.
+- **Grafik:** Metin etiketleriyle birlikte basamaklı bir ikili/durum ana hattı çizer.
+- **Örnekler:** Kaydedilen her örnek için dikey bir işaret çizer (değer değişiklikleri için tam boy işaretler, tekrarlanan değerler için daha kısa işaretler); böylece yayın sıklığını ve kopmaları kolayca fark edebilirsiniz.
+
 :::tip
 Robot modunu (otonom, teleop veya yardımcı) grafiğin üzerinde göstermek için “Ayrık alanlar”ın yanındaki üç noktaya tıklayıp “Robot modunu göster”i seçin.
 
@@ -46,7 +58,7 @@ _Yukarıda İngilizce arayüz gösteriliyor._
 AdvantageScope, değerlerin integralini veya türevini otomatik olarak alabilir. Zaman farkı her zaman saniye cinsinden ölçülür. Eksen başlığının yanındaki üç noktaya tıklayıp `Türevini al` veya `İntegralini al` seçeneğini seçin.
 
 :::info
-Türevler bitişik örneklerin [sonlu farkı](https://tr.wikipedia.org/wiki/Sonlu_fark) kullanılarak, integraller ise [yamuk integrali](https://en.wikipedia.org/wiki/Trapezoidal_rule) yöntemiyle hesaplanır.
+Türevler bitişik örneklerin [sonlu farkı](https://tr.wikipedia.org/wiki/Sonlu_fark) kullanılarak hesaplanır. İntegraller, görüntülenen eğrinin altında kalan alanı hesaplar: `Basamaklı` alanlar [sol Riemann integrali](https://en.wikipedia.org/wiki/Riemann_sum#Left_rule) (yinelenen örnekler atlansa bile kesin sonuç verir), `Yumuşak` ve `Noktalar` alanları ise [yamuk integrali](https://en.wikipedia.org/wiki/Trapezoidal_rule) kullanır.
 :::
 
 ## Uyarılar {#alerts}

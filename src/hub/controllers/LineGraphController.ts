@@ -11,10 +11,8 @@ import { SelectionMode } from "../../shared/Selection";
 import { SourceListState } from "../../shared/SourceListConfig";
 import { getDSAlertSpans } from "../../shared/log/LogAlertState";
 import { V3LogCommand } from "../../shared/log/LogCommandState";
-import { isChildLog } from "../../shared/log/LogKeyUtils";
 import { getLogValueText } from "../../shared/log/LogUtil";
-import { LogValueSetNumber } from "../../shared/log/LogValueSets";
-import { getAkitTimestampKeyForField, getRobotStateRanges } from "../../shared/log/RobotState";
+import { getRobotStateRanges } from "../../shared/log/RobotState";
 import {
   LineGraphRendererCommand,
   LineGraphRendererCommand_Alert,
@@ -24,7 +22,7 @@ import {
   LineGraphRendererCommand_NumericField
 } from "../../shared/renderers/LineGraphRenderer";
 import { Units } from "../../shared/units";
-import { clampValue, createUUID, isDarkTheme, lowerBound, scaleValueClamped, upperBound } from "../../shared/util";
+import { clampValue, createUUID, isDarkTheme, scaleValueClamped, upperBound } from "../../shared/util";
 import SourceList from "../SourceList";
 import { LineGraphController_DiscreteConfig, LineGraphController_NumericConfig } from "./LineGraphController_Config";
 import TabController from "./TabController";
@@ -266,6 +264,21 @@ export default class LineGraphController implements TabController {
     } else {
       this.rightSourceList.setTitle(t("hub.lineGraph.rightAxis"));
     }
+
+    // Annotate field type labels with integration method when integrating
+    const updateIntegrationTypeTitles = (sourceList: SourceList, filter: LineGraphFilter) => {
+      if (filter === LineGraphFilter.Integrate) {
+        sourceList.setTypeTitle("stepped", t("hub.lineGraph.types.steppedIntegrated"));
+        sourceList.setTypeTitle("smooth", t("hub.lineGraph.types.smoothIntegrated"));
+        sourceList.setTypeTitle("points", t("hub.lineGraph.types.pointsIntegrated"));
+      } else {
+        sourceList.setTypeTitle("stepped", undefined);
+        sourceList.setTypeTitle("smooth", undefined);
+        sourceList.setTypeTitle("points", undefined);
+      }
+    };
+    updateIntegrationTypeTitles(this.leftSourceList, this.leftFilter);
+    updateIntegrationTypeTitles(this.rightSourceList, this.rightFilter);
   }
 
   /** Adjusts the locked range and unit conversion for an axis. */
@@ -450,10 +463,6 @@ export default class LineGraphController implements TabController {
     this.rightNumericCommandCache = {};
     this.leftUnitCache = null;
     this.rightUnitCache = null;
-    const childLogKeys = window.log
-      .getFieldKeys()
-      .filter((key) => isChildLog(window.log.getWpilibType(key), window.log.getStructuredType(key)));
-    const akitTimestampsCache = new Map<string, number[] | undefined>();
     let addNumeric = (
       source: SourceListState,
       dataRange: [number, number],
@@ -473,50 +482,17 @@ export default class LineGraphController implements TabController {
 
       // Process fields
       source.forEach((fieldItem) => {
+        const includeDuplicates = fieldItem.type !== "stepped" || filter === LineGraphFilter.Differentiate;
         let data = window.log.getNumber(
           fieldItem.logKey,
           filter === LineGraphFilter.Integrate ? -Infinity : timeRange[0],
           timeRange[1],
-          undefined,
-          filter === LineGraphFilter.Differentiate ? -1 : 0
+          {
+            startOffset: filter === LineGraphFilter.Differentiate ? -1 : 0,
+            includeDuplicates
+          }
         );
         if (data === undefined) return;
-
-        // Add AdvantageKit samples
-        // Only if it's needed for rendering intermediate points, or for a filter.
-        if (data.timestamps.length > 0 && (fieldItem.type !== "stepped" || filter !== LineGraphFilter.None)) {
-          const akitTimestampField = getAkitTimestampKeyForField(window.log, fieldItem.logKey, childLogKeys);
-          let akitTimestamps: number[] | undefined = undefined;
-          if (akitTimestampField !== undefined) {
-            if (!akitTimestampsCache.has(akitTimestampField)) {
-              akitTimestampsCache.set(
-                akitTimestampField,
-                window.log.getNumber(akitTimestampField, -Infinity, Infinity)?.timestamps
-              );
-            }
-            akitTimestamps = akitTimestampsCache.get(akitTimestampField);
-          }
-          if (akitTimestamps !== undefined && akitTimestamps.length > 0) {
-            let newData: LogValueSetNumber = { timestamps: [], values: [] };
-            let sourceIndex = 0;
-            let akitIndex = lowerBound(akitTimestamps, data!.timestamps[0]);
-            while (
-              akitIndex < akitTimestamps.length &&
-              akitTimestamps[akitIndex] <= data!.timestamps[data!.timestamps.length - 1]
-            ) {
-              while (
-                sourceIndex < data!.timestamps.length - 1 &&
-                akitTimestamps[akitIndex] >= data!.timestamps[sourceIndex + 1]
-              ) {
-                sourceIndex++;
-              }
-              newData.timestamps.push(akitTimestamps[akitIndex]);
-              newData.values.push(data!.values[sourceIndex]);
-              akitIndex++;
-            }
-            data = newData;
-          }
-        }
 
         // Apply filter
         switch (filter) {
@@ -546,9 +522,13 @@ export default class LineGraphController implements TabController {
                   startIndex = Math.max(0, i - 1);
                 }
 
-                // Trapezoidal integration
-                integral +=
-                  (data.timestamps[i] - data.timestamps[prevIndex]) * (data.values[i] + data.values[prevIndex]) * 0.5;
+                // Left-Riemann integration for stepped fields, trapezoidal for smooth/points
+                const dt = data.timestamps[i] - data.timestamps[prevIndex];
+                if (fieldItem.type === "stepped") {
+                  integral += dt * data.values[prevIndex];
+                } else {
+                  integral += dt * (data.values[i] + data.values[prevIndex]) * 0.5;
+                }
                 newValues.push(integral);
               }
               data.values = newValues.slice(startIndex);
@@ -732,6 +712,31 @@ export default class LineGraphController implements TabController {
 
     this.discreteSourceList.getState().forEach((fieldItem) => {
       if (!fieldItem.visible || fieldItem.type === "alerts" || fieldItem.type === "commandsV3") return;
+
+      if (fieldItem.type === "samples") {
+        let logType = window.log.getType(fieldItem.logKey);
+        if (logType === null) return;
+        const sampleTimestamps = window.log.getSampleTimestamps([fieldItem.logKey], timeRange[0], timeRange[1]);
+        let changeData = window.log.getRange(fieldItem.logKey, timeRange[0], timeRange[1]);
+
+        // Keep deduplicated changes (including the active value at timeRange[0] for text display)
+        let changeTimestamps = changeData !== undefined ? changeData.timestamps : [];
+        let changeValues = changeData !== undefined ? changeData.values : [];
+        if (changeTimestamps.length > 0 && changeTimestamps[changeTimestamps.length - 1] > timeRange[1]) {
+          changeTimestamps = changeTimestamps.slice(0, -1);
+          changeValues = changeValues.slice(0, -1);
+        }
+
+        discreteFieldsCommand.push({
+          timestamps: sampleTimestamps,
+          values: changeValues.map((value) => getLogValueText(value, logType!, true)),
+          changeTimestamps: changeTimestamps,
+          color: ensureThemeContrast(fieldItem.options.color),
+          type: "samples",
+          toggleReference: false
+        });
+        return;
+      }
 
       let data = window.log.getRange(fieldItem.logKey, timeRange[0], timeRange[1]);
       if (data === undefined) return;

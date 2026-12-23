@@ -16,12 +16,8 @@ _Yukarıda İngilizce arayüz gösteriliyor._
 Buradaki tam log dışa aktarma özelliğine ek olarak, 💬 [Konsol](/tab-reference/console) sekmesinden konsol verilerini de bir metin dosyası olarak dışa aktarabilirsiniz.
 :::
 
-:::warning
-**SysId için veri dışa aktarma**
-
-SysId, AdvantageScope'un varsayılan dışa aktarma seçenekleriyle uyuşmayan ek zaman damgası verilerine ihtiyaç duyduğundan, **simülasyonda üretilen** log verilerini [SysId](https://docs.wpilib.org/tr/stable/docs/software/advanced-controls/system-identification/introduction.html) için bu özellik üzerinden dışa aktarmanızı önermeyiz. **Simülasyon _dışında_ üretilen** log verilerini ise çok az veri kaybıyla SysId için dışa aktarabilirsiniz (yine de en yüksek doğruluk için _orijinal_ log dosyasını doğrudan SysId'de kullanmanız daha iyidir).
-
-_Bu uyarı AdvantageKit'in ürettiği loglar için **geçerli değildir**; “AdvantageKit döngüleri” seçeneğini seçerek bu logları hiçbir veri kaybı olmadan dışa aktarabilirsiniz. Ayrıntılar için [bu sayfaya](https://docs.advantagekit.org/data-flow/sysid-compatibility) göz atın._
+:::tip
+[SysId](https://docs.wpilib.org/tr/stable/docs/software/advanced-controls/system-identification/introduction.html) için veri dışa aktarırken, tekrarlanan örnek zaman damgalarının korunması için **Tüm örnekler** seçeneğini seçin. AdvantageKit ayrıntıları için [bu sayfaya](https://docs.advantagekit.org/data-flow/sysid-compatibility) göz atın.
 :::
 
 ## Seçenekler {#options}
@@ -33,10 +29,10 @@ Dışa aktarma penceresinde şu seçenekler bulunur:
   - _CSV (Liste):_ Her satırın zaman damgası, anahtar ve değer sütunlarıyla tek bir alanın değerini temsil ettiği virgülle ayrılmış dosya formatıdır.
   - _WPILOG:_ AdvantageScope'ta yeniden açılabilen standart WPILOG dosyasıdır.
   - _MCAP:_ [Foxglove](https://foxglove.dev) uygulamasında açılabilen standart [MCAP](https://mcap.dev) dosyasıdır.
-- **Zaman damgaları:** Yalnızca “CSV (Tablo)” için geçerlidir. Yeni satırların nasıl oluşturulacağını belirler:
-  - _Tüm değişiklikler:_ Yalnızca alan değerleri güncellendiğinde yeni satır oluşturur. Çıktı dosyasının boyutunu en aza indirir.
-  - _Sabit periyot:_ Sabit aralıklarla yeni satır oluşturur. Zaman damgası senkronizasyonu olmayan loglar için (birçok alanın benzer ama birebir aynı olmayan zaman damgalarıyla kaydedildiği durumlarda) kullanışlıdır. Örnek noktaları arasında değer değişmese bile tüm değerler dosyaya dahil edilir.
-  - _AdvantageKit döngüleri:_ Her AdvantageKit senkronize döngü periyodu için yeni bir satır oluşturur. Döngü periyotları arasında değer değişmese bile tüm değerler dosyaya dahil edilir.
+- **Zaman damgaları:** Yeni satırların/girdilerin nasıl oluşturulacağını belirler:
+  - _Tüm değişiklikler:_ Yalnızca alan değerleri güncellendiğinde yeni satır/girdi oluşturur. Çıktı dosyasının boyutunu en aza indirir.
+  - _Tüm örnekler:_ Tekrarlanan değerler (ve AdvantageKit logları için tüm döngü periyotları) dahil kaydedilen her örneği orijinal zaman damgasıyla birlikte dahil eder. Kayıpsız dönüştürme ve SysId gibi harici analiz araçları için kullanışlıdır.
+  - _Sabit periyot:_ Sabit aralıklarla yeni satır/girdi oluşturur. Zaman damgası senkronizasyonu olmayan loglar için (birçok alanın benzer ama birebir aynı olmayan zaman damgalarıyla kaydedildiği durumlarda) kullanışlıdır. Örnek noktaları arasında değer değişmese bile tüm değerler dosyaya dahil edilir.
 - **Periyot (ms):** Yalnızca “Sabit periyot” seçildiğinde görünür. Örnekler arasındaki süreyi milisaniye cinsinden ayarlar. Genellikle robot kodunuzun döngü süresiyle aynı olmalıdır.
 - **Ön ekler:** Boş bırakılırsa tüm alanlar dahil edilir. Değer girerseniz yalnızca belirttiğiniz ön eklerle (virgülle ayrılmış) eşleşen alanlar dışa aktarılır. Örnekler:
   - “_/DriverStation/Joystick0_”: “/DriverStation/Joystick0” ile başlayan tüm alanları (ilk joystick verilerini) dahil eder.

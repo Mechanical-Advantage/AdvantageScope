@@ -16,12 +16,8 @@ _La imagen de arriba muestra la interfaz en inglés._
 Además de exportar el registro completo como se explica aquí, en la pestaña 💬 [Consola](/tab-reference/console) puedes exportar los mensajes de la consola a un archivo de texto.
 :::
 
-:::warning
-**Exportación de datos para SysId**
-
-No recomendamos usar esta herramienta para exportar datos **generados en simulación** con el fin de usarlos en [SysId](https://docs.wpilib.org/es/stable/docs/software/advanced-controls/system-identification/introduction.html), ya que SysId necesita información adicional de marcas de tiempo que no coincide con las opciones de exportación predeterminadas de AdvantageScope. En cambio, los datos **generados _fuera_ de la simulación** sí pueden exportarse para SysId con una pérdida mínima de datos (aunque siempre obtendrás la máxima precisión usando el archivo de registro _original_ directamente en SysId).
-
-_Esta advertencia **no aplica** a los registros creados por AdvantageKit, que pueden exportarse sin pérdida de datos seleccionando la opción "Ciclos de AdvantageKit". Consulta [esta página](https://docs.advantagekit.org/data-flow/sysid-compatibility) para ver los detalles._
+:::tip
+Cuando exportes datos para [SysId](https://docs.wpilib.org/es/stable/docs/software/advanced-controls/system-identification/introduction.html), selecciona **Todas las muestras** para conservar las marcas de tiempo de las muestras repetidas. Consulta [esta página](https://docs.advantagekit.org/data-flow/sysid-compatibility) para ver los detalles de AdvantageKit.
 :::
 
 ## Opciones {#options}
@@ -33,10 +29,10 @@ Al exportar dispones de las siguientes opciones:
   - _CSV (Lista):_ Valores separados por comas, donde cada fila representa un único valor de un campo, con columnas para la marca de tiempo, la clave y el valor.
   - _WPILOG:_ Archivo WPILOG estándar que puedes volver a abrir en AdvantageScope.
   - _MCAP:_ Archivo [MCAP](https://mcap.dev) estándar compatible con [Foxglove](https://foxglove.dev).
-- **Marcas de tiempo:** Disponible solo para "CSV (Tabla)". Define cómo se crean las filas nuevas:
-  - _Todos los cambios:_ Agrega una nueva fila únicamente cuando cambia el valor de algún campo, lo que reduce al mínimo el tamaño del archivo.
-  - _Período fijo:_ Agrega una fila a intervalos regulares, útil para registros sin marcas de tiempo sincronizadas (cuando muchos campos se guardan con marcas de tiempo parecidas, pero no idénticas). Ten en cuenta que se incluyen todos los valores en cada intervalo, hayan cambiado o no.
-  - _Ciclos de AdvantageKit:_ Agrega una fila por cada ciclo sincronizado de AdvantageKit. Al igual que en el modo anterior, se incluyen todos los valores en cada ciclo, hayan cambiado o no.
+- **Marcas de tiempo:** Define cómo se crean las filas o entradas nuevas:
+  - _Todos los cambios:_ Agrega una nueva fila o entrada únicamente cuando cambia el valor de algún campo, lo que reduce al mínimo el tamaño del archivo.
+  - _Todas las muestras:_ Incluye cada muestra registrada con su marca de tiempo original, incluidos los valores duplicados (y todos los ciclos del bucle en los registros de AdvantageKit). Resulta útil para conversiones sin pérdida y herramientas de análisis externas como SysId.
+  - _Período fijo:_ Agrega una fila o entrada a intervalos regulares, útil para registros sin marcas de tiempo sincronizadas (cuando muchos campos se guardan con marcas de tiempo parecidas, pero no idénticas). Ten en cuenta que se incluyen todos los valores en cada intervalo, hayan cambiado o no.
 - **Período:** Disponible solo al elegir "Período fijo". Define el intervalo en milisegundos entre cada muestra. Por lo general, conviene que coincida con el período del ciclo principal del código del robot.
 - **Prefijos:** Si lo dejas en blanco, se incluyen todos los campos. Si escribes prefijos (separados por comas), solo se exportarán los campos que coincidan con ellos. Por ejemplo:
   - "_/DriverStation/Joystick0_": Incluye todos los campos que empiezan con "/DriverStation/Joystick0" (los datos del primer joystick).

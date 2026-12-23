@@ -82,8 +82,8 @@ export:
   timestamps: "الطوابع الزمنية"
   samplingSelectTitle: "تحديد وضع أخذ عينات الطوابع الزمنية"
   samplingAllChanges: "جميع التغييرات"
+  samplingAllSamples: "جميع العينات"
   samplingFixedPeriod: "فترة ثابتة"
-  samplingAkit: "دورات AdvantageKit"
   period: "الفترة (مللي ثانية)"
   periodInputTitle: "أدخل فترة أخذ العينات بالمللي ثانية"
   prefixes: "البادئات"
@@ -597,10 +597,14 @@ hub:
       utility: "اختبار"
     types:
       stepped: "خط متدرج"
+      steppedIntegrated: "خط متدرج (ريمان الأيسر)"
       smooth: "سلس"
+      smoothIntegrated: "سلس (شبه منحرف)"
       points: "نقاط"
+      pointsIntegrated: "نقاط (شبه منحرف)"
       stripes: "خطوط"
       graph: "رسم بياني"
+      samples: "عينات"
       alerts: "تنبيهات"
       commandsV3: "أوامر"
     options:
@@ -645,6 +649,7 @@ hub:
       percentiles: "المئينات"
     metrics:
       count: "العدد"
+      duration: "المدة (ثانية)"
       min: "الحد الأدنى"
       max: "الحد الأقصى"
       mean: "المتوسط"
@@ -671,6 +676,12 @@ hub:
       reference: "مرجعي"
       relativeError: "خطأ نسبي"
       absoluteError: "خطأ مطلق"
+    options:
+      color: "اللون"
+      sampling: "أخذ العينات"
+    optionValues:
+      time: "مرجّح بالزمن"
+      samples: "لكل عينة"
     timeRange: "النطاق الزمني"
     timeRangeSelectTitle: "تحديد النطاق الزمني"
     timeRangeVisible: "النطاق المرئي"
@@ -686,6 +697,7 @@ hub:
     stepSize: "حجم الخطوة"
     stepSizeTitle: "حجم خطوة المدرج التكراري"
     histogramRange: "{{min}} إلى {{max}}"
+    histogramLabel: "{{label}}: {{value}}"
 
   video:
     local: "فتح ملف فيديو محلي"

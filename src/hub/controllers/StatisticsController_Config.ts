@@ -26,6 +26,11 @@ const StatisticsController_Config: SourceListConfig = {
           key: "color",
           showInTypeName: false,
           values: GraphColors
+        },
+        {
+          key: "sampling",
+          showInTypeName: false,
+          values: ["time", "samples"]
         }
       ],
       previewType: null
@@ -55,6 +60,11 @@ const StatisticsController_Config: SourceListConfig = {
           key: "color",
           showInTypeName: false,
           values: GraphColors
+        },
+        {
+          key: "sampling",
+          showInTypeName: false,
+          values: ["time", "samples"]
         }
       ],
       previewType: null
@@ -72,6 +82,11 @@ const StatisticsController_Config: SourceListConfig = {
           key: "color",
           showInTypeName: false,
           values: GraphColors
+        },
+        {
+          key: "sampling",
+          showInTypeName: false,
+          values: ["time", "samples"]
         }
       ],
       previewType: null

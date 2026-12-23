@@ -16,12 +16,8 @@ _Hierboven zie je de Engelstalige interface._
 Naast de volledige logexport die hier wordt beschreven, kun je op het tabblad 💬 [Console](/tab-reference/console) ook consoledata exporteren naar een tekstbestand.
 :::
 
-:::warning
-**Data exporteren voor SysId**
-
-We raden af om deze functie te gebruiken om logdata die **in simulatie is gegenereerd** te exporteren voor [SysId](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/system-identification/introduction.html). SysId heeft namelijk extra tijdstempeldata nodig die niet aansluit bij de standaard exportopties van AdvantageScope. Logdata die **_buiten_ simulatie is opgenomen** kun je wel exporteren voor SysId met minimaal dataverlies (al haal je de hoogste nauwkeurigheid door het _originele_ logbestand rechtstreeks in SysId te laden).
-
-_Deze waarschuwing **geldt niet** voor logs van AdvantageKit: die exporteer je zonder dataverlies door de optie "AdvantageKit-cycli" te kiezen. Zie [deze pagina](https://docs.advantagekit.org/data-flow/sysid-compatibility) voor meer informatie._
+:::tip
+Wanneer je data exporteert voor [SysId](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/system-identification/introduction.html), kies dan **Alle meetpunten** zodat herhaalde tijdstempels behouden blijven. Zie [deze pagina](https://docs.advantagekit.org/data-flow/sysid-compatibility) voor details over AdvantageKit.
 :::
 
 ## Opties {#options}
@@ -33,10 +29,10 @@ Bij het exporteren heb je de volgende opties:
   - _CSV (lijst):_ Kommagescheiden waarden waarbij elke rij een waarde van één enkel veld voorstelt, met kolommen voor tijdstempel, sleutel en waarde.
   - _WPILOG:_ Standaard WPILOG-bestand dat je opnieuw kunt openen in AdvantageScope.
   - _MCAP:_ Standaard [MCAP](https://mcap.dev)-bestand dat je kunt openen in [Foxglove](https://foxglove.dev).
-- **Tijdstempels:** Alleen beschikbaar bij "CSV (tabel)". Bepaalt hoe nieuwe rijen worden aangemaakt:
-  - _Alle wijzigingen:_ Maakt alleen een nieuwe rij aan wanneer de waarde van een veld verandert. Dit houdt de bestandsgrootte zo klein mogelijk.
-  - _Vaste periode:_ Maakt op een vast interval een nieuwe rij aan. Handig voor logs zonder tijdstempelsynchronisatie (waarbij veel velden worden gelogd met vergelijkbare, maar niet exact gelijke tijdstempels). Let op: alle waarden worden bij elk meetpunt meegenomen, ook als er niets is veranderd.
-  - _AdvantageKit-cycli:_ Maakt voor elke gesynchroniseerde loop-cyclus van AdvantageKit een nieuwe rij aan. Ook hier worden bij elke cyclus alle waarden meegenomen, ongeacht of ze zijn veranderd.
+- **Tijdstempels:** Bepaalt hoe nieuwe rijen of vermeldingen worden aangemaakt. Zie de opties hieronder.
+  - _Alle wijzigingen:_ Maakt alleen een nieuwe rij of vermelding aan wanneer de waarde van een veld verandert. Dit houdt de bestandsgrootte zo klein mogelijk.
+  - _Alle meetpunten:_ Neemt elk geregistreerd meetpunt op met het oorspronkelijke tijdstempel, inclusief dubbele waarden (en alle loop-cycli voor AdvantageKit-logs). Handig voor verliesvrije conversie en externe analysetools zoals SysId.
+  - _Vaste periode:_ Maakt op een vast interval een nieuwe rij of vermelding aan. Handig voor logs zonder tijdstempelsynchronisatie (waarbij veel velden worden gelogd met vergelijkbare, maar niet exact gelijke tijdstempels). Let op: alle waarden worden bij elk meetpunt meegenomen, ook als er niets is veranderd.
 - **Periode:** Alleen beschikbaar wanneer "Vaste periode" is geselecteerd. Stelt de periode in milliseconden in tussen twee metingen. Meestal laat je dit overeenkomen met de duur van een loop-cyclus in je robotcode.
 - **Prefixes:** Laat je dit veld leeg, dan worden alle velden meegenomen. Anders neemt AdvantageScope alleen velden op die overeenkomen met de opgegeven prefixes (gescheiden door komma's). Enkele voorbeelden:
   - "_/DriverStation/Joystick0_": Alle velden opnemen die beginnen met "/DriverStation/Joystick0" (data van de eerste joystick).

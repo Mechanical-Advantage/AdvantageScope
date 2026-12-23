@@ -8,12 +8,12 @@
 import { Decoder } from "@msgpack/msgpack";
 import { Pose2d, Translation2d } from "../geometry";
 import { Units } from "../units";
-import { arraysEqual, checkArrayType, lowerBound } from "../util";
+import { arraysEqual, checkArrayType, lowerBound, upperBound } from "../util";
 import { CommandsV3Normalizer } from "./CommandsV3";
 import { V3LogCommand, V3SchedulerProto } from "./LogCommandState";
-import LogField from "./LogField";
+import LogField, { getTimestampRangeIndices, LogReadOptions } from "./LogField";
 import LogFieldTree from "./LogFieldTree";
-import { PHOTON_PREFIX, STRUCT_PREFIX, applyKeyPrefix, getSchemaType, splitLogKey } from "./LogKeyUtils";
+import { applyKeyPrefix, getSchemaType, isChildLog, PHOTON_PREFIX, splitLogKey, STRUCT_PREFIX } from "./LogKeyUtils";
 import { TYPE_KEY } from "./LogUtil";
 import {
   LogValueSetAny,
@@ -29,7 +29,9 @@ import LoggableType from "./LoggableType";
 import { getMergeOffset } from "./MergeCalculator";
 import PhotonStructDecoder from "./PhotonStructDecoder";
 import ProtoDecoder from "./ProtoDecoder";
+import { getAkitTimestampKeyForField } from "./RobotState";
 import StructDecoder from "./StructDecoder";
+export type { LogReadOptions };
 
 /** Represents a collection of log fields. */
 export default class Log {
@@ -41,6 +43,7 @@ export default class Log {
   private commandsNormalizer = new CommandsV3Normalizer();
 
   private fields: { [id: string]: LogField } = {};
+  private childLogKeys: Set<string> = new Set();
   private generatedParents: Set<string> = new Set(); // Children of these fields are generated
   private timestampRange: [number, number] | null = null;
   private timestampZero: number | null = null;
@@ -113,6 +116,7 @@ export default class Log {
     if (key in this.fields) {
       delete this.fields[key];
       delete this.fieldUnitCache[key];
+      this.childLogKeys.delete(key);
       this.generatedParents.delete(key);
       this.changedFields.delete(key);
       this.commandsNormalizer.reset(key);
@@ -221,6 +225,21 @@ export default class Log {
     }
   }
 
+  /** Updates the cached childLogKeys set for a given field key. */
+  private updateChildLogKey(key: string) {
+    const field = this.fields[key];
+    if (field !== undefined && isChildLog(field.wpilibType, field.structuredType)) {
+      this.childLogKeys.add(key);
+    } else {
+      this.childLogKeys.delete(key);
+    }
+  }
+
+  /** Returns the cached set of child log keys. */
+  getChildLogKeys(): ReadonlySet<string> {
+    return this.childLogKeys;
+  }
+
   /**
    * Gets all commands for a scheduler key within the given timestamp window.
    * Delegates to CommandsV3Normalizer to reconstruct intervals and hierarchies from standard slot fields.
@@ -236,6 +255,7 @@ export default class Log {
   /** Adds an existing log field to this log. */
   setField(key: string, field: LogField) {
     this.fields[key] = field;
+    this.updateChildLogKey(key);
     this.changedFields.add(key);
     this.checkDSConsoleField(key);
   }
@@ -271,6 +291,7 @@ export default class Log {
   setStructuredType(key: string, type: string | null) {
     if (key in this.fields) {
       this.fields[key].structuredType = type;
+      this.updateChildLogKey(key);
       this.changedFields.add(key);
     }
   }
@@ -288,6 +309,7 @@ export default class Log {
   setWpilibType(key: string, type: string) {
     if (key in this.fields) {
       this.fields[key].wpilibType = type;
+      this.updateChildLogKey(key);
       this.changedFields.add(key);
     }
   }
@@ -469,6 +491,66 @@ export default class Log {
     return output;
   }
 
+  /** Returns the combined sample timestamps from a set of fields within `[start, end]`. */
+  getSampleTimestamps(keys: string[], start = -Infinity, end = Infinity): number[] {
+    if (keys.length === 0 || end < start) return [];
+
+    // Single-field fast path
+    if (keys.length === 1) {
+      const key = keys[0];
+      if (!(key in this.fields)) return [];
+      const field = this.fields[key];
+      const akitKey = getAkitTimestampKeyForField(this, key);
+      if (akitKey !== undefined && akitKey !== key && akitKey in this.fields) {
+        const akitTs = this.fields[akitKey].getTimestamps();
+        const fieldTs = field.getTimestamps();
+        if (akitTs.length > 0 && fieldTs.length > 0) {
+          const effectiveStart = Math.max(start, fieldTs[0]);
+          if (end < effectiveStart) return [];
+          const startIndex = lowerBound(akitTs, effectiveStart);
+          const endIndexExclusive = upperBound(akitTs, end, startIndex);
+          return akitTs.slice(startIndex, endIndexExclusive);
+        }
+      }
+      return field.getSampleTimestamps(start, end);
+    }
+
+    // Multiple fields: union timestamps and walk each AdvantageKit timestamp array only once
+    let timestampSet = new Set<number>();
+    let akitMinStart = new Map<string, number>();
+    for (let i = 0; i < keys.length; i++) {
+      let key = keys[i];
+      if (!(key in this.fields)) continue;
+      let field = this.fields[key];
+      let akitKey = getAkitTimestampKeyForField(this, key);
+      if (akitKey !== undefined && akitKey !== key && akitKey in this.fields) {
+        let fieldTimestamps = field.getTimestamps();
+        if (fieldTimestamps.length > 0) {
+          let prevMin = akitMinStart.get(akitKey);
+          if (prevMin === undefined || fieldTimestamps[0] < prevMin) {
+            akitMinStart.set(akitKey, fieldTimestamps[0]);
+          }
+        }
+      } else {
+        let ts = field.getSampleTimestamps();
+        let startIndex = start === -Infinity ? 0 : lowerBound(ts, start);
+        let endIndexExclusive = end === Infinity ? ts.length : upperBound(ts, end, startIndex);
+        for (let j = startIndex; j < endIndexExclusive; j++) timestampSet.add(ts[j]);
+      }
+    }
+    akitMinStart.forEach((minStart, akitKey) => {
+      let effectiveStart = Math.max(start, minStart);
+      if (end < effectiveStart) return;
+      let akitTs = this.fields[akitKey].getTimestamps();
+      let startIndex = lowerBound(akitTs, effectiveStart);
+      let endIndexExclusive = end === Infinity ? akitTs.length : upperBound(akitTs, end, startIndex);
+      for (let j = startIndex; j < endIndexExclusive; j++) timestampSet.add(akitTs[j]);
+    });
+    let output = Array.from(timestampSet);
+    output.sort((a, b) => a - b);
+    return output;
+  }
+
   /** Returns the range of timestamps across all fields. */
   getTimestampRange(): [number, number] {
     if (this.timestampRange === null) {
@@ -539,47 +621,74 @@ export default class Log {
     });
   }
 
+  /** Reads a set of values from the field, including recorded duplicates or AdvantageKit loop cycles. */
+  private getRangeWithSamples(
+    key: string,
+    start: number,
+    end: number,
+    options?: LogReadOptions
+  ): LogValueSetAny | undefined {
+    if (!(key in this.fields)) return undefined;
+    const field = this.fields[key];
+
+    // Check if this field belongs to an AdvantageKit synchronized log
+    const akitTimestampKey = getAkitTimestampKeyForField(this, key);
+    if (akitTimestampKey !== undefined && akitTimestampKey !== key && akitTimestampKey in this.fields) {
+      const akitTimestamps = this.fields[akitTimestampKey].getTimestamps();
+      const fieldTimestamps = field.getTimestamps();
+      if (akitTimestamps.length > 0 && fieldTimestamps.length > 0) {
+        const firstValidIndex = lowerBound(akitTimestamps, fieldTimestamps[0]);
+        if (firstValidIndex >= akitTimestamps.length || end < akitTimestamps[firstValidIndex]) {
+          return { timestamps: [], values: [] };
+        }
+        const [startIndex, endIndexExclusive] = getTimestampRangeIndices(
+          akitTimestamps,
+          start,
+          end,
+          firstValidIndex,
+          firstValidIndex,
+          options?.startOffset
+        );
+        return field.sampleAtTimestamps(akitTimestamps.slice(startIndex, endIndexExclusive));
+      }
+    }
+
+    return field.getRange(start, end, options);
+  }
+
   /** Reads a set of generic values from the field. */
-  getRange(key: string, start: number, end: number, uuid?: string, startOffset?: number): LogValueSetAny | undefined {
-    if (key in this.fields) return this.fields[key].getRange(start, end, uuid);
+  getRange(key: string, start: number, end: number, options?: LogReadOptions): LogValueSetAny | undefined {
+    if (!(key in this.fields)) return undefined;
+    if (options?.includeDuplicates) return this.getRangeWithSamples(key, start, end, options);
+    return this.fields[key].getRange(start, end, options);
   }
 
   /** Reads a set of Raw values from the field. */
-  getRaw(key: string, start: number, end: number, uuid?: string, startOffset?: number): LogValueSetRaw | undefined {
-    if (key in this.fields) return this.fields[key].getRaw(start, end, uuid);
+  getRaw(key: string, start: number, end: number, options?: LogReadOptions): LogValueSetRaw | undefined {
+    if (!(key in this.fields) || this.fields[key].getType() !== LoggableType.Raw) return undefined;
+    if (options?.includeDuplicates) return this.getRangeWithSamples(key, start, end, options);
+    return this.fields[key].getRaw(start, end, options);
   }
 
   /** Reads a set of Boolean values from the field. */
-  getBoolean(
-    key: string,
-    start: number,
-    end: number,
-    uuid?: string,
-    startOffset?: number
-  ): LogValueSetBoolean | undefined {
-    if (key in this.fields) return this.fields[key].getBoolean(start, end, uuid, startOffset);
+  getBoolean(key: string, start: number, end: number, options?: LogReadOptions): LogValueSetBoolean | undefined {
+    if (!(key in this.fields) || this.fields[key].getType() !== LoggableType.Boolean) return undefined;
+    if (options?.includeDuplicates) return this.getRangeWithSamples(key, start, end, options);
+    return this.fields[key].getBoolean(start, end, options);
   }
 
   /** Reads a set of Number values from the field. */
-  getNumber(
-    key: string,
-    start: number,
-    end: number,
-    uuid?: string,
-    startOffset?: number
-  ): LogValueSetNumber | undefined {
-    if (key in this.fields) return this.fields[key].getNumber(start, end, uuid, startOffset);
+  getNumber(key: string, start: number, end: number, options?: LogReadOptions): LogValueSetNumber | undefined {
+    if (!(key in this.fields) || this.fields[key].getType() !== LoggableType.Number) return undefined;
+    if (options?.includeDuplicates) return this.getRangeWithSamples(key, start, end, options);
+    return this.fields[key].getNumber(start, end, options);
   }
 
   /** Reads a set of String values from the field. */
-  getString(
-    key: string,
-    start: number,
-    end: number,
-    uuid?: string,
-    startOffset?: number
-  ): LogValueSetString | undefined {
-    if (key in this.fields) return this.fields[key].getString(start, end, uuid, startOffset);
+  getString(key: string, start: number, end: number, options?: LogReadOptions): LogValueSetString | undefined {
+    if (!(key in this.fields) || this.fields[key].getType() !== LoggableType.String) return undefined;
+    if (options?.includeDuplicates) return this.getRangeWithSamples(key, start, end, options);
+    return this.fields[key].getString(start, end, options);
   }
 
   /** Reads a set of BooleanArray values from the field. */
@@ -587,10 +696,11 @@ export default class Log {
     key: string,
     start: number,
     end: number,
-    uuid?: string,
-    startOffset?: number
+    options?: LogReadOptions
   ): LogValueSetBooleanArray | undefined {
-    if (key in this.fields) return this.fields[key].getBooleanArray(start, end, uuid, startOffset);
+    if (!(key in this.fields) || this.fields[key].getType() !== LoggableType.BooleanArray) return undefined;
+    if (options?.includeDuplicates) return this.getRangeWithSamples(key, start, end, options);
+    return this.fields[key].getBooleanArray(start, end, options);
   }
 
   /** Reads a set of NumberArray values from the field. */
@@ -598,10 +708,11 @@ export default class Log {
     key: string,
     start: number,
     end: number,
-    uuid?: string,
-    startOffset?: number
+    options?: LogReadOptions
   ): LogValueSetNumberArray | undefined {
-    if (key in this.fields) return this.fields[key].getNumberArray(start, end, uuid, startOffset);
+    if (!(key in this.fields) || this.fields[key].getType() !== LoggableType.NumberArray) return undefined;
+    if (options?.includeDuplicates) return this.getRangeWithSamples(key, start, end, options);
+    return this.fields[key].getNumberArray(start, end, options);
   }
 
   /** Reads a set of StringArray values from the field. */
@@ -609,10 +720,11 @@ export default class Log {
     key: string,
     start: number,
     end: number,
-    uuid?: string,
-    startOffset?: number
+    options?: LogReadOptions
   ): LogValueSetStringArray | undefined {
-    if (key in this.fields) return this.fields[key].getStringArray(start, end, uuid, startOffset);
+    if (!(key in this.fields) || this.fields[key].getType() !== LoggableType.StringArray) return undefined;
+    if (options?.includeDuplicates) return this.getRangeWithSamples(key, start, end, options);
+    return this.fields[key].getStringArray(start, end, options);
   }
 
   /** Writes a new Raw value to the field. */
@@ -1054,10 +1166,6 @@ export default class Log {
     // Serialize source and adjust timestamps
     let offset = this.timestampRange !== null && source.timestampRange !== null ? getMergeOffset(this, source) : 0;
     let sourceSerialized = source.toSerialized();
-    Object.values(sourceSerialized.fields).forEach((field) => {
-      let typedField = field as { timestamps: number[]; values: number[] };
-      typedField.timestamps = typedField.timestamps.map((timestamp) => timestamp + offset);
-    });
     if (sourceSerialized.timestampRange !== null) {
       sourceSerialized.timestampRange = (sourceSerialized.timestampRange as number[]).map(
         (timestamp) => timestamp + offset
@@ -1071,7 +1179,10 @@ export default class Log {
     Object.entries(sourceSerialized.fields).forEach(([key, value]) => {
       let targetKey = applyKeyPrefix(prefix, key);
       if (prefix.length > 0 && targetKey === prefix) return;
-      this.fields[targetKey] = LogField.fromSerialized(value);
+      let field = LogField.fromSerialized(value);
+      field.shiftTimestamps(offset);
+      this.fields[targetKey] = field;
+      this.updateChildLogKey(targetKey);
     });
 
     // Merge generated parents
@@ -1145,6 +1256,7 @@ export default class Log {
     let log = new Log();
     Object.entries(serializedData.fields).forEach(([key, value]) => {
       log.fields[key] = LogField.fromSerialized(value);
+      log.updateChildLogKey(key);
     });
     log.generatedParents = new Set(serializedData.generatedParents);
     log.timestampRange = serializedData.timestampRange;

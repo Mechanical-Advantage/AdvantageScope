@@ -55,7 +55,7 @@ export function getOrDefault(
   uuid?: string
 ): any {
   if (log.getType(key) === type) {
-    let logData = log.getRange(key, timestamp, timestamp, uuid);
+    let logData = log.getRange(key, timestamp, timestamp, { uuid });
     if (logData !== undefined && logData.values.length > 0 && logData.timestamps[0] <= timestamp) {
       return logData.values[0];
     }

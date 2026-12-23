@@ -70,8 +70,8 @@ export:
   timestamps: "टाइमस्टैम्प्स"
   samplingSelectTitle: "टाइमस्टैम्प सैंपलिंग मोड चुनें"
   samplingAllChanges: "सभी बदलाव"
+  samplingAllSamples: "सभी सैंपल्स"
   samplingFixedPeriod: "निश्चित अवधि"
-  samplingAkit: "AdvantageKit साइकिल्स"
   period: "अवधि (ms)"
   periodInputTitle: "सैंपलिंग अवधि मिलीसेकंड में दर्ज करें"
   prefixes: "प्रीफिक्सेस"
@@ -539,10 +539,14 @@ hub:
       utility: "यूटिलिटी"
     types:
       stepped: "स्टेप्ड"
+      steppedIntegrated: "स्टेप्ड (लेफ्ट-रीमान)"
       smooth: "स्मूथ"
+      smoothIntegrated: "स्मूथ (ट्रैपेज़ॉइडल)"
       points: "पॉइंट्स"
+      pointsIntegrated: "पॉइंट्स (ट्रैपेज़ॉइडल)"
       stripes: "स्ट्राइप्स"
       graph: "ग्राफ"
+      samples: "सैंपल्स"
       alerts: "अलर्ट्स"
     options:
       color: "रंग"
@@ -557,6 +561,7 @@ hub:
       percentiles: "पर्सेन्टाइल्स"
     metrics:
       count: "गिनती"
+      duration: "अवधि (s)"
       min: "न्यूनतम"
       max: "अधिकतम"
       mean: "मीन"
@@ -583,6 +588,12 @@ hub:
       reference: "संदर्भ"
       relativeError: "सापेक्ष त्रुटि"
       absoluteError: "निरपेक्ष त्रुटि"
+    options:
+      color: "रंग"
+      sampling: "सैंपलिंग"
+    optionValues:
+      time: "टाइम-वेटेड"
+      samples: "प्रति सैंपल"
     timeRange: "समय सीमा"
     timeRangeSelectTitle: "समय सीमा चुनें"
     timeRangeVisible: "दृश्य सीमा"
@@ -598,6 +609,7 @@ hub:
     stepSize: "स्टेप साइज़"
     stepSizeTitle: "हिस्टोग्राम स्टेप साइज़"
     histogramRange: "{{min}} से {{max}}"
+    histogramLabel: "{{label}}: {{value}}"
 
   video:
     local: "लोकल वीडियो फ़ाइल खोलें"

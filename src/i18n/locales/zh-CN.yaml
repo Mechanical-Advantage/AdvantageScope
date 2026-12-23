@@ -67,8 +67,8 @@ export:
   timestamps: "时间戳"
   samplingSelectTitle: "选择时间戳采样模式"
   samplingAllChanges: "所有变化"
+  samplingAllSamples: "所有采样点"
   samplingFixedPeriod: "固定周期"
-  samplingAkit: "AdvantageKit 周期"
   period: "周期（毫秒）"
   periodInputTitle: "输入采样周期（毫秒）"
   prefixes: "前缀"
@@ -527,10 +527,14 @@ hub:
       utility: "测试模式"
     types:
       stepped: "阶梯线"
+      steppedIntegrated: "阶梯线（左黎曼）"
       smooth: "平滑线"
+      smoothIntegrated: "平滑线（梯形法）"
       points: "散点"
+      pointsIntegrated: "散点（梯形法）"
       stripes: "条纹"
       graph: "图表"
+      samples: "采样点"
       alerts: "警告"
       commandsV3: "命令"
     options:
@@ -575,6 +579,7 @@ hub:
       percentiles: "百分位数"
     metrics:
       count: "计数"
+      duration: "时长（秒）"
       min: "最小值"
       max: "最大值"
       mean: "平均值"
@@ -601,6 +606,12 @@ hub:
       reference: "参考"
       relativeError: "相对误差"
       absoluteError: "绝对误差"
+    options:
+      color: "颜色"
+      sampling: "采样"
+    optionValues:
+      time: "按时间加权"
+      samples: "按采样点"
     timeRange: "时间范围"
     timeRangeSelectTitle: "选择时间范围"
     timeRangeVisible: "可见范围"
@@ -616,6 +627,7 @@ hub:
     stepSize: "组距"
     stepSizeTitle: "直方图组距"
     histogramRange: "{{min}} 至 {{max}}"
+    histogramLabel: "{{label}}：{{value}}"
 
   video:
     local: "打开本地视频文件"

@@ -17,8 +17,11 @@ Para empezar, arrastra un campo a la sección "Mediciones". Puedes quitar un cam
 Para analizar la diferencia entre campos, cambia un campo al modo "Referencia" y agrega otros campos como elementos secundarios. En cada elemento secundario puedes alternar entre los modos "Error relativo" y "Error absoluto".
 
 :::info
-Puedes personalizar el color de cada campo haciendo clic en su ícono de color o haciendo clic derecho sobre su nombre.
-:::
+Puedes personalizar el color y el modo de muestreo de cada campo haciendo clic en su ícono de color o haciendo clic derecho sobre su nombre:
+
+- **Ponderado por tiempo (predeterminado):** Pondera cada valor según la duración exacta que se mantuvo dentro del rango de tiempo seleccionado. Es ideal para señales físicas (voltaje, corriente, velocidad, error de seguimiento), donde los promedios y percentiles deben reflejar el tiempo pasado en cada valor.
+- **Por muestra:** Pondera por igual cada muestra registrada (incluidos los valores duplicados y todos los ciclos del bucle en registros de AdvantageKit). Es ideal para métricas por ciclo o por paquete (como el tiempo de ciclo del bucle o la latencia de red), donde cada muestra debe contar una vez sin importar cuánto duró.
+  :::
 
 ### Configuración {#configuration}
 
@@ -40,7 +43,7 @@ La opción **Tamaño de paso** define el ancho de cada barra (intervalo) del his
 
 ### Histograma {#histogram}
 
-El histograma muestra cuántas muestras caen dentro de cada intervalo dentro del rango indicado. Ten en cuenta que los datos fuera del rango se descartan en el gráfico (no se agrupan en una barra aparte).
+El histograma muestra la duración total (en segundos para los campos **Ponderado por tiempo**) o la cantidad de muestras (para los campos **Por muestra**) que caen dentro de cada intervalo dentro del rango indicado. Ten en cuenta que los datos fuera del rango se descartan en el gráfico (no se agrupan en una barra aparte).
 
 ### Medidas estadísticas {#statistical-measures}
 
@@ -48,7 +51,8 @@ La tabla de medidas estadísticas muestra los valores calculados para cada campo
 
 #### Resumen {#summary}
 
-- **Recuento:** La cantidad de muestras discretas registradas.
+- **Recuento:** La cantidad de muestras discretas analizadas (para campos **Por muestra**).
+- **Duración (s):** La duración total de los datos analizados en segundos (para campos **Ponderado por tiempo**).
 - **Mín:** El valor más bajo de los datos.
 - **Máx:** El valor más alto de los datos.
 

@@ -7,6 +7,7 @@
 
 import { LogFieldIterator } from "../../shared/log/LogUtil";
 import LoggableType from "../../shared/log/LoggableType";
+import { getAkitTimestampKeyForField } from "../../shared/log/RobotState";
 import { ConsoleRendererCommand } from "../../shared/renderers/ConsoleRenderer";
 import { createUUID } from "../../shared/util";
 import TabController from "./TabController";
@@ -97,11 +98,26 @@ export default class ConsoleController implements TabController {
       let type = window.log.getType(this.field);
 
       if (type === LoggableType.String) {
-        let fieldData = window.log.getField(this.field)?.getString(-Infinity, Infinity);
+        const akitTimestampKey = getAkitTimestampKeyForField(window.log, this.field);
+        let includeDuplicates = akitTimestampKey === undefined || akitTimestampKey === this.field;
+        if (!includeDuplicates) {
+          const metadata = window.log.getMetadataString(this.field);
+          if (metadata !== "") {
+            try {
+              const parsed = JSON.parse(metadata);
+              if (typeof parsed === "object" && parsed !== null && parsed.clearEmpty === true) {
+                includeDuplicates = true;
+              }
+            } catch {}
+          }
+        }
+
+        const fieldData = window.log.getString(this.field, -Infinity, Infinity, { includeDuplicates });
         if (fieldData) {
           for (let i = 0; i < fieldData.timestamps.length; i++) {
-            let value = fieldData.values[i];
-            let valueLower = value.toLowerCase();
+            const value = fieldData.values[i];
+            if (value.length === 0) continue;
+            const valueLower = value.toLowerCase();
             lines.push({
               timestamp: fieldData.timestamps[i],
               value: value,
@@ -122,7 +138,7 @@ export default class ConsoleController implements TabController {
 
         for (let key of keysToProcess) {
           let type = window.log.getStructuredType(key);
-          let rawData = window.log.getField(key)?.getRaw(-Infinity, Infinity);
+          let rawData = window.log.getRaw(key, -Infinity, Infinity, { includeDuplicates: true });
           if (!rawData) continue;
 
           if (type === "ConsoleLineTimestamp") {

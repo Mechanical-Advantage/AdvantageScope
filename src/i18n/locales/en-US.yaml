@@ -70,8 +70,8 @@ export:
   timestamps: "Timestamps" # Field label for timestamps sampling mode
   samplingSelectTitle: "Select timestamp sampling mode" # Dropdown tooltip for timestamps sampling
   samplingAllChanges: "All Changes" # Dropdown option for timestamp sampling on all changes
+  samplingAllSamples: "All Samples" # Dropdown option for timestamp sampling on all recorded samples (including duplicates)
   samplingFixedPeriod: "Fixed Period" # Dropdown option for timestamp sampling on fixed period
-  samplingAkit: "AdvantageKit Cycles" # Dropdown option for timestamp sampling matching AdvantageKit cycles
   period: "Period (ms)" # Field label for sampling period in milliseconds
   periodInputTitle: "Enter sampling period in milliseconds" # Input tooltip for sampling period
   prefixes: "Prefixes" # Field label for prefixes input
@@ -549,10 +549,14 @@ hub:
       utility: "Utility" # Label for utility mode mode
     types:
       stepped: "Stepped" # Stepped line graph type
+      steppedIntegrated: "Stepped (Left-Riemann)" # Stepped line graph type shown in context menu when integration filter is active
       smooth: "Smooth" # Smooth line graph type
+      smoothIntegrated: "Smooth (Trapezoidal)" # Smooth line graph type shown in context menu when integration filter is active
       points: "Points" # Points graph type
+      pointsIntegrated: "Points (Trapezoidal)" # Points graph type shown in context menu when integration filter is active
       stripes: "Stripes" # Stripes graph type
       graph: "Graph" # Graph type
+      samples: "Samples" # Samples discrete graph type
       alerts: "Alerts" # Alerts graph type
       commandsV3: "Commands" # Commands V3 graph type
     options:
@@ -598,6 +602,7 @@ hub:
       percentiles: "Percentiles" # Statistics Percentiles section header
     metrics:
       count: "Count" # Count metric name
+      duration: "Duration (s)" # Total analyzed duration metric name
       min: "Min" # Minimum metric name
       max: "Max" # Maximum metric name
       mean: "Mean" # Mean metric name
@@ -624,6 +629,12 @@ hub:
       reference: "Reference" # Reference statistics type
       relativeError: "Relative Error" # Relative error statistics type
       absoluteError: "Absolute Error" # Absolute error statistics type
+    options:
+      color: "Color" # Field color option label
+      sampling: "Sampling" # Field sampling mode option label
+    optionValues:
+      time: "Time-Weighted" # Time-weighted sampling mode
+      samples: "Per-Sample" # Per-sample sampling mode
     timeRange: "Time Range" # Label for statistics time range dropdown
     timeRangeSelectTitle: "Select time range" # Tooltip for statistics time range dropdown
     timeRangeVisible: "Visible Range" # Dropdown option for visible time range
@@ -639,6 +650,7 @@ hub:
     stepSize: "Step Size" # Label for statistics step size input
     stepSizeTitle: "Histogram step size" # Tooltip for histogram step size input
     histogramRange: "{{min}} to {{max}}" # Range label in histogram tooltip
+    histogramLabel: "{{label}}: {{value}}" # Dataset value label in histogram tooltip
 
   video:
     local: "Open local video file" # Tooltip for open local video file button

@@ -17,8 +17,11 @@ Başlamak için bir alanı “Ölçümler” bölümüne sürükleyin. X düğme
 Alanlar arasındaki farkı analiz etmek için bir alanı “Referans” moduna geçirin ve diğer alanları alt öge olarak ekleyin. Alt ögeleri “Bağıl hata” ve “Mutlak hata” modları arasında değiştirebilirsiniz.
 
 :::info
-Her alanın rengini renkli simgeye tıklayarak veya alan adına sağ tıklayarak özelleştirebilirsiniz.
-:::
+Her alanın rengini ve örnekleme modunu renkli simgeye tıklayarak veya alan adına sağ tıklayarak özelleştirebilirsiniz:
+
+- **Zaman ağırlıklı (Varsayılan):** Her değeri, seçilen zaman aralığı içinde o değerde kaldığı tam süreye göre ağırlıklandırır. Ortalamaların ve yüzdeliklerin her değerde geçirilen süreyi yansıtması gereken fiziksel sinyaller (voltaj, akım, hız, takip hatası) için en uygunudur.
+- **Örnek başına:** Kaydedilen her örneği eşit ağırlıklandırır (tekrarlanan değerler ve AdvantageKit logları için tüm döngü periyotları dahil). Ne kadar sürdüğünden bağımsız olarak her örneğin bir kez sayılması gereken döngü başına veya paket başına metrikler (döngü süresi veya ağ gecikmesi gibi) için en uygunudur.
+  :::
 
 ### Yapılandırma {#configuration}
 
@@ -40,7 +43,7 @@ Her alanın rengini renkli simgeye tıklayarak veya alan adına sağ tıklayarak
 
 ### Histogram {#histogram}
 
-Histogram, belirlenen aralık içinde her bir dilime düşen örnek sayısını gösterir. Belirtilen aralığın dışındaki verilerin ayrı bir dilimde gruplanmak yerine dışarıda bırakıldığını unutmayın.
+Histogram, belirlenen aralık içinde her bir dilime düşen toplam süreyi (**Zaman ağırlıklı** alanlar için saniye cinsinden) veya örnek sayısını (**Örnek başına** alanlar için) gösterir. Belirtilen aralığın dışındaki verilerin ayrı bir dilimde gruplanmak yerine dışarıda bırakıldığını unutmayın.
 
 ### İstatistiksel ölçümler {#statistical-measures}
 
@@ -48,7 +51,8 @@ Histogram, belirlenen aralık içinde her bir dilime düşen örnek sayısını 
 
 #### Özet {#summary}
 
-- **Sayı:** Üretilen ayrık örneklerin sayısı.
+- **Sayı:** Analiz edilen ayrık örneklerin sayısı (**Örnek başına** alanlar için).
+- **Süre (s):** Analiz edilen verilerin saniye cinsinden toplam süresi (**Zaman ağırlıklı** alanlar için).
 - **Min:** Verideki en küçük değer.
 - **Maks:** Verideki en büyük değer.
 

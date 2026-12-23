@@ -25,6 +25,18 @@ Pentru a începe, trage un câmp într-una dintre cele trei secțiuni (axa stân
 
 Poți personaliza culoarea și stilul liniei fiecărui câmp dând clic pe pictograma colorată sau clic dreapta pe numele câmpului.
 
+Câmpurile numerice suportă trei stiluri de afișare:
+
+- **În trepte (implicit):** Menține fiecare valoare constantă până la următoarea modificare.
+- **Netezit:** Conectează eșantioanele înregistrate prin segmente liniare.
+- **Puncte:** Afișează fiecare eșantion înregistrat ca un punct individual. Reține că sursele care publică date doar atunci când valorile se modifică (cum ar fi NetworkTables în mod implicit) vor afișa puncte numai acolo unde o valoare s-a modificat.
+
+Câmpurile discrete suportă trei stiluri de afișare:
+
+- **Dungi (implicit):** Afișează fiecare valoare ca o bară orizontală umbrită cu eticheta sa de text.
+- **Grafic:** Desenează un contur binar sau de stare în trepte cu etichete de text.
+- **Eșantioane:** Desenează o liniuță verticală pentru fiecare eșantion înregistrat (liniuțe pe toată înălțimea pentru modificări de valoare, liniuțe mai scurte pentru valori repetate), făcând ușor de observat cadența de publicare și pierderile de date.
+
 :::tip
 Pentru a suprapune modul robotului (autonom, teleoperat sau utilitar), dă clic pe cele trei puncte de lângă „Câmpuri discrete” și selectează `Afișează modul robotului`.
 
@@ -46,7 +58,7 @@ _Mai sus este prezentată interfața în limba engleză._
 AdvantageScope poate integra sau deriva automat valorile. Timpul delta este măsurat întotdeauna în secunde. Dă clic pe cele trei puncte de lângă titlul axei și selectează `Derivează` sau `Integrează`.
 
 :::info
-Derivatele sunt calculate folosind [diferența finită](https://ro.wikipedia.org/wiki/Diferen%C8%9B%C4%83_finit%C4%83) a eșantioanelor adiacente. Integralele sunt calculate folosind [integrarea trapezoidală](https://en.wikipedia.org/wiki/Trapezoidal_rule).
+Derivatele sunt calculate folosind [diferența finită](https://ro.wikipedia.org/wiki/Diferen%C8%9B%C4%83_finit%C4%83) a eșantioanelor adiacente. Integralele calculează aria de sub curba afișată: câmpurile `În trepte` folosesc [integrarea Riemann la stânga](https://en.wikipedia.org/wiki/Riemann_sum#Left_rule) (exactă chiar și atunci când eșantioanele duplicate sunt omise), în timp ce câmpurile `Netezit` și `Puncte` folosesc [integrarea trapezoidală](https://en.wikipedia.org/wiki/Trapezoidal_rule).
 :::
 
 ## Alerte {#alerts}

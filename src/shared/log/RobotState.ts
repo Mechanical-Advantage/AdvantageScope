@@ -7,7 +7,7 @@
 
 import MatchInfo, { MatchType } from "../MatchInfo";
 import Log from "./Log";
-import { applyKeyPrefix, extractMergePrefix, findKey, isChildLog } from "./LogKeyUtils";
+import { applyKeyPrefix, extractMergePrefix, findKey } from "./LogKeyUtils";
 import { getOrDefault } from "./LogUtil";
 import { LogValueSetBoolean } from "./LogValueSets";
 import LoggableType from "./LoggableType";
@@ -125,13 +125,10 @@ export function getEnabledKey(log: Log): string | undefined {
 }
 
 /** Finds the AdvantageKit timestamp key that applies to a specific field key, if any. */
-export function getAkitTimestampKeyForField(log: Log, fieldKey: string, childLogKeys?: string[]): string | undefined {
+export function getAkitTimestampKeyForField(log: Log, fieldKey: string): string | undefined {
   // Determine the root log prefix (longest matching child log prefix, or merge prefix)
   let logPrefix = extractMergePrefix(fieldKey);
-  const allChildLogs =
-    childLogKeys ?? log.getFieldKeys().filter((key) => isChildLog(log.getWpilibType(key), log.getStructuredType(key)));
-  for (let i = 0; i < allChildLogs.length; i++) {
-    const childKey = allChildLogs[i];
+  for (const childKey of log.getChildLogKeys()) {
     if (childKey.length > logPrefix.length && fieldKey.startsWith(childKey + "/")) {
       logPrefix = childKey;
     }

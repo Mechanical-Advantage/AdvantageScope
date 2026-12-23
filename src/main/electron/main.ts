@@ -1071,7 +1071,7 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
               : typeConfig.options.find((optionConfig) => optionConfig.key === typeConfig.initialSelectionOption);
             menu.append(
               createMenuItem({
-                label: tType(prefix, typeConfig.key),
+                label: typeConfig.title ?? tType(prefix, typeConfig.key),
                 type: current ? "checkbox" : optionConfig !== undefined ? "submenu" : "normal",
                 checked: current,
                 submenu:
@@ -1650,13 +1650,13 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
           })
           .then((value) => {
             if (value.response === 0) {
-              createExportWindow(window, message.data.supportsAkit, message.data.path);
+              createExportWindow(window, message.data.path);
             } else {
               sendMessage(window, "cancel-export");
             }
           });
       } else {
-        createExportWindow(window, message.data.supportsAkit, message.data.path);
+        createExportWindow(window, message.data.path);
       }
       break;
 
@@ -3530,14 +3530,9 @@ function createEditFovWindow(parentWindow: Electron.BrowserWindow, fov: number, 
 /**
  * Creates a new window for export options.
  * @param parentWindow The parent window to use for alignment
- * @param supportsAkit Whether AdvantageKit timestamps are supported
  * @param currentLogPath The current log path
  */
-function createExportWindow(
-  parentWindow: Electron.BrowserWindow,
-  supportsAkit: boolean,
-  currentLogPath: string | null
-) {
+function createExportWindow(parentWindow: Electron.BrowserWindow, currentLogPath: string | null) {
   const width = 300;
   const exportWindow = new BrowserWindow({
     width: width,
@@ -3615,7 +3610,6 @@ function createExportWindow(
     });
     exportWindow.on("blur", () => port2.postMessage({ isFocused: false }));
     exportWindow.on("focus", () => port2.postMessage({ isFocused: true }));
-    port2.postMessage({ supportsAkit: supportsAkit });
     port2.start();
   });
   exportWindow.loadFile(path.join(__dirname, "../www/export.html"));

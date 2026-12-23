@@ -78,7 +78,7 @@ export const LineGraphController_DiscreteConfig: SourceListConfig = {
   types: [
     {
       key: "stripes",
-      symbol: "barcode",
+      symbol: "calendarviewweek",
       showInTypeName: false,
       color: "color",
       sourceTypes: ["Raw", "Boolean", "Number", "String", "BooleanArray", "NumberArray", "StringArray"],
@@ -94,6 +94,21 @@ export const LineGraphController_DiscreteConfig: SourceListConfig = {
     {
       key: "graph",
       symbol: "earthquake",
+      showInTypeName: false,
+      color: "color",
+      sourceTypes: ["Raw", "Boolean", "Number", "String", "BooleanArray", "NumberArray", "StringArray"],
+      showDocs: true,
+      options: [
+        {
+          key: "color",
+          showInTypeName: false,
+          values: GraphColors
+        }
+      ]
+    },
+    {
+      key: "samples",
+      symbol: "barcode",
       showInTypeName: false,
       color: "color",
       sourceTypes: ["Raw", "Boolean", "Number", "String", "BooleanArray", "NumberArray", "StringArray"],

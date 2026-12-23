@@ -17,8 +17,11 @@ Sleep een veld naar de sectie "Metingen" om te beginnen. Met het kruisje verwijd
 Wil je twee velden met elkaar vergelijken? Zet dan één veld in de modus "Referentie" en sleep andere velden eronder als subvelden. Die subvelden kun je vervolgens schakelen tussen "Relatieve fout" en "Absolute fout".
 
 :::info
-Je past de kleur van elk veld aan door op het gekleurde pictogram te klikken of met de rechtermuisknop op de veldnaam te klikken.
-:::
+Je past de kleur en bemonsteringsmodus van elk veld aan door op het gekleurde pictogram te klikken of met de rechtermuisknop op de veldnaam te klikken:
+
+- **Tijdgewogen (standaard):** Weegt elke waarde op basis van de exacte duur dat deze werd vastgehouden binnen het geselecteerde tijdsbereik. Het meest geschikt voor fysieke signalen (spanning, stroom, snelheid, volgfout), waarbij gemiddelden en percentielen de tijd op elke waarde moeten weerspiegelen.
+- **Per meetpunt:** Weegt elk geregistreerd meetpunt even zwaar (inclusief dubbele waarden en alle loop-cycli voor AdvantageKit-logs). Het meest geschikt voor metingen per cyclus of per pakket (zoals loop-cyclustijd of netwerklatentie), waarbij elk meetpunt één keer moet meetellen ongeacht hoe lang het aanhield.
+  :::
 
 ### Configuratie {#configuration}
 
@@ -40,7 +43,7 @@ Met **Stapgrootte** bepaal je hoe breed elke klasse (staaf) van het histogram is
 
 ### Histogram {#histogram}
 
-Het histogram laat zien hoeveel meetpunten er binnen het opgegeven bereik in elke klasse vallen. Let op: data buiten dat bereik wordt weggelaten (en dus niet in een aparte restklasse gezet).
+Het histogram laat zien wat de totale duur is (in seconden voor velden met **Tijdgewogen**) of hoeveel meetpunten er zijn (voor velden met **Per meetpunt**) die binnen het opgegeven bereik in elke klasse vallen. Let op: data buiten dat bereik wordt weggelaten (en dus niet in een aparte restklasse gezet).
 
 ### Statistische meetwaarden {#statistical-measures}
 
@@ -48,7 +51,8 @@ In de tabel zie je per veld alle berekende statistische meetwaarden. Hieronder s
 
 #### Samenvatting {#summary}
 
-- **Aantal:** Het totaal aantal discrete meetpunten.
+- **Aantal:** Het aantal geanalyseerde discrete meetpunten (voor velden met **Per meetpunt**).
+- **Duur (s):** De totale duur van de geanalyseerde data in seconden (voor velden met **Tijdgewogen**).
 - **Min:** De laagste waarde in de data.
 - **Max:** De hoogste waarde in de data.
 
