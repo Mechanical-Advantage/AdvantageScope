@@ -39,7 +39,6 @@ AdvantageKit пайдаланушылары WPILOG ішінде сақталға
 :::
 
 <Tabs groupId="library">
-{/*
 <TabItem value="wpilib-java" label="Java" default>
 
 [`VendorLogCapture.java`](https://github.com/Mechanical-Advantage/AdvantageScope/blob/main/docs/snippets/VendorLogCapture.java) класын жүктеп алып, робот жобаңызға орналастырыңыз. Бұл класс өндіруші журналдарындағы деректерді белсенді `DataLog` ағынына автоматты түрде жазып алады және төменде көрсетілгендей `Robot` конструкторында бапталуы тиіс. Жазып алу кезінде өндіруші журналдарын уақытша орналастыру үшін қолайлы каталогты таңдауыңыз керек (`/home/systemcore/logs/` ұсынамыз). Толығырақ [Қалай жұмыс істейді](#how-it-works) бөлімінен қараңыз.
@@ -106,19 +105,7 @@ class Robot(wpilib.TimedRobot):
 ```
 
 </TabItem>
-*/}
-<TabItem value="wpilib" label="WPILib">
-
-:::warning
-DataLogManager арқылы өндіруші журналдарын жазып алу әзірге қолжетімді емес, өйткені ол WPILib кітапханасындағы негізгі (upstream) өзгерістерге байланысты. Жақында қосымша ақпаратпен бөлісеміз!
-:::
-
-</TabItem>
 <TabItem value="advantagekit" label="AdvantageKit">
-
-:::note
-Бұл мүмкіндік жақында қолжетімді болатын AdvantageKit v27.0.0-beta-1 нұсқасын қажет етеді. Ағымдағы күйін GitHub [шығарылымдар бетінен](https://github.com/Mechanical-Advantage/AdvantageKit/releases) тексере аласыз.
-:::
 
 Өндіруші журналдарын жазып алу AdvantageKit ішіне кіріктірілген және төменде көрсетілгендей қосылуы мүмкін. Жазып алу кезінде өндіруші журналдарын уақытша орналастыру үшін қолайлы каталогты таңдауыңыз керек (`/home/systemcore/logs/` ұсынамыз). Толығырақ [Қалай жұмыс істейді](#how-it-works) бөлімінен қараңыз.
 

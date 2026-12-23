@@ -8,11 +8,13 @@ sidebar_position: 2
 
 AdvantageScope is a volunteer-run project that is owned and published by the Littleton STEM Educational Foundation ("Littleton Robotics"), a non-profit organization based in the United States.
 
-_This policy was last modified on December 21st, 2026._
+_This policy was last modified on December 23rd, 2026._
 
 ## Information We Collect {#information-we-collect}
 
-Littleton Robotics does not collect data from users of the AdvantageScope application, AdvantageScope XR mobile application, AdvantageScope Lite software, or online documentation site ([docs.advantagescope.org](https://docs.advantagescope.org)).
+Littleton Robotics does not collect personal information or directly collect data from users of the AdvantageScope application, AdvantageScope XR mobile application, AdvantageScope Lite software, or online documentation site ([docs.advantagescope.org](https://docs.advantagescope.org)).
+
+The AdvantageScope documentation provides optional vendor log capture code snippets that users may choose to copy into their own robot code. When included in a robot project running on Systemcore, these snippets report limited, non-personal metrics ("usage reporting") through WPILib's usage reporting API indicating that the utility is enabled and its version. This information is only shared with and stored by the Field Management System (FMS) when the robot is connected to a competition field at a FIRST Robotics Competition (FRC) event. It is associated only with the FRC team rather than any individual, and FIRST publicly shares an anonymized version with team numbers removed after each season to help inform future development. See the [WPILib privacy policy](https://docs.wpilib.org/en/stable/docs/legal/privacy-policy.html) for more details.
 
 Users of AdvantageScope may be asked to complete optional online feedback surveys. These surveys are anonymous and do not request personally identifying information. Responses may be retained by Littleton Robotics for the purpose of improving future releases.
 

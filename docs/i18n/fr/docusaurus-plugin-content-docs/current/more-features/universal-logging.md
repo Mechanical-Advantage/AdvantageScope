@@ -39,7 +39,6 @@ Comme cette approche n'est pas officiellement prise en charge par les fabricants
 :::
 
 <Tabs groupId="library">
-{/*
 <TabItem value="wpilib-java" label="Java" default>
 
 Téléchargez la classe [`VendorLogCapture.java`](https://github.com/Mechanical-Advantage/AdvantageScope/blob/main/docs/snippets/VendorLogCapture.java) et placez-la dans votre projet de robot. Cette classe capture automatiquement les données des journaux de fabricants dans le `DataLog` actif et doit être configurée dans votre constructeur `Robot` comme indiqué ci-dessous. Vous devez choisir un répertoire approprié (nous recommandons `/home/systemcore/logs/`) pour stocker temporairement les journaux de fabricants pendant la capture. Consultez la section [Fonctionnement](#how-it-works) pour plus de détails.
@@ -106,19 +105,7 @@ class Robot(wpilib.TimedRobot):
 ```
 
 </TabItem>
-*/}
-<TabItem value="wpilib" label="WPILib">
-
-:::warning
-La capture des journaux de fabricants via DataLogManager n'est pas encore disponible, car elle dépend de modifications en amont dans WPILib. Nous partagerons plus d'informations bientôt!
-:::
-
-</TabItem>
 <TabItem value="advantagekit" label="AdvantageKit">
-
-:::note
-Cette fonctionnalité nécessite AdvantageKit v27.0.0-beta-1, qui sera bientôt disponible. Vous pouvez vérifier l'état actuel sur la [page des versions](https://github.com/Mechanical-Advantage/AdvantageKit/releases) GitHub.
-:::
 
 La capture des journaux de fabricants est intégrée à AdvantageKit et peut être activée comme indiqué ci-dessous. Vous devez choisir un répertoire approprié (nous recommandons `/home/systemcore/logs/`) pour stocker temporairement les journaux de fabricants pendant la capture. Consultez la section [Fonctionnement](#how-it-works) pour plus de détails.
 

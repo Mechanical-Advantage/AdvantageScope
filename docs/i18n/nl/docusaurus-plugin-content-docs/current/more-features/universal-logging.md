@@ -105,7 +105,7 @@ class Robot(wpilib.TimedRobot):
 ```
 
 </TabItem>
-<TabItem value="advantagekit" label="AdvantageKit (Binnenkort)">
+<TabItem value="advantagekit" label="AdvantageKit">
 
 Het vastleggen van fabrikantlogs is ingebouwd in AdvantageKit en kan worden ingeschakeld zoals hieronder weergegeven. Kies een geschikte map (we raden `/home/systemcore/logs/` aan) om fabrikantlogs tijdelijk op te slaan tijdens het vastleggen. Zie het onderdeel [Hoe het werkt](#how-it-works) voor details.
 

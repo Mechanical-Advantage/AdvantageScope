@@ -105,7 +105,7 @@ class Robot(wpilib.TimedRobot):
 ```
 
 </TabItem>
-<TabItem value="advantagekit" label="AdvantageKit (जल्द आ रहा है)">
+<TabItem value="advantagekit" label="AdvantageKit">
 
 वेंडर लॉग कैप्चर AdvantageKit में बिल्ट-इन है और इसे नीचे दिखाए अनुसार सक्षम किया जा सकता है। कैप्चर के दौरान वेंडर लॉग्स को अस्थायी रूप से स्टेज करने के लिए आपको एक उपयुक्त डायरेक्टरी (हम `/home/systemcore/logs/` की अनुशंसा करते हैं) चुननी होगी। विवरण के लिए [यह कैसे काम करता है](#how-it-works) सेक्शन देखें।
 

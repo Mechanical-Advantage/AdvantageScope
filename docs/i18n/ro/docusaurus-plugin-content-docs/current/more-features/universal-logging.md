@@ -39,7 +39,6 @@ Deoarece această abordare nu este suportată oficial de producători, solicită
 :::
 
 <Tabs groupId="library">
-{/*
 <TabItem value="wpilib-java" label="Java" default>
 
 Descarcă clasa [`VendorLogCapture.java`](https://github.com/Mechanical-Advantage/AdvantageScope/blob/main/docs/snippets/VendorLogCapture.java) și plaseaz-o în proiectul tău de robot. Această clasă capturează automat datele din logurile producătorilor în `DataLog`-ul activ și trebuie configurată în constructorul `Robot` așa cum se arată mai jos. Trebuie să selectezi un director adecvat (recomandăm `/home/systemcore/logs/`) pentru stocarea temporară a logurilor producătorilor în timpul capturării. Consultă secțiunea [Cum funcționează](#how-it-works) pentru detalii.
@@ -106,19 +105,7 @@ class Robot(wpilib.TimedRobot):
 ```
 
 </TabItem>
-*/}
-<TabItem value="wpilib" label="WPILib">
-
-:::warning
-Capturarea logurilor producătorilor prin DataLogManager nu este încă disponibilă, deoarece depinde de modificări upstream în WPILib. Vom oferi mai multe informații în curând!
-:::
-
-</TabItem>
 <TabItem value="advantagekit" label="AdvantageKit">
-
-:::note
-Această funcționalitate necesită AdvantageKit v27.0.0-beta-1, versiune care va fi disponibilă în curând. Poți verifica starea curentă pe [pagina de lansări](https://github.com/Mechanical-Advantage/AdvantageKit/releases) de pe GitHub.
-:::
 
 Capturarea logurilor producătorilor este integrată în AdvantageKit și poate fi activată așa cum se arată mai jos. Trebuie să selectezi un director adecvat (recomandăm `/home/systemcore/logs/`) pentru stocarea temporară a logurilor producătorilor în timpul capturării. Consultă secțiunea [Cum funcționează](#how-it-works) pentru detalii.
 

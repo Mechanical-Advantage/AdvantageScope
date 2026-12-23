@@ -39,7 +39,6 @@ _تظهر في الصورة أعلاه الواجهة باللغة الإنجل�
 :::
 
 <Tabs groupId="library">
-{/*
 <TabItem value="wpilib-java" label="Java" default>
 
 نزّل الفئة [`VendorLogCapture.java`](https://github.com/Mechanical-Advantage/AdvantageScope/blob/main/docs/snippets/VendorLogCapture.java) وضعها في مشروع الروبوت الخاص بك. تلتقط هذه الفئة البيانات تلقائيًا من سجلات الشركات المصنعة إلى `DataLog` النشط ويجب تهيئتها في الدالة البانية `Robot` كما هو موضح أدناه. يجب اختيار مجلد مناسب (نوصي بـ `/home/systemcore/logs/`) لتخزين سجلات الشركات المصنعة مؤقتًا أثناء الالتقاط. راجع قسم [آلية العمل](#how-it-works) لمزيد من التفاصيل.
@@ -106,19 +105,7 @@ class Robot(wpilib.TimedRobot):
 ```
 
 </TabItem>
-*/}
-<TabItem value="wpilib" label="WPILib">
-
-:::warning
-التقاط سجلات الشركات المصنعة عبر DataLogManager غير متاح بعد، لأنه يعتمد على تغييرات في المشروع الأساسي (upstream) لـ WPILib. سنشارك المزيد من المعلومات قريبًا!
-:::
-
-</TabItem>
 <TabItem value="advantagekit" label="AdvantageKit">
-
-:::note
-تتطلب هذه الميزة الإصدار AdvantageKit v27.0.0-beta-1، الذي سيتوفر قريبًا. يمكنك التحقق من الحالة الحالية عبر [صفحة الإصدارات](https://github.com/Mechanical-Advantage/AdvantageKit/releases) على GitHub.
-:::
 
 التقاط سجلات الشركات المصنعة مدمج في AdvantageKit ويمكن تفعيله كما هو موضح أدناه. يجب اختيار مجلد مناسب (نوصي بـ `/home/systemcore/logs/`) لتخزين سجلات الشركات المصنعة مؤقتًا أثناء الالتقاط. راجع قسم [آلية العمل](#how-it-works) لمزيد من التفاصيل.
 

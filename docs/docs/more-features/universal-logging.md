@@ -37,7 +37,6 @@ As this approach is not officially supported by vendors, support requests should
 :::
 
 <Tabs groupId="library">
-{/*
 <TabItem value="wpilib-java" label="Java" default>
 
 Download the [`VendorLogCapture.java`](https://github.com/Mechanical-Advantage/AdvantageScope/blob/main/docs/snippets/VendorLogCapture.java) class and place it in your robot project. This class automatically captures data from vendor logs into the active `DataLog` and should be configured in your `Robot` constructor as shown below. You must select an appropriate directory (we recommend `/home/systemcore/logs/`) for temporarily staging vendor logs during capture. See the [How It Works](#how-it-works) section for details.
@@ -104,19 +103,7 @@ class Robot(wpilib.TimedRobot):
 ```
 
 </TabItem>
-*/}
-<TabItem value="wpilib" label="WPILib">
-
-:::warning
-Vendor log capture via DataLogManager is not yet available as it depends on upstream changes to WPILib. We will share more information soon!
-:::
-
-</TabItem>
 <TabItem value="advantagekit" label="AdvantageKit">
-
-:::note
-This feature requires AdvantageKit v27.0.0-beta-1, which will be available soon. You can check the current status on the GitHub [releases page](https://github.com/Mechanical-Advantage/AdvantageKit/releases).
-:::
 
 Vendor log capture is built into AdvantageKit and can be enabled as shown below. You must select an appropriate directory (we recommend `/home/systemcore/logs/`) for temporarily staging vendor logs during capture. See the [How It Works](#how-it-works) section for details.
 

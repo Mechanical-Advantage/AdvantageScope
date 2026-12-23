@@ -39,7 +39,6 @@ AdvantageKit 使用者還可以善用 XZ 壓縮，大幅縮減儲存在 WPILOG �
 :::
 
 <Tabs groupId="library">
-{/*
 <TabItem value="wpilib-java" label="Java" default>
 
 下載 [`VendorLogCapture.java`](https://github.com/Mechanical-Advantage/AdvantageScope/blob/main/docs/snippets/VendorLogCapture.java) 類別並放入你的機器人專案中。此類別會自動將廠商日誌資料擷取到使用中的 `DataLog`，並應如下所示在 `Robot` 建構子中進行設定。你必須選擇一個合適的目錄（建議使用 `/home/systemcore/logs/`）作為擷取期間暫存廠商日誌的位置。詳細資訊請參閱[運作原理](#how-it-works)一節。
@@ -106,19 +105,7 @@ class Robot(wpilib.TimedRobot):
 ```
 
 </TabItem>
-*/}
-<TabItem value="wpilib" label="WPILib">
-
-:::warning
-透過 DataLogManager 擷取廠商日誌的功能尚未推出，因為這需仰賴 WPILib 的上游變更。我們很快就會分享更多資訊！
-:::
-
-</TabItem>
 <TabItem value="advantagekit" label="AdvantageKit">
-
-:::note
-此功能需要 AdvantageKit v27.0.0-beta-1，該版本即將推出。你可以在 GitHub [releases 頁面](https://github.com/Mechanical-Advantage/AdvantageKit/releases)查看目前狀態。
-:::
 
 廠商日誌擷取功能已內建於 AdvantageKit 中，可如下所示啟用。你必須選擇一個合適的目錄（建議使用 `/home/systemcore/logs/`）作為擷取期間暫存廠商日誌的位置。詳細資訊請參閱[運作原理](#how-it-works)一節。
 
