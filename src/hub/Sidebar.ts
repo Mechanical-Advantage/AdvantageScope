@@ -11,6 +11,7 @@ import LogFieldTree from "../shared/log/LogFieldTree";
 import LoggableType from "../shared/log/LoggableType";
 import { getChildLogExtension, getRelatedFieldKeys, getRelatedTreePaths, isChildLog } from "../shared/log/LogKeyUtils";
 import { formatMetadataString, getOrDefault, searchFields, TYPE_KEY } from "../shared/log/LogUtil";
+import { isMetadataKey, isMetadataTreePath } from "../shared/log/RobotState";
 import { SelectionMode } from "../shared/Selection";
 import { arraysEqual, formatNumberAuto, htmlEncode, isDarkTheme, setsEqual } from "../shared/util";
 import CustomSchemas from "./dataSources/schema/CustomSchemas";
@@ -54,7 +55,7 @@ export default class Sidebar {
     "DSLog",
     "DSEvents"
   ];
-  private HIDDEN_KEYS = [".schema", "Metadata", "RealMetadata", "ReplayMetadata"];
+  private HIDDEN_KEYS = [".schema"];
   private INDENT_SIZE_PX = 20;
   private FIELD_DRAG_THRESHOLD_PX = 3;
   private VALUE_WIDTH_MARGIN_PX = 12;
@@ -66,6 +67,7 @@ export default class Sidebar {
   private isTuningMode = false;
   private lastFieldKeys: string[] = [];
   private currentTree: { [id: string]: LogFieldTree } = {};
+  private treeRootPrefix = "";
   private expandedFields = new Set<string>();
   private activeFields = new Set<string>();
   private activeFieldCallbacks: (() => void)[] = [];
@@ -334,6 +336,7 @@ export default class Sidebar {
     let query = this.SEARCH_INPUT.value;
     this.searchResults = query.length === 0 ? [] : searchFields(window.log, query);
     this.searchResults = this.searchResults.filter((field) => {
+      if (isMetadataKey(field)) return false;
       let show = true;
       this.HIDDEN_KEYS.forEach((hiddenKey) => {
         if (field.startsWith("/" + hiddenKey)) show = false;
@@ -529,9 +532,11 @@ export default class Sidebar {
 
       // Add new list
       let tree = window.log.getFieldTree();
+      let treeRootPrefix = "";
       let rootKeys = Object.keys(tree).filter((x) => !x.startsWith("."));
       if (rootKeys.length === 1 && tree[rootKeys[0]].fullKey === null) {
         // If only one table, use it as the root
+        treeRootPrefix += "/" + rootKeys[0];
         tree = tree[rootKeys[0]].children;
       }
       // Repeat to use "DS:/Dscomm/" as the root if available
@@ -541,11 +546,13 @@ export default class Sidebar {
         secondaryRootKeys[0] === "Dscomm" &&
         tree[secondaryRootKeys[0]].fullKey === null
       ) {
+        treeRootPrefix += "/" + secondaryRootKeys[0];
         tree = tree[secondaryRootKeys[0]].children;
       }
       this.currentTree = tree;
+      this.treeRootPrefix = treeRootPrefix;
       Object.keys(tree)
-        .filter((key) => !this.HIDDEN_KEYS.includes(key))
+        .filter((key) => !this.isHiddenTreePath(key, "/" + key))
         .sort((a, b) => this.sortKeys(a, b, true))
         .forEach((key) => {
           this.addFields(key, "/" + key, tree[key], this.FIELD_LIST, 0);
@@ -566,6 +573,11 @@ export default class Sidebar {
       this.updateMetadataCallbacks.forEach((callback) => callback());
       this.updateLoadingCallbacks.forEach((callback) => callback(window.getLoadingFields()));
     }
+  }
+
+  /** Checks whether a node in the sidebar tree should be hidden. */
+  private isHiddenTreePath(key: string, fullTitle: string): boolean {
+    return this.HIDDEN_KEYS.includes(key) || isMetadataTreePath(this.treeRootPrefix + fullTitle);
   }
 
   /** Recursively adds a set of fields. */
@@ -762,7 +774,7 @@ export default class Sidebar {
       let relatedKeys =
         field.fullKey !== null
           ? getRelatedFieldKeys(window.log, field.fullKey)
-          : getRelatedTreePaths(this.currentTree, fullTitle, this.HIDDEN_KEYS);
+          : getRelatedTreePaths(this.currentTree, fullTitle, (name, path) => this.isHiddenTreePath(name, path));
       window.sendMainMessage("ask-open-sidebar-context-menu", {
         title: title,
         fullTitle: fullTitle,
@@ -1173,7 +1185,9 @@ export default class Sidebar {
         // Add children if first time
         if (firstExpand) {
           firstExpand = false;
-          let childKeys = Object.keys(field.children).filter((key) => !this.HIDDEN_KEYS.includes(key));
+          let childKeys = Object.keys(field.children).filter(
+            (key) => !this.isHiddenTreePath(key, fullTitle + "/" + key)
+          );
           if (fullTitle === "/AdvantageKit" || fullTitle === "/NT" || fullTitle.startsWith("/" + this.MERGED_KEY)) {
             // Apply known keys sorting
             childKeys = childKeys.sort((a, b) => this.sortKeys(a, b, true));

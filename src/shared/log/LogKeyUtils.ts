@@ -206,15 +206,15 @@ export function getRelatedFieldKeys(log: Log, key: string): string[] {
 export function getRelatedTreePaths(
   tree: { [id: string]: LogFieldTree },
   fullTitle: string,
-  hiddenKeys: string[] = []
+  isHiddenPath: (name: string, path: string) => boolean = () => false
 ): string[] {
   let targetCanonical = getCanonicalFieldKey(fullTitle);
   let relatedSet = new Set<string>();
 
   let walk = (children: { [id: string]: LogFieldTree }, parentPath: string) => {
     Object.entries(children).forEach(([name, node]) => {
-      if (hiddenKeys.includes(name)) return;
       let path = parentPath + "/" + name;
+      if (isHiddenPath(name, path)) return;
       let hasChildren = Object.keys(node.children).length > 0;
       if (hasChildren) {
         if (path !== fullTitle && getCanonicalFieldKey(path) === targetCanonical) {

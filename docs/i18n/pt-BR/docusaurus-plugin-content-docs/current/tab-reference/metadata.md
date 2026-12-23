@@ -7,7 +7,7 @@ import TabItem from '@theme/TabItem';
 
 # 🔍 Metadados {#metadata}
 
-A guia Metadados mostra os valores publicados na tabela oculta "/Metadata" ou pelo AdvantageKit. As chaves de metadados ficam à esquerda, e as colunas separam os dados de diferentes fontes (como execução real e repetição no AdvantageKit).
+A guia Metadados mostra os valores publicados na tabela oculta "Metadata" (por exemplo, "/Telemetry/Metadata" pela API `Telemetry` da WPILib ou "/Metadata") ou pelo AdvantageKit. As chaves de metadados ficam à esquerda, e as colunas separam os dados de diferentes fontes (como execução real e repetição no AdvantageKit).
 
 <img src="/img/tab-reference/metadata-1.webp" alt="Visão geral da guia de metadados" />
 
@@ -18,7 +18,7 @@ O exemplo abaixo mostra como registrar metadados.
 <Tabs groupId="library">
 <TabItem value="wpilib-java" label="Java" default>
 
-Na WPILib, use a classe `Telemetry` para registrar valores em string na tabela "/Metadata".
+Na WPILib, use a classe `Telemetry` para registrar valores em string na tabela "Metadata" (publicada em "/Telemetry/Metadata").
 
 ```java
 TelemetryTable metadata = Telemetry.getTable("Metadata");
@@ -29,7 +29,7 @@ metadata.log("Platform", "macOS");
 </TabItem>
 <TabItem value="wpilib-cpp" label="C++">
 
-Na WPILib, use a classe `Telemetry` para registrar valores em string na tabela "/Metadata".
+Na WPILib, use a classe `Telemetry` para registrar valores em string na tabela "Metadata" (publicada em "/Telemetry/Metadata").
 
 ```cpp
 wpi::telemetry::TelemetryTable& metadata = wpi::telemetry::GetTable("Metadata");
@@ -40,7 +40,7 @@ metadata.Log("Platform", "macOS");
 </TabItem>
 <TabItem value="wpilib-python" label="Python">
 
-Na WPILib, use o módulo `telemetry` para registrar valores em string na tabela "/Metadata".
+Na WPILib, use o módulo `telemetry` para registrar valores em string na tabela "Metadata" (publicada em "/Telemetry/Metadata").
 
 ```python
 import telemetry

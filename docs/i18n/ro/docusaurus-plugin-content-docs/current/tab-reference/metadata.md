@@ -7,7 +7,7 @@ import TabItem from '@theme/TabItem';
 
 # 🔍 Metadate {#metadata}
 
-Fila metadate afișează valorile publicate în tabelul ascuns „/Metadata” sau prin AdvantageKit. Cheile de metadate sunt afișate în stânga, iar coloanele separă datele din surse diferite (de exemplu, Real și Reluare când folosești AdvantageKit).
+Fila metadate afișează valorile publicate în tabelul ascuns „Metadata” (de exemplu, „/Telemetry/Metadata” prin API-ul `Telemetry` din WPILib sau „/Metadata”) sau prin AdvantageKit. Cheile de metadate sunt afișate în stânga, iar coloanele separă datele din surse diferite (de exemplu, Real și Reluare când folosești AdvantageKit).
 
 <img src="/img/tab-reference/metadata-1.webp" alt="Prezentare generală a filei metadate" />
 
@@ -18,7 +18,7 @@ Codul de exemplu de mai jos arată cum poți înregistra metadatele.
 <Tabs groupId="library">
 <TabItem value="wpilib-java" label="Java" default>
 
-În WPILib, înregistrează valorile în tabelul „/Metadata” ca șiruri de caractere folosind clasa `Telemetry`.
+În WPILib, înregistrează valorile în tabelul „Metadata” (publicat sub „/Telemetry/Metadata”) ca șiruri de caractere folosind clasa `Telemetry`.
 
 ```java
 TelemetryTable metadata = Telemetry.getTable("Metadata");
@@ -29,7 +29,7 @@ metadata.log("Platform", "macOS");
 </TabItem>
 <TabItem value="wpilib-cpp" label="C++">
 
-În WPILib, înregistrează valorile în tabelul „/Metadata” ca șiruri de caractere folosind clasa `Telemetry`.
+În WPILib, înregistrează valorile în tabelul „Metadata” (publicat sub „/Telemetry/Metadata”) ca șiruri de caractere folosind clasa `Telemetry`.
 
 ```cpp
 wpi::telemetry::TelemetryTable& metadata = wpi::telemetry::GetTable("Metadata");
@@ -40,7 +40,7 @@ metadata.Log("Platform", "macOS");
 </TabItem>
 <TabItem value="wpilib-python" label="Python">
 
-În WPILib, înregistrează valorile în tabelul „/Metadata” ca șiruri de caractere folosind modulul `telemetry`.
+În WPILib, înregistrează valorile în tabelul „Metadata” (publicat sub „/Telemetry/Metadata”) ca șiruri de caractere folosind modulul `telemetry`.
 
 ```python
 import telemetry

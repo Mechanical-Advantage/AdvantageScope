@@ -7,7 +7,7 @@
 
 import MatchInfo, { MatchType } from "../MatchInfo";
 import Log from "./Log";
-import { applyKeyPrefix, extractMergePrefix, findKey } from "./LogKeyUtils";
+import { applyKeyPrefix, extractMergePrefix, findKey, removeMergePrefix, splitLogKey } from "./LogKeyUtils";
 import { getOrDefault } from "./LogUtil";
 import { LogValueSetBoolean } from "./LogValueSets";
 import LoggableType from "./LoggableType";
@@ -79,7 +79,9 @@ export const METADATA_KEYS = [
   "/Metadata",
   "/RealMetadata",
   "/ReplayMetadata",
+  "/Telemetry/Metadata",
   "NT:/Metadata",
+  "NT:/Telemetry/Metadata",
   "NT:/AdvantageKit/RealMetadata",
   "NT:/AdvantageKit/ReplayMetadata"
 ];
@@ -115,6 +117,14 @@ export const PROGRAM_START_TIME_KEYS = [
   "/Robot/ProgramStartTime", // DataLog/NT
   "DS:/Dscomm/Control/Robot/ControlData" // FIRST DS
 ];
+
+const METADATA_TREE_PATHS = METADATA_KEYS.map(
+  (key) =>
+    "/" +
+    splitLogKey(key)
+      .filter((part) => part.length > 0)
+      .join("/")
+);
 
 export type RobotMode = "disabled" | "auto" | "teleop" | "utility";
 export type RobotStateRange = { start: number; end?: number; mode: RobotMode };
@@ -494,4 +504,21 @@ export function getMatchInfo(log: Log): MatchInfo | null {
   }
   info.matchNumber = getOrDefault(log, matchNumberKeys, LoggableType.Number, enabledTime, info.matchNumber);
   return info;
+}
+
+/** Checks whether a log field key belongs to a metadata table. */
+export function isMetadataKey(key: string): boolean {
+  let unmergedKey = removeMergePrefix(key);
+  if (unmergedKey.startsWith("/NT:")) {
+    unmergedKey = unmergedKey.slice(1);
+  }
+  return METADATA_KEYS.some((metadataKey) => unmergedKey === metadataKey || unmergedKey.startsWith(metadataKey + "/"));
+}
+
+/** Checks whether a full sidebar tree path (e.g. "/NT/Telemetry/Metadata") belongs to a metadata table. */
+export function isMetadataTreePath(treePath: string): boolean {
+  let unmergedPath = removeMergePrefix(treePath);
+  return METADATA_TREE_PATHS.some(
+    (metadataPath) => unmergedPath === metadataPath || unmergedPath.startsWith(metadataPath + "/")
+  );
 }

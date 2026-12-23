@@ -27,9 +27,12 @@ export default class MetadataController implements TabController {
     this.command = {};
     window.log.getFieldKeys().forEach((key) => {
       let unmergedKey = removeMergePrefix(key);
+      if (unmergedKey.startsWith("/NT:")) {
+        unmergedKey = unmergedKey.slice(1);
+      }
       let mergePrefix = extractMergePrefix(key);
       METADATA_KEYS.forEach((metadataKey) => {
-        if (unmergedKey.startsWith(metadataKey)) {
+        if (unmergedKey.startsWith(metadataKey + "/")) {
           let cleanKey = mergePrefix + unmergedKey.slice(metadataKey.length);
           if (!(cleanKey in this.command)) {
             this.command[cleanKey] = { generic: null, real: null, replay: null };

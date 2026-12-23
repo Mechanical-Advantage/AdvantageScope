@@ -7,7 +7,7 @@ import TabItem from '@theme/TabItem';
 
 # 🔍 Metadata {#metadata}
 
-Op het tabblad Metadata zie je waarden die zijn gepubliceerd naar de verborgen tabel "/Metadata" of via AdvantageKit. Links staan de metadatasleutels, en in de kolommen worden verschillende bronnen naast elkaar gezet (bijvoorbeeld "Echt" en "Replay" bij AdvantageKit).
+Op het tabblad Metadata zie je waarden die zijn gepubliceerd naar de verborgen tabel "Metadata" (bijv. "/Telemetry/Metadata" via de `Telemetry`-API van WPILib of "/Metadata") of via AdvantageKit. Links staan de metadatasleutels, en in de kolommen worden verschillende bronnen naast elkaar gezet (bijvoorbeeld "Echt" en "Replay" bij AdvantageKit).
 
 <img src="/img/tab-reference/metadata-1.webp" alt="Overzicht van tabblad Metadata" />
 
@@ -18,7 +18,7 @@ In de voorbeeldcode hieronder zie je hoe je metadata logt.
 <Tabs groupId="library">
 <TabItem value="wpilib-java" label="Java" default>
 
-In WPILib log je waarden als strings naar de tabel "/Metadata" via de klasse `Telemetry`.
+In WPILib log je waarden als strings naar de tabel "Metadata" (gepubliceerd onder "/Telemetry/Metadata") via de klasse `Telemetry`.
 
 ```java
 TelemetryTable metadata = Telemetry.getTable("Metadata");
@@ -29,7 +29,7 @@ metadata.log("Platform", "macOS");
 </TabItem>
 <TabItem value="wpilib-cpp" label="C++">
 
-In WPILib log je waarden als strings naar de tabel "/Metadata" via de klasse `Telemetry`.
+In WPILib log je waarden als strings naar de tabel "Metadata" (gepubliceerd onder "/Telemetry/Metadata") via de klasse `Telemetry`.
 
 ```cpp
 wpi::telemetry::TelemetryTable& metadata = wpi::telemetry::GetTable("Metadata");
@@ -40,7 +40,7 @@ metadata.Log("Platform", "macOS");
 </TabItem>
 <TabItem value="wpilib-python" label="Python">
 
-In WPILib log je waarden als strings naar de tabel "/Metadata" via de module `telemetry`.
+In WPILib log je waarden als strings naar de tabel "Metadata" (gepubliceerd onder "/Telemetry/Metadata") via de module `telemetry`.
 
 ```python
 import telemetry

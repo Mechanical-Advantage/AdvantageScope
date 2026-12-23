@@ -7,7 +7,7 @@ import TabItem from '@theme/TabItem';
 
 # 🔍 מטא-דאטה {#metadata}
 
-כרטיסיית המטא-דאטה מציגה ערכים שפורסמו לטבלה המוסתרת "/Metadata" או דרך AdvantageKit. מפתחות המטא-דאטה מופיעים משמאל, והעמודות מפרידות בין מקורות שונים (למשל `אמיתי` ו`שחזור` כשמשתמשים ב-AdvantageKit).
+כרטיסיית המטא-דאטה מציגה ערכים שפורסמו לטבלה המוסתרת "Metadata" (למשל "/Telemetry/Metadata" דרך ה-API של `Telemetry` ב-WPILib או "/Metadata") או דרך AdvantageKit. מפתחות המטא-דאטה מופיעים משמאל, והעמודות מפרידות בין מקורות שונים (למשל `אמיתי` ו`שחזור` כשמשתמשים ב-AdvantageKit).
 
 <img src="/img/tab-reference/metadata-1.webp" alt="סקירה כללית של כרטיסיית מטא-דאטה" />
 
@@ -18,7 +18,7 @@ _ממשק באנגלית מוצג למעלה._
 <Tabs groupId="library">
 <TabItem value="wpilib-java" label="Java" default>
 
-ב-WPILib, רושמים ערכים לטבלה "/Metadata" כמחרוזות באמצעות המחלקה `Telemetry`.
+ב-WPILib, רושמים ערכים לטבלה "Metadata" (שמפורסמת תחת "/Telemetry/Metadata") כמחרוזות באמצעות המחלקה `Telemetry`.
 
 ```java
 TelemetryTable metadata = Telemetry.getTable("Metadata");
@@ -29,7 +29,7 @@ metadata.log("Platform", "macOS");
 </TabItem>
 <TabItem value="wpilib-cpp" label="C++">
 
-ב-WPILib, רושמים ערכים לטבלה "/Metadata" כמחרוזות באמצעות המחלקה `Telemetry`.
+ב-WPILib, רושמים ערכים לטבלה "Metadata" (שמפורסמת תחת "/Telemetry/Metadata") כמחרוזות באמצעות המחלקה `Telemetry`.
 
 ```cpp
 wpi::telemetry::TelemetryTable& metadata = wpi::telemetry::GetTable("Metadata");
@@ -40,7 +40,7 @@ metadata.Log("Platform", "macOS");
 </TabItem>
 <TabItem value="wpilib-python" label="Python">
 
-ב-WPILib, רושמים ערכים לטבלה "/Metadata" כמחרוזות באמצעות המודול `telemetry`.
+ב-WPILib, רושמים ערכים לטבלה "Metadata" (שמפורסמת תחת "/Telemetry/Metadata") כמחרוזות באמצעות המודול `telemetry`.
 
 ```python
 import telemetry

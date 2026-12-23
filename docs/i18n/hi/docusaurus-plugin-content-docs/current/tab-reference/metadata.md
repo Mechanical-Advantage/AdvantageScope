@@ -7,7 +7,7 @@ import TabItem from '@theme/TabItem';
 
 # 🔍 मेटाडेटा {#metadata}
 
-मेटाडेटा टैब छिपी हुई "/Metadata" टेबल या AdvantageKit के माध्यम से पब्लिश किए गए मान दिखाता है। मेटाडेटा कुंजियाँ (keys) बाईं ओर दिखती हैं, और कॉलम अलग-अलग स्रोतों से आने वाले डेटा को अलग करते हैं (जैसे AdvantageKit इस्तेमाल करते समय रियल और रीप्ले)।
+मेटाडेटा टैब छिपी हुई "Metadata" टेबल (जैसे WPILib के `Telemetry` API के माध्यम से "/Telemetry/Metadata" या "/Metadata") या AdvantageKit के माध्यम से पब्लिश किए गए मान दिखाता है। मेटाडेटा कुंजियाँ (keys) बाईं ओर दिखती हैं, और कॉलम अलग-अलग स्रोतों से आने वाले डेटा को अलग करते हैं (जैसे AdvantageKit इस्तेमाल करते समय रियल और रीप्ले)।
 
 <img src="/img/tab-reference/metadata-1.webp" alt="Overview of metadata tab" />
 
@@ -18,7 +18,7 @@ _ऊपर अंग्रेजी इंटरफ़ेस दिखाया 
 <Tabs groupId="library">
 <TabItem value="wpilib-java" label="Java" default>
 
-WPILib में, `Telemetry` क्लास का उपयोग करके "/Metadata" टेबल में मान स्ट्रिंग के रूप में लॉग करें।
+WPILib में, `Telemetry` क्लास का उपयोग करके "Metadata" टेबल ("/Telemetry/Metadata" के अंतर्गत पब्लिश की गई) में मान स्ट्रिंग के रूप में लॉग करें।
 
 ```java
 TelemetryTable metadata = Telemetry.getTable("Metadata");
@@ -29,7 +29,7 @@ metadata.log("Platform", "macOS");
 </TabItem>
 <TabItem value="wpilib-cpp" label="C++">
 
-WPILib में, `Telemetry` क्लास का उपयोग करके "/Metadata" टेबल में मान स्ट्रिंग के रूप में लॉग करें।
+WPILib में, `Telemetry` क्लास का उपयोग करके "Metadata" टेबल ("/Telemetry/Metadata" के अंतर्गत पब्लिश की गई) में मान स्ट्रिंग के रूप में लॉग करें।
 
 ```cpp
 wpi::telemetry::TelemetryTable& metadata = wpi::telemetry::GetTable("Metadata");
@@ -40,7 +40,7 @@ metadata.Log("Platform", "macOS");
 </TabItem>
 <TabItem value="wpilib-python" label="Python">
 
-WPILib में, `telemetry` मॉड्यूल का उपयोग करके "/Metadata" टेबल में मान स्ट्रिंग के रूप में लॉग करें।
+WPILib में, `telemetry` मॉड्यूल का उपयोग करके "Metadata" टेबल ("/Telemetry/Metadata" के अंतर्गत पब्लिश की गई) में मान स्ट्रिंग के रूप में लॉग करें।
 
 ```python
 import telemetry

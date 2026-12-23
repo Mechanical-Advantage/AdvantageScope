@@ -7,7 +7,7 @@ import TabItem from '@theme/TabItem';
 
 # 🔍 Метаданные {#metadata}
 
-Вкладка метаданных показывает значения, опубликованные в скрытую таблицу «/Metadata» или через AdvantageKit. Ключи метаданных отображаются слева, а столбцы разделяют данные из разных источников (например, реальный запуск и повтор при использовании AdvantageKit).
+Вкладка метаданных показывает значения, опубликованные в скрытую таблицу «Metadata» (например, «/Telemetry/Metadata» через API `Telemetry` в WPILib или «/Metadata») или через AdvantageKit. Ключи метаданных отображаются слева, а столбцы разделяют данные из разных источников (например, реальный запуск и повтор при использовании AdvantageKit).
 
 <img src="/img/tab-reference/metadata-1.webp" alt="Обзор вкладки метаданных" />
 
@@ -18,7 +18,7 @@ _Выше показан интерфейс на английском языке
 <Tabs groupId="library">
 <TabItem value="wpilib-java" label="Java" default>
 
-В WPILib логируйте значения в таблицу «/Metadata» в виде строк с помощью класса `Telemetry`.
+В WPILib логируйте значения в таблицу «Metadata» (публикуется в «/Telemetry/Metadata») в виде строк с помощью класса `Telemetry`.
 
 ```java
 TelemetryTable metadata = Telemetry.getTable("Metadata");
@@ -29,7 +29,7 @@ metadata.log("Platform", "macOS");
 </TabItem>
 <TabItem value="wpilib-cpp" label="C++">
 
-В WPILib логируйте значения в таблицу `/Metadata` в виде строк с помощью функции `wpi::telemetry::GetTable`:
+В WPILib логируйте значения в таблицу `Metadata` (публикуется в `/Telemetry/Metadata`) в виде строк с помощью функции `wpi::telemetry::GetTable`:
 
 ```cpp
 wpi::telemetry::TelemetryTable& metadata = wpi::telemetry::GetTable("Metadata");
@@ -40,7 +40,7 @@ metadata.Log("Platform", "macOS");
 </TabItem>
 <TabItem value="wpilib-python" label="Python">
 
-В WPILib логируйте значения в таблицу «/Metadata» в виде строк с помощью модуля `telemetry`.
+В WPILib логируйте значения в таблицу «Metadata» (публикуется в «/Telemetry/Metadata») в виде строк с помощью модуля `telemetry`.
 
 ```python
 import telemetry
