@@ -539,6 +539,17 @@ async function initHub() {
       return;
     }
     event.preventDefault();
+    const activeElement = HUB_FRAME.contentDocument?.activeElement;
+    if (
+      activeElement !== null &&
+      activeElement !== undefined &&
+      "tagName" in activeElement &&
+      typeof activeElement.tagName === "string" &&
+      activeElement.tagName.toLowerCase() === "iframe"
+    ) {
+      (activeElement as HTMLElement).blur();
+    }
+    HUB_FRAME.contentWindow?.focus();
   });
   HUB_FRAME.contentWindow?.addEventListener("mousemove", (event) => event.preventDefault());
 
@@ -546,6 +557,42 @@ async function initHub() {
   HUB_FRAME.contentWindow?.addEventListener("keydown", (event) => processKeydown(event as KeyboardEvent), {
     capture: true
   });
+
+  // Forward keyboard shortcuts from nested iframes (e.g., documentation)
+  const attachedIframeDocuments = new WeakSet<Document>();
+  const attachIframeKeydown = (iframe: HTMLIFrameElement) => {
+    try {
+      const contentDocument = iframe.contentDocument;
+      const contentWindow = iframe.contentWindow;
+      if (contentDocument && contentWindow && !attachedIframeDocuments.has(contentDocument)) {
+        attachedIframeDocuments.add(contentDocument);
+        contentWindow.addEventListener("keydown", (event) => processKeydown(event as KeyboardEvent), {
+          capture: true
+        });
+      }
+    } catch {
+      // Cross-origin iframe
+    }
+  };
+  HUB_FRAME.contentDocument?.querySelectorAll("iframe").forEach((iframe) => {
+    attachIframeKeydown(iframe);
+  });
+  HUB_FRAME.contentDocument?.addEventListener(
+    "load",
+    (event) => {
+      const target = event.target;
+      if (
+        target !== null &&
+        typeof target === "object" &&
+        "tagName" in target &&
+        typeof target.tagName === "string" &&
+        target.tagName.toLowerCase() === "iframe"
+      ) {
+        attachIframeKeydown(target as HTMLIFrameElement);
+      }
+    },
+    { capture: true }
+  );
 }
 
 async function handleHubMessage(message: NamedMessage) {
