@@ -10,7 +10,7 @@ sidebar_position: 2
 
 La version 2027 d'AdvantageScope est maintenant disponible, apportant la prise en charge complète de Systemcore ainsi que plus de **100 nouvelles fonctionnalités et mises à jour** dans toute l'application. Consultez la [documentation d'installation](/overview/installation) et le [journal des modifications complet](https://github.com/Mechanical-Advantage/AdvantageScope/releases) pour plus de détails. Cette page met en avant les principales nouveautés et améliorations de cette version.
 
-**Vos retours sont précieux ! Vos commentaires, suggestions de fonctionnalités et rapports de bogues sont les bienvenus sur la [page des problèmes](https://github.com/Mechanical-Advantage/AdvantageScope/issues).**
+**Vos retours sont précieux! Vos commentaires, suggestions de fonctionnalités et rapports de bogues sont les bienvenus sur la [page des problèmes](https://github.com/Mechanical-Advantage/AdvantageScope/issues).**
 
 <img src="/img/screenshot-light.webp" className="light-only" />
 <img src="/img/screenshot-dark.webp" className="dark-only" />
@@ -49,7 +49,7 @@ _L'interface en anglais est illustrée ci-dessus._
 AdvantageScope est désormais disponible en **14 langues** dans l'application de bureau, le site de documentation, les applications mobiles et AdvantageScope Lite : anglais (États-Unis), espagnol (Amérique latine), français, néerlandais, portugais (Brésil), roumain, turc, russe, kazakh, hébreu, arabe, hindi, chinois simplifié et chinois traditionnel.
 
 :::info
-Les traductions sont un travail en cours réalisé avec l'aide de l'intelligence artificielle et de contributeurs de la communauté, et **peuvent contenir des tournures maladroites ou des imprécisions**. Merci aux équipes qui ont déjà aidé à relire et améliorer ces traductions ! Consultez la page 🌐 [Prise en charge des langues](/overview/language-support) pour en savoir plus sur notre processus de traduction et sur la façon d'envoyer des commentaires.
+Les traductions sont un travail en cours réalisé avec l'aide de l'intelligence artificielle et de contributeurs de la communauté, et **peuvent contenir des tournures maladroites ou des imprécisions**. Merci aux équipes qui ont déjà aidé à relire et améliorer ces traductions! Consultez la page 🌐 [Prise en charge des langues](/overview/language-support) pour en savoir plus sur notre processus de traduction et sur la façon d'envoyer des commentaires.
 :::
 
 <img src="/img/whats-new/multi-language-1.webp" alt="Onglet graphique linéaire en chinois simplifié" />
@@ -58,7 +58,7 @@ Les traductions sont un travail en cours réalisé avec l'aide de l'intelligence
 
 La documentation a été enrichie avec une nouvelle [série de tutoriels](/category/tutorials) en trois parties conçue pour aider les équipes à démarrer avec WPILib 2027 et AdvantageScope :
 
-1. **👋 [Bonjour, télémétrie !](/tutorials/hello-telemetry) :** Configurer `DataLogManager` et l'API `Telemetry`, se connecter en direct et analyser les données avec des graphiques linéaires, des tableaux et des statistiques.
+1. **👋 [Bonjour, télémétrie!](/tutorials/hello-telemetry) :** Configurer `DataLogManager` et l'API `Telemetry`, se connecter en direct et analyser les données avec des graphiques linéaires, des tableaux et des statistiques.
 2. **🤖 [Sur le terrain : visualisation du robot](/tutorials/to-the-field) :** Publier des poses 2D/3D, des trajectoires et des objets `Mechanism2d` sur des terrains FRC et FTC.
 3. **🕹️ [Prendre le contrôle : DS et manettes](/tutorials/taking-control) :** Diffuser les diagnostics en direct de la console de pilotage, synchroniser les journaux du robot et de la DS, afficher la sortie console et visualiser les entrées des manettes.
 

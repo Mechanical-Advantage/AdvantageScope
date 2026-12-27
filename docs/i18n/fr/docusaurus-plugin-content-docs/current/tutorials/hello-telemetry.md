@@ -2,9 +2,9 @@
 sidebar_position: 1
 ---
 
-# 👋 Bonjour, télémétrie !
+# 👋 Bonjour, télémétrie!
 
-Bienvenue dans AdvantageScope ! La télémétrie et la journalisation des données sont des outils puissants qui vous aident à mieux comprendre le code de votre robot, à diagnostiquer les problèmes et à mettre en œuvre des solutions sur le terrain comme en dehors. Ces tutoriels sont conçus pour vous aider à démarrer avec la télémétrie afin de profiter pleinement de toutes les fonctionnalités d'AdvantageScope.
+Bienvenue dans AdvantageScope! La télémétrie et la journalisation des données sont des outils puissants qui vous aident à mieux comprendre le code de votre robot, à diagnostiquer les problèmes et à mettre en œuvre des solutions sur le terrain comme en dehors. Ces tutoriels sont conçus pour vous aider à démarrer avec la télémétrie afin de profiter pleinement de toutes les fonctionnalités d'AdvantageScope.
 
 Dans ce tutoriel, vous apprendrez à :
 
@@ -13,7 +13,7 @@ Dans ce tutoriel, vous apprendrez à :
 - Enregistrer des données dans des fichiers journaux pour les consulter plus tard.
 - Visualiser des données de télémétrie avec AdvantageScope.
 
-:::tip Vous cherchez autre chose ?
+:::tip Vous cherchez autre chose?
 
 - **Équipes FTC :** Si vous utilisez le système de contrôle FIRST Tech Challenge actuel, consultez le guide ✴️ [Compatibilité FTC](/more-features/ftc-compatibility).
 - **Interface web :** Une version navigateur d'AdvantageScope est disponible directement dans la FIRST Driver Station et l'interface web de Systemcore. Consultez 💡 [AdvantageScope Lite](/more-features/advantagescope-lite) pour plus de détails.
@@ -95,7 +95,7 @@ Déployez le code sur votre robot (ou exécutez `WPILib: Simulate Robot Code` de
 _L'interface en anglais est illustrée ci-dessus._
 
 :::tip
-De nouvelles données de télémétrie ne sont publiées que lorsque `Telemetry.log` est appelé. Les méthodes périodiques de la classe `Robot`, des OpModes, des sous-systèmes et des mécanismes peuvent être actives dans différentes conditions ; consultez attentivement la documentation de l'API avant de choisir où placer vos appels de journalisation.
+De nouvelles données de télémétrie ne sont publiées que lorsque `Telemetry.log` est appelé. Les méthodes périodiques de la classe `Robot`, des OpModes, des sous-systèmes et des mécanismes peuvent être actives dans différentes conditions; consultez attentivement la documentation de l'API avant de choisir où placer vos appels de journalisation.
 :::
 
 ## 4. Connecter AdvantageScope en direct
@@ -121,7 +121,7 @@ Le 📉 [Graphique linéaire](/tab-reference/line-graph) est l'onglet par défau
 3. Faites glisser `Low` vers la zone « Champs discrets » du panneau de contrôle.
 4. Cliquez sur les trois points à côté de « Champs discrets », puis sur « Afficher le mode du robot ».
 
-Vous verrez l'onde sinusoïdale et l'état du robot se mettre à jour en temps réel à mesure que les données arrivent !
+Vous verrez l'onde sinusoïdale et l'état du robot se mettre à jour en temps réel à mesure que les données arrivent!
 
 :::info Interagir avec le graphique
 
@@ -141,7 +141,7 @@ L'onglet 🔢 [Tableau](/tab-reference/table) affiche une feuille de calcul chro
 1. Cliquez sur le bouton **+** dans la barre d'onglets supérieure et choisissez **Tableau**.
 2. Depuis la barre latérale, faites glisser `NT:/Telemetry/SineWave/Value` et `NT:/Telemetry/Low` dans la vue du tableau.
 3. Une nouvelle ligne est ajoutée automatiquement chaque fois qu'un des champs affichés change de valeur.
-4. Cliquez sur n'importe quelle ligne pour positionner immédiatement tous les onglets ouverts à cet instant précis !
+4. Cliquez sur n'importe quelle ligne pour positionner immédiatement tous les onglets ouverts à cet instant précis!
 
 :::tip
 Les onglets peuvent être réorganisés et renommés à l'aide de la barre d'onglets. Cliquez sur le bouton de fenêtre dans la barre de titre pour ouvrir un onglet dans une fenêtre détachée et afficher plusieurs onglets côte à côte.
@@ -178,7 +178,7 @@ Après des tests ou un match, vous pouvez télécharger les fichiers `.wpilog` d
 
 _L'interface en anglais est illustrée ci-dessus._
 
-## Et ensuite ?
+## Et ensuite?
 
 Maintenant que la télémétrie et la journalisation de base fonctionnent, passez au niveau supérieur :
 

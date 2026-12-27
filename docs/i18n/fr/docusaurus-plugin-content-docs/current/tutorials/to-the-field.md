@@ -4,7 +4,7 @@ sidebar_position: 2
 
 # 🤖 Sur le terrain : visualisation du robot
 
-Maintenant que votre télémétrie de base fonctionne, il est temps de visualiser votre robot ! AdvantageScope propose de puissants visualiseurs de terrain 2D et 3D qui donnent vie à l'odométrie, aux estimations de vision, aux trajectoires et aux mécanismes articulés sur des modèles de terrain FRC et FTC.
+Maintenant que votre télémétrie de base fonctionne, il est temps de visualiser votre robot! AdvantageScope propose de puissants visualiseurs de terrain 2D et 3D qui donnent vie à l'odométrie, aux estimations de vision, aux trajectoires et aux mécanismes articulés sur des modèles de terrain FRC et FTC.
 
 Dans ce tutoriel, vous apprendrez à :
 
@@ -27,7 +27,7 @@ Telemetry.log("MyPoseArray", new Pose2d[] {poseA, poseB});
 <details>
 <summary>Exemple d'OpMode</summary>
 
-Vous souhaitez essayer les fonctionnalités de visualisation d'AdvantageScope sans projet de robot complet ? Copiez l'OpMode ci-dessous, qui publie plusieurs poses 2D et 3D à titre de démonstration sur un modèle de terrain FRC. Consultez 👋 [Bonjour, télémétrie !](/tutorials/hello-telemetry) pour savoir comment créer un nouveau projet WPILib et le configurer pour la télémétrie.
+Vous souhaitez essayer les fonctionnalités de visualisation d'AdvantageScope sans projet de robot complet? Copiez l'OpMode ci-dessous, qui publie plusieurs poses 2D et 3D à titre de démonstration sur un modèle de terrain FRC. Consultez 👋 [Bonjour, télémétrie!](/tutorials/hello-telemetry) pour savoir comment créer un nouveau projet WPILib et le configurer pour la télémétrie.
 
 ```java
 @Teleop
@@ -77,7 +77,7 @@ L'onglet 🗺️ [Terrain 2D](/tab-reference/2d-field) affiche une vue de dessus
 1. Dans AdvantageScope, cliquez sur le bouton **+** dans la barre d'onglets et sélectionnez **Terrain 2D** (ou sélectionnez un onglet Terrain 2D existant).
 2. Dans la liste déroulante « Terrain » du panneau de contrôle inférieur, sélectionnez la saison de jeu actuelle ou un terrain permanent.
 3. Dans l'arborescence de la barre latérale, repérez `NT:/Telemetry/Field/RobotPose2d` et faites-le glisser dans la liste « Poses » du panneau de contrôle.
-4. Votre robot apparaît sur le terrain !
+4. Votre robot apparaît sur le terrain!
 5. Cliquez sur l'icône à côté de la pose dans le panneau de contrôle pour changer la couleur du robot.
 
 :::info Contrôles de la caméra
@@ -91,12 +91,12 @@ _L'interface en anglais est illustrée ci-dessus._
 
 ## 3. Changer le type d'objet
 
-AdvantageScope prend en charge de nombreux types d'objets visuels au-delà des simples poses de robot, notamment les fantômes (robots translucides), les trajectoires, les cibles de vision, les cartes thermiques, les AprilTags, les éléments de jeu et bien plus encore ! Pour découvrir quels types d'objets AdvantageScope peut afficher :
+AdvantageScope prend en charge de nombreux types d'objets visuels au-delà des simples poses de robot, notamment les fantômes (robots translucides), les trajectoires, les cibles de vision, les cartes thermiques, les AprilTags, les éléments de jeu et bien plus encore! Pour découvrir quels types d'objets AdvantageScope peut afficher :
 
 1. Cliquez sur l'icône `?` (Aide) située dans le panneau de contrôle.
 2. Une fenêtre s'ouvre avec la liste de tous les types visuels pris en charge, les types de données attendus (par exemple `Pose2d`, `Pose3d[]`, `Translation2d`) et s'ils peuvent être ajoutés en tant qu'éléments autonomes ou en tant qu'éléments enfants attachés à un autre objet.
 
-Cliquez sur l'icône à côté de chaque pose dans le panneau de contrôle pour changer le type d'objet. Essayez de remplacer la pose du robot par un autre type d'objet comme un fantôme, une flèche ou une carte thermique !
+Cliquez sur l'icône à côté de chaque pose dans le panneau de contrôle pour changer le type d'objet. Essayez de remplacer la pose du robot par un autre type d'objet comme un fantôme, une flèche ou une carte thermique!
 
 <img src="/img/tutorials/to-the-field-3.webp" alt="Fenêtre d'aide intégrée pour le terrain 2D." height="500" />
 
@@ -159,17 +159,17 @@ _L'interface en anglais est illustrée ci-dessus._
 
 ## 7. Visualiser les mécanismes en 3D
 
-Vous pouvez projeter ce même `Mechanism2d` directement sur votre robot dans l'onglet Terrain 3D !
+Vous pouvez projeter ce même `Mechanism2d` directement sur votre robot dans l'onglet Terrain 3D!
 
 1. Dans l'onglet Terrain 3D, assurez-vous que la pose de votre robot est ajoutée à la liste « Poses ».
 2. Faites glisser `NT:/Telemetry/Superstructure/Mechanism` **sur l'entrée de la pose du robot** dans la liste d'objets (en tant qu'objet enfant).
-3. Le mécanisme 2D est projeté dans l'espace 3D sur le châssis du robot ! Cliquez sur l'icône d'engrenage à côté du mécanisme pour basculer entre les plans **XZ** (profil latéral) et **YZ** (profil frontal).
+3. Le mécanisme 2D est projeté dans l'espace 3D sur le châssis du robot! Cliquez sur l'icône d'engrenage à côté du mécanisme pour basculer entre les plans **XZ** (profil latéral) et **YZ** (profil frontal).
 
 <img src="/img/tutorials/to-the-field-6.webp" alt="Onglet Terrain 3D affichant un mécanisme projeté sur un modèle de robot 3D." />
 
 _L'interface en anglais est illustrée ci-dessus._
 
-## Et ensuite ?
+## Et ensuite?
 
 Maintenant que vous savez visualiser les déplacements et les mécanismes de votre robot en 2D et 3D :
 

@@ -56,7 +56,7 @@ AdvantageScope vous permet d'ouvrir et de synchroniser des journaux provenant de
 
 1. Ouvrez le fichier journal de votre robot via `Fichier` > `Ouvrir un ou plusieurs journaux...` (ou glissez-déposez le fichier `.wpilog` directement dans AdvantageScope).
 2. Dans la barre de menus, sélectionnez `Fichier` > `Ajouter de nouveaux journaux...` et sélectionnez le journal de la Driver Station correspondant.
-3. AdvantageScope alignera automatiquement les deux journaux sur une chronologie synchronisée ! Les champs de chaque journal sont classés dans des tables distinctes (par exemple `Log0` et `Log1`).
+3. AdvantageScope alignera automatiquement les deux journaux sur une chronologie synchronisée! Les champs de chaque journal sont classés dans des tables distinctes (par exemple `Log0` et `Log1`).
 4. Vous pouvez maintenant superposer la télémétrie du robot (comme le courant moteur ou les estimations de pose) directement avec les signaux de la Driver Station (comme la perte de paquets ou la tension de la batterie) dans le 📉 [Graphique linéaire](/tab-reference/line-graph) pour voir si un comportement inattendu du robot a coïncidé avec une perte radio ou une chute de tension.
 
 <img src="/img/overview/log-files/open-file-1.webp" alt="Ouverture de fichiers journaux enregistrés dans AdvantageScope." />
@@ -74,7 +74,7 @@ Pour consulter les données de la console :
 
 1. Cliquez sur le bouton **+** dans la barre d'onglets et sélectionnez **Console**.
 2. Depuis la barre latérale, faites glisser le champ de console (`DS:/Dscomm/Console` ou `messages`) dans la vue principale.
-3. Chaque ligne représente un message du journal avec son horodatage. Cliquez sur n'importe quel message pour positionner la chronologie synchronisée sur tous les onglets ouverts à cet instant précis !
+3. Chaque ligne représente un message du journal avec son horodatage. Cliquez sur n'importe quel message pour positionner la chronologie synchronisée sur tous les onglets ouverts à cet instant précis!
 4. Utilisez la zone « Filtrer » (ou appuyez sur `Ctrl+F` / `Cmd+F`) pour rechercher des messages spécifiques, ou cliquez sur l'icône de palette de couleurs pour activer/désactiver la mise en évidence des avertissements et des erreurs.
 
 <img src="/img/tab-reference/console-1.webp" alt="Onglet Console affichant des messages de journal." />
@@ -83,21 +83,21 @@ _L'interface en anglais est illustrée ci-dessus._
 
 ## 6. Visualiser les manettes {#6-visualizing-joysticks}
 
-L'onglet 🎮 [Manettes](/tab-reference/joysticks) offre une représentation visuelle en temps réel de jusqu'à 6 manettes de jeu, affichant les mouvements d'axes, les gâchettes, les croix directionnelles (POV) et les pressions sur les boutons sur des schémas de contrôleurs réalistes. Pour vous assurer que les entrées des manettes sont enregistrées dans le fichier journal de votre robot, initialisez `DriverStation.startDataLog()` dans votre constructeur `Robot` aux côtés de `DataLogManager`, comme illustré dans 👋 [Bonjour, télémétrie !](/tutorials/hello-telemetry).
+L'onglet 🎮 [Manettes](/tab-reference/joysticks) offre une représentation visuelle en temps réel de jusqu'à 6 manettes de jeu, affichant les mouvements d'axes, les gâchettes, les croix directionnelles (POV) et les pressions sur les boutons sur des schémas de contrôleurs réalistes. Pour vous assurer que les entrées des manettes sont enregistrées dans le fichier journal de votre robot, initialisez `DriverStation.startDataLog()` dans votre constructeur `Robot` aux côtés de `DataLogManager`, comme illustré dans 👋 [Bonjour, télémétrie!](/tutorials/hello-telemetry).
 
 1. Cliquez sur le bouton **+** dans la barre d'onglets supérieure et sélectionnez **Manettes**.
 2. Dans le tableau au bas de l'onglet, associez chaque identifiant de manette (0 à 5) à la disposition appropriée (par exemple **Manette Xbox**, **Manette PS4** ou **Manette générique**).
-3. Lorsque vous parcourez un fichier journal ou diffusez des données en direct depuis la Driver Station, les boutons s'allument et les joysticks analogiques bougent en synchronisation avec les actions du pilote !
+3. Lorsque vous parcourez un fichier journal ou diffusez des données en direct depuis la Driver Station, les boutons s'allument et les joysticks analogiques bougent en synchronisation avec les actions du pilote!
 
 <img src="/img/tab-reference/joysticks-1.webp" alt="Onglet Manettes affichant les pressions actives sur les boutons et les positions des sticks analogiques." />
 
 _L'interface en anglais est illustrée ci-dessus._
 
-## Et ensuite ?
+## Et ensuite?
 
-Félicitations ! Vous avez terminé la série principale de tutoriels d'AdvantageScope. Vous savez maintenant comment :
+Félicitations! Vous avez terminé la série principale de tutoriels d'AdvantageScope. Vous savez maintenant comment :
 
-- Configurer la télémétrie, vous connecter aux flux en direct et consulter les graphiques et tableaux dans **👋 [Bonjour, télémétrie !](/tutorials/hello-telemetry)**.
+- Configurer la télémétrie, vous connecter aux flux en direct et consulter les graphiques et tableaux dans **👋 [Bonjour, télémétrie!](/tutorials/hello-telemetry)**.
 - Visualiser l'odométrie 2D/3D, les trajectoires et les mécanismes dans **🤖 [Sur le terrain](/tutorials/to-the-field)**.
 - Diffuser les diagnostics de la Driver Station, fusionner des journaux multi-sources et rejouer les entrées des manettes dans **🕹️ [Prendre le contrôle](/tutorials/taking-control)**.
 

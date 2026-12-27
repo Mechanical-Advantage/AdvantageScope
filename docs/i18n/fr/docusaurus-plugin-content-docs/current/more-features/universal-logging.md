@@ -14,7 +14,7 @@ Cette fonctionnalité est conçue pour simplifier les diagnostics en rassemblant
 - La télémétrie standard du robot publiée via l'API `Telemetry` de WPILib ou NetworkTables.
 - Des signaux d'appareils à haute fréquence enregistrés par des bibliothèques de fabricants.
 - Des données d'état provenant de coprocesseurs et de services externes enregistrées au format CSV ou WPILOG.
-- Et bien plus encore !
+- Et bien plus encore!
 
 Toutes ces données apparaissent dans une seule arborescence unifiée dans AdvantageScope, comme illustré ci-dessous avec un WPILOG contenant des signaux d'appareils capturés par plusieurs fabricants.
 
