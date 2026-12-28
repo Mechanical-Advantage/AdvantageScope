@@ -241,8 +241,9 @@ div.disk-space {
   text-overflow: ellipsis;
 }
 
-div.disk-space {
-  color: #555;
+div.alert-text u {
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
 div.disk-space.low {
@@ -251,10 +252,6 @@ div.disk-space.low {
 }
 
 :where(html.dark) {
-  div.disk-space {
-    color: #aaa;
-  }
-
   div.disk-space.low {
     color: #ff6b6b;
   }
@@ -266,6 +263,7 @@ progress {
   height: 18px;
   inset-inline-start: 12px;
   width: calc(100% - 12px - 85px);
+  pointer-events: none;
 }
 
 div.progress-details {

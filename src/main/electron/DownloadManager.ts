@@ -196,6 +196,7 @@ export class DownloadManager {
         {
           hostname: this.address,
           port: DOWNLOAD_HTTP_PORT,
+          family: 4,
           path: "/version",
           method: "GET",
           headers: { Accept: "application/json" }
@@ -278,6 +279,7 @@ export class DownloadManager {
         {
           hostname: this.address,
           port: DOWNLOAD_HTTP_PORT,
+          family: 4,
           path: `/logs?folder=${encodeURIComponent(folderQuery)}`,
           method: "GET",
           agent: this.httpAgent ?? undefined,
@@ -710,6 +712,7 @@ export class DownloadManager {
             {
               hostname: this.address,
               port: DOWNLOAD_HTTP_PORT,
+              family: 4,
               path: reqPath,
               method: "GET",
               agent: this.httpAgent ?? undefined,

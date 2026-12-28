@@ -386,14 +386,15 @@ function formatSizeLabel(bytes: number): string {
 
 /** Formats a byte count cleanly for disk space display (MB below 1 GB, otherwise GB). */
 function formatDiskBytes(bytes: number): string {
-  if (bytes < 1e9) {
-    return `${Math.round(bytes / 1e6).toLocaleString(undefined, { useGrouping: false })} MB`;
-  }
-  return `${(bytes / 1e9).toLocaleString(undefined, {
-    minimumFractionDigits: 1,
-    maximumFractionDigits: 1,
-    useGrouping: false
-  })} GB`;
+  const formatted =
+    bytes < 1e9
+      ? `${Math.round(bytes / 1e6).toLocaleString(undefined, { useGrouping: false })} MB`
+      : `${(bytes / 1e9).toLocaleString(undefined, {
+          minimumFractionDigits: 1,
+          maximumFractionDigits: 1,
+          useGrouping: false
+        })} GB`;
+  return document.documentElement.dir === "rtl" ? `\u2066${formatted}\u2069` : formatted;
 }
 
 /** Updates the single-line summary or disk space text shown in the footer bar when idle. */
