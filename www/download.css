@@ -108,13 +108,37 @@ div.file-item.match.selected::before {
   background-color: #222;
 }
 
-div.file-item > span:last-child {
+div.file-item > span:last-of-type {
   font-weight: 300;
   color: #777;
 }
 
-div.file-item.selected > span:last-child {
+div.file-item.selected > span:last-of-type {
   color: #555;
+}
+
+div.file-item div.active-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #4a76c9;
+  flex-shrink: 0;
+  margin-inline-start: 6px;
+  animation: active-dot-pulse 1.6s ease-in-out infinite;
+}
+
+div.file-item.selected div.active-dot {
+  background-color: #fff;
+}
+
+@keyframes active-dot-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
 }
 
 :where(html.dark) {
@@ -135,8 +159,16 @@ div.file-item.selected > span:last-child {
     filter: invert(1) drop-shadow(0px 0.5px 4px #000);
   }
 
-  div.file-item.selected > span:last-child {
+  div.file-item.selected > span:last-of-type {
     color: #999;
+  }
+
+  div.file-item div.active-dot {
+    background-color: #6b9eff;
+  }
+
+  div.file-item.selected div.active-dot {
+    background-color: #fff;
   }
 }
 
@@ -194,7 +226,8 @@ div.file-item.selected:nth-child(even) {
 /* Control bar */
 
 div.alert-text,
-div.selection-summary {
+div.selection-summary,
+div.disk-space {
   position: absolute;
   bottom: 8px;
   height: 30px;
@@ -206,6 +239,25 @@ div.selection-summary {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+div.disk-space {
+  color: #555;
+}
+
+div.disk-space.low {
+  color: #c62828;
+  font-weight: 600;
+}
+
+:where(html.dark) {
+  div.disk-space {
+    color: #aaa;
+  }
+
+  div.disk-space.low {
+    color: #ff6b6b;
+  }
 }
 
 progress {

@@ -12,23 +12,88 @@ import socketserver
 import os
 import sys
 import json
+import time
 import urllib
 import gzip
 import zipfile
+import zlib
 
 from multipart import parse_options_header, MultipartParser
 
 PORT = 5808
+API_VERSION = 1
 ROOT = os.path.abspath("dist")
 IS_SYSTEMCORE = hasattr(os, "uname") and os.uname().nodename == "robot"
 EXTRA_ASSETS_PATH = "/home/systemcore/ascope_assets" if IS_SYSTEMCORE else os.path.abspath("ascope_assets")
 BUNDLED_ASSETS_PATH = os.path.join(ROOT, "bundledAssets")
-ALLOWED_LOG_SUFFIXES = [".wpilog", ".wpilogxz", ".rlog", ".log"]
+ALLOWED_LOG_SUFFIXES = [".wpilog", ".wpilogxz", ".rlog", ".log", ".hoot", ".revlog"]
 ENABLE_FILESYSTEM_ACCESS = IS_SYSTEMCORE or "--enable-file-access" in sys.argv
 WEBROOT = ""
 GZIP_COMPRESS_LEVEL = 6
+STREAM_GZIP_COMPRESS_LEVEL = 1
 GZIP_MIN_SIZE = 1024
+STREAM_CHUNK_SIZE = 65536
+ACTIVE_MTIME_THRESHOLD_SEC = 5.0
+LOAD_AVG_COMPRESSION_CUTOFF_RATIO = 1.5
 UNCOMPRESSED_SUFFIXES = (".wpilogxz", ".png")
+
+
+def _is_cpu_overloaded():
+    """Returns True when the 1-minute system load average exceeds the compression cutoff."""
+    try:
+        load_1m = os.getloadavg()[0]
+        cpu_count = os.cpu_count() or 1
+        return load_1m > cpu_count * LOAD_AVG_COMPRESSION_CUTOFF_RATIO
+    except (OSError, AttributeError):
+        return False
+
+
+def _get_open_write_files(folder_path):
+    """Returns a set of real file paths inside folder_path currently open for writing (Linux /proc)."""
+    open_files = set()
+    if not os.path.isdir("/proc"):
+        return open_files
+    folder_real = os.path.realpath(folder_path)
+    prefix = folder_real.rstrip(os.sep) + os.sep
+    my_pid = str(os.getpid())
+    try:
+        proc_entries = os.listdir("/proc")
+    except OSError:
+        return open_files
+    for pid in proc_entries:
+        if not pid.isdigit() or pid == my_pid:
+            continue
+        fd_dir = f"/proc/{pid}/fd"
+        try:
+            fds = os.listdir(fd_dir)
+        except OSError:
+            continue
+        for fd in fds:
+            try:
+                target = os.readlink(f"{fd_dir}/{fd}")
+            except OSError:
+                continue
+            if not target.startswith(prefix):
+                continue
+            try:
+                with open(f"/proc/{pid}/fdinfo/{fd}", "r") as info_file:
+                    for line in info_file:
+                        if line.startswith("flags:"):
+                            flags = int(line.split(":", 1)[1].strip(), 8)
+                            # O_WRONLY (1) or O_RDWR (2)
+                            if (flags & 3) in (1, 2):
+                                open_files.add(target)
+                            break
+            except (OSError, ValueError):
+                continue
+    return open_files
+
+
+def _is_file_active(full_path, stat_result, open_write_files, now):
+    """Checks whether a log file is currently open for writing or was modified very recently."""
+    if open_write_files and os.path.realpath(full_path) in open_write_files:
+        return True
+    return (now - stat_result.st_mtime) < ACTIVE_MTIME_THRESHOLD_SEC
 
 
 def _resolve_within(base_dir, *paths):
@@ -44,6 +109,8 @@ def _resolve_within(base_dir, *paths):
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"
+
     def _etag_matches(self, etag):
         """Checks whether an If-None-Match header matches the given ETag using weak comparison."""
         header = self.headers.get("If-None-Match")
@@ -125,6 +192,86 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             etag=etag,
         )
 
+    def _stream_file_response(self, filepath, offset=0):
+        """Streams a file response from disk in chunks with optional offset and streaming gzip."""
+        try:
+            stat = os.stat(filepath)
+        except Exception as e:
+            self.send_error(500, f"Error serving file: {e}")
+            return
+
+        file_size = stat.st_size
+        if offset < 0 or offset > file_size:
+            self.send_response(416)
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
+
+        remaining = file_size - offset
+        etag = f'W/"{stat.st_ino:x}-{stat.st_mtime_ns:x}-{stat.st_size:x}"'
+        allow_gzip = not filepath.lower().endswith(UNCOMPRESSED_SUFFIXES)
+        use_gzip = (
+            allow_gzip
+            and remaining >= GZIP_MIN_SIZE
+            and "gzip" in self.headers.get("Accept-Encoding", "")
+            and not _is_cpu_overloaded()
+        )
+
+        try:
+            f = open(filepath, "rb")
+        except Exception as e:
+            self.send_error(500, f"Error serving file: {e}")
+            return
+
+        try:
+            if offset > 0:
+                f.seek(offset)
+
+            self.send_response(200)
+            self.send_header("Content-Type", "application/octet-stream")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("ETag", etag)
+            self.send_header("X-Uncompressed-Length", str(remaining))
+            if allow_gzip:
+                self.send_header("Vary", "Accept-Encoding")
+            if use_gzip:
+                self.send_header("Content-Encoding", "gzip")
+                self.send_header("Transfer-Encoding", "chunked")
+            else:
+                self.send_header("Content-Length", str(remaining))
+            self.end_headers()
+
+            bytes_left = remaining
+            if use_gzip:
+                compressor = zlib.compressobj(level=STREAM_GZIP_COMPRESS_LEVEL, wbits=16 + zlib.MAX_WBITS)
+                while bytes_left > 0:
+                    chunk = f.read(min(STREAM_CHUNK_SIZE, bytes_left))
+                    if not chunk:
+                        break
+                    bytes_left -= len(chunk)
+                    compressed = compressor.compress(chunk)
+                    if compressed:
+                        self.wfile.write(f"{len(compressed):x}\r\n".encode("ascii"))
+                        self.wfile.write(compressed)
+                        self.wfile.write(b"\r\n")
+                tail = compressor.flush()
+                if tail:
+                    self.wfile.write(f"{len(tail):x}\r\n".encode("ascii"))
+                    self.wfile.write(tail)
+                    self.wfile.write(b"\r\n")
+                self.wfile.write(b"0\r\n\r\n")
+            else:
+                while bytes_left > 0:
+                    chunk = f.read(min(STREAM_CHUNK_SIZE, bytes_left))
+                    if not chunk:
+                        break
+                    bytes_left -= len(chunk)
+                    self.wfile.write(chunk)
+        except (BrokenPipeError, ConnectionResetError):
+            pass
+        finally:
+            f.close()
+
     def do_GET(self):
         request = urllib.parse.urlparse(self.path)
         query = urllib.parse.parse_qs(request.query)
@@ -132,6 +279,13 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         # Don't serve directly since all assets are available under "/assets"
         if request.path.startswith(WEBROOT + "/bundledAssets"):
             self.send_error(404, f"File not found: {request.path}")
+
+        # Serve server API version
+        elif request.path == WEBROOT + "/version":
+            json_string = json.dumps({"version": API_VERSION}, separators=(",", ":"))
+            self._send_response_with_compression(
+                200, "application/json", json_string.encode("utf-8"), allow_gzip=False, cache_control="no-store"
+            )
 
         # Serve list of asset files
         elif request.path == WEBROOT + "/assets" or request.path == WEBROOT + "/assets/":
@@ -168,31 +322,97 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         # Serve list of logs
         elif request.path == WEBROOT + "/logs" or request.path == WEBROOT + "/logs/":
             files = []
+            disk_space = None
             if ENABLE_FILESYSTEM_ACCESS:
                 if "folder" in query and len(query["folder"]) > 0:
                     folder_path = query["folder"][0]
                     if not os.path.exists(folder_path) or not os.path.isdir(folder_path):
                         self.send_error(404, "Requested folder does not exist")
                         return
-                    for filename in [x for x in os.listdir(folder_path) if not x.startswith(".")]:
-                        for suffix in ALLOWED_LOG_SUFFIXES:
-                            if filename.endswith(suffix):
+                    open_write_files = _get_open_write_files(folder_path)
+                    now = time.time()
+                    try:
+                        entries = os.listdir(folder_path)
+                    except OSError as e:
+                        self.send_error(500, f"Failed to read folder: {e}")
+                        return
+                    for filename in entries:
+                        if filename.startswith("."):
+                            continue
+                        entry_path = os.path.join(folder_path, filename)
+                        try:
+                            if os.path.isdir(entry_path):
+                                total_size = 0
+                                max_mtime = 0.0
+                                folder_active = False
+                                sub_files = []
+                                try:
+                                    for subname in os.listdir(entry_path):
+                                        if subname.startswith("."):
+                                            continue
+                                        sub_path = os.path.join(entry_path, subname)
+                                        if os.path.isdir(sub_path):
+                                            continue
+                                        try:
+                                            sub_stat = os.stat(sub_path)
+                                        except OSError:
+                                            continue
+                                        total_size += sub_stat.st_size
+                                        if sub_stat.st_mtime > max_mtime:
+                                            max_mtime = sub_stat.st_mtime
+                                        if _is_file_active(sub_path, sub_stat, open_write_files, now):
+                                            folder_active = True
+                                        sub_files.append({"name": subname, "size": sub_stat.st_size})
+                                except OSError:
+                                    pass
                                 files.append({
                                     "name": filename,
-                                    "size": os.path.getsize(os.path.join(folder_path, filename))
+                                    "size": total_size,
+                                    "isFolder": True,
+                                    "active": folder_active,
+                                    "mtime": max_mtime,
+                                    "subFiles": sub_files,
                                 })
-                                break
-            json_string = json.dumps(files, separators=(',', ':'))
+                            elif any(filename.endswith(suffix) for suffix in ALLOWED_LOG_SUFFIXES):
+                                st = os.stat(entry_path)
+                                files.append({
+                                    "name": filename,
+                                    "size": st.st_size,
+                                    "isFolder": False,
+                                    "active": _is_file_active(entry_path, st, open_write_files, now),
+                                    "mtime": st.st_mtime,
+                                })
+                        except OSError:
+                            continue
+                    try:
+                        usage = shutil.disk_usage(folder_path)
+                        disk_space = {"total": usage.total, "used": usage.used, "free": usage.free}
+                    except OSError:
+                        disk_space = None
+            json_string = json.dumps({"files": files, "diskSpace": disk_space}, separators=(",", ":"))
             self._send_response_with_compression(200, "application/json", json_string.encode("utf-8"))
 
-        # Serve log file
-        elif request.path.startswith(WEBROOT + "/logs"):
+        # Serve log file (supports nested paths for folder-based logs and ?offset= for resume)
+        elif request.path.startswith(WEBROOT + "/logs/"):
             if ENABLE_FILESYSTEM_ACCESS and "folder" in query and len(query["folder"]) > 0:
-                filename = urllib.parse.unquote(request.path[len(WEBROOT + "/logs/"):])
-                if any(filename.endswith(suffix) for suffix in ALLOWED_LOG_SUFFIXES):
-                    full_path = os.path.join(query["folder"][0], filename)
-                    if os.path.exists(full_path):
-                        self._send_file_response(200, "application/octet-stream", full_path, cache_control="no-store")
+                rel_path = urllib.parse.unquote(request.path[len(WEBROOT + "/logs/"):])
+                is_nested = "/" in rel_path
+                filename_only = os.path.basename(rel_path)
+                allowed = (
+                    (is_nested and not filename_only.startswith("."))
+                    or any(rel_path.endswith(suffix) for suffix in ALLOWED_LOG_SUFFIXES)
+                )
+                if allowed:
+                    full_path = os.path.join(query["folder"][0], rel_path)
+                    if os.path.isfile(full_path):
+                        offset = 0
+                        if "offset" in query and len(query["offset"]) > 0:
+                            try:
+                                offset = int(query["offset"][0])
+                            except ValueError:
+                                self.send_error(400, "Invalid offset parameter")
+                                return
+                        self._stream_file_response(full_path, offset=offset)
                         return
             self.send_error(404, f"File not found: {request.path}")
 
@@ -231,6 +451,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                         filename = os.path.basename(part.filename.replace("\\", "/"))
                         if not filename.lower().endswith(".zip"):
                             self.send_response(400, "Uploaded asset must be a zip")
+                            self.send_header("Content-Length", "0")
                             self.end_headers()
                             continue
 
@@ -240,6 +461,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                         asset_path = _resolve_within(temp_path, stem) if stem and not filename.startswith(".") else None
                         if not asset_zip or not asset_path:
                             self.send_response(400, "Invalid asset filename")
+                            self.send_header("Content-Length", "0")
                             self.end_headers()
                             continue
 
@@ -276,6 +498,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                                 shutil.rmtree(temp_path)
 
                         self.send_response(200)
+                        self.send_header("Content-Length", "0")
                         self.end_headers()
 
                 # Free up resources after use
@@ -283,10 +506,18 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                     part.close()
         else:
             self.send_response(404)
+            self.send_header("Content-Length", "0")
             self.end_headers()
 
 
 if __name__ == "__main__":
+    # Lower process priority on Linux so robot processes always take precedence
+    if sys.platform.startswith("linux"):
+        try:
+            os.nice(10)
+        except OSError:
+            pass
+
     # Create extra assets folder
     if not os.path.exists(EXTRA_ASSETS_PATH):
         os.mkdir(EXTRA_ASSETS_PATH)

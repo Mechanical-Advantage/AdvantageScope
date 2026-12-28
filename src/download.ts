@@ -23,6 +23,7 @@ const FILE_LIST_ITEMS: HTMLElement = FILE_LIST.children[0] as HTMLElement;
 const LOADING_ANIMATION: HTMLElement = document.getElementsByClassName("loading")[0] as HTMLElement;
 const ALERT_TEXT: HTMLElement = document.getElementsByClassName("alert-text")[0] as HTMLElement;
 const SELECTION_SUMMARY: HTMLElement = document.getElementsByClassName("selection-summary")[0] as HTMLElement;
+const DISK_SPACE: HTMLElement = document.getElementsByClassName("disk-space")[0] as HTMLElement;
 const PROGRESS_BAR: HTMLProgressElement = document.getElementsByTagName("progress")[0] as HTMLProgressElement;
 const PROGRESS_DETAILS: HTMLElement = document.getElementsByClassName("progress-details")[0] as HTMLElement;
 const EXIT_BUTTON: HTMLElement = document.getElementById("exit") as HTMLElement;
@@ -47,6 +48,7 @@ let selectedFiles: string[] = [];
 let hoveredFilename: string | null = null;
 let lastClickedIndex: number | null = null;
 let lastClickedSelect = true;
+let diskSpace: { total: number; used: number; free: number } | null = null;
 
 function sendMainMessage(name: string, data?: any) {
   if (messagePort !== null) {
@@ -228,7 +230,7 @@ function handleMainMessage(message: NamedMessage) {
       }
 
       // Get and sort filenames
-      let fileData: { name: string; size: number; isFolder: boolean }[] = message.data;
+      let fileData: { name: string; size: number; isFolder: boolean; active?: boolean }[] = message.data;
       let isRandomized = (name: string): boolean =>
         name.includes("TBD") || // WPILib DataLogManager
         ((name.startsWith("Log_") || name.startsWith("akit_")) && !name.includes("-")); // AdvantageKit
@@ -259,11 +261,21 @@ function handleMainMessage(message: NamedMessage) {
         if (parsed?.match) {
           item.classList.add("match");
         }
+        if (file.active) {
+          item.classList.add("active");
+        }
+        const tooltipParts: string[] = [];
         if (parsed) {
           const summary = formatParsedLogSummary(parsed, t, document.documentElement.lang || undefined, systemLocale);
           if (summary.length > 0) {
-            item.title = summary;
+            tooltipParts.push(summary);
           }
+        }
+        if (file.active) {
+          tooltipParts.push(t("download.activeLog"));
+        }
+        if (tooltipParts.length > 0) {
+          item.title = tooltipParts.join(" · ");
         }
 
         if (selectedFiles.includes(file.name)) {
@@ -338,9 +350,20 @@ function handleMainMessage(message: NamedMessage) {
         let sizeSpan = document.createElement("span");
         item.appendChild(sizeSpan);
         sizeSpan.innerText = " " + formatSizeLabel(file.size);
+        if (file.active) {
+          let activeDot = document.createElement("div");
+          activeDot.classList.add("active-dot");
+          activeDot.title = t("download.activeLog");
+          item.appendChild(activeDot);
+        }
       });
 
       updateFiller();
+      updateSelectionSummary();
+      break;
+
+    case "set-disk-space":
+      diskSpace = message.data;
       updateSelectionSummary();
       break;
 
@@ -361,14 +384,42 @@ function formatSizeLabel(bytes: number): string {
   }
 }
 
-/** Updates the single-line summary shown in the footer bar when idle. */
+/** Formats a byte count cleanly for disk space display (MB below 1 GB, otherwise GB). */
+function formatDiskBytes(bytes: number): string {
+  if (bytes < 1e9) {
+    return `${Math.round(bytes / 1e6).toLocaleString(undefined, { useGrouping: false })} MB`;
+  }
+  return `${(bytes / 1e9).toLocaleString(undefined, {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+    useGrouping: false
+  })} GB`;
+}
+
+/** Updates the single-line summary or disk space text shown in the footer bar when idle. */
 function updateSelectionSummary() {
   if (!ALERT_TEXT.hidden || !PROGRESS_BAR.hidden) {
     SELECTION_SUMMARY.hidden = true;
+    DISK_SPACE.hidden = true;
     return;
   }
 
   SELECTION_SUMMARY.replaceChildren();
+
+  const showDiskSpaceFallback = () => {
+    SELECTION_SUMMARY.hidden = true;
+    if (diskSpace !== null && !loading) {
+      DISK_SPACE.innerText = t("download.diskSpace", {
+        free: formatDiskBytes(diskSpace.free),
+        used: formatDiskBytes(diskSpace.used),
+        total: formatDiskBytes(diskSpace.total)
+      });
+      DISK_SPACE.classList.toggle("low", diskSpace.free < 1e9);
+      DISK_SPACE.hidden = false;
+    } else {
+      DISK_SPACE.hidden = true;
+    }
+  };
 
   if (selectedFiles.length > 1) {
     let totalSize = 0;
@@ -380,13 +431,14 @@ function updateSelectionSummary() {
       size: formatSizeLabel(totalSize)
     });
     SELECTION_SUMMARY.hidden = false;
+    DISK_SPACE.hidden = true;
     return;
   }
 
   const targetFilename = selectedFiles.length === 1 ? selectedFiles[0] : hoveredFilename;
   const parsed = targetFilename !== null ? (parsedFiles.get(targetFilename) ?? null) : null;
   if (parsed === null) {
-    SELECTION_SUMMARY.hidden = true;
+    showDiskSpaceFallback();
     return;
   }
 
@@ -412,7 +464,7 @@ function updateSelectionSummary() {
   }
 
   if (segments.length === 0) {
-    SELECTION_SUMMARY.hidden = true;
+    showDiskSpaceFallback();
     return;
   }
 
@@ -423,6 +475,7 @@ function updateSelectionSummary() {
     SELECTION_SUMMARY.appendChild(segment);
   });
   SELECTION_SUMMARY.hidden = false;
+  DISK_SPACE.hidden = true;
 }
 
 /** Add/remove filler rows (zebra striping). */

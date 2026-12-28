@@ -418,7 +418,19 @@ function openDownload() {
               sendMessage(port, "show-error", response.statusText);
             }
           } else {
-            sendMessage(port, "set-list", await response.json());
+            const payload = await response.json();
+            if (Array.isArray(payload)) {
+              sendMessage(port, "set-list", payload);
+              sendMessage(port, "set-disk-space", null);
+            } else {
+              const files = Array.isArray(payload.files)
+                ? payload.files.filter(
+                    (file: any) => !file.isFolder && !file.name.endsWith(".hoot") && !file.name.endsWith(".revlog")
+                  )
+                : [];
+              sendMessage(port, "set-list", files);
+              sendMessage(port, "set-disk-space", payload.diskSpace ?? null);
+            }
           }
         };
         updateList();
@@ -813,8 +825,43 @@ async function handleHubMessage(message: NamedMessage) {
           });
           break;
         }
-        let buffer = await response.arrayBuffer();
-        let array = new Uint8Array(buffer);
+        let array: Uint8Array;
+        const lengthHeader =
+          response.headers.get("X-Uncompressed-Length") ??
+          (response.headers.get("Content-Encoding") ? null : response.headers.get("Content-Length"));
+        const totalBytes = lengthHeader !== null ? parseInt(lengthHeader, 10) : NaN;
+
+        if (response.body && Number.isFinite(totalBytes) && totalBytes > 0) {
+          const reader = response.body.getReader();
+          const chunks: Uint8Array[] = [];
+          let receivedBytes = 0;
+          let lastProgressTime = 0;
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            if (value) {
+              chunks.push(value);
+              receivedBytes += value.byteLength;
+              const now = performance.now();
+              if (now - lastProgressTime >= 50 || receivedBytes >= totalBytes) {
+                lastProgressTime = now;
+                sendMessage(hubPort, "historical-progress", {
+                  uuid: uuid,
+                  progress: Math.min(1, receivedBytes / totalBytes)
+                });
+              }
+            }
+          }
+          array = new Uint8Array(receivedBytes);
+          let offset = 0;
+          for (const chunk of chunks) {
+            array.set(chunk, offset);
+            offset += chunk.byteLength;
+          }
+        } else {
+          let buffer = await response.arrayBuffer();
+          array = new Uint8Array(buffer);
+        }
         let error: string | null = null;
         if (extension === "wpilogxz") {
           array = await WorkerManager.request("bundles/xzWorker.js", array);

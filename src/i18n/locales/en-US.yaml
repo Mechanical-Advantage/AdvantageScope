@@ -41,6 +41,8 @@ download:
   matchPlayoff: "Playoff {{number}}" # Playoff match label in log picker summary
   selectedSummary_one: "{{count}} log selected {{size}}" # Footer summary when one log is selected
   selectedSummary_other: "{{count}} logs selected {{size}}" # Footer summary when multiple logs are selected
+  activeLog: "Active log (currently being written)" # Tooltip for a log file currently being written on the robot
+  diskSpace: "{{free}} free ({{used}} / {{total}})" # Footer disk space summary on Systemcore
 
 editFov:
   title: "Edit FOV — AdvantageScope" # Window title for camera FOV configuration

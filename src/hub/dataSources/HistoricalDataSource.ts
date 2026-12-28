@@ -192,6 +192,20 @@ export class HistoricalDataSource {
     return fields;
   }
 
+  /** Updates reading progress from the main process (e.g., Lite HTTP download progress). */
+  handleProgressMessage(message: { uuid: string; progress: number }) {
+    if (message.uuid !== this.UUID) {
+      this.childSources.forEach((child) => child.handleProgressMessage(message));
+      return;
+    }
+    if (this.status !== HistoricalDataSourceStatus.Reading) return;
+    this.mockProgressActive = false;
+    this.mockProgress = Math.max(0, Math.min(1, message.progress)) * 0.5;
+    if (this.progressCallback !== null) {
+      this.progressCallback(this.mockProgress);
+    }
+  }
+
   /** Processes a message from the main process. */
   handleMainMessage(message: any) {
     if (message.uuid !== this.UUID) {

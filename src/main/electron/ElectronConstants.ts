@@ -53,3 +53,7 @@ export const DOWNLOAD_ROBORIO_PASSWORD = "";
 export const DOWNLOAD_CONNECT_TIMEOUT_MS = 3000; // How long to wait when connecting
 export const DOWNLOAD_RETRY_DELAY_MS = 1000; // How long to wait between connection attempts
 export const DOWNLOAD_REFRESH_INTERVAL_MS = 5000; // How often to refresh file list when connected
+export const DOWNLOAD_HTTP_PORT = 5808; // AdvantageScope Lite server port on Systemcore
+export const DOWNLOAD_HTTP_PROBE_TIMEOUT_MS = 1500; // How long to wait for /version probe before falling back to SFTP
+export const DOWNLOAD_HTTP_CONCURRENCY = 4; // Max concurrent HTTP file downloads
+export const DOWNLOAD_HTTP_RESUME_RETRIES = 5; // Max automatic resume attempts per file on transient errors

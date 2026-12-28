@@ -34,7 +34,6 @@ import jsonfile from "jsonfile";
 import net from "net";
 import os from "os";
 import path from "path";
-import { Client, FileEntry, Stats } from "ssh2";
 import { Readable, Writable } from "stream";
 import { getBestLanguage, setupI18n } from "../../i18n/i18n";
 import { AdvantageScopeAssets } from "../../shared/AdvantageScopeAssets";
@@ -62,18 +61,12 @@ import { Units } from "../../shared/units";
 import { createUUID, DS_LOG_HEADER_LENGTH, formatDate, getWpilibDocsUrl, isDsLogHeader } from "../../shared/util";
 import { GITHUB_REPOSITORY } from "../github";
 import { getDefaultDsLayout } from "../lite/dsLayout";
+import { DownloadManager } from "./DownloadManager";
 import {
   AKIT_PATH_INPUT,
   AKIT_PATH_INPUT_PERIOD,
   AKIT_PATH_OUTPUT,
   APP_VERSION,
-  DOWNLOAD_CONNECT_TIMEOUT_MS,
-  DOWNLOAD_REFRESH_INTERVAL_MS,
-  DOWNLOAD_RETRY_DELAY_MS,
-  DOWNLOAD_ROBORIO_PASSWORD,
-  DOWNLOAD_ROBORIO_USERNAME,
-  DOWNLOAD_SYSTEMCORE_PASSWORD,
-  DOWNLOAD_SYSTEMCORE_USERNAME,
   HUB_DEFAULT_HEIGHT,
   HUB_DEFAULT_WIDTH,
   PREFS_FILENAME,
@@ -149,15 +142,21 @@ let rlogSockets: { [id: number]: net.Socket } = {};
 let rlogSocketTimeouts: { [id: number]: NodeJS.Timeout } = {};
 let rlogDataArrays: { [id: number]: Uint8Array } = {};
 
-// Download variables
-let downloadClient: Client | null = null;
-let downloadRetryTimeout: NodeJS.Timeout | null = null;
-let downloadRefreshInterval: NodeJS.Timeout | null = null;
-let downloadAddress: string = "";
-let downloadPath: string = "";
-let downloadFileSizeCache: { [id: string]: number } = {};
-let downloadDevice: "systemcore" | "roborio" = "systemcore";
-let downloadAuthFailedOnce: boolean = false;
+// Download manager
+const downloadManager = new DownloadManager({
+  getWindow: () => downloadWindow,
+  sendMessage: (name, data) => {
+    if (downloadWindow !== null && !downloadWindow.isDestroyed()) {
+      sendMessage(downloadWindow, name, data);
+    }
+  },
+  openFile: (filePath) => {
+    hubWindows[0].focus();
+    sendMessage(hubWindows[0], "open-files", { files: [filePath], merge: false });
+  },
+  t: (key, options) => t(key, options) as string,
+  windowIcon: WINDOW_ICON
+});
 
 // WINDOW MESSAGE HANDLING
 
@@ -1968,364 +1967,12 @@ function select2DCameraPopup(window: BrowserWindow, position: [number, number], 
  * @param message The received message
  */
 function handleDownloadMessage(message: NamedMessage) {
-  if (!downloadWindow) return;
-  if (downloadWindow.isDestroyed()) return;
-
-  switch (message.name) {
-    case "start":
-      downloadDevice = "systemcore";
-      downloadAuthFailedOnce = false;
-      downloadAddress = message.data.address;
-      downloadPath = message.data.path;
-      if (!downloadPath.endsWith("/")) downloadPath += "/";
-      downloadStart();
-      break;
-
-    case "close":
-      downloadWindow.destroy();
-      downloadStop();
-      break;
-
-    case "save":
-      downloadSave(message.data);
-      break;
-  }
+  downloadManager.handleMessage(message);
 }
 
-/** Starts a new SSH connection. */
-function downloadStart() {
-  if (downloadRetryTimeout) clearTimeout(downloadRetryTimeout);
-  if (downloadRefreshInterval) clearInterval(downloadRefreshInterval);
-  downloadClient?.end();
-  downloadFileSizeCache = {};
-  downloadClient = new Client()
-    .once("ready", () => {
-      // Successful SSH connection
-      downloadAuthFailedOnce = false;
-      downloadClient?.sftp((error, sftp) => {
-        if (error) {
-          // Failed to start SFTP
-          downloadError(error.message);
-        } else {
-          // Successful SFTP connection
-          let readFiles = () => {
-            sftp.readdir(downloadPath, async (error, list) => {
-              if (error) {
-                // Failed to read directory (not found?)
-                downloadError(error.message);
-              } else {
-                // Return list of files and folders
-                const filesAndFolders = list.filter(
-                  (file) =>
-                    !file.filename.startsWith(".") &&
-                    ((file.attrs as Stats).isDirectory() ||
-                      file.filename.endsWith(".rlog") ||
-                      file.filename.endsWith(".wpilog") ||
-                      file.filename.endsWith(".wpilogxz") ||
-                      file.filename.endsWith(".revlog") ||
-                      file.filename.endsWith(".hoot"))
-                );
-                const listData: { name: string; size: number; isFolder: boolean }[] = [];
-                for (const file of filesAndFolders) {
-                  if ((file.attrs as Stats).isDirectory()) {
-                    let totalSize = 0;
-                    try {
-                      const subFiles = await new Promise<FileEntry[] | undefined>((resolve) => {
-                        sftp.readdir(downloadPath + file.filename, (err, subList) => {
-                          if (err) resolve(undefined);
-                          else resolve(subList);
-                        });
-                      });
-                      if (subFiles) {
-                        subFiles.forEach((subFile) => {
-                          if (!(subFile.attrs as Stats).isDirectory() && !subFile.filename.startsWith(".")) {
-                            totalSize += subFile.attrs.size;
-                          }
-                        });
-                      }
-                    } catch (e) {}
-                    listData.push({ name: file.filename, size: totalSize, isFolder: true });
-                  } else {
-                    listData.push({ name: file.filename, size: file.attrs.size, isFolder: false });
-                  }
-                }
-
-                if (downloadWindow && !downloadWindow.isDestroyed()) {
-                  sendMessage(downloadWindow, "set-list", listData);
-                }
-
-                // Save cache of file sizes
-                listData.forEach((file) => {
-                  downloadFileSizeCache[file.name] = file.size;
-                });
-              }
-            });
-          };
-
-          // Start periodic read
-          downloadRefreshInterval = setInterval(readFiles, DOWNLOAD_REFRESH_INTERVAL_MS);
-          readFiles();
-        }
-      });
-    })
-    .on("error", (error) => {
-      // Failed SSH connection
-      downloadDevice = downloadDevice === "systemcore" ? "roborio" : "systemcore";
-      if (downloadAuthFailedOnce) {
-        downloadAuthFailedOnce = false;
-        downloadError(error.message);
-      } else {
-        downloadAuthFailedOnce = true;
-        if (downloadRefreshInterval) clearInterval(downloadRefreshInterval);
-        downloadStart();
-      }
-    })
-    .connect({
-      // Start connection
-      host: downloadAddress,
-      port: 22,
-      forceIPv4: true,
-      readyTimeout: DOWNLOAD_CONNECT_TIMEOUT_MS,
-      username: downloadDevice === "systemcore" ? DOWNLOAD_SYSTEMCORE_USERNAME : DOWNLOAD_ROBORIO_USERNAME,
-      password: downloadDevice === "systemcore" ? DOWNLOAD_SYSTEMCORE_PASSWORD : DOWNLOAD_ROBORIO_PASSWORD
-    });
-}
-
-/** Closes the FTP connection. */
+/** Closes any active log download connection. */
 function downloadStop() {
-  downloadClient?.end();
-  downloadDevice = "systemcore";
-  downloadAuthFailedOnce = false;
-  if (downloadRetryTimeout) clearTimeout(downloadRetryTimeout);
-  if (downloadRefreshInterval) clearInterval(downloadRefreshInterval);
-}
-
-/** Problem connecting or reading data, restart after a delay. */
-function downloadError(errorMessage: string) {
-  if (!downloadWindow) return;
-  downloadDevice = "systemcore";
-  downloadAuthFailedOnce = false;
-  sendMessage(downloadWindow, "show-error", errorMessage);
-  if (downloadRefreshInterval) clearInterval(downloadRefreshInterval);
-  downloadRetryTimeout = setTimeout(downloadStart, DOWNLOAD_RETRY_DELAY_MS);
-}
-
-/** Guides the user through saving a set of files. */
-function downloadSave(files: string[]) {
-  if (!downloadWindow) return;
-  let selectPromise;
-  let firstExtension = path.extname(files[0]);
-  if (files.length > 1 || firstExtension === "") {
-    selectPromise = dialog.showOpenDialog(downloadWindow, {
-      title: t("main.logs.downloadFolderTitle"),
-      buttonLabel: t("main.buttons.save"),
-      properties: ["openDirectory", "createDirectory", "dontAddToRecent"]
-    });
-  } else {
-    let extension = firstExtension.slice(1);
-    let name = "";
-    switch (extension) {
-      case "wpilog":
-        name = t("main.logs.extensionWpilog");
-        break;
-      case "wpilogxz":
-        name = t("main.logs.extensionWpilogxz");
-        break;
-      case "rlog":
-        name = t("main.logs.extensionRlog");
-        break;
-      case "hoot":
-        name = t("main.logs.extensionHoot");
-        break;
-      case "revlog":
-        name = t("main.logs.extensionRevlog");
-        break;
-    }
-    selectPromise = dialog.showSaveDialog(downloadWindow, {
-      title: t("main.logs.downloadFileTitle"),
-      defaultPath: files[0],
-      properties: ["createDirectory", "showOverwriteConfirmation", "dontAddToRecent"],
-      filters: [{ name: name, extensions: [extension] }]
-    });
-  }
-
-  // Handle selected save location
-  selectPromise.then((response) => {
-    if (response.canceled) return;
-    let savePath: string = "";
-    if (files.length > 1 || firstExtension === "") {
-      savePath = (response as Electron.OpenDialogReturnValue).filePaths[0];
-    } else {
-      savePath = (response as Electron.SaveDialogReturnValue).filePath as string;
-    }
-    if (savePath !== "") {
-      // Start saving
-      downloadClient?.sftp(async (error, sftp) => {
-        if (error) {
-          downloadError(error.message);
-        } else {
-          if (downloadWindow) sendMessage(downloadWindow, "set-progress", 0);
-          if (files.length === 1 && firstExtension !== "") {
-            // Single file
-            sftp.fastGet(
-              downloadPath + files[0],
-              savePath,
-              {
-                step: (sizeTransferred, _, sizeTotal) => {
-                  if (!downloadWindow) return;
-                  sendMessage(downloadWindow, "set-progress", { current: sizeTransferred, total: sizeTotal });
-                }
-              },
-              (error) => {
-                if (error) {
-                  downloadError(error.message);
-                } else {
-                  if (!downloadWindow) return;
-                  sendMessage(downloadWindow, "set-progress", 1);
-
-                  // Ask if the log should be opened
-                  dialog
-                    .showMessageBox(downloadWindow, {
-                      type: "question",
-                      message: t("main.logs.openQuery"),
-                      detail: t("main.logs.openDetail", { name: path.basename(savePath) }),
-                      icon: WINDOW_ICON,
-                      buttons: [t("main.buttons.open"), t("main.buttons.skip")],
-                      defaultId: 0
-                    })
-                    .then((result) => {
-                      if (result.response === 0) {
-                        downloadWindow?.destroy();
-                        downloadStop();
-                        hubWindows[0].focus();
-                        sendMessage(hubWindows[0], "open-files", { files: [savePath], merge: false });
-                      }
-                    });
-                }
-              }
-            );
-          } else {
-            // Multiple files
-            let downloadTasks: { remote: string; local: string; size: number }[] = [];
-            for (const file of files) {
-              if (path.extname(file) === "") {
-                // Folder
-                try {
-                  const subFiles = await new Promise<FileEntry[] | undefined>((resolve) => {
-                    sftp.readdir(downloadPath + file, (err, subList) => {
-                      if (err) resolve(undefined);
-                      else resolve(subList);
-                    });
-                  });
-                  if (subFiles) {
-                    const localFolderPath = path.join(savePath, file);
-                    if (!fs.existsSync(localFolderPath)) {
-                      fs.mkdirSync(localFolderPath, { recursive: true });
-                    }
-                    for (const subFile of subFiles) {
-                      if (!(subFile.attrs as Stats).isDirectory() && !subFile.filename.startsWith(".")) {
-                        downloadTasks.push({
-                          remote: downloadPath + file + "/" + subFile.filename,
-                          local: path.join(localFolderPath, subFile.filename),
-                          size: subFile.attrs.size
-                        });
-                      }
-                    }
-                  }
-                } catch (e) {
-                  console.error(e);
-                }
-              } else {
-                // File
-                let remoteSize = file in downloadFileSizeCache ? downloadFileSizeCache[file] : 0;
-                downloadTasks.push({
-                  remote: downloadPath + file,
-                  local: path.join(savePath, file),
-                  size: remoteSize
-                });
-              }
-            }
-
-            let totalCount = downloadTasks.length;
-            let completeCount = 0;
-            let skipCount = 0;
-            let allSizesTransferred: number[] = new Array(downloadTasks.length).fill(0);
-            let allSizesTotal = 0;
-
-            let tasksToDownload: { task: { remote: string; local: string; size: number }; index: number }[] = [];
-            for (let i = 0; i < downloadTasks.length; i++) {
-              const task = downloadTasks[i];
-              let shouldSkip = false;
-              try {
-                if (fs.existsSync(task.local) && fs.statSync(task.local).size >= task.size) {
-                  shouldSkip = true;
-                }
-              } catch (e) {}
-
-              if (shouldSkip) {
-                completeCount++;
-                skipCount++;
-              } else {
-                allSizesTotal += task.size;
-                tasksToDownload.push({ task, index: i });
-              }
-            }
-
-            if (tasksToDownload.length === 0) {
-              // All files skipped
-              if (downloadWindow) sendMessage(downloadWindow, "show-alert", t("download.alertNoNewLogs"));
-              return;
-            }
-
-            tasksToDownload.forEach(({ task, index }) => {
-              sftp.fastGet(
-                task.remote,
-                task.local,
-                {
-                  step: (sizeTransferred) => {
-                    allSizesTransferred[index] = sizeTransferred;
-                    if (!downloadWindow) return;
-                    let sumSizeTransferred = allSizesTransferred.reduce((a, b) => a + b, 0);
-                    sendMessage(downloadWindow, "set-progress", {
-                      current: sumSizeTransferred,
-                      total: allSizesTotal
-                    });
-                  }
-                },
-                (error) => {
-                  if (error) {
-                    downloadError(error.message);
-                  } else {
-                    completeCount++;
-
-                    if (completeCount >= totalCount) {
-                      let message: string;
-                      let newCount = completeCount - skipCount;
-                      if (skipCount > 0) {
-                        message = t("download.alertSavedSkipped", {
-                          count: newCount,
-                          skipped: skipCount,
-                          path: savePath
-                        });
-                      } else {
-                        message = t("download.alertSaved", {
-                          count: completeCount,
-                          path: savePath
-                        });
-                      }
-                      if (!downloadWindow) return;
-                      sendMessage(downloadWindow, "set-progress", 1);
-                      sendMessage(downloadWindow, "show-alert", message);
-                    }
-                  }
-                }
-              );
-            });
-          }
-        }
-      });
-    }
-  });
+  downloadManager.stop();
 }
 
 // CREATE WINDOWS
