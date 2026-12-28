@@ -92,6 +92,21 @@ export const LineGraphController_DiscreteConfig: SourceListConfig = {
       ]
     },
     {
+      key: "states",
+      symbol: "conversionpath",
+      showInTypeName: false,
+      color: "color",
+      sourceTypes: ["Boolean", "Number", "String"],
+      showDocs: true,
+      options: [
+        {
+          key: "color",
+          showInTypeName: false,
+          values: GraphColors
+        }
+      ]
+    },
+    {
       key: "graph",
       symbol: "earthquake",
       showInTypeName: false,

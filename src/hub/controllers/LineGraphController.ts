@@ -5,13 +5,14 @@
 // license that can be found in the LICENSE file
 // at the root directory of this project.
 
-import { ensureThemeContrast } from "../../shared/Colors";
+import { ensureThemeContrast, getStateColor } from "../../shared/Colors";
 import LineGraphFilter from "../../shared/LineGraphFilter";
 import { SelectionMode } from "../../shared/Selection";
 import { SourceListState } from "../../shared/SourceListConfig";
 import { getDSAlertSpans } from "../../shared/log/LogAlertState";
 import { V3LogCommand } from "../../shared/log/LogCommandState";
 import { getLogValueText } from "../../shared/log/LogUtil";
+import LoggableType from "../../shared/log/LoggableType";
 import { getRobotStateRanges } from "../../shared/log/RobotState";
 import {
   LineGraphRendererCommand,
@@ -57,6 +58,8 @@ export default class LineGraphController implements TabController {
   private leftUnitCache: Units.UnitConfig | null = null;
   private rightUnitCache: Units.UnitConfig | null = null;
   private showRobotMode = false;
+  private stateValuesLog = window.log;
+  private stateValuesCache: { [key: string]: { signature: string; values: string[] } } = {};
 
   constructor(root: HTMLElement) {
     // Make source lists
@@ -335,6 +338,35 @@ export default class LineGraphController implements TabController {
   setRobotModeVisible(showRobotMode: boolean) {
     this.showRobotMode = showRobotMode;
     window.requestAnimationFrame(() => this.refresh());
+  }
+
+  /** Returns the text for a state, without quotes around strings. */
+  private getStateText(value: any, logType: LoggableType): string {
+    const text = getLogValueText(value, logType, true);
+    return logType === LoggableType.String && text.length > 2 ? text.slice(1, -1) : text;
+  }
+
+  /**
+   * Returns every state that has appeared in a field in order
+   */
+  private getStateValues(key: string): string[] {
+    if (this.stateValuesLog !== window.log) {
+      this.stateValuesLog = window.log;
+      this.stateValuesCache = {};
+    }
+    const logType = window.log.getType(key);
+    const data = window.log.getRange(key, -Infinity, Infinity);
+    if (logType === null || data === undefined || data.timestamps.length === 0) return [];
+    const length = data.timestamps.length;
+    const signature = [length, data.timestamps[0], data.timestamps[length - 1], data.values[length - 1]].join();
+    let cache = this.stateValuesCache[key];
+    if (cache?.signature !== signature) {
+      const oldValues = cache?.values ?? (logType === LoggableType.Boolean ? ["false", "true"] : []);
+      const newValues = [...new Set(data.values)].map((value) => this.getStateText(value, logType));
+      cache = { signature, values: [...new Set([...oldValues, ...newValues])] };
+      this.stateValuesCache[key] = cache;
+    }
+    return cache.values;
   }
 
   refresh(): void {
@@ -746,6 +778,14 @@ export default class LineGraphController implements TabController {
       toggleReference = toggleReference !== window.log.getStripingReference(fieldItem.logKey);
       if (typeof data.values[0] === "boolean") toggleReference = !data.values[0];
 
+      // Save the full time range before trimming to the visible range
+      const lastTimestamp = data.timestamps[data.timestamps.length - 1];
+      const fullRange: [number, number] = [
+        data.timestamps[0],
+        lastTimestamp > timeRange[1] ? lastTimestamp : Math.max(lastTimestamp, window.log.getTimestampRange()[1])
+      ];
+      const isLastActive = lastTimestamp <= timeRange[1]; // No later change, so the last value never ended
+
       // Adjust early point
       if (data.timestamps.length > 0 && data.timestamps[0] < timeRange[0]) {
         data.timestamps[0] = timeRange[0];
@@ -760,6 +800,29 @@ export default class LineGraphController implements TabController {
       // Convert to text
       let logType = window.log.getType(fieldItem.logKey);
       if (logType === null) return;
+
+      // Color states by value
+      if (fieldItem.type === "states") {
+        const allValues = this.getStateValues(fieldItem.logKey);
+        const values = data.values.map((value) => this.getStateText(value, logType!));
+        const colorMap: { [key: string]: string } = {};
+        new Set(values).forEach((value) => {
+          colorMap[value] = getStateColor(fieldItem.options.color, allValues.indexOf(value), isDarkTheme());
+        });
+        discreteFieldsCommand.push({
+          timestamps: data.timestamps,
+          values: values,
+          color: ensureThemeContrast(fieldItem.options.color),
+          colorMap: colorMap,
+          type: "states",
+          toggleReference: false,
+          name: fieldItem.alias ?? fieldItem.logKey,
+          fullRange: fullRange,
+          isLastActive: isLastActive
+        });
+        return;
+      }
+
       data.values = data.values.map((value) => getLogValueText(value, logType!, true));
 
       // Add field command

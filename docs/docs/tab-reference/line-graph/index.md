@@ -29,11 +29,12 @@ Numeric fields support three display styles:
 - **Smooth:** Connects recorded samples with linear segments.
 - **Points:** Plots each recorded sample as an individual point. Note that sources which only publish data when values change (such as NetworkTables by default) will only display points where a value changed.
 
-Discrete fields support three display styles:
+Discrete fields support four display styles:
 
-- **Stripes (Default):** Shows each value as a shaded horizontal bar with its text label.
-- **Graph:** Draws a stepped binary/state outline with text labels.
-- **Samples:** Draws a vertical tick mark for every recorded sample (full-height ticks for value changes, shorter ticks for repeated values), making publish cadence and dropouts easy to spot.
+- **Stripes (Default):** Shows each value as a labeled bar. Bars switch between light and dark each time the value changes.
+- **States:** Shows each value in the same color every time it appears. The first value in the log (or `false`) is gray, so the others stand out. Hover over a bar to see when it started, when it ended, and how long it lasted.
+- **Graph:** Draws a labeled line that switches between high and low each time the value changes.
+- **Samples:** Draws a line each time a value is recorded. Tall lines are new values, and short lines are repeated values. A gap means nothing was recorded.
 
 :::tip
 To overlay the robot mode (autonomous, teleoperated, or utility), click the three dots next to "Discrete Fields" and click "Show Robot Mode".

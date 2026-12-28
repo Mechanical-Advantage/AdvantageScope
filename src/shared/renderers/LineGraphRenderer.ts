@@ -7,7 +7,7 @@
 
 import ScrollSensor from "../../hub/ScrollSensor";
 import { isolateValue } from "../bidi";
-import { ensureThemeContrast, PastelColors, PastelColors_Dark } from "../Colors";
+import { ensureThemeContrast, getTextColor, PastelColors, PastelColors_Dark } from "../Colors";
 import LineGraphFilter from "../LineGraphFilter";
 import { SelectionMode } from "../Selection";
 import { Units } from "../units";
@@ -20,6 +20,7 @@ import {
   isDarkTheme,
   scaleValue,
   shiftColor,
+  upperBound,
   ValueScaler
 } from "../util";
 import TabRenderer from "./TabRenderer";
@@ -43,6 +44,7 @@ export default class LineGraphRenderer implements TabRenderer {
   private grabZoomActive = false;
   private grabZoomStartTime = 0;
   private lastCursorX: number | null = null;
+  private lastCursorY: number | null = null;
   private lastHoveredTime: number | null = null;
   private lastCursorInRect = false;
   private didClearHoveredTime = false;
@@ -68,11 +70,13 @@ export default class LineGraphRenderer implements TabRenderer {
     this.SCROLL_OVERLAY.addEventListener("pointermove", (event) => {
       if (event.pointerType === "touch") return;
       this.lastCursorX = event.clientX - this.ROOT.getBoundingClientRect().x;
+      this.lastCursorY = event.clientY - this.ROOT.getBoundingClientRect().y;
       this.lastCursorInRect = true;
     });
     this.SCROLL_OVERLAY.addEventListener("pointerleave", (event) => {
       if (event.pointerType === "touch") return;
       this.lastCursorX = null;
+      this.lastCursorY = null;
       this.lastCursorInRect = false;
       window.selection.setHoveredTime(null);
     });
@@ -82,6 +86,7 @@ export default class LineGraphRenderer implements TabRenderer {
       this.mouseDownX = event.clientX - this.SCROLL_OVERLAY.getBoundingClientRect().x;
       if (event.pointerType === "touch") {
         this.lastCursorX = null;
+        this.lastCursorY = null;
         this.lastCursorInRect = false;
         this.lastHoveredTime = null;
         window.selection.setHoveredTime(null);
@@ -232,6 +237,7 @@ export default class LineGraphRenderer implements TabRenderer {
       command.rightUnits,
       command.priorityAxis,
       this.lastCursorX,
+      command.discreteFields.some((field) => field.type === "states") ? this.lastCursorY : null,
       window.preferences?.timestamps,
       command.displayOffset,
       command.leftFields.map((field) => [field.values.length, field.color, field.type, field.size]),
@@ -242,6 +248,9 @@ export default class LineGraphRenderer implements TabRenderer {
         field.color,
         field.type,
         field.toggleReference,
+        field.name,
+        field.fullRange,
+        field.isLastActive,
         field.colorMap ? field.values : null // Specific values affect color-mapped fields so serialize full state
       ]),
       command.rightFields.map((field) => [field.values.length, field.color, field.type, field.size]),
@@ -340,6 +349,11 @@ export default class LineGraphRenderer implements TabRenderer {
       if (field.type === "samples") {
         discreteBorders = discreteBorders.concat(field.changeTimestamps ?? field.timestamps);
         this.drawDiscreteSamples(context, field, timeRange, graphLeft, graphWidth, topY, devicePixelRatio);
+        return;
+      }
+      if (field.type === "states") {
+        discreteBorders = discreteBorders.concat(field.timestamps);
+        this.drawDiscreteStates(context, field, timeRange, graphLeft, graphWidth, topY);
         return;
       }
 
@@ -791,6 +805,52 @@ export default class LineGraphRenderer implements TabRenderer {
     }
     this.lastHoveredTime = command.hoveredTime;
 
+    // Show details for the state under the cursor
+    if (command.hoveredTime !== null && this.lastCursorX !== null && this.lastCursorY !== null) {
+      const hoveredRow = Math.floor((graphTop + graphHeight - this.lastCursorY) / 20);
+      const field = command.discreteFields[hoveredRow];
+      if (field?.type === "states" && field.fullRange !== undefined) {
+        const index = upperBound(field.timestamps, command.hoveredTime) - 1;
+        if (index >= 0 && field.timestamps[index] <= command.hoveredTime) {
+          const start = index === 0 ? field.fullRange[0] : field.timestamps[index];
+          const end = index === field.timestamps.length - 1 ? field.fullRange[1] : field.timestamps[index + 1];
+          const isActive = index === field.timestamps.length - 1 && field.isLastActive;
+          const formatTime = (time: number, isDuration: boolean) => {
+            let value = formatNumber(isDuration ? time : time + displayOffset, 2);
+            if (isStartAt0 && !isDuration) value = t("units.relativeValue", { value: value });
+            return isolateValue(t("units.values.seconds", { value: value, count: time }));
+          };
+          const lines = [
+            field.name ?? "",
+            field.values[index],
+            t(isActive ? "hub.lineGraph.stateTimeRangeActive" : "hub.lineGraph.stateTimeRange", {
+              start: formatTime(start, false),
+              end: formatTime(end, false)
+            }),
+            t("hub.lineGraph.stateDuration", { duration: formatTime(end - start, true) })
+          ];
+          const boxWidth = Math.max(...lines.map((line) => context.measureText(line).width)) + 16;
+          const boxHeight = lines.length * 16 + 8;
+          const boxX = clampValue(
+            this.lastCursorX - boxWidth / 2,
+            graphLeft + 5,
+            Math.max(graphLeft + 5, graphLeft + graphWidth - boxWidth - 5)
+          );
+          const boxY = Math.max(graphTop + 5, graphTop + graphHeight - discreteRowCount * 20 - boxHeight - 5);
+          context.globalAlpha = 1;
+          context.lineWidth = 1;
+          context.fillStyle = light ? "#fff" : "#222";
+          context.strokeStyle = field.color;
+          context.fillRect(boxX, boxY, boxWidth, boxHeight);
+          context.strokeRect(boxX, boxY, boxWidth, boxHeight);
+          context.fillStyle = light ? "#222" : "#eee";
+          context.textAlign = "left";
+          context.textBaseline = "middle";
+          lines.forEach((line, i) => context.fillText(line, boxX + 8, boxY + 4 + 16 * i + 8));
+        }
+      }
+    }
+
     // Clear overflow & draw graph outline
     context.lineWidth = 1;
     context.strokeStyle = light ? "#222" : "#eee";
@@ -1172,6 +1232,52 @@ export default class LineGraphRenderer implements TabRenderer {
     context.lineWidth = 1;
   }
 
+  /**
+   * Renders "states" row. States are drawn as horizontal colored bars with optional inline text labels.
+   * If a state is too short to fit the text label, it will be drawn as a short vertical tick instead.
+   */
+  private drawDiscreteStates(
+    context: CanvasRenderingContext2D,
+    field: LineGraphRendererCommand_DiscreteField,
+    timeRange: [number, number],
+    graphLeft: number,
+    graphWidth: number,
+    topY: number
+  ) {
+    const xScaler = new ValueScaler(timeRange, [graphLeft, graphLeft + graphWidth]);
+    const graphRight = graphLeft + graphWidth;
+    const shortStates: [number, string][] = [];
+    for (let i = 0; i < field.timestamps.length; i++) {
+      const isLast = i === field.timestamps.length - 1;
+      const startX = Math.max(graphLeft, Math.round(xScaler.calculate(field.timestamps[i])));
+      const endX = isLast ? graphRight : Math.min(graphRight, Math.round(xScaler.calculate(field.timestamps[i + 1])));
+      const color = field.colorMap?.[field.values[i]] ?? field.color;
+      if (endX <= startX) {
+        shortStates.push([startX, color]);
+        continue;
+      }
+
+      // Draw shape, with a gap to separate it from the previous state
+      const gap = i > 0 && endX - startX >= 4 ? 1 : 0;
+      context.fillStyle = color;
+      context.fillRect(startX + gap, topY, endX - startX - gap, 15);
+
+      // Draw text, unless it would need to be squeezed too much
+      const textX = startX + gap + 2;
+      const textWidth = endX - textX - 2;
+      if (context.measureText(field.values[i]).width * 0.85 <= textWidth) {
+        context.fillStyle = getTextColor(color);
+        context.fillText(field.values[i], textX, topY + 15 / 2, textWidth);
+      }
+    }
+
+    // Draw short states on top so that longer states don't cover them
+    shortStates.forEach(([x, color]) => {
+      context.fillStyle = color;
+      context.fillRect(x, topY, 2, 15);
+    });
+  }
+
   saveState(): unknown {
     return null;
   }
@@ -1231,8 +1337,11 @@ export type LineGraphRendererCommand_DiscreteField = {
   changeTimestamps?: number[];
   color: string;
   colorMap?: { [key: string]: string };
-  type: "stripes" | "graph" | "samples";
+  type: "stripes" | "states" | "graph" | "samples";
   toggleReference: boolean;
+  name?: string; // Only for "states"
+  fullRange?: [number, number]; // Only for "states", start of the first value and end of the last value
+  isLastActive?: boolean; // Only for "states", whether the last value is still active at the end of the log
 };
 
 export type LineGraphRendererCommand_AlertSet = LineGraphRendererCommand_Alert[][];

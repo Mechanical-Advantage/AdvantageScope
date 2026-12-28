@@ -541,6 +541,9 @@ hub:
     helpScrollToZoom: "Scroll to zoom" # Help text explaining that the user should scroll up and down to zoom in on the line graph
     helpPinchToZoom: "Pinch to zoom" # Help text explaining that the user should pinch to zoom in on the line graph
     helpDragToPan: "Drag to pan" # Help text explaining that the user should drag left and right to pan the line graph
+    stateTimeRange: "{{start}} to {{end}}" # Start time and end time of the state under the cursor
+    stateTimeRangeActive: "{{start}} to end of log" # Same as above, for a state that is still active when the log ends
+    stateDuration: "Duration: {{duration}}" # How long the state under the cursor lasted
     # Labels used when annotating the line graph with the current robot mode
     robotMode:
       disabled: "Disabled" # Label for disabled mode
@@ -555,6 +558,7 @@ hub:
       points: "Points" # Points graph type
       pointsIntegrated: "Points (Trapezoidal)" # Points graph type shown in context menu when integration filter is active
       stripes: "Stripes" # Stripes graph type
+      states: "States" # States discrete graph type, where each value has its own shade
       graph: "Graph" # Graph type
       samples: "Samples" # Samples discrete graph type
       alerts: "Alerts" # Alerts graph type
