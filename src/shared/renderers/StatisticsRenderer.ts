@@ -6,6 +6,7 @@
 // at the root directory of this project.
 
 import { Chart, ChartDataset, LegendOptions, LinearScaleOptions, TooltipCallbacks, registerables } from "chart.js";
+import { isolateAuto } from "../bidi";
 import { ensureThemeContrast } from "../Colors";
 import { StateStatistics } from "../StatisticsUtil";
 import { cleanFloat, formatNumber, isDarkTheme } from "../util";
@@ -134,7 +135,7 @@ export default class StatisticsRenderer implements TabRenderer {
       return row;
     };
     command.stateFields.forEach((field) => {
-      const title = addRow("section", [field.title]).firstElementChild as HTMLTableCellElement;
+      const title = addRow("section", [isolateAuto(field.title)]).firstElementChild as HTMLTableCellElement;
       title.colSpan = 4;
       title.style.color = ensureThemeContrast(field.color);
       addRow(
@@ -144,7 +145,7 @@ export default class StatisticsRenderer implements TabRenderer {
       const totalDuration = field.states.reduce((total, { duration }) => total + duration, 0);
       field.states.slice(0, StatisticsRenderer.MAX_STATE_ROWS).forEach(({ state, duration, entries }) => {
         addRow("values", [
-          state,
+          isolateAuto(state),
           formatNumber(duration, 2),
           (duration / totalDuration).toLocaleString(undefined, {
             style: "percent",
