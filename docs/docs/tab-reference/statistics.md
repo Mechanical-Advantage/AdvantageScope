@@ -4,7 +4,7 @@ sidebar_position: 6
 
 # 📊 Statistics {#statistics}
 
-The statistics tab allows for deep statistical analysis of numerical fields, analyzing overall trends rather than changes over time. The selected fields are analyzed using a histogram and a variety of standard statistical measures.
+The statistics tab allows for deep statistical analysis of numerical fields, analyzing overall trends rather than changes over time. It can also show [how long the robot spent in each state](#states). The selected numerical fields are analyzed using a histogram and a variety of standard statistical measures.
 
 <img src="/img/tab-reference/statistics-1.webp" alt="Overview of statistics tab" />
 
@@ -42,6 +42,14 @@ The **Step Size** option selects the size of each histogram bin. Smaller values 
 ### Histogram {#histogram}
 
 The histogram shows the total duration (in seconds for **Time-Weighted** fields) or number of samples (for **Per-Sample** fields) that fall in each bin, within the specific range. Note that data outside the specified range is discarded (rather than being grouped into a separate bin).
+
+### States {#states}
+
+Drag a string or boolean field to the "Measurements" section to see how long it spent at each value. This is useful for finding the time spent in each state of a state machine. The table shows these values for the selected time range:
+
+- **Time (s):** The total time spent in the state.
+- **Percent:** The percent of the time spent in the state, not including time before the field was first recorded.
+- **Entries:** The number of times the state was entered. If a state is already active at the start of the time range, that counts as one entry.
 
 ### Statistical Measures {#statistical-measures}
 

@@ -827,6 +827,15 @@ table.stats-values tr.values td:not(:first-child) {
   font-size: 14px;
 }
 
+table.stats-states tr.header td {
+  text-align: center;
+  font-size: 12px;
+}
+
+table.stats-states tr.values td:not(:first-child) {
+  text-align: end;
+}
+
 div.stats-histogram-container {
   position: absolute;
   inset-inline-end: 10px;

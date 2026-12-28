@@ -7,14 +7,17 @@
 
 import { Chart, ChartDataset, LegendOptions, LinearScaleOptions, TooltipCallbacks, registerables } from "chart.js";
 import { ensureThemeContrast } from "../Colors";
+import { StateStatistics } from "../StatisticsUtil";
 import { cleanFloat, formatNumber, isDarkTheme } from "../util";
 import TabRenderer from "./TabRenderer";
 
 export default class StatisticsRenderer implements TabRenderer {
   private static registeredChart = false;
+  private static MAX_STATE_ROWS = 100;
 
   private VALUES_TABLE_CONTAINER: HTMLElement;
   private VALUES_TABLE_BODY: HTMLElement;
+  private STATES_TABLE: HTMLTableElement;
   private HISTOGRAM_CONTAINER: HTMLElement;
 
   private changeCounter = -1;
@@ -33,6 +36,9 @@ export default class StatisticsRenderer implements TabRenderer {
   constructor(root: HTMLElement) {
     this.VALUES_TABLE_CONTAINER = root.getElementsByClassName("stats-values-container")[0] as HTMLElement;
     this.VALUES_TABLE_BODY = this.VALUES_TABLE_CONTAINER.firstElementChild?.firstElementChild as HTMLElement;
+    this.STATES_TABLE = document.createElement("table");
+    this.STATES_TABLE.classList.add("stats-values", "stats-states");
+    this.VALUES_TABLE_CONTAINER.prepend(this.STATES_TABLE);
     this.HISTOGRAM_CONTAINER = root.getElementsByClassName("stats-histogram-container")[0] as HTMLElement;
 
     // Create chart
@@ -113,6 +119,61 @@ export default class StatisticsRenderer implements TabRenderer {
     return null;
   }
 
+  /** Updates the table with the time spent in each state. */
+  private updateStatesTable(command: StatisticsRendererCommand) {
+    const body = document.createElement("tbody");
+    const addRow = (className: string, cells: string[]) => {
+      const row = document.createElement("tr");
+      row.classList.add(className);
+      cells.forEach((text) => {
+        const cell = document.createElement("td");
+        cell.innerText = text;
+        row.appendChild(cell);
+      });
+      body.appendChild(row);
+      return row;
+    };
+    command.stateFields.forEach((field) => {
+      const title = addRow("section", [field.title]).firstElementChild as HTMLTableCellElement;
+      title.colSpan = 4;
+      title.style.color = ensureThemeContrast(field.color);
+      addRow(
+        "header",
+        ["state", "duration", "percent", "entries"].map((key) => t("hub.statistics.states." + key))
+      );
+      const totalDuration = field.states.reduce((total, { duration }) => total + duration, 0);
+      field.states.slice(0, StatisticsRenderer.MAX_STATE_ROWS).forEach(({ state, duration, entries }) => {
+        addRow("values", [
+          state,
+          formatNumber(duration, 2),
+          (duration / totalDuration).toLocaleString(undefined, {
+            style: "percent",
+            minimumFractionDigits: 1,
+            maximumFractionDigits: 1
+          }),
+          formatNumber(entries, 0)
+        ]);
+      });
+      if (field.states.length === 0) {
+        addRow("values", ["-", "-", "-", "-"]);
+      }
+      const hiddenCount = field.states.length - StatisticsRenderer.MAX_STATE_ROWS;
+      if (hiddenCount > 0) {
+        const cell = addRow("header", [t("hub.statistics.states.hidden", { count: hiddenCount })])
+          .firstElementChild as HTMLTableCellElement;
+        cell.colSpan = 4;
+      }
+    });
+    this.STATES_TABLE.replaceChildren(body);
+
+    // Hide the numeric table and histogram if there are only states
+    const showStates = command.stateFields.length > 0;
+    const showNumeric = command.fields.length > 0 || !showStates;
+    this.STATES_TABLE.hidden = !showStates;
+    this.VALUES_TABLE_BODY.parentElement!.hidden = !showNumeric;
+    this.HISTOGRAM_CONTAINER.hidden = !showNumeric;
+  }
+
   render(command: StatisticsRendererCommand): void {
     // Update histogram layout
     const isRtl = document.documentElement.dir === "rtl";
@@ -147,6 +208,7 @@ export default class StatisticsRenderer implements TabRenderer {
     if (command.changeCounter !== this.changeCounter || this.firstRender) {
       this.firstRender = false;
       this.changeCounter = command.changeCounter;
+      this.updateStatesTable(command);
 
       // Clear values
       while (this.VALUES_TABLE_BODY.firstChild) {
@@ -294,6 +356,11 @@ export type StatisticsRendererCommand = {
     sampling: "time" | "samples";
     histogramCounts: number[];
     stats: StatisticsRendererCommand_Stats;
+  }[];
+  stateFields: {
+    title: string;
+    color: string;
+    states: StateStatistics[];
   }[];
 };
 

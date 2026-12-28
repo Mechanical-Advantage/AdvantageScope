@@ -628,8 +628,16 @@ hub:
       percentile90: "90th Percentile" # 90th Percentile metric name
       percentile95: "95th Percentile" # 95th Percentile metric name
       percentile99: "99th Percentile" # 99th Percentile metric name
+    states:
+      state: "State" # Column header for the name of each state
+      duration: "Time (s)" # Column header for the total time spent in each state
+      percent: "Percent" # Column header for the percent of time spent in each state
+      entries: "Entries" # Column header for the number of times each state was entered
+      hidden_one: "{{count}} more state" # Shown below the table when one state doesn't fit
+      hidden_other: "{{count}} more states" # Shown below the table when multiple states don't fit
     types:
       independent: "Independent" # Independent statistics type
+      states: "States" # States statistics type, showing the time spent in each state
       reference: "Reference" # Reference statistics type
       relativeError: "Relative Error" # Relative error statistics type
       absoluteError: "Absolute Error" # Absolute error statistics type
