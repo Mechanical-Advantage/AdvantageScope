@@ -16,6 +16,9 @@ export default class SelectionImpl implements Selection {
   private STEP_SIZE = 0.02; // When using left-right arrows keys on non-AdvantageKit logs
   private TIMELINE_MIN_ZOOM_TIME = 0.001;
   private TIMELINE_ZOOM_BASE = 1.001;
+  private UNLOCK_SCROLL_THRESHOLD_PX = 20;
+  private UNLOCK_SCROLL_RESET_SECONDS = 0.2;
+  private UNLOCK_AXIS_RATIO = 1.5;
 
   private PLAY_BUTTON = document.getElementsByClassName("play")[0] as HTMLElement;
   private PAUSE_BUTTON = document.getElementsByClassName("pause")[0] as HTMLElement;
@@ -34,6 +37,8 @@ export default class SelectionImpl implements Selection {
   private playbackLooping = false;
   private liveConnected: boolean = false;
   private liveTimeSupplier: (() => number) | null = null;
+  private unlockScrollAccumulator = 0;
+  private lastUnlockScrollTime = 0;
 
   private now(): number {
     return new Date().getTime() / 1000;
@@ -103,6 +108,10 @@ export default class SelectionImpl implements Selection {
 
   /** Switches the current mode and updates the buttons. */
   private setMode(newMode: SelectionMode) {
+    if (this.mode !== newMode) {
+      this.unlockScrollAccumulator = 0;
+      this.lastUnlockScrollTime = 0;
+    }
     this.mode = newMode;
     document.documentElement.style.setProperty("--show-lock-buttons", this.liveConnected ? "1" : "0");
     this.PLAY_BUTTON.hidden = this.mode === SelectionMode.Playback || this.mode === SelectionMode.Locked;
@@ -403,7 +412,22 @@ export default class SelectionImpl implements Selection {
       let zoom = this.timelineRange[1] - this.timelineRange[0];
       this.timelineRange[0] = availableRange[1] - zoom;
       this.timelineRange[1] = availableRange[1];
-      if (dx < 0) this.unlock(); // Unlock if attempting to scroll away
+
+      if (this.timelineMaxZoom) {
+        this.unlockScrollAccumulator = 0;
+      } else if (dx < 0 && Math.abs(dx) > Math.abs(dy) * this.UNLOCK_AXIS_RATIO) {
+        let currentTime = this.now();
+        if (currentTime - this.lastUnlockScrollTime > this.UNLOCK_SCROLL_RESET_SECONDS) {
+          this.unlockScrollAccumulator = 0;
+        }
+        this.lastUnlockScrollTime = currentTime;
+        this.unlockScrollAccumulator += -dx;
+        if (this.unlockScrollAccumulator >= this.UNLOCK_SCROLL_THRESHOLD_PX) {
+          this.unlock(); // Unlock if attempting to scroll away
+        }
+      } else if (dx > 0 || Math.abs(dy) > Math.abs(dx)) {
+        this.unlockScrollAccumulator = 0;
+      }
     } else if (dx !== 0) {
       let secsPerPixel = (this.timelineRange[1] - this.timelineRange[0]) / widthPixels;
       this.timelineRange[0] += dx * secsPerPixel;
