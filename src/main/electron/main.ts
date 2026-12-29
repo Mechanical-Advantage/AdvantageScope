@@ -35,7 +35,7 @@ import net from "net";
 import os from "os";
 import path from "path";
 import { Client, FileEntry, Stats } from "ssh2";
-import { Readable, Writable } from "stream";
+import { Writable } from "stream";
 import { getBestLanguage, setupI18n } from "../../i18n/i18n";
 import { AdvantageScopeAssets } from "../../shared/AdvantageScopeAssets";
 import ButtonRect from "../../shared/ButtonRect";
@@ -552,38 +552,51 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
         } else if (logPath.endsWith(".wpilogxz")) {
           // Externally compressed WPILOG, decompress
           targetCount += 1;
-          fs.open(logPath, "r", (error, file) => {
+          fs.stat(logPath, (error, stats) => {
             if (error) {
               completedCount++;
               sendIfReady();
               return;
             }
-            fs.readFile(file, (error, compressedBuffer) => {
-              if (error) {
-                completedCount++;
-                sendIfReady();
-                return;
-              }
-              const inputStream = Readable.from(compressedBuffer);
-              const decompressor = createDecompressStream();
-              const chunks: Buffer[] = [];
-              let totalLength = 0;
-              let completed = false;
-              const finish = () => {
-                if (completed) return;
-                completed = true;
+            const totalSize = stats.size;
+            const inputStream = fs.createReadStream(logPath, { highWaterMark: 64 * 1024 });
+            const decompressor = createDecompressStream();
+            const chunks: Buffer[] = [];
+            let totalLength = 0;
+            let bytesRead = 0;
+            let lastProgress = 0;
+            let completed = false;
+            const finish = (failed = false) => {
+              if (completed) return;
+              completed = true;
+              inputStream.destroy();
+              if (!failed) {
                 results[0] = Buffer.concat(chunks, totalLength);
-                completedCount++;
-                sendIfReady();
-              };
-              inputStream.pipe(decompressor);
-              decompressor.on("data", (chunk: Buffer) => {
-                chunks.push(chunk);
-                totalLength += chunk.length;
-              });
-              decompressor.on("error", finish);
-              decompressor.on("end", finish);
+              }
+              completedCount++;
+              sendIfReady();
+            };
+            inputStream.on("data", (chunk: Buffer | string) => {
+              bytesRead += Buffer.byteLength(chunk);
+              if (totalSize > 0) {
+                const progress = Math.min(1, bytesRead / totalSize);
+                if (progress - lastProgress > 0.01 || progress >= 1) {
+                  lastProgress = progress;
+                  sendMessage(window, "historical-progress", {
+                    uuid: uuid,
+                    progress: progress
+                  });
+                }
+              }
             });
+            inputStream.on("error", () => finish(true));
+            inputStream.pipe(decompressor);
+            decompressor.on("data", (chunk: Buffer) => {
+              chunks.push(chunk);
+              totalLength += chunk.length;
+            });
+            decompressor.on("error", () => finish(false));
+            decompressor.on("end", () => finish(false));
           });
         } else {
           // Normal log, open normally

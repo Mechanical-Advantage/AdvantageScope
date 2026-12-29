@@ -7,16 +7,40 @@
 
 import { XzReadableStream } from "xz-decompress";
 
+const CHUNK_SIZE = 64 * 1024;
+
 /**
  * Decompresses XZ data.
  */
 self.onmessage = async (event: MessageEvent) => {
   const { id, payload } = event.data as { id: number; payload: Uint8Array };
 
+  const totalSize = payload.byteLength;
+  let readOffset = 0;
+  let lastProgress = 0;
+  const compressedStream = new ReadableStream<Uint8Array>({
+    pull(controller) {
+      if (readOffset >= totalSize) {
+        controller.close();
+        return;
+      }
+      const end = Math.min(readOffset + CHUNK_SIZE, totalSize);
+      controller.enqueue(payload.subarray(readOffset, end));
+      readOffset = end;
+      if (totalSize > 0) {
+        const progress = readOffset / totalSize;
+        if (progress - lastProgress > 0.01 || progress >= 1) {
+          lastProgress = progress;
+          self.postMessage({ id: id, progress: progress });
+        }
+      }
+    }
+  });
+
   const chunks: Uint8Array[] = [];
   let totalLength = 0;
   try {
-    const reader = new XzReadableStream(new Blob([payload as BlobPart]).stream()).getReader();
+    const reader = new XzReadableStream(compressedStream).getReader();
     while (true) {
       const { done, value } = await reader.read();
       if (done) break;

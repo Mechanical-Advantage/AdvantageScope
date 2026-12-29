@@ -817,7 +817,12 @@ async function handleHubMessage(message: NamedMessage) {
         let array = new Uint8Array(buffer);
         let error: string | null = null;
         if (extension === "wpilogxz") {
-          array = await WorkerManager.request("bundles/xzWorker.js", array);
+          array = await WorkerManager.request("bundles/xzWorker.js", array, (progress) => {
+            sendMessage(hubPort, "historical-progress", {
+              uuid: uuid,
+              progress: progress
+            });
+          });
           if (array.length === 0) error = window.t("main.logs.decompressFailed");
         }
 
@@ -841,7 +846,12 @@ async function handleHubMessage(message: NamedMessage) {
             uuid: uuid
           });
         } else if (extension === "wpilogxz") {
-          const decompressed = await WorkerManager.request("bundles/xzWorker.js", message.data.data);
+          const decompressed = await WorkerManager.request("bundles/xzWorker.js", message.data.data, (progress) => {
+            sendMessage(hubPort, "historical-progress", {
+              uuid: uuid,
+              progress: progress
+            });
+          });
           sendMessage(hubPort, "historical-data", {
             files: [decompressed],
             error: decompressed.length === 0 ? window.t("main.logs.decompressFailed") : null,

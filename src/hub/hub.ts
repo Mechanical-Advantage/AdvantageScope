@@ -778,6 +778,12 @@ async function handleMainMessage(message: NamedMessage) {
       });
       break;
 
+    case "historical-progress":
+      historicalSources.forEach((entry) => {
+        entry.source.handleProgressMessage(message.data);
+      });
+      break;
+
     case "live-data":
       if (liveSource !== null) {
         liveSource.handleMainMessage(message.data);

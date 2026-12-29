@@ -45,10 +45,16 @@ export class HistoricalDataSource {
     ".dsevents": "dsLogWorker.js"
   };
 
+  private static readonly READ_PROGRESS_MAX = 0.6;
+  private static readonly INDEX_MOCK_PROGRESS_MAX = 0.9;
+  private static readonly INDEX_MOCK_PROGRESS_SPEED = 10;
+
   private path = "";
   private keyPrefix = "";
-  private mockProgress: number = 0;
+  private readProgress: number = 0;
+  private readProgressStart: number | null = null;
   private mockProgressActive = true;
+  private mockProgressId = 0;
   private status: HistoricalDataSourceStatus = HistoricalDataSourceStatus.Waiting;
   private statusCallback: ((status: HistoricalDataSourceStatus) => void) | null = null;
   private progressCallback: ((progress: number) => void) | null = null;
@@ -103,18 +109,7 @@ export class HistoricalDataSource {
 
     this.fieldRequestInterval = window.setInterval(() => this.updateFieldRequest(), 50);
 
-    let startTime = new Date().getTime();
-    let sendMockProgress = () => {
-      if (this.mockProgressActive) {
-        let time = (new Date().getTime() - startTime) / 1000;
-        this.mockProgress = calcMockProgress(time);
-        if (this.progressCallback !== null) {
-          this.progressCallback(this.mockProgress);
-        }
-        window.requestAnimationFrame(sendMockProgress);
-      }
-    };
-    window.requestAnimationFrame(sendMockProgress);
+    this.startMockProgress(0, HistoricalDataSource.READ_PROGRESS_MAX);
   }
 
   /**
@@ -152,13 +147,26 @@ export class HistoricalDataSource {
     this.fieldRequestInterval = window.setInterval(() => this.updateFieldRequest(), 50);
 
     // Start mock progress updates
-    let startTime = new Date().getTime();
-    let sendMockProgress = () => {
-      if (this.mockProgressActive) {
-        let time = (new Date().getTime() - startTime) / 1000;
-        this.mockProgress = calcMockProgress(time);
+    this.startMockProgress(0, HistoricalDataSource.READ_PROGRESS_MAX);
+  }
+
+  /** Starts mock progress updates from startValue asymptotically approaching maxValue. */
+  private startMockProgress(startValue: number, maxValue: number, speed = 1) {
+    if (maxValue <= startValue) return;
+    this.mockProgressActive = true;
+    const mockId = ++this.mockProgressId;
+    const startTime = new Date().getTime();
+    const sendMockProgress = () => {
+      if (
+        this.mockProgressActive &&
+        this.mockProgressId === mockId &&
+        (this.status === HistoricalDataSourceStatus.Reading ||
+          this.status === HistoricalDataSourceStatus.DecodingInitial)
+      ) {
+        let time = ((new Date().getTime() - startTime) / 1000) * speed;
+        this.readProgress = startValue + calcMockProgress(time, maxValue - startValue);
         if (this.progressCallback !== null) {
-          this.progressCallback(this.mockProgress);
+          this.progressCallback(this.readProgress);
         }
         window.requestAnimationFrame(sendMockProgress);
       }
@@ -192,6 +200,35 @@ export class HistoricalDataSource {
     return fields;
   }
 
+  /** Processes a read/decompression progress message from the main process. */
+  handleProgressMessage(message: { uuid: string; progress: number }) {
+    if (message.uuid !== this.UUID) {
+      this.childSources.forEach((child) => child.handleProgressMessage(message));
+      return;
+    }
+
+    if (this.status !== HistoricalDataSourceStatus.Reading) return;
+    if (this.readProgressStart === null) {
+      this.readProgressStart = this.readProgress;
+      this.mockProgressActive = false;
+    }
+    this.readProgress = scaleValue(
+      message.progress,
+      [0, 1],
+      [this.readProgressStart, HistoricalDataSource.READ_PROGRESS_MAX]
+    );
+    if (this.progressCallback !== null) {
+      this.progressCallback(this.readProgress);
+    }
+    if (message.progress >= 1) {
+      this.startMockProgress(
+        this.readProgress,
+        HistoricalDataSource.INDEX_MOCK_PROGRESS_MAX,
+        HistoricalDataSource.INDEX_MOCK_PROGRESS_SPEED
+      );
+    }
+  }
+
   /** Processes a message from the main process. */
   handleMainMessage(message: any) {
     if (message.uuid !== this.UUID) {
@@ -208,6 +245,15 @@ export class HistoricalDataSource {
     if (fileContents.every((buffer) => buffer === null)) {
       this.setStatus(HistoricalDataSourceStatus.Error);
       return;
+    }
+
+    // Resume mock progress until first worker message
+    if (!this.mockProgressActive) {
+      this.startMockProgress(
+        this.readProgress,
+        HistoricalDataSource.INDEX_MOCK_PROGRESS_MAX,
+        HistoricalDataSource.INDEX_MOCK_PROGRESS_SPEED
+      );
     }
 
     // Make worker
@@ -239,7 +285,7 @@ export class HistoricalDataSource {
         case "progress":
           this.mockProgressActive = false;
           if (this.progressCallback !== null) {
-            this.progressCallback(scaleValue(message.value, [0, 1], [this.mockProgress, 1]));
+            this.progressCallback(scaleValue(message.value, [0, 1], [this.readProgress, 1]));
           }
           return; // Exit immediately
 
