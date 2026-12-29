@@ -62,6 +62,7 @@ function getValueAt<T>(field: LogField | null | undefined, timestamp: number, fa
  *
  * Commands v3 history is normalized into ordinary typed log fields under the scheduler root:
  * - `runningCount` (Number): Number of currently running commands.
+ * - `lastTimeMs` (Number): Scheduler run time in milliseconds, updated on every snapshot.
  * - `slots/<n>/active` (Boolean): Whether the slot currently holds a running command.
  * - `slots/<n>/id` (Number): Unique command run ID while active, or `-1` when idle.
  * - `slots/<n>/name` (String): Command name.
@@ -69,6 +70,8 @@ function getValueAt<T>(field: LogField | null | undefined, timestamp: number, fa
  * - `slots/<n>/requirements` (StringArray): Names of required mechanisms.
  * - `slots/<n>/depth` (Number): Depth in the command hierarchy (`0` for roots).
  * - `slots/<n>/isDefaultCommand` (Boolean): Whether the command is a default command.
+ * - `slots/<n>/lastTimeMs` (Number): Time of the command's most recent run in milliseconds, updated on every snapshot while active.
+ * - `slots/<n>/totalTimeMs` (Number): Total accumulated run time of the command in milliseconds, updated on every snapshot while active.
  *
  * ### Performance Characteristics
  *
@@ -253,7 +256,19 @@ export class CommandsV3Normalizer {
       });
     }
 
-    // 4. Record the current running command count (deduplicated automatically by LogField)
+    // 4. Record timing for every running command, since these values change on each snapshot
+    running.forEach((cmd) => {
+      const active = state.activeCommands.get(cmd.id);
+      if (active === undefined) return;
+      const slotPrefix = `${key}/slots/${active.slot}`;
+      log.putNumber(`${slotPrefix}/lastTimeMs`, timestamp, cmd.lastTimeMs ?? 0);
+      log.putNumber(`${slotPrefix}/totalTimeMs`, timestamp, cmd.totalTimeMs ?? 0);
+    });
+
+    // 5. Record the scheduler's own run time, since it changes on each snapshot
+    log.putNumber(`${key}/lastTimeMs`, timestamp, proto.lastTimeMs ?? 0);
+
+    // 6. Record the current running command count (deduplicated automatically by LogField)
     log.putNumber(`${key}/runningCount`, timestamp, state.activeCommands.size);
   }
 
@@ -264,8 +279,11 @@ export class CommandsV3Normalizer {
   private rebuildSchedulerSubtree(log: Log, key: string, protoDecoder: ProtoDecoder) {
     // Delete any existing generated subtree fields
     const runningCountKey = `${key}/runningCount`;
+    const lastTimeKey = `${key}/lastTimeMs`;
     const slotsPrefix = `${key}/slots/`;
-    const keysToDelete = log.getFieldKeys().filter((k) => k === runningCountKey || k.startsWith(slotsPrefix));
+    const keysToDelete = log
+      .getFieldKeys()
+      .filter((k) => k === runningCountKey || k === lastTimeKey || k.startsWith(slotsPrefix));
     keysToDelete.forEach((k) => log.deleteField(k));
 
     this.reset(key);
