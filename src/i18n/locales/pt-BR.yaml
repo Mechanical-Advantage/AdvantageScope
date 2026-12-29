@@ -37,7 +37,7 @@ download:
   alertSavedSkipped_one: "{{count}} novo log salvo ({{skipped}} ignorados) em <u>{{path}}</u>"
   alertSavedSkipped_other: "{{count}} novos logs salvos ({{skipped}} ignorados) em <u>{{path}}</u>"
   matchPractice: "Treino {{number}}"
-  matchQualification: "Qualificação {{number}}"
+  matchQualification: "Classificatória {{number}}"
   matchPlayoff: "Playoff {{number}}"
   selectedSummary_one: "{{count}} log selecionado {{size}}"
   selectedSummary_other: "{{count}} logs selecionados {{size}}"
@@ -191,7 +191,7 @@ unitConversion:
   extraFactorInputTitle: "Inserir fator de escala personalizado (multiplicador)"
   cancel: "Cancelar"
   confirm: "Confirmar"
-  notAvailable: "ND"
+  notAvailable: "N/D"
   alertError: "Falha ao analisar o fator extra."
 
 uploadAsset:
@@ -541,7 +541,7 @@ hub:
       disabled: "Desabilitado"
       auto: "Autônomo"
       teleop: "Teleoperado"
-      utility: "Utility"
+      utility: "Utilitário"
     types:
       stepped: "Em degraus"
       steppedIntegrated: "Em degraus (Riemann à esquerda)"
@@ -746,7 +746,7 @@ hub:
     value: "Valor"
     real: "Real"
     replay: "Repetição"
-    notAvailable: "ND"
+    notAvailable: "N/D"
 
   console:
     exportLog: "Exportar log do console"
@@ -810,7 +810,7 @@ menu:
     owletDownloadStatus: "Status do download do Owlet..."
     settings: "Configurações..."
     setLanguage: "Definir idioma 🌐"
-    forceEnglishNote: "Substituído pela Driver Station (Forçar inglês)"
+    forceEnglishNote: "Substituído pela Driver Station (Usar inglês)"
     setLiveMode: "Definir modo ao vivo"
     services: "Serviços"
     hide: "Ocultar AdvantageScope"

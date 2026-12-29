@@ -38,7 +38,7 @@ Os campos discretos oferecem três estilos de exibição:
 - **Amostras:** Desenha um traço vertical para cada amostra registrada (traços de altura completa para mudanças de valor e traços menores para valores repetidos), facilitando identificar a cadência de publicação e falhas de envio.
 
 :::tip
-Para sobrepor o modo do robô (autônomo, teleoperado ou utility), clique nos três pontinhos ao lado de "Campos discretos" e selecione `Mostrar modo do robô`.
+Para sobrepor o modo do robô (autônomo, teleoperado ou utilitário), clique nos três pontinhos ao lado de "Campos discretos" e selecione `Mostrar modo do robô`.
 
 <img src="/img/tab-reference/line-graph/line-graph-2.webp" alt="Sobreposição do modo do robô" />
 

@@ -17,7 +17,7 @@ Ao iniciar pela FIRST Driver Station:
 - O AdvantageScope se conecta ao vivo à Driver Station automaticamente e abre com o [layout padrão da Driver Station](#default-layout).
 - Arquivos `.wpilog` salvos pela Driver Station podem ser abertos em `Arquivo` > `Abrir log(s)...`, e arquivos de log externos da Driver Station podem ser abertos arrastando-os e soltando-os sobre a janela.
 - O layout pode ser restaurado aos padrões a qualquer momento em `Guias` > `Redefinir para o layout padrão`.
-- O idioma da interface pode ser alterado em `App` > `Definir idioma`, respeitando automaticamente a opção **Forçar inglês** da Driver Station quando estiver ativada.
+- O idioma da interface pode ser alterado em `App` > `Definir idioma`, respeitando automaticamente a opção **Usar inglês (Force English)** da Driver Station quando estiver ativada.
 
 ## Usando o aplicativo para computador {#desktop-application}
 
