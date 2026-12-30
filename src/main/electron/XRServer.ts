@@ -174,6 +174,8 @@ export namespace XRServer {
 
   export function stop() {
     httpServer?.close();
+    // Closing the server leaves existing connections open, so disconnect clients explicitly
+    wsServer?.clients.forEach((client) => client.terminate());
     wsServer?.close();
     xrSettings = null;
     if (periodicInterval !== null) {
