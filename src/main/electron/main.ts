@@ -1260,6 +1260,74 @@ async function handleHubMessage(window: BrowserWindow, message: NamedMessage) {
       }
       break;
 
+    case "console-field-prompt":
+      {
+        let uuid: string = message.data.uuid;
+        let key: string = message.data.key;
+        let canShowInSidebar: boolean = message.data.canShowInSidebar ?? false;
+        let relatedReplaceKeys: string[] = message.data.relatedReplaceKeys ?? [];
+        let position: [number, number] = message.data.position;
+        const menu = new Menu();
+
+        if (canShowInSidebar) {
+          menu.append(
+            createMenuItem({
+              label: t("menu.sourceList.showInSidebar"),
+              click() {
+                sendMessage(window, "sidebar-jump-to-field", {
+                  key: key,
+                  isTreePath: false
+                });
+              }
+            })
+          );
+        }
+        let respond = (newKey: string) => {
+          sendMessage(window, "console-field-response", {
+            uuid: uuid,
+            key: newKey
+          });
+        };
+        if (relatedReplaceKeys.length === 1) {
+          menu.append(
+            createMenuItem({
+              label: t("menu.sourceList.replaceWithField", { key: relatedReplaceKeys[0] }),
+              click() {
+                respond(relatedReplaceKeys[0]);
+              }
+            })
+          );
+        } else if (relatedReplaceKeys.length > 1) {
+          menu.append(
+            createMenuItem({
+              label: t("menu.sourceList.replaceWithRelated"),
+              submenu: relatedReplaceKeys.map((relatedKey) => {
+                return {
+                  label: relatedKey,
+                  click() {
+                    respond(relatedKey);
+                  }
+                };
+              })
+            })
+          );
+        }
+        if (menu.items.length === 0) {
+          menu.append(
+            createMenuItem({
+              label: t("menu.help.noOptions"),
+              enabled: false
+            })
+          );
+        }
+        menu.popup({
+          window: window,
+          x: Math.round(position[0]),
+          y: Math.round(position[1])
+        });
+      }
+      break;
+
     case "source-list-clear-prompt":
       {
         const clearMenu = new Menu();

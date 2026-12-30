@@ -22,6 +22,7 @@ import Sidebar from "./Sidebar";
 import SourceList from "./SourceList";
 import Tabs from "./Tabs";
 import WorkerManager from "./WorkerManager";
+import ConsoleController from "./controllers/ConsoleController";
 import { HistoricalDataSource, HistoricalDataSourceStatus } from "./dataSources/HistoricalDataSource";
 import { LiveDataSource, LiveDataSourceStatus } from "./dataSources/LiveDataSource";
 import LiveDataTuner from "./dataSources/LiveDataTuner";
@@ -929,6 +930,16 @@ async function handleMainMessage(message: NamedMessage) {
         let keys: string[] = message.data.keys;
         if (uuid in SourceList.relatedPromptCallbacks) {
           SourceList.relatedPromptCallbacks[uuid](action, keys);
+        }
+      }
+      break;
+
+    case "console-field-response":
+      {
+        let uuid: string = message.data.uuid;
+        let key: string = message.data.key;
+        if (uuid in ConsoleController.fieldPromptCallbacks) {
+          ConsoleController.fieldPromptCallbacks[uuid](key);
         }
       }
       break;

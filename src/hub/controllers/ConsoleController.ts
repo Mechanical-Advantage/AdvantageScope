@@ -5,26 +5,36 @@
 // license that can be found in the LICENSE file
 // at the root directory of this project.
 
+import { findKey, getRelatedFieldKeys } from "../../shared/log/LogKeyUtils";
 import { LogFieldIterator } from "../../shared/log/LogUtil";
 import LoggableType from "../../shared/log/LoggableType";
-import { getAkitTimestampKeyForField } from "../../shared/log/RobotState";
+import { CONSOLE_KEYS, getAkitTimestampKeyForField } from "../../shared/log/RobotState";
 import { ConsoleRendererCommand } from "../../shared/renderers/ConsoleRenderer";
 import { createUUID } from "../../shared/util";
 import TabController from "./TabController";
 
 export default class ConsoleController implements TabController {
+  static fieldPromptCallbacks: { [key: string]: (key: string) => void } = {};
+
   UUID = createUUID();
 
   private ROOT: HTMLElement;
   private TABLE_CONTAINER: HTMLElement;
+  private FIELD_HEADER: HTMLElement;
   private DRAG_HIGHLIGHT: HTMLElement;
 
   private field: string | null = null;
+  private autoPopulate = true;
 
   constructor(root: HTMLElement) {
     this.ROOT = root;
     this.TABLE_CONTAINER = root.getElementsByClassName("console-table-container")[0] as HTMLElement;
+    let tableBody = this.TABLE_CONTAINER.firstElementChild?.firstElementChild as HTMLElement;
+    this.FIELD_HEADER = tableBody.firstElementChild?.lastElementChild?.firstElementChild as HTMLElement;
     this.DRAG_HIGHLIGHT = root.getElementsByClassName("console-table-drag-highlight")[0] as HTMLElement;
+
+    // Auto-populate with a known console field if available
+    this.tryAutoPopulate();
 
     // Drag handling
     window.addEventListener("drag-update", (event) => {
@@ -34,40 +44,91 @@ export default class ConsoleController implements TabController {
       let rect = this.TABLE_CONTAINER.getBoundingClientRect();
       let active =
         dragData.x > rect.left && dragData.x < rect.right && dragData.y > rect.top && dragData.y < rect.bottom;
-      let fieldType = window.log.getType(dragData.data.fields[0]);
-      let structuredType = window.log.getStructuredType(dragData.data.fields[0]);
-      let validType =
-        fieldType === LoggableType.String ||
-        ["Console", "ConsoleLineTimestamp", "ErrorInfoTimestamp", "ProgramCrashInfoTimestamp"].includes(
-          structuredType || ""
-        );
+      let validType = this.isValidField(dragData.data.fields[0]);
       this.DRAG_HIGHLIGHT.hidden = true;
       if (active && validType) {
         if (dragData.end) {
           this.field = dragData.data.fields[0];
+          this.autoPopulate = false;
         } else {
           this.DRAG_HIGHLIGHT.hidden = false;
         }
       }
     });
 
+    // Field header context menu
+    this.FIELD_HEADER.addEventListener("contextmenu", (event) => {
+      if (this.field === null) return;
+      let canShowInSidebar = window.log.getFieldKeys().includes(this.field);
+      let relatedReplaceKeys = getRelatedFieldKeys(window.log, this.field).filter((candidate) =>
+        this.isValidField(candidate)
+      );
+      window.sendMainMessage("console-field-prompt", {
+        uuid: this.UUID,
+        key: this.field,
+        canShowInSidebar: canShowInSidebar,
+        relatedReplaceKeys: relatedReplaceKeys,
+        position: [event.clientX, event.clientY]
+      });
+      ConsoleController.fieldPromptCallbacks[this.UUID] = (newKey) => {
+        delete ConsoleController.fieldPromptCallbacks[this.UUID];
+        this.field = newKey;
+        this.autoPopulate = false;
+      };
+    });
+
     // Handle close field event
     this.ROOT.addEventListener("close-field", () => {
       this.field = null;
+      this.autoPopulate = false;
     });
   }
 
+  private tryAutoPopulate(): void {
+    if (!this.autoPopulate || this.field !== null) return;
+    let defaultField = findKey(window.log, CONSOLE_KEYS);
+    if (defaultField !== undefined && this.isValidField(defaultField)) {
+      this.field = defaultField;
+      this.autoPopulate = false;
+    }
+  }
+
+  private isValidField(key: string): boolean {
+    let fieldType = window.log.getType(key);
+    let structuredType = window.log.getStructuredType(key);
+    return (
+      fieldType === LoggableType.String ||
+      ["Console", "ConsoleLineTimestamp", "ErrorInfoTimestamp", "ProgramCrashInfoTimestamp"].includes(
+        structuredType || ""
+      )
+    );
+  }
+
   saveState(): unknown {
-    return this.field;
+    return {
+      field: this.field,
+      autoPopulate: this.autoPopulate
+    };
   }
 
   restoreState(state: unknown): void {
     if (typeof state === "string" || state === null) {
       this.field = state;
+      this.autoPopulate = state === null;
+    } else if (typeof state === "object") {
+      if ("field" in state && (typeof state.field === "string" || state.field === null)) {
+        this.field = state.field;
+      }
+      if ("autoPopulate" in state && typeof state.autoPopulate === "boolean") {
+        this.autoPopulate = state.autoPopulate;
+      }
     }
+    this.tryAutoPopulate();
   }
 
-  refresh(): void {}
+  refresh(): void {
+    this.tryAutoPopulate();
+  }
 
   newAssets(): void {}
 

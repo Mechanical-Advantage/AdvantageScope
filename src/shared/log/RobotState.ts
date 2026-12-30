@@ -117,6 +117,14 @@ export const PROGRAM_START_TIME_KEYS = [
   "/Robot/ProgramStartTime", // DataLog/NT
   "DS:/Dscomm/Control/Robot/ControlData" // FIRST DS
 ];
+export const CONSOLE_KEYS = [
+  "/RealOutputs/Console", // AdvantageKit
+  "NT:/AdvantageKit/RealOutputs/Console", // AdvantageKit
+  "/ReplayOutputs/Console", // AdvantageKit
+  "NT:/AdvantageKit/ReplayOutputs/Console", // AdvantageKit
+  "DS:/Dscomm/Console", // FIRST DS
+  "messages" // DataLogManager
+];
 
 const METADATA_TREE_PATHS = METADATA_KEYS.map(
   (key) =>

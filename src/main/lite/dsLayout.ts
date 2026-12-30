@@ -117,7 +117,10 @@ export function getDefaultDsLayout(): HubState {
         {
           type: TabType.Console,
           title: "",
-          controller: "DS:/Dscomm/Console",
+          controller: {
+            field: "DS:/Dscomm/Console",
+            autoPopulate: false
+          },
           controllerUUID: "2",
           renderer: { highlight: true },
           controlsHeight: 0

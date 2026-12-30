@@ -1522,6 +1522,70 @@ async function handleHubMessage(message: NamedMessage) {
       }
       break;
 
+    case "console-field-prompt":
+      {
+        let uuid: string = message.data.uuid;
+        let key: string = message.data.key;
+        let canShowInSidebar: boolean = message.data.canShowInSidebar ?? false;
+        let relatedReplaceKeys: string[] = message.data.relatedReplaceKeys ?? [];
+        let position: [number, number] = message.data.position;
+        let menuItems: (MenuItem | Submenu | "-")[] = [];
+
+        if (canShowInSidebar) {
+          menuItems.push({
+            content: t("menu.sourceList.showInSidebar"),
+            callback() {
+              sendMessage(hubPort, "sidebar-jump-to-field", {
+                key: key,
+                isTreePath: false
+              });
+            }
+          });
+        }
+        let respond = (newKey: string) => {
+          sendMessage(hubPort, "console-field-response", {
+            uuid: uuid,
+            key: newKey
+          });
+        };
+        if (relatedReplaceKeys.length === 1) {
+          menuItems.push({
+            content: t("menu.sourceList.replaceWithField", { key: relatedReplaceKeys[0] }),
+            callback() {
+              respond(relatedReplaceKeys[0]);
+            }
+          });
+        } else if (relatedReplaceKeys.length > 1) {
+          menuItems.push({
+            content: t("menu.sourceList.replaceWithRelated"),
+            items: relatedReplaceKeys.map((relatedKey) => {
+              return {
+                content: relatedKey,
+                callback() {
+                  respond(relatedKey);
+                }
+              };
+            })
+          });
+        }
+        if (menuItems.length === 0) {
+          menuItems.push({
+            content: t("menu.help.noOptions"),
+            className: "disabled"
+          });
+        }
+        openMenu(
+          {
+            x: Math.round(position[0]),
+            y: Math.round(position[1]),
+            width: 0,
+            height: 0
+          },
+          menuItems
+        );
+      }
+      break;
+
     case "source-list-clear-prompt":
       openMenu(message.data.rect, [
         {
