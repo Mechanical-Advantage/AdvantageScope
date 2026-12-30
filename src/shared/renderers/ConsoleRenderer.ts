@@ -29,9 +29,20 @@ export default class ConsoleRenderer implements TabRenderer {
   private key: string | null = null;
   private keyAvailable = false;
   private lines: { timestamp: number; value: string; isError: boolean; isWarning: boolean }[] = [];
+  private renderedRows: {
+    row: HTMLTableRowElement;
+    timestampCell: HTMLTableCellElement;
+    valueCell: HTMLTableCellElement;
+  }[] = [];
   private renderedTimestamps: number[] = [];
-  private renderedValues: string[] = [];
   private renderedRawValues: string[] = [];
+  private renderedIsError: boolean[] = [];
+  private renderedIsWarning: boolean[] = [];
+  private renderedDisplayOffset: number | null = null;
+  private renderedIsStartAt0: boolean | null = null;
+  private renderedHighlightActive: boolean | null = null;
+  private selectedRow: HTMLTableRowElement | null = null;
+  private hoveredRow: HTMLTableRowElement | null = null;
   private lastFilter: string = "";
   private lastScrollPosition: number | null = null;
   private selectionMode: SelectionMode = SelectionMode.Idle;
@@ -170,9 +181,23 @@ export default class ConsoleRenderer implements TabRenderer {
 
   render(command: ConsoleRendererCommand): void {
     // Update selection state
+    let wasLocked = this.selectionMode === SelectionMode.Locked;
     this.selectionMode = command.selectionMode;
     this.selectedTime = command.selectedTime;
     this.hoveredTime = command.hoveredTime;
+
+    // Read scroll position before mutating DOM to avoid forced layout
+    let unlockedByScroll = false;
+    if (this.selectionMode === SelectionMode.Locked) {
+      if (this.lastScrollPosition !== null && this.TABLE_CONTAINER.scrollTop < this.lastScrollPosition) {
+        window.selection.unlock();
+        this.selectionMode = SelectionMode.Idle;
+        this.lastScrollPosition = null;
+        unlockedByScroll = true;
+      }
+    } else {
+      this.lastScrollPosition = null;
+    }
 
     // Check if data changed
     let dataChanged = command.lines.length !== this.lines.length;
@@ -196,12 +221,14 @@ export default class ConsoleRenderer implements TabRenderer {
     this.lastDisplayOffset = command.displayOffset;
     this.lastIsStartAt0 = isStartAt0;
 
+    let didUpdateData = false;
     if (command.key !== this.key || command.keyAvailable !== this.keyAvailable || dataChanged || formatChanged) {
       this.key = command.key;
       this.keyAvailable = command.keyAvailable;
       this.lines = command.lines;
       this.displayOffset = command.displayOffset;
       this.updateData();
+      didUpdateData = true;
     }
 
     // Update highlights
@@ -215,17 +242,17 @@ export default class ConsoleRenderer implements TabRenderer {
     if (isStartAt0) {
       placeholderText = t("units.relativeValue", { value: placeholderText });
     }
-    this.JUMP_INPUT.placeholder = placeholderText;
+    if (this.JUMP_INPUT.placeholder !== placeholderText) {
+      this.JUMP_INPUT.placeholder = placeholderText;
+    }
 
     // Scroll to bottom if locked
-    if (this.selectionMode === SelectionMode.Locked) {
-      if (this.lastScrollPosition !== null && this.TABLE_CONTAINER.scrollTop < this.lastScrollPosition) {
-        window.selection.unlock();
-      } else {
+    if (this.selectionMode === SelectionMode.Locked && !unlockedByScroll) {
+      if (didUpdateData || !wasLocked) {
         this.TABLE_CONTAINER.scrollTop = this.TABLE_CONTAINER.scrollHeight - this.TABLE_CONTAINER.clientHeight;
+        this.lastScrollPosition = this.TABLE_CONTAINER.scrollTop;
       }
     }
-    this.lastScrollPosition = this.TABLE_CONTAINER.scrollTop;
   }
 
   /** Updates the field text and data. */
@@ -271,127 +298,142 @@ export default class ConsoleRenderer implements TabRenderer {
     }
 
     // Clear extra rows
-    while (this.TABLE_BODY.children.length - 1 > lines.length) {
-      this.TABLE_BODY.removeChild(this.TABLE_BODY.lastElementChild!);
+    while (this.renderedRows.length > lines.length) {
+      let removed = this.renderedRows.pop()!;
+      this.TABLE_BODY.removeChild(removed.row);
+      if (this.selectedRow === removed.row) this.selectedRow = null;
+      if (this.hoveredRow === removed.row) this.hoveredRow = null;
     }
 
     // Add new rows
-    while (this.TABLE_BODY.children.length - 1 < lines.length) {
-      let row = document.createElement("tr");
-      this.TABLE_BODY.appendChild(row);
-      let timestampCell = document.createElement("td");
-      row.appendChild(timestampCell);
-      let valueCell = document.createElement("td");
-      row.appendChild(valueCell);
+    if (this.renderedRows.length < lines.length) {
+      let fragment = document.createDocumentFragment();
+      while (this.renderedRows.length < lines.length) {
+        let row = document.createElement("tr");
+        let timestampCell = document.createElement("td");
+        row.appendChild(timestampCell);
+        let valueCell = document.createElement("td");
+        row.appendChild(valueCell);
+        fragment.appendChild(row);
+        this.renderedRows.push({ row, timestampCell, valueCell });
 
-      // Bind selection controls
-      row.addEventListener("mouseenter", () => {
-        let rowIndex = Array.from(this.TABLE_BODY.children).indexOf(row);
-        window.selection.setHoveredTime(this.renderedTimestamps[rowIndex - 1]);
-      });
-      row.addEventListener("mouseleave", () => {
-        window.selection.setHoveredTime(null);
-      });
-      row.addEventListener("click", () => {
-        let rowIndex = Array.from(this.TABLE_BODY.children).indexOf(row);
-        window.selection.setSelectedTime(this.renderedTimestamps[rowIndex - 1]);
-      });
-      row.addEventListener("contextmenu", () => {
-        window.selection.goIdle();
-      });
+        // Bind selection controls
+        row.addEventListener("mouseenter", () => {
+          let rowIndex = Array.from(this.TABLE_BODY.children).indexOf(row);
+          window.selection.setHoveredTime(this.renderedTimestamps[rowIndex - 1]);
+        });
+        row.addEventListener("mouseleave", () => {
+          window.selection.setHoveredTime(null);
+        });
+        row.addEventListener("click", () => {
+          let rowIndex = Array.from(this.TABLE_BODY.children).indexOf(row);
+          window.selection.setSelectedTime(this.renderedTimestamps[rowIndex - 1]);
+        });
+        row.addEventListener("contextmenu", () => {
+          window.selection.goIdle();
+        });
+      }
+      this.TABLE_BODY.appendChild(fragment);
     }
 
     // Update values
-    for (let i = 0; i < lines.length; i++) {
-      let value = lines[i].value;
-      let timestamp = lines[i].timestamp;
+    let highlightActive = this.HIGHLIGHT_BUTTON.classList.contains("active");
+    let timestampFormatChanged =
+      this.renderedDisplayOffset !== this.displayOffset || this.renderedIsStartAt0 !== isStartAt0;
+    let filterChanged = this.lastFilter !== filter;
+    let highlightChanged = this.renderedHighlightActive !== highlightActive;
+    let prevLength = this.renderedTimestamps.length;
 
-      // Format value
-      let valueFormatted: string;
-      if (
-        this.lastFilter === filter &&
-        i < this.renderedRawValues.length &&
-        this.renderedRawValues[i] === value &&
-        this.renderedTimestamps[i] === timestamp
-      ) {
-        valueFormatted = this.renderedValues[i];
-      } else {
-        valueFormatted = this.formatValue(value, this.FILTER_INPUT.value);
+    for (let i = 0; i < lines.length; i++) {
+      let line = lines[i];
+      let value = line.value;
+      let timestamp = line.timestamp;
+      let isNewRow = i >= prevLength;
+
+      let timestampChanged = isNewRow || timestampFormatChanged || this.renderedTimestamps[i] !== timestamp;
+      let valueChanged = isNewRow || filterChanged || this.renderedRawValues[i] !== value;
+      let errorWarningChanged =
+        isNewRow ||
+        highlightChanged ||
+        this.renderedIsError[i] !== line.isError ||
+        this.renderedIsWarning[i] !== line.isWarning;
+
+      if (!timestampChanged && !valueChanged && !errorWarningChanged) {
+        continue;
       }
+
+      let rowEntry = this.renderedRows[i];
 
       // Update highlight
-      let row = this.TABLE_BODY.children[i + 1];
-      if (this.HIGHLIGHT_BUTTON.classList.contains("active")) {
-        if (lines[i].isError) {
-          row.classList.add("error");
-        } else {
-          row.classList.remove("error");
-        }
-        if (lines[i].isWarning) {
-          row.classList.add("warning");
-        } else {
-          row.classList.remove("warning");
-        }
-      } else {
-        row.classList.remove("error");
-        row.classList.remove("warning");
+      if (errorWarningChanged) {
+        rowEntry.row.classList.toggle("error", highlightActive && line.isError);
+        rowEntry.row.classList.toggle("warning", highlightActive && line.isWarning);
+        this.renderedIsError[i] = line.isError;
+        this.renderedIsWarning[i] = line.isWarning;
       }
 
-      // Check if value has changed
-      let hasChanged = false;
-      if (i >= this.renderedTimestamps.length) {
-        hasChanged = true; // New row
-        this.renderedValues.push(valueFormatted);
-        this.renderedRawValues.push(value);
-      } else if (this.renderedTimestamps[i] !== timestamp || this.renderedValues[i] !== valueFormatted) {
-        hasChanged = true; // Data has changed
-        this.renderedValues[i] = valueFormatted;
+      // Update timestamp cell
+      if (timestampChanged) {
+        let displayTime = timestamp + this.displayOffset;
+        let text = formatTimeWithMS(displayTime);
+        if (isStartAt0) {
+          text = t("units.relativeValue", { value: text });
+        }
+        rowEntry.timestampCell.textContent = text;
+        this.renderedTimestamps[i] = timestamp;
+      }
+
+      // Update value cell
+      if (valueChanged) {
+        let valueFormatted = this.formatValue(value, this.FILTER_INPUT.value);
+        rowEntry.valueCell.innerHTML = valueFormatted;
         this.renderedRawValues[i] = value;
       }
-
-      // Update cell contents
-      let displayTime = timestamp + this.displayOffset;
-      let text = formatTimeWithMS(displayTime);
-      if (isStartAt0) {
-        text = t("units.relativeValue", { value: text });
-      }
-      if ((row.children[0] as HTMLElement).textContent !== text) {
-        (row.children[0] as HTMLElement).textContent = text;
-      }
-      if (hasChanged) {
-        (row.children[1] as HTMLElement).innerHTML = valueFormatted;
-      }
     }
-    this.renderedTimestamps = lines.map((l) => l.timestamp);
-    this.renderedRawValues = lines.map((l) => l.value);
+
+    this.renderedTimestamps.length = lines.length;
+    this.renderedRawValues.length = lines.length;
+    this.renderedIsError.length = lines.length;
+    this.renderedIsWarning.length = lines.length;
     this.lastFilter = filter;
+    this.renderedDisplayOffset = this.displayOffset;
+    this.renderedIsStartAt0 = isStartAt0;
+    this.renderedHighlightActive = highlightActive;
   }
 
   /** Updates highlighted times (selected & hovered). */
   private updateHighlights() {
-    if (this.renderedTimestamps.length === 0) return;
-    let highlight = (time: number | null, className: string) => {
-      Array.from(this.TABLE_BODY.children).forEach((row) => row.classList.remove(className));
-      if (time) {
-        let target = upperBound(this.renderedTimestamps, time);
-        if (target < 1) target = 1; // Use the first timestamp (0 is the header cell, so the indexes of console cells start at 1)
-        this.TABLE_BODY.children[target].classList.add(className);
-      }
+    let getTargetRow = (time: number | null): HTMLTableRowElement | null => {
+      if (!time || this.renderedTimestamps.length === 0) return null;
+      let target = upperBound(this.renderedTimestamps, time);
+      if (target < 1) target = 1; // Use the first timestamp (0 is the header cell, so the indexes of console cells start at 1)
+      return this.renderedRows[target - 1]?.row ?? null;
     };
+
+    let targetSelected: HTMLTableRowElement | null = null;
+    let targetHovered: HTMLTableRowElement | null = null;
     switch (this.selectionMode) {
       case SelectionMode.Idle:
-        highlight(null, "selected");
-        highlight(this.hoveredTime, "hovered");
+        targetHovered = getTargetRow(this.hoveredTime);
         break;
       case SelectionMode.Static:
       case SelectionMode.Playback:
-        highlight(this.selectedTime, "selected");
-        highlight(this.hoveredTime, "hovered");
+        targetSelected = getTargetRow(this.selectedTime);
+        targetHovered = getTargetRow(this.hoveredTime);
         break;
       case SelectionMode.Locked:
-        Array.from(this.TABLE_BODY.children).forEach((row) => row.classList.remove("selected"));
-        Array.from(this.TABLE_BODY.children).forEach((row) => row.classList.remove("hovered"));
         break;
+    }
+
+    if (this.selectedRow !== targetSelected) {
+      this.selectedRow?.classList.remove("selected");
+      targetSelected?.classList.add("selected");
+      this.selectedRow = targetSelected;
+    }
+    if (this.hoveredRow !== targetHovered) {
+      this.hoveredRow?.classList.remove("hovered");
+      targetHovered?.classList.add("hovered");
+      this.hoveredRow = targetHovered;
     }
   }
 

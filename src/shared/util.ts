@@ -150,13 +150,15 @@ export function cleanFloat(float: number) {
   return output;
 }
 
+const timeWithMSFormatter = new Intl.NumberFormat(undefined, {
+  useGrouping: false,
+  minimumFractionDigits: 3,
+  maximumFractionDigits: 3
+});
+
 /** Formats a time with milliseconds using three decimal places. */
 export function formatTimeWithMS(time: number): string {
-  return time.toLocaleString(undefined, {
-    useGrouping: false,
-    minimumFractionDigits: 3,
-    maximumFractionDigits: 3
-  });
+  return timeWithMSFormatter.format(time);
 }
 
 /** Formats a number according to the current locale. */
