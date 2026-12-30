@@ -64,6 +64,30 @@ export const PastelColors_Dark: string[] = [
   "#783543"
 ];
 
+/**
+ * Returns the color for a state based on the field color. The first state is neutral so that the
+ * other states stand out, and the rest are shades of the field color.
+ *
+ * @param fieldColor The hex color of the field in the format "#??????"
+ * @param index The index of the state in the field, by order of first appearance
+ * @param darkMode Whether the application is in dark mode
+ */
+export function getStateColor(fieldColor: string, index: number, darkMode: boolean): string {
+  if (index === 0) return darkMode ? "#3a414b" : "#e1e6eb";
+  const lightnessOptions = darkMode ? [65, 42, 84] : [50, 30, 74];
+  const hueShiftOptions = [0, 30, -30];
+  const hslVal = hex.hsl(fieldColor.slice(1));
+  hslVal[0] = (hslVal[0] + hueShiftOptions[Math.floor((index - 1) / 3) % 3] + 360) % 360;
+  hslVal[2] = lightnessOptions[(index - 1) % 3];
+  return "#" + hsl.hex(hslVal);
+}
+
+/** Returns black or white, whichever is easier to read on top of the hex color. */
+export function getTextColor(backgroundColor: string): string {
+  const [red, green, blue] = hex.rgb(backgroundColor.slice(1));
+  return red * 0.299 + green * 0.587 + blue * 0.114 > 140 ? "#000000" : "#ffffff";
+}
+
 const DARK_MIN_LIGHTNESS = 65;
 const LIGHT_MAX_LIGHTNESS = 45;
 

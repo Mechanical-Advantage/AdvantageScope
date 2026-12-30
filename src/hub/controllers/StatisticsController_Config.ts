@@ -36,6 +36,22 @@ const StatisticsController_Config: SourceListConfig = {
       previewType: null
     },
     {
+      key: "states",
+      symbol: "conversionpath",
+      showInTypeName: true,
+      color: "color",
+      sourceTypes: ["Boolean", "String"],
+      showDocs: true,
+      options: [
+        {
+          key: "color",
+          showInTypeName: false,
+          values: GraphColors
+        }
+      ],
+      previewType: null
+    },
+    {
       key: "reference",
       symbol: "anchor",
       showInTypeName: true,

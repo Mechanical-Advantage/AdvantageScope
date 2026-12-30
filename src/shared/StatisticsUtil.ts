@@ -5,11 +5,12 @@
 // license that can be found in the LICENSE file
 // at the root directory of this project.
 
-import { LogValueSetNumber } from "./log/LogValueSets";
+import { LogValueSetAny, LogValueSetNumber } from "./log/LogValueSets";
 import { StatisticsRendererCommand_Stats } from "./renderers/StatisticsRenderer";
 import { upperBound } from "./util";
 
 export type WeightedSample = { value: number; weight: number };
+export type StateStatistics = { state: string; duration: number; entries: number };
 
 /** Collects exact piecewise-constant `(value, duration)` segments over `validRanges`. */
 export function collectTimeWeighted(
@@ -100,6 +101,35 @@ export function collectPerSample(
     }
   }
   return result;
+}
+
+/**
+ * Computes the total duration and number of entries for each state over `validRanges`, sorted by
+ * duration. A state that is already active when a range starts counts as an entry, but a state that
+ * stays active between two ranges is only counted once.
+ */
+export function computeStateStatistics(data: LogValueSetAny, validRanges: [number, number][]): StateStatistics[] {
+  const result = new Map<string, StateStatistics>();
+  let lastIndex = -1;
+  validRanges.forEach(([rangeStart, rangeEnd]) => {
+    for (let i = Math.max(0, upperBound(data.timestamps, rangeStart) - 1); i < data.timestamps.length; i++) {
+      const start = Math.max(rangeStart, data.timestamps[i]);
+      const end = i + 1 < data.timestamps.length ? Math.min(rangeEnd, data.timestamps[i + 1]) : rangeEnd;
+      if (start >= rangeEnd) break;
+      if (end <= start) continue;
+
+      const state = String(data.values[i]);
+      let stats = result.get(state);
+      if (stats === undefined) {
+        stats = { state: state, duration: 0, entries: 0 };
+        result.set(state, stats);
+      }
+      stats.duration += end - start;
+      if (i !== lastIndex) stats.entries++;
+      lastIndex = i;
+    }
+  });
+  return [...result.values()].sort((a, b) => b.duration - a.duration);
 }
 
 /**

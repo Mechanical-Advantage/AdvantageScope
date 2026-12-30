@@ -6,7 +6,12 @@
 // at the root directory of this project.
 
 import { SourceListItemState, SourceListState } from "../../shared/SourceListConfig";
-import { collectPerSample, collectTimeWeighted, computeWeightedStatistics } from "../../shared/StatisticsUtil";
+import {
+  collectPerSample,
+  collectTimeWeighted,
+  computeStateStatistics,
+  computeWeightedStatistics
+} from "../../shared/StatisticsUtil";
 import { getRobotStateRanges } from "../../shared/log/RobotState";
 import { StatisticsRendererCommand } from "../../shared/renderers/StatisticsRenderer";
 import { arraysEqual, cleanFloat, createUUID } from "../../shared/util";
@@ -30,7 +35,8 @@ export default class StatisticsController implements TabController {
     changeCounter: 0,
     bins: [],
     stepSize: 1,
-    fields: []
+    fields: [],
+    stateFields: []
   };
   private shouldUpdate = true;
   private lastSourceStr = "";
@@ -203,6 +209,7 @@ export default class StatisticsController implements TabController {
 
       // Get fields
       let fields: StatisticsRendererCommand["fields"] = [];
+      let stateFields: StatisticsRendererCommand["stateFields"] = [];
       let sources = this.sourceList.getState(true);
       for (let i = 0; i < sources.length; i++) {
         let source = sources[i];
@@ -273,6 +280,15 @@ export default class StatisticsController implements TabController {
         // Add fields based on type
         if (source.type === "independent") {
           addField(source);
+        } else if (source.type === "states") {
+          const data = window.log.getRange(source.logKey, -Infinity, Infinity);
+          if (data !== undefined) {
+            stateFields.push({
+              title: source.alias ?? source.logKey,
+              color: source.options.color,
+              states: computeStateStatistics(data, validRanges)
+            });
+          }
         } else {
           children.forEach((child) => {
             addField(child, source);
@@ -285,7 +301,8 @@ export default class StatisticsController implements TabController {
         changeCounter: this.command.changeCounter + 1,
         bins: bins,
         stepSize: step,
-        fields: fields
+        fields: fields,
+        stateFields: stateFields
       };
     }
 

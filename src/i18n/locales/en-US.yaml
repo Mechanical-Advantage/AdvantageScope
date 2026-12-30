@@ -541,6 +541,9 @@ hub:
     helpScrollToZoom: "Scroll to zoom" # Help text explaining that the user should scroll up and down to zoom in on the line graph
     helpPinchToZoom: "Pinch to zoom" # Help text explaining that the user should pinch to zoom in on the line graph
     helpDragToPan: "Drag to pan" # Help text explaining that the user should drag left and right to pan the line graph
+    stateTimeRange: "{{start}} to {{end}}" # Start time and end time of the state under the cursor
+    stateTimeRangeActive: "{{start}} to end of log" # Same as above, for a state that is still active when the log ends
+    stateDuration: "Duration: {{duration}}" # How long the state under the cursor lasted
     # Labels used when annotating the line graph with the current robot mode
     robotMode:
       disabled: "Disabled" # Label for disabled mode
@@ -555,6 +558,7 @@ hub:
       points: "Points" # Points graph type
       pointsIntegrated: "Points (Trapezoidal)" # Points graph type shown in context menu when integration filter is active
       stripes: "Stripes" # Stripes graph type
+      states: "States" # States discrete graph type, where each value has its own shade
       graph: "Graph" # Graph type
       samples: "Samples" # Samples discrete graph type
       alerts: "Alerts" # Alerts graph type
@@ -624,8 +628,16 @@ hub:
       percentile90: "90th Percentile" # 90th Percentile metric name
       percentile95: "95th Percentile" # 95th Percentile metric name
       percentile99: "99th Percentile" # 99th Percentile metric name
+    states:
+      state: "State" # Column header for the name of each state
+      duration: "Time (s)" # Column header for the total time spent in each state
+      percent: "Percent" # Column header for the percent of time spent in each state
+      entries: "Entries" # Column header for the number of times each state was entered
+      hidden_one: "{{count}} more state" # Shown below the table when one state doesn't fit
+      hidden_other: "{{count}} more states" # Shown below the table when multiple states don't fit
     types:
       independent: "Independent" # Independent statistics type
+      states: "States" # States statistics type, showing the time spent in each state
       reference: "Reference" # Reference statistics type
       relativeError: "Relative Error" # Relative error statistics type
       absoluteError: "Absolute Error" # Absolute error statistics type
