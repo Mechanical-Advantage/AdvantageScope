@@ -37,7 +37,7 @@ AdvantageScope integreert nauw met het nieuwe [_FIRST_ Driver Station](https://d
 
 - [AdvantageScope Lite](/more-features/advantagescope-lite) is rechtstreeks toegankelijk vanuit het instellingenmenu van het _FIRST_ Driver Station om WPILOG-bestanden van het DS te analyseren.
 - Gebruik de desktopapp om realtime wedstrijdstatus, communicatiestatistieken, batterijspanning en joystickinvoer te streamen vanaf een lokaal Driver Station zonder enige configuratie.
-- Wanneer je een `.wpilog`-bestand van het Driver Station op de desktop opent, vraagt AdvantageScope om een speciaal venster te openen met vooraf geconfigureerde tabbladen voor console-uitvoer, communicatiestatistieken, stroomverbruik, CPU-gebruik en joysticks ([documentatie](/overview/log-files#driver-station-layout)). Deze indeling wordt ook standaard gebruikt in AdvantageScope Lite voor het Driver Station.
+- Wanneer je live verbindt met het Driver Station of een `.wpilog`-bestand van het Driver Station op de desktop opent, vraagt AdvantageScope of je een speciaal venster wilt gebruiken met vooraf geconfigureerde tabbladen voor console-uitvoer, communicatiestatistieken, stroomverbruik, CPU-gebruik en joysticks ([documentatie](/overview/log-files#driver-station-layout)). Deze indeling wordt ook standaard gebruikt in AdvantageScope Lite voor het Driver Station.
 - Bekijk consolelogs van het Driver Station op het tabblad 💬 [Console](/tab-reference/console) met automatische markering van waarschuwingen/fouten en volledige ondersteuning voor [ANSI-escape-sequenties](/tab-reference/console#ansi-formatting) (kleuren en tekststijlen).
 
 <img src="/img/tutorials/taking-control-1.webp" alt="AdvantageScope Lite openen vanuit het FIRST Driver Station" />

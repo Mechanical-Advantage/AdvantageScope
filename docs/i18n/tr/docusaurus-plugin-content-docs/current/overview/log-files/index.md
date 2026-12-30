@@ -40,7 +40,7 @@ Birleştirilmiş loglardaki (veya replay loglarındaki) eşleşen alanları hız
 
 AdvantageScope, genel bakış metrikleri, konsol çıktısı, güç, iletişim, sistem kaynakları, CAN veri yolu kullanımı, joystickler ve istatistikler için önceden yapılandırılmış sekmelerle _FIRST_ Driver Station'dan gelen logları ve canlı verileri görüntülemek üzere tasarlanmış yerleşik bir düzen içerir. Her sekmenin ayrıntılı açıklaması için [_FIRST_ Driver Station](/more-features/driver-station) sayfasına bakın.
 
-Masaüstünde _FIRST_ Driver Station tarafından oluşturulan bir WPILOG dosyasını açtığınızda, AdvantageScope logu Driver Station düzenini kullanarak ayrı bir pencerede açmak isteyip istemediğinizi sorar. Herhangi bir pencere `Dosya` > `DS düzenine sıfırla` seçeneğine tıklanarak da manuel olarak bu düzene geçirilebilir. _FIRST_ Driver Station için [AdvantageScope Lite](/more-features/advantagescope-lite)'ta bu düzen varsayılan olarak kullanılır (ve `Sekmeler` > `Varsayılan düzene sıfırla` seçeneğine tıklanarak geri yüklenebilir).
+Masaüstünde _FIRST_ Driver Station'a canlı bağlandığınızda veya oluşturduğu bir WPILOG dosyasını açtığınızda, AdvantageScope Driver Station düzenine sahip ayrı bir pencere kullanmak isteyip istemediğinizi sorar. Herhangi bir pencere `Dosya` > `DS düzenine sıfırla` seçeneğine tıklanarak da manuel olarak bu düzene geçirilebilir. _FIRST_ Driver Station için [AdvantageScope Lite](/more-features/advantagescope-lite)'ta bu düzen varsayılan olarak kullanılır (ve `Sekmeler` > `Varsayılan düzene sıfırla` seçeneğine tıklanarak geri yüklenebilir).
 
 ## Robottan indirme {#downloading-from-the-robot}
 

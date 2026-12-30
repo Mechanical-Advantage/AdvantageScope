@@ -37,7 +37,7 @@ AdvantageScope se integrează strâns cu noua [_FIRST_ Driver Station](https://d
 
 - [AdvantageScope Lite](/more-features/advantagescope-lite) este accesibil direct din meniul de setări al _FIRST_ Driver Station pentru a analiza fișierele WPILOG produse de DS.
 - Folosește aplicația desktop pentru a transmite în timp real starea meciului, metricile de comunicare, tensiunea bateriei și intrările de la joystick-uri dintr-un Driver Station local fără nicio configurare.
-- Deschiderea unui fișier `.wpilog` al Driver Station pe desktop îți propune să deschizi o fereastră dedicată preconfigurată cu file pentru ieșirea din consolă, metrici de comunicare, alimentare, utilizare CPU și joystick-uri ([documentație](/overview/log-files#driver-station-layout)). Acest aranjament este folosit implicit și în AdvantageScope Lite pentru Driver Station.
+- Conectarea în timp real la Driver Station sau deschiderea unui fișier `.wpilog` al Driver Station pe desktop îți propune să folosești o fereastră dedicată preconfigurată cu file pentru ieșirea din consolă, metrici de comunicare, alimentare, utilizare CPU și joystick-uri ([documentație](/overview/log-files#driver-station-layout)). Acest aranjament este folosit implicit și în AdvantageScope Lite pentru Driver Station.
 - Vizualizează logurile de consolă ale Driver Station pe fila 💬 [Consolă](/tab-reference/console) cu evidențiere automată a avertismentelor/erorilor și suport complet pentru [secvențele escape ANSI](/tab-reference/console#ansi-formatting) (culori și stiluri de text).
 
 <img src="/img/tutorials/taking-control-1.webp" alt="Deschiderea AdvantageScope Lite din FIRST Driver Station" />

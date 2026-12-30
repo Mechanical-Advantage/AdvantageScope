@@ -2639,8 +2639,8 @@ function setupMenu() {
           accelerator: "CmdOrCtrl+Alt+Shift+K",
           click(_, baseWindow) {
             const window = baseWindow as BrowserWindow | undefined;
-            if (window === undefined || !hubWindows.includes(window)) return;
-            sendMessage(window, "start-live", "ds");
+            const sourceWindow = window !== undefined && hubWindows.includes(window) ? window : null;
+            connectDsSmart(sourceWindow);
           }
         },
         {
@@ -4156,9 +4156,74 @@ function isDsWindow(window: BrowserWindow): boolean {
   return signature(state.tabs.tabs) === signature(getDefaultDsLayout().tabs.tabs as any[]);
 }
 
-function createDsWindow(files: string[]) {
+function createDsWindow(onReady: (window: BrowserWindow) => void) {
   const window = createHubWindow(undefined, getDefaultDsLayout());
-  window.webContents.once("dom-ready", () => sendMessage(window, "open-files", { files: files, merge: false }));
+  window.webContents.once("dom-ready", () => onReady(window));
+}
+
+/**
+ * Routes a Driver Station action (opening a DS log or connecting live to the DS)
+ * to a new or existing window while recommending a DS layout.
+ */
+function routeToDsWindow(
+  sourceWindow: BrowserWindow | null,
+  onTarget: (window: BrowserWindow) => void,
+  strings: {
+    title: string;
+    message: string;
+    detail: string;
+    inDsWindow: string;
+    inNewWindow: string;
+    inThisWindow: string;
+  }
+) {
+  const hubAlive = (window: BrowserWindow | null): window is BrowserWindow =>
+    window !== null && !window.isDestroyed() && hubWindows.includes(window);
+  if (sourceWindow !== null && !hubAlive(sourceWindow)) sourceWindow = null;
+
+  const dsWindow = hubWindows.find((window) => hubAlive(window) && isDsWindow(window));
+
+  if (sourceWindow === null && !hubWindows.some(hubAlive)) {
+    createDsWindow(onTarget);
+    return;
+  }
+  if (sourceWindow !== null && isDsWindow(sourceWindow)) {
+    onTarget(sourceWindow);
+    return;
+  }
+
+  const buttons: string[] = [];
+  const actions: (() => void)[] = [];
+  if (dsWindow !== undefined) {
+    const target = dsWindow;
+    buttons.push(strings.inDsWindow);
+    actions.push(() => {
+      target.focus();
+      onTarget(target);
+    });
+  } else {
+    buttons.push(strings.inNewWindow);
+    actions.push(() => createDsWindow(onTarget));
+  }
+  if (sourceWindow !== null) {
+    const source = sourceWindow;
+    buttons.push(strings.inThisWindow);
+    actions.push(() => onTarget(source));
+  }
+  buttons.push(t("main.buttons.cancel"));
+  const options = {
+    type: "question" as const,
+    title: strings.title,
+    message: strings.message,
+    detail: strings.detail,
+    buttons: buttons,
+    defaultId: 0,
+    cancelId: buttons.length - 1,
+    icon: WINDOW_ICON
+  };
+  const result =
+    sourceWindow !== null ? dialog.showMessageBoxSync(sourceWindow, options) : dialog.showMessageBoxSync(options);
+  if (result < actions.length) actions[result]();
 }
 
 /**
@@ -4180,49 +4245,28 @@ function openFilesSmart(files: string[], sourceWindow: BrowserWindow | null) {
     return;
   }
 
-  const dsWindow = hubWindows.find((window) => hubAlive(window) && isDsWindow(window));
-
-  if (sourceWindow === null && !hubWindows.some(hubAlive)) {
-    createDsWindow(files);
-    return;
-  }
-  if (sourceWindow !== null && isDsWindow(sourceWindow)) {
-    sendMessage(sourceWindow, "open-files", { files: files, merge: false });
-    return;
-  }
-
-  const buttons: string[] = [];
-  const actions: (() => void)[] = [];
-  if (dsWindow !== undefined) {
-    const target = dsWindow;
-    buttons.push(t("main.logs.openDsInDsWindow"));
-    actions.push(() => {
-      target.focus();
-      sendMessage(target, "open-files", { files: files, merge: false });
-    });
-  } else {
-    buttons.push(t("main.logs.openDsInNewWindow"));
-    actions.push(() => createDsWindow(files));
-  }
-  if (sourceWindow !== null) {
-    const source = sourceWindow;
-    buttons.push(t("main.logs.openDsInThisWindow"));
-    actions.push(() => sendMessage(source, "open-files", { files: files, merge: false }));
-  }
-  buttons.push(t("main.buttons.cancel"));
-  const options = {
-    type: "question" as const,
+  routeToDsWindow(sourceWindow, (window) => sendMessage(window, "open-files", { files: files, merge: false }), {
     title: t("main.logs.openDsLogTitle"),
     message: t("main.logs.openDsLogQuery"),
     detail: t("main.logs.openDsLogDetail"),
-    buttons: buttons,
-    defaultId: 0,
-    cancelId: buttons.length - 1,
-    icon: WINDOW_ICON
-  };
-  const result =
-    sourceWindow !== null ? dialog.showMessageBoxSync(sourceWindow, options) : dialog.showMessageBoxSync(options);
-  if (result < actions.length) actions[result]();
+    inDsWindow: t("main.logs.openDsInDsWindow"),
+    inNewWindow: t("main.logs.openDsInNewWindow"),
+    inThisWindow: t("main.logs.openDsInThisWindow")
+  });
+}
+
+/**
+ * Connects live to the Driver Station, recommending a DS layout.
+ */
+function connectDsSmart(sourceWindow: BrowserWindow | null) {
+  routeToDsWindow(sourceWindow, (window) => sendMessage(window, "start-live", "ds"), {
+    title: t("main.logs.connectDsTitle"),
+    message: t("main.logs.connectDsQuery"),
+    detail: t("main.logs.openDsLogDetail"),
+    inDsWindow: t("main.logs.connectDsInDsWindow"),
+    inNewWindow: t("main.logs.connectDsInNewWindow"),
+    inThisWindow: t("main.logs.connectDsInThisWindow")
+  });
 }
 
 // APPLICATION EVENTS

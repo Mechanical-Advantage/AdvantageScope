@@ -37,7 +37,7 @@ AdvantageScope integrates closely with the new [_FIRST_ Driver Station](https://
 
 - [AdvantageScope Lite](/more-features/advantagescope-lite) is accessible directly from the _FIRST_ Driver Station settings menu to analyze WPILOG files produced by the DS.
 - Use the desktop app to stream real-time match state, comms metrics, battery voltage, and joystick inputs from a local Driver Station with zero configuration.
-- Opening a Driver Station `.wpilog` file on desktop prompts to open a dedicated window pre-configured with tabs for console output, communication metrics, power, CPU usage, and joysticks ([docs](/overview/log-files#driver-station-layout)). This layout is also used by default in AdvantageScope Lite for the Driver Station.
+- Connecting live to the Driver Station or opening a Driver Station `.wpilog` file on desktop prompts to use a dedicated window pre-configured with tabs for console output, communication metrics, power, CPU usage, and joysticks ([docs](/overview/log-files#driver-station-layout)). This layout is also used by default in AdvantageScope Lite for the Driver Station.
 - View Driver Station console logs on the 💬 [Console](/tab-reference/console) tab with automatic warning/error highlighting and full support for [ANSI escape sequences](/tab-reference/console#ansi-formatting) (colors and text styles).
 
 <img src="/img/tutorials/taking-control-1.webp" alt="Opening AdvantageScope Lite from the FIRST Driver Station" />

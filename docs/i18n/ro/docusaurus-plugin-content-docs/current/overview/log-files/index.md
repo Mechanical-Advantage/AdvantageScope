@@ -40,7 +40,7 @@ Pentru a compara rapid câmpurile corespondente între loguri combinate (sau log
 
 AdvantageScope include un aranjament integrat conceput pentru vizualizarea logurilor și a datelor în timp real de la _FIRST_ Driver Station, cu file preconfigurate pentru metrici de prezentare generală, ieșirea din consolă, alimentare, comunicare, resurse de sistem, utilizarea magistralei CAN, joystick-uri și statistici. Consultă pagina [_FIRST_ Driver Station](/more-features/driver-station) pentru o prezentare completă a fiecărei file.
 
-Când deschizi un fișier WPILOG generat de _FIRST_ Driver Station pe desktop, AdvantageScope te întreabă dacă dorești să deschizi logul într-o fereastră separată folosind aranjamentul Driver Station. Orice fereastră poate fi comutată manual la acest aranjament dând clic pe `Fișier` > `Resetează la aranjamentul DS`. În [AdvantageScope Lite](/more-features/advantagescope-lite) pentru _FIRST_ Driver Station, acest aranjament este folosit implicit (și poate fi restaurat dând clic pe `Fișier` > `Resetează la aranjamentul implicit`).
+Când te conectezi în timp real la _FIRST_ Driver Station sau deschizi un fișier WPILOG generat de acesta pe desktop, AdvantageScope te întreabă dacă vrei să folosești o fereastră separată cu aranjamentul Driver Station. Orice fereastră poate fi comutată manual la acest aranjament dând clic pe `Fișier` > `Resetează la aranjamentul DS`. În [AdvantageScope Lite](/more-features/advantagescope-lite) pentru _FIRST_ Driver Station, acest aranjament este folosit implicit (și poate fi restaurat dând clic pe `Fișier` > `Resetează la aranjamentul implicit`).
 
 ## Descărcarea de pe robot {#downloading-from-the-robot}
 

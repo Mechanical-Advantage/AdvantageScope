@@ -25,7 +25,7 @@ Wanneer je AdvantageScope start vanuit het _FIRST_ Driver Station:
 De desktopapplicatie van AdvantageScope biedt volledige ondersteuning voor zowel live Driver Station-gegevens als opgeslagen Driver Station-logbestanden:
 
 - Wanneer je op dezelfde computer werkt als het _FIRST_ Driver Station, klik je op `Bestand` > `Verbinden met Driver Station` (of druk je op `Ctrl+Option+Shift+K` op macOS / `Ctrl+Alt+Shift+K` op Windows/Linux) om zonder configuratie live DS-diagnostiek te streamen.
-- Wanneer je een `.wpilog`-bestand opent dat is opgenomen door het _FIRST_ Driver Station, wordt automatisch gevraagd of je het wilt openen in een apart venster met de standaard Driver Station-indeling (of een bestaand venster met DS-indeling wilt hergebruiken).
+- Wanneer je live verbindt met het _FIRST_ Driver Station of een `.wpilog`-bestand opent dat het heeft opgenomen, wordt automatisch gevraagd of je een apart venster met de standaard Driver Station-indeling wilt gebruiken (of een bestaand venster met DS-indeling wilt hergebruiken).
 - Je kunt elk desktopvenster handmatig overschakelen naar de Driver Station-indeling via `Bestand` > `Resetten naar DS-indeling`.
 - Driver Station-logbestanden kunnen worden samengevoegd met `.wpilog`-bestanden van de robot via `Bestand` > `Nieuw(e) logbestand(en) toevoegen...` met automatische tijdstempeluitlijning, zodat je robottelemetrie rechtstreeks kunt vergelijken met netwerkmetingen, batterijspanning of FMS-gebeurtenissen. Bekijk de tutorial 🕹️ [De controle nemen](/tutorials/taking-control) voor een stap-voor-stapuitleg.
 

@@ -37,7 +37,7 @@ sidebar_position: 2
 
 - يمكن الوصول إلى [AdvantageScope Lite](/more-features/advantagescope-lite) مباشرة من قائمة إعدادات _FIRST_ Driver Station لتحليل ملفات WPILOG التي ينتجها DS.
 - استخدم تطبيق سطح المكتب لبث حالة المباراة ومقاييس الاتصال وجهد البطارية ومدخلات أذرع التحكم في الوقت الفعلي من Driver Station محلي دون أي إعداد.
-- عند فتح ملف `.wpilog` الخاص بـ Driver Station على سطح المكتب، يقترح AdvantageScope فتح نافذة مخصصة مهيأة مسبقًا بعلامات تبويب لمخرجات وحدة التحكم ومقاييس الاتصال والطاقة واستخدام المعالج وأذرع التحكم ([الوثائق](/overview/log-files#driver-station-layout)). ويُستخدم هذا التخطيط افتراضيًا أيضًا في AdvantageScope Lite لـ Driver Station.
+- عند الاتصال المباشر بمحطة السائق أو فتح ملف `.wpilog` الخاص بـ Driver Station على سطح المكتب، يقترح AdvantageScope استخدام نافذة مخصصة مهيأة مسبقًا بعلامات تبويب لمخرجات وحدة التحكم ومقاييس الاتصال والطاقة واستخدام المعالج وأذرع التحكم ([الوثائق](/overview/log-files#driver-station-layout)). ويُستخدم هذا التخطيط افتراضيًا أيضًا في AdvantageScope Lite لـ Driver Station.
 - اعرض سجلات وحدة تحكم Driver Station في علامة تبويب 💬 [وحدة التحكم](/tab-reference/console) مع تمييز تلقائي للتحذيرات والأخطاء ودعم كامل لـ [تسلسلات هروب ANSI](/tab-reference/console#ansi-formatting) (الألوان وأنماط النص).
 
 <img src="/img/tutorials/taking-control-1.webp" alt="فتح AdvantageScope Lite من FIRST Driver Station" />

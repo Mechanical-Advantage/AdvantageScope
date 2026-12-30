@@ -37,7 +37,7 @@ AdvantageScope, maç tanılamasını kolaylaştırmak için yeni [_FIRST_ Driver
 
 - DS tarafından üretilen WPILOG dosyalarını analiz etmek için _FIRST_ Driver Station ayarlar menüsünden doğrudan [AdvantageScope Lite](/more-features/advantagescope-lite)'a erişilebilir.
 - Yerel bir Driver Station'dan gerçek zamanlı maç durumunu, iletişim metriklerini, akü voltajını ve joystick girişlerini sıfır yapılandırmayla aktarmak için masaüstü uygulamasını kullanın.
-- Masaüstünde bir Driver Station `.wpilog` dosyasını açtığınızda, konsol çıktısı, iletişim metrikleri, güç, CPU kullanımı ve joystickler için önceden yapılandırılmış sekmelerle ayrı bir pencere açmanız önerilir ([belgeler](/overview/log-files#driver-station-layout)). Bu düzen, Driver Station için AdvantageScope Lite'ta da varsayılan olarak kullanılır.
+- Masaüstünde Driver Station'a canlı bağlandığınızda veya bir Driver Station `.wpilog` dosyasını açtığınızda, konsol çıktısı, iletişim metrikleri, güç, CPU kullanımı ve joystickler için önceden yapılandırılmış sekmelerle ayrı bir pencere kullanmanız önerilir ([belgeler](/overview/log-files#driver-station-layout)). Bu düzen, Driver Station için AdvantageScope Lite'ta da varsayılan olarak kullanılır.
 - Otomatik uyarı/hata vurgulama ve [ANSI kaçış dizileri](/tab-reference/console#ansi-formatting) (renkler ve metin stilleri) için tam destekle Driver Station konsol loglarını 💬 [Konsol](/tab-reference/console) sekmesinde görüntüleyin.
 
 <img src="/img/tutorials/taking-control-1.webp" alt="FIRST Driver Station'dan AdvantageScope Lite'ı açma" />

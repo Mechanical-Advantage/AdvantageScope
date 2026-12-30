@@ -40,7 +40,7 @@ Wil je snel overeenkomende velden uit samengevoegde logs (of replaylogs) vergeli
 
 AdvantageScope bevat een ingebouwde indeling die is ontworpen voor het bekijken van logbestanden en live-data van het _FIRST_ Driver Station, met vooraf geconfigureerde tabbladen voor overzichtsstatistieken, console-uitvoer, voeding, communicatie, systeembronnen, CAN-busgebruik, joysticks en statistieken. Bekijk de pagina [_FIRST_ Driver Station](/more-features/driver-station) voor een volledig overzicht van elk tabblad.
 
-Wanneer je op de desktop een WPILOG-bestand opent dat door het _FIRST_ Driver Station is gegenereerd, vraagt AdvantageScope of je het logbestand wilt openen in een apart venster met de Driver Station-indeling. Je kunt elk venster ook handmatig naar deze indeling overschakelen door te klikken op `Bestand` > `Resetten naar DS-indeling`. In [AdvantageScope Lite](/more-features/advantagescope-lite) voor het _FIRST_ Driver Station wordt deze indeling standaard gebruikt (en kan deze worden hersteld via `Tabbladen` > `Standaardindeling herstellen`).
+Wanneer je op de desktop live verbindt met het _FIRST_ Driver Station of een WPILOG-bestand opent dat het heeft gegenereerd, vraagt AdvantageScope of je een apart venster met de Driver Station-indeling wilt gebruiken. Je kunt elk venster ook handmatig naar deze indeling overschakelen door te klikken op `Bestand` > `Resetten naar DS-indeling`. In [AdvantageScope Lite](/more-features/advantagescope-lite) voor het _FIRST_ Driver Station wordt deze indeling standaard gebruikt (en kan deze worden hersteld via `Tabbladen` > `Standaardindeling herstellen`).
 
 ## Downloaden vanaf de robot {#downloading-from-the-robot}
 

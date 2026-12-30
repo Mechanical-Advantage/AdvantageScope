@@ -40,7 +40,7 @@ _הממשק בתמונה מוצג באנגלית._
 
 AdvantageScope כוללת פריסה מובנית המיועדת לצפייה ביומנים ובנתונים חיים מתוך _FIRST_ Driver Station, עם כרטיסיות מוגדרות מראש עבור מדדי סקירה כללית, פלט מסוף, חשמל, תקשורת, משאבי מערכת, ניצולת אפיק CAN, ג'ויסטיקים וסטטיסטיקה. לפירוט מלא של כל כרטיסייה, עיינו בעמוד [_FIRST_ Driver Station](/more-features/driver-station).
 
-בעת פתיחת קובץ WPILOG שנוצר על ידי _FIRST_ Driver Station בגרסת שולחן העבודה, AdvantageScope מציעה לפתוח את היומן בחלון נפרד באמצעות פריסת ה-Driver Station. אפשר גם להעביר כל חלון לפריסה זו ידנית על ידי לחיצה על `קובץ` > `איפוס לפריסת DS`. ב-[AdvantageScope Lite](/more-features/advantagescope-lite) עבור _FIRST_ Driver Station, פריסה זו משמשת כברירת מחדל (וניתן לשחזר אותה בלחיצה על `כרטיסיות` > `איפוס לפריסת ברירת המחדל`).
+בעת התחברות חיה ל-_FIRST_ Driver Station או פתיחת קובץ WPILOG שנוצר על ידו בגרסת שולחן העבודה, AdvantageScope מציעה להשתמש בחלון נפרד עם פריסת ה-Driver Station. אפשר גם להעביר כל חלון לפריסה זו ידנית על ידי לחיצה על `קובץ` > `איפוס לפריסת DS`. ב-[AdvantageScope Lite](/more-features/advantagescope-lite) עבור _FIRST_ Driver Station, פריסה זו משמשת כברירת מחדל (וניתן לשחזר אותה בלחיצה על `כרטיסיות` > `איפוס לפריסת ברירת המחדל`).
 
 ## הורדה מהרובוט {#downloading-from-the-robot}
 

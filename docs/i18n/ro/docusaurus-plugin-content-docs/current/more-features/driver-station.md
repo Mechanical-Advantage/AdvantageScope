@@ -25,7 +25,7 @@ Când îl lansezi din _FIRST_ Driver Station:
 Aplicația desktop AdvantageScope oferă suport complet atât pentru date live de la Driver Station, cât și pentru loguri salvate de Driver Station:
 
 - Când rulezi pe același computer ca _FIRST_ Driver Station, dă clic pe `Fișier` > `Conectează-te la Driver Station` (sau apasă `Ctrl+Option+Shift+K` pe macOS / `Ctrl+Alt+Shift+K` pe Windows/Linux) pentru a primi diagnostice DS live fără nicio configurare.
-- Deschiderea unui fișier `.wpilog` înregistrat de _FIRST_ Driver Station te întreabă automat dacă vrei să îl deschizi într-o fereastră dedicată cu aranjamentul implicit Driver Station (sau să reutilizezi o fereastră existentă cu aranjament DS).
+- Conectarea în timp real la _FIRST_ Driver Station sau deschiderea unui fișier `.wpilog` înregistrat de acesta te întreabă automat dacă vrei să folosești o fereastră dedicată cu aranjamentul implicit Driver Station (sau să reutilizezi o fereastră existentă cu aranjament DS).
 - Orice fereastră desktop poate fi comutată manual la aranjamentul Driver Station din `Fișier` > `Resetează la aranjamentul DS`.
 - Logurile Driver Station pot fi combinate cu fișiere `.wpilog` de pe robot prin `Fișier` > `Adaugă log(uri) noi...` cu aliniere automată a marcajelor de timp, permițându-ți să compari telemetria de pe robot direct cu metricile de rețea, tensiunea bateriei sau evenimentele FMS. Consultă tutorialul 🕹️ [Preluarea controlului](/tutorials/taking-control) pentru un ghid pas cu pas.
 

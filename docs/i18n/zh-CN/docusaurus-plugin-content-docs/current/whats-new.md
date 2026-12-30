@@ -37,7 +37,7 @@ AdvantageScope 与全新 [_FIRST_ Driver Station](https://docs.wpilib.org/en/sta
 
 - 可直接从 _FIRST_ Driver Station 设置菜单打开 [AdvantageScope Lite](/more-features/advantagescope-lite)，分析由 DS 生成的 WPILOG 文件。
 - 使用桌面应用无需任何配置即可从本地操控站实时串流比赛状态、通信指标、电池电压和控制器输入。
-- 在桌面端打开操控站 `.wpilog` 文件时，系统会提示是否在一个预配置好的独立窗口中打开，其中包含控制台输出、通信指标、电源、CPU 使用率和控制器选项卡（[文档](/overview/log-files#driver-station-layout)）。该布局也是 _FIRST_ Driver Station 中 AdvantageScope Lite 的默认布局。
+- 在桌面端实时连接到操控站或打开操控站 `.wpilog` 文件时，系统会提示是否使用一个预配置好的独立窗口，其中包含控制台输出、通信指标、电源、CPU 使用率和控制器选项卡（[文档](/overview/log-files#driver-station-layout)）。该布局也是 _FIRST_ Driver Station 中 AdvantageScope Lite 的默认布局。
 - 在 💬 [控制台](/tab-reference/console)选项卡中查看操控站控制台日志，支持自动高亮显示警告/错误，并完整支持 [ANSI 转义序列](/tab-reference/console#ansi-formatting)（颜色和文本样式）。
 
 <img src="/img/tutorials/taking-control-1.webp" alt="从 FIRST Driver Station 打开 AdvantageScope Lite" />

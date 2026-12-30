@@ -40,7 +40,7 @@ _上图所示为英文界面。_
 
 AdvantageScope 内置了一套专为查看 _FIRST_ 操控站（_FIRST_ Driver Station）日志与实时数据而设计的布局，预配置了概览指标、控制台输出、电源、通信、系统资源、CAN 总线利用率、控制器和统计等选项卡。有关各选项卡的完整说明，请参阅 [_FIRST_ 操控站](/more-features/driver-station) 页面。
 
-在桌面端打开由 _FIRST_ 操控站生成的 WPILOG 文件时，AdvantageScope 会询问是否使用操控站布局在新窗口中打开该日志。你也可以随时点击 `文件` > `重置为 DS 布局`，手动将任意窗口切换为该布局。在 _FIRST_ 操控站内置的 [AdvantageScope Lite](/more-features/advantagescope-lite) 中，默认即使用该布局（点击 `选项卡` > `重置为默认布局` 即可恢复）。
+在桌面端实时连接到 _FIRST_ 操控站或打开其生成的 WPILOG 文件时，AdvantageScope 会询问是否使用带有操控站布局的独立窗口。你也可以随时点击 `文件` > `重置为 DS 布局`，手动将任意窗口切换为该布局。在 _FIRST_ 操控站内置的 [AdvantageScope Lite](/more-features/advantagescope-lite) 中，默认即使用该布局（点击 `选项卡` > `重置为默认布局` 即可恢复）。
 
 ## 从机器人下载 {#downloading-from-the-robot}
 

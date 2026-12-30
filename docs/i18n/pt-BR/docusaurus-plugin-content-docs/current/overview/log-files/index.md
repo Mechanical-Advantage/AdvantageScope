@@ -40,7 +40,7 @@ Para comparar rapidamente campos correspondentes entre logs mesclados (ou logs d
 
 O AdvantageScope inclui um layout integrado projetado para visualizar logs e dados ao vivo da _FIRST_ Driver Station, com guias pré-configuradas para métricas de visão geral, saída do console, energia, comunicação, recursos do sistema, utilização do barramento CAN, joysticks e estatísticas. Consulte a página [_FIRST_ Driver Station](/more-features/driver-station) para ver o detalhamento completo de cada guia.
 
-Ao abrir um arquivo WPILOG gerado pela _FIRST_ Driver Station no desktop, o AdvantageScope pergunta se você deseja abrir o log em uma janela separada usando o layout da Driver Station. Qualquer janela também pode ser alternada para esse layout manualmente clicando em `Arquivo` > `Redefinir para o layout da DS`. No [AdvantageScope Lite](/more-features/advantagescope-lite) para a _FIRST_ Driver Station, esse layout é usado por padrão (e pode ser restaurado clicando em `Guias` > `Redefinir para o layout padrão`).
+Ao conectar ao vivo à _FIRST_ Driver Station ou abrir um arquivo WPILOG gerado por ela no desktop, o AdvantageScope pergunta se você deseja usar uma janela separada com o layout da Driver Station. Qualquer janela também pode ser alternada para esse layout manualmente clicando em `Arquivo` > `Redefinir para o layout da DS`. No [AdvantageScope Lite](/more-features/advantagescope-lite) para a _FIRST_ Driver Station, esse layout é usado por padrão (e pode ser restaurado clicando em `Guias` > `Redefinir para o layout padrão`).
 
 ## Baixando do robô {#downloading-from-the-robot}
 

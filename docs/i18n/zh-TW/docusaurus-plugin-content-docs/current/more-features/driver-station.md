@@ -25,7 +25,7 @@ AdvantageScope 與 [*FIRST*® 駕駛站 (_FIRST_ Driver Station)](https://docs.w
 AdvantageScope 桌面應用程式完整支援駕駛站即時資料與已儲存的駕駛站日誌：
 
 - 與 _FIRST_ 駕駛站執行於同一台電腦時，點擊 `檔案` > `連線到駕駛站`（或在 macOS 上按 `Ctrl+Option+Shift+K` / 在 Windows 與 Linux 上按 `Ctrl+Alt+Shift+K`），無須任何設定即可即時接收 DS 診斷資料。
-- 開啟由 _FIRST_ 駕駛站錄製的 `.wpilog` 檔案時，程式會自動詢問是否要使用預設駕駛站佈局在獨立視窗中開啟（或重複使用現有的 DS 佈局視窗）。
+- 即時連線到 _FIRST_ 駕駛站或開啟其錄製的 `.wpilog` 檔案時，程式會自動詢問是否要使用具有預設駕駛站佈局的獨立視窗（或重複使用現有的 DS 佈局視窗）。
 - 任何桌面視窗都可以透過 `檔案` > `重設為 DS 佈局` 手動切換為駕駛站佈局。
 - 透過 `檔案` > `新增日誌...` 可將駕駛站日誌與機器人上的 `.wpilog` 檔案合併，並自動對齊時間戳記，讓你直接將機器人遙測資料與網路指標、電池電壓或 FMS 事件進行對照。詳細操作請參閱 🕹️ [掌握控制](/tutorials/taking-control) 教學。
 

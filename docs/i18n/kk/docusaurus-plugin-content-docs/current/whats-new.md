@@ -37,7 +37,7 @@ AdvantageScope матч диагностикасын жеңілдету үшін
 
 - DS жасаған WPILOG файлдарын талдау үшін [AdvantageScope Lite](/more-features/advantagescope-lite) нұсқасына тікелей _FIRST_ Driver Station параметрлер мәзірінен кіруге болады.
 - Ешқандай баптаусыз жергілікті Driver Station қолданбасынан нақты уақыттағы матч күйін, байланыс көрсеткіштерін, батарея кернеуін және джойстик кірістерін трансляциялау үшін жұмыс үстелі қолданбасын пайдаланыңыз.
-- Компьютерде Driver Station `.wpilog` файлын ашқан кезде, AdvantageScope консоль шығысы, байланыс көрсеткіштері, қуат, ОПҚ жүктемесі және джойстиктерге арналған алдын ала бапталған қойындылары бар бөлек терезені ашуды ұсынады ([құжаттама](/overview/log-files#driver-station-layout)). Бұл орналасу Driver Station-ға арналған AdvantageScope Lite нұсқасында да әдепкі бойынша қолданылады.
+- Компьютерде Driver Station қолданбасына тікелей қосылғанда немесе Driver Station `.wpilog` файлын ашқан кезде, AdvantageScope консоль шығысы, байланыс көрсеткіштері, қуат, ОПҚ жүктемесі және джойстиктерге арналған алдын ала бапталған қойындылары бар бөлек терезені пайдалануды ұсынады ([құжаттама](/overview/log-files#driver-station-layout)). Бұл орналасу Driver Station қолданбасына арналған AdvantageScope Lite нұсқасында да әдепкі бойынша қолданылады.
 - Driver Station консоль журналдарын ескертулер/қателерді автоматты түрде бөлектеу және [ANSI басқару тізбектерін](/tab-reference/console#ansi-formatting) (түстер мен мәтін стильдерін) толық қолдау арқылы 💬 [Консоль](/tab-reference/console) қойындысында қараңыз.
 
 <img src="/img/tutorials/taking-control-1.webp" alt="FIRST Driver Station ішінен AdvantageScope Lite қолданбасын ашу" />

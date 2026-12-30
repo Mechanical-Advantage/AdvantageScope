@@ -25,7 +25,7 @@ Lorsque vous lancez AdvantageScope depuis la console de pilotage _FIRST_ :
 L'application de bureau d'AdvantageScope prend entièrement en charge les données en direct ainsi que les journaux enregistrés de la console de pilotage :
 
 - Lorsque vous utilisez AdvantageScope sur le même ordinateur que la console de pilotage _FIRST_, cliquez sur `Fichier` > `Se connecter à la console de pilotage` (ou appuyez sur `Ctrl+Option+Maj+K` sur macOS / `Ctrl+Alt+Maj+K` sur Windows/Linux) pour recevoir en direct les diagnostics de la DS sans aucune configuration.
-- L'ouverture d'un fichier `.wpilog` enregistré par la console de pilotage _FIRST_ vous propose automatiquement de l'ouvrir dans une fenêtre dédiée utilisant la disposition par défaut de la console de pilotage (ou de réutiliser une fenêtre existante dotée de cette disposition).
+- La connexion en direct à la console de pilotage _FIRST_ ou l'ouverture d'un fichier `.wpilog` qu'elle a enregistré vous propose automatiquement d'utiliser une fenêtre dédiée dotée de la disposition par défaut de la console de pilotage (ou de réutiliser une fenêtre existante dotée de cette disposition).
 - Toute fenêtre de bureau peut être basculée manuellement vers la disposition de la console de pilotage via `Fichier` > `Rétablir la disposition DS`.
 - Les journaux de la console de pilotage peuvent être fusionnés avec des fichiers `.wpilog` du robot via `Fichier` > `Ajouter de nouveaux journaux...` avec alignement automatique des horodatages, ce qui vous permet de comparer directement la télémétrie du robot aux métriques réseau, à la tension de la batterie ou aux événements FMS. Consultez le tutoriel 🕹️ [Prendre le contrôle](/tutorials/taking-control) pour un guide étape par étape.
 

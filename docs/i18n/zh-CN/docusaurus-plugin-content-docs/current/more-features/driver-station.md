@@ -25,7 +25,7 @@ AdvantageScope 与 [*FIRST*® 操控站 (_FIRST_ Driver Station)](https://docs.w
 AdvantageScope 桌面应用完整支持操控站实时数据与已保存的操控站日志：
 
 - 与 _FIRST_ 操控站运行在同一台电脑上时，点击 `文件` > `连接到操控站`（或在 macOS 上按 `Ctrl+Option+Shift+K` / 在 Windows 和 Linux 上按 `Ctrl+Alt+Shift+K`），无需任何配置即可实时接收 DS 诊断数据。
-- 打开 _FIRST_ 操控站录制的 `.wpilog` 文件时，应用会自动提示你使用默认操控站布局在独立窗口中打开（或复用已有的 DS 布局窗口）。
+- 实时连接到 _FIRST_ 操控站或打开其录制的 `.wpilog` 文件时，应用会自动提示你使用带有默认操控站布局的独立窗口（或复用已有的 DS 布局窗口）。
 - 任意桌面窗口均可通过 `文件` > `重置为 DS 布局` 手动切换为操控站布局。
 - 通过 `文件` > `添加新日志...` 可将操控站日志与机器人上的 `.wpilog` 文件合并，并自动对齐时间戳，让你将机器人遥测数据与网络指标、电池电压或 FMS 事件直接对比。详细步骤请参阅 🕹️ [掌握控制](/tutorials/taking-control) 教程。
 

@@ -1075,6 +1075,11 @@ main:
     openDsInDsWindow: "Open in DS Window" # Button option to open log in the existing Driver Station window
     openDsInNewWindow: "Open in New Window" # Button option to open log in a new Driver Station window
     openDsInThisWindow: "Open in This Window" # Button option to open log in the current window
+    connectDsTitle: "Connect to Driver Station" # Dialog title when connecting live to the Driver Station
+    connectDsQuery: "Connect using the DS layout?" # Dialog query when connecting live to the Driver Station
+    connectDsInDsWindow: "Connect in DS Window" # Button option to connect to the Driver Station in the existing DS window
+    connectDsInNewWindow: "Connect in New Window" # Button option to connect to the Driver Station in a new DS window
+    connectDsInThisWindow: "Connect in This Window" # Button option to connect to the Driver Station in the current window
     unsupportedFormatLite: "Unsupported file format in AdvantageScope Lite." # Error message when attempting to open an unsupported file format in Lite
     nonDsLogLiteDs: "This file isn't a Driver Station log. Open it in the AdvantageScope desktop app instead." # Error message when attempting to open a non-DS log file in the version of AdvantageScope Lite bundled with the Driver Station
     decompressFailed: "Failed to decompress WPILOG file." # Error message when decompressing a WPILOGXZ file fails

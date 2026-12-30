@@ -25,7 +25,7 @@ Al iniciar AdvantageScope desde la Driver Station de _FIRST_:
 La aplicación de escritorio de AdvantageScope ofrece soporte completo tanto para datos en vivo de la Driver Station como para registros guardados de la Driver Station:
 
 - Si ejecutas AdvantageScope en la misma computadora que la Driver Station de _FIRST_, haz clic en `Archivo` > `Conectar a la Driver Station` (o presiona `Ctrl+Option+Shift+K` en macOS / `Ctrl+Alt+Shift+K` en Windows/Linux) para recibir diagnósticos de la DS en vivo sin ninguna configuración adicional.
-- Al abrir un archivo `.wpilog` grabado por la Driver Station de _FIRST_, AdvantageScope te preguntará automáticamente si deseas abrirlo en una ventana dedicada con la disposición predeterminada de la Driver Station (o reutilizará una ventana existente con dicha disposición).
+- Al conectarte en vivo a la Driver Station de _FIRST_ o abrir un archivo `.wpilog` que esta haya grabado, AdvantageScope te preguntará automáticamente si deseas usar una ventana dedicada con la disposición predeterminada de la Driver Station (o reutilizará una ventana existente con dicha disposición).
 - Puedes cambiar manualmente cualquier ventana de escritorio a la disposición de la Driver Station desde `Archivo` > `Restablecer a la disposición de DS`.
 - Los registros de la Driver Station se pueden combinar con archivos `.wpilog` del robot mediante `Archivo` > `Agregar nuevo(s) registro(s)...` con alineación automática de marcas de tiempo, lo que te permite comparar la telemetría del robot directamente con las métricas de red, el voltaje de la batería o los eventos del FMS. Consulta el tutorial 🕹️ [Tomando el control](/tutorials/taking-control) para ver una guía paso a paso.
 

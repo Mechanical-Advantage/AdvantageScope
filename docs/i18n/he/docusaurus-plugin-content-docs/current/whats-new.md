@@ -37,7 +37,7 @@ AdvantageScope משתלבת באופן הדוק עם [_FIRST_ Driver Station](ht
 
 - [AdvantageScope Lite](/more-features/advantagescope-lite) נגישה ישירות מתפריט ההגדרות של _FIRST_ Driver Station לניתוח קובצי WPILOG שנוצרו על ידי ה-DS.
 - השתמשו באפליקציית שולחן העבודה כדי להזרים בזמן אמת את מצב המשחק, מדדי תקשורת, מתח סוללה וקלט ג'ויסטיקים מ-Driver Station מקומי ללא כל הגדרה.
-- פתיחת קובץ `.wpilog` של Driver Station בגרסת שולחן העבודה מציעה לפתוח חלון ייעודי המוגדר מראש עם כרטיסיות לפלט מסוף, מדדי תקשורת, הספק, ניצולת CPU וג'ויסטיקים ([תיעוד](/overview/log-files#driver-station-layout)). פריסה זו משמשת כברירת מחדל גם ב-AdvantageScope Lite עבור ה-Driver Station.
+- התחברות חיה ל-Driver Station או פתיחת קובץ `.wpilog` של Driver Station בגרסת שולחן העבודה מציעות להשתמש בחלון ייעודי המוגדר מראש עם כרטיסיות לפלט מסוף, מדדי תקשורת, הספק, ניצולת CPU וג'ויסטיקים ([תיעוד](/overview/log-files#driver-station-layout)). פריסה זו משמשת כברירת מחדל גם ב-AdvantageScope Lite עבור ה-Driver Station.
 - צפו ביומני המסוף של ה-Driver Station בכרטיסיית 💬 [מסוף](/tab-reference/console) עם הדגשה אוטומטית של אזהרות/שגיאות ותמיכה מלאה ב[רצפי בריחה של ANSI](/tab-reference/console#ansi-formatting) (צבעים וסגנונות טקסט).
 
 <img src="/img/tutorials/taking-control-1.webp" alt="פתיחת AdvantageScope Lite מתוך FIRST Driver Station" />
