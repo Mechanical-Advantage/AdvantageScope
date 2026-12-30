@@ -7,10 +7,10 @@ Alle visualisaties in AdvantageScope werken niet alleen met logbestanden, maar k
 - **Systemcore-diagnostiek:** Maakt verbinding met de ingebouwde NetworkTables-server van het Systemcore-besturingssysteem, die diagnostische data zoals de robotstatus en apparaat-IO aanbiedt.
 - **Phoenix-diagnostiek:** Gebruikt HTTP om verbinding te maken met een Phoenix-[diagnoseserver](https://pro.docs.ctr-electronics.com/en/latest/docs/troubleshooting/running-diagnostics.html), zodat je data kunt streamen van CTRE CAN-apparaten met [Phoenix 6](https://pro.docs.ctr-electronics.com/en/latest/). Dit lijkt op de [plotfunctie](https://pro.docs.ctr-electronics.com/en/latest/docs/tuner/plotting.html) in Phoenix Tuner. Zie [deze pagina](/overview/live-sources/phoenix-diagnostics) voor meer informatie.
 - **RLOG-server:** Een protocol dat door AdvantageKit wordt ondersteund als alternatief voor NetworkTables. De verbinding wordt standaard opgezet via poort 5800.
-- **FTC Dashboard:** Werkt samen met FTC-robots die data publiceren naar [FTC Dashboard](https://acmerobotics.github.io/ftc-dashboard).
+- **FTC Dashboard:** Werkt samen met *FIRST*® Tech Challenge-robots die data publiceren naar [FTC Dashboard](https://acmerobotics.github.io/ftc-dashboard).
 
 :::info
-Draait AdvantageScope op hetzelfde apparaat als de FIRST Driver Station-app? Dan kun je rechtstreeks verbinding maken met het Driver Station om diagnostische data te bekijken, zonder dat je iets hoeft in te stellen (zie de stappen hieronder).
+Draait AdvantageScope op hetzelfde apparaat als de _FIRST_ Driver Station-app? Dan kun je rechtstreeks verbinding maken met het Driver Station om diagnostische data te bekijken, zonder dat je iets hoeft in te stellen (zie de stappen hieronder).
 :::
 
 ## De verbinding starten {#starting-the-connection}

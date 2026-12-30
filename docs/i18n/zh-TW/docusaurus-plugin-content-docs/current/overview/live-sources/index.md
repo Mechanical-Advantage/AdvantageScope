@@ -7,10 +7,10 @@
 - **Systemcore 診斷：** 此模式連線到 Systemcore OS 使用的內建 NetworkTables 伺服器，其中包含機器人狀態與裝置 IO 等診斷資料。
 - **Phoenix 診斷：** 此模式透過 HTTP 連線到 Phoenix [診斷伺服器](https://pro.docs.ctr-electronics.com/en/latest/docs/troubleshooting/running-diagnostics.html)，以使用 [Phoenix 6](https://pro.docs.ctr-electronics.com/en/latest/) 串流來自 CTRE CAN 裝置的資料。這類似於 Phoenix Tuner 中的[繪圖功能](https://pro.docs.ctr-electronics.com/en/latest/docs/tuner/plotting.html)。詳細資訊請參閱[此頁面](/overview/live-sources/phoenix-diagnostics)。
 - **RLOG 伺服器：** AdvantageKit 支援此協定作為 NetworkTables 的替代方案，預設透過連接埠 5800 建立連線。
-- **FTC Dashboard：** 此模式適用於將資料發布至 [FTC Dashboard](https://acmerobotics.github.io/ftc-dashboard) 的 FTC 機器人。
+- **FTC Dashboard：** 此模式適用於將資料發布至 [FTC Dashboard](https://acmerobotics.github.io/ftc-dashboard) 的 *FIRST*® Tech Challenge 機器人。
 
 :::info
-當 AdvantageScope 與 DS 應用程式在同一台裝置上執行時，可直接連線到 FIRST 駕駛站檢視診斷資料，無需任何設定（請參閱下方說明）。
+當 AdvantageScope 與 DS 應用程式在同一台裝置上執行時，可直接連線到 _FIRST_ 駕駛站檢視診斷資料，無需任何設定（請參閱下方說明）。
 :::
 
 ## 開始連線 {#starting-the-connection}

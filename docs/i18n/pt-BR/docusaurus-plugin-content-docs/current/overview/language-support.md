@@ -7,7 +7,7 @@ import TabItem from '@theme/TabItem';
 
 # 🌐 Suporte a idiomas {#language-support}
 
-O AdvantageScope oferece suporte a vários idiomas para proporcionar uma experiência localizada a equipes do mundo inteiro. Os seguintes idiomas estão disponíveis atualmente na documentação, no aplicativo para desktop, nos aplicativos móveis (AdvantageScope XR e AdvantageTune) e no AdvantageScope Lite (no Systemcore e na FIRST Driver Station):
+O AdvantageScope oferece suporte a vários idiomas para proporcionar uma experiência localizada a equipes do mundo inteiro. Os seguintes idiomas estão disponíveis atualmente na documentação, no aplicativo para desktop, nos aplicativos móveis (AdvantageScope XR e AdvantageTune) e no AdvantageScope Lite (no Systemcore e na *FIRST*® Driver Station):
 
 - Inglês (EUA)
 - Espanhol (América Latina)
@@ -24,7 +24,7 @@ O AdvantageScope oferece suporte a vários idiomas para proporcionar uma experi�
 - Chinês simplificado
 - Chinês tradicional
 
-Agradecemos à equipe FRC Team 6907 The G.O.A.T. pela ajuda na revisão e melhoria das traduções do AdvantageScope!
+Agradecemos à equipe Team 6907 The G.O.A.T. pela ajuda na revisão e melhoria das traduções do AdvantageScope!
 
 ## Configuração {#configuration}
 

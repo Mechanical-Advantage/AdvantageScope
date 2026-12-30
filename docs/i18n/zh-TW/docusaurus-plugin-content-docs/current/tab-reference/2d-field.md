@@ -142,7 +142,7 @@ telemetry.update();
 
 ## 設定 {#configuration}
 
-- **場地：** 要使用的場地圖片。支援所有近期的 FRC 與 FTC 賽季場地。若要新增自訂場地圖片，請參閱[自訂資源](/more-features/custom-assets)。
+- **場地：** 要使用的場地圖片。支援所有近期的 *FIRST*® 賽季場地。若要新增自訂場地圖片，請參閱[自訂資源](/more-features/custom-assets)。
 - **方向：** 檢視器面板中場地圖片的顯示方向。
 - **大小：** 機器人的邊長（FRC 為 30/27/24 英吋，FTC 為 18/16/14 英吋）。
 

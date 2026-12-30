@@ -140,7 +140,7 @@ telemetry.update();
 
 ## Configuration {#configuration}
 
-- **Field:** The field image to use. All recent FRC and FTC games are supported. To add a custom field image, see [Custom Assets](/more-features/custom-assets).
+- **Field:** The field image to use. All recent *FIRST*® games are supported. To add a custom field image, see [Custom Assets](/more-features/custom-assets).
 - **Orientation:** The orientation of the field image in the viewer pane.
 - **Size:** The side length of the robot (30/27/24 inches for FRC, 18/16/14 inches for FTC).
 

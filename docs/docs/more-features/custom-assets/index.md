@@ -125,9 +125,9 @@ An image must be included in the folder with the name "image.png". The config fi
 ```
 
 :::info
-Buttons, joysticks, and axis values support both [SDL](https://www.libsdl.org) bindings (used by the current FIRST Driver Station) and NI bindings (used by the old NI FRC Driver Station). At least one set of bindings must be provided for each component.
+Buttons, joysticks, and axis values support both [SDL](https://www.libsdl.org) bindings (used by the current *FIRST*® Driver Station) and NI bindings (used by the old NI FRC Driver Station). At least one set of bindings must be provided for each component.
 
-For NI bindings, AdvantageScope is backwards compatible with the old non-prefixed configuration keys (e.g. `sourceIndex`). **All new joysticks should use explicit SDL bindings (e.g. `sdlSourceIndex`) for compatibility with the current FIRST Driver Station.**
+For NI bindings, AdvantageScope is backwards compatible with the old non-prefixed configuration keys (e.g. `sourceIndex`). **All new joysticks should use explicit SDL bindings (e.g. `sdlSourceIndex`) for compatibility with the current _FIRST_ Driver Station.**
 :::
 
 ### Single Button / POV Value {#single-button-pov-value}

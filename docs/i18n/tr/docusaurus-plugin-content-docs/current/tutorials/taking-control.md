@@ -4,7 +4,7 @@ sidebar_position: 3
 
 # 🕹️ Kontrolü ele alma: DS ve joystickler
 
-Sürücü girişlerini ve iletişim sağlığını anlamak, sahadaki sorunları ayıklarken kritik öneme sahiptir. AdvantageScope, [FIRST Driver Station](https://docs.wpilib.org/tr/stable/docs/software/firstdriverstation) ile sorunsuz entegrasyon sunarak canlı tanılamayı izlemenize, Driver Station loglarını incelemenize ve kontrolcü girişlerini görselleştirmenize olanak tanır.
+Sürücü girişlerini ve iletişim sağlığını anlamak, sahadaki sorunları ayıklarken kritik öneme sahiptir. AdvantageScope, [*FIRST*® Driver Station](https://docs.wpilib.org/tr/stable/docs/software/firstdriverstation) ile sorunsuz entegrasyon sunarak canlı tanılamayı izlemenize, Driver Station loglarını incelemenize ve kontrolcü girişlerini görselleştirmenize olanak tanır.
 
 Bu eğitimde şunları öğreneceksiniz:
 
@@ -14,9 +14,9 @@ Bu eğitimde şunları öğreneceksiniz:
 - **💬 Konsol** sekmesinde konsol çıktılarını ve hata mesajlarını görüntüleme.
 - **🎮 Joystickler** sekmesinde joystick girişlerini ve kontrolcü düzenlerini görselleştirme.
 
-## 1. FIRST Driver Station'dan AdvantageScope'a erişme
+## 1. _FIRST_ Driver Station'dan AdvantageScope'a erişme
 
-💡 [AdvantageScope Lite](/more-features/advantagescope-lite) doğrudan FIRST Driver Station'a entegre edilmiştir. ⚙️ simgesine ve ardından “Open Log Viewer in Browser” seçeneğine tıklayarak erişebilirsiniz.
+💡 [AdvantageScope Lite](/more-features/advantagescope-lite) doğrudan _FIRST_ Driver Station'a entegre edilmiştir. ⚙️ simgesine ve ardından “Open Log Viewer in Browser” seçeneğine tıklayarak erişebilirsiniz.
 
 <img src="/img/tutorials/taking-control-1.webp" alt="FIRST Driver Station içindeki &quot;Open Log Viewer In Browser&quot; düğmesi" />
 
@@ -24,9 +24,9 @@ _Yukarıda İngilizce arayüz gösteriliyor._
 
 ## 2. Driver Station'a canlı bağlanma
 
-FIRST Driver Station ile aynı dizüstü bilgisayarda çalışırken, AdvantageScope masaüstü uygulaması da Driver Station durumu hakkında canlı telemetri ve tanılama akışı sağlayabilir:
+_FIRST_ Driver Station ile aynı dizüstü bilgisayarda çalışırken, AdvantageScope masaüstü uygulaması da Driver Station durumu hakkında canlı telemetri ve tanılama akışı sağlayabilir:
 
-1. Hem FIRST Driver Station'ı hem de AdvantageScope'u başlatın.
+1. Hem _FIRST_ Driver Station'ı hem de AdvantageScope'u başlatın.
 2. Üst menüden `Dosya` > `Driver Station'a bağlan` seçeneğini seçin.
 3. AdvantageScope; gerçek zamanlı maç durumunu, akü voltajını, joystick durumlarını vb. aktarmak için yerel Driver Station servisine bağlanacaktır.
 4. Canlı DS tanılamasını görüntülemek için 📉 [Çizgi grafik](/tab-reference/line-graph) veya 🔢 [Tablo](/tab-reference/table) sekmesini açın.

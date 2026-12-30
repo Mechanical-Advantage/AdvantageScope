@@ -4,7 +4,7 @@ sidebar_position: 2
 
 # 🤖 踏上赛场：机器人可视化
 
-既然基础遥测已经跑通，是时候可视化你的机器人了！AdvantageScope 提供了强大的 2D 和 3D 场地视图，能在 FRC 与 FTC 场地模型上生动呈现里程计、视觉定位估计、轨迹以及关节机构。
+既然基础遥测已经跑通，是时候可视化你的机器人了！AdvantageScope 提供了强大的 2D 和 3D 场地视图，能在 *FIRST*® 场地模型上生动呈现里程计、视觉定位估计、轨迹以及关节机构。
 
 在本教程中，你将学习如何：
 
@@ -173,7 +173,7 @@ _上图所示为英文界面。_
 
 既然你已经能够在 2D 和 3D 中可视化机器人的运动和机构：
 
-- **🕹️ [掌握控制：DS 与控制器](/tutorials/taking-control)：** 学习如何与 FIRST Driver Station 集成、处理 DS 日志以及可视化控制器输入。
+- **🕹️ [掌握控制：DS 与控制器](/tutorials/taking-control)：** 学习如何与 _FIRST_ Driver Station 集成、处理 DS 日志以及可视化控制器输入。
 - **👀 [3D 场地](/tab-reference/3d-field)：** 3D 场地选项卡的全面指南，包括游戏元素可视化、相机选项和渲染模式。
 - **[AdvantageScope XR](/tab-reference/3d-field/advantagescope-xr)：** 在 iPhone 和 iPad 上以增强现实形式生动呈现 3D 场地视图。
 - **🎬 [视频](/tab-reference/video)：** 将场地可视化与真实比赛录像并排对比。

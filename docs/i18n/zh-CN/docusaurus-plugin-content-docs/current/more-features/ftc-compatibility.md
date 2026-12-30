@@ -4,7 +4,7 @@ sidebar_position: 1
 
 # ✴️ FTC 兼容性 {#ftc-compatibility}
 
-AdvantageScope 提供了多项功能，不仅能让你在现有的 FIRST Tech Challenge 控制系统上获得流畅体验，也为未来赛季平滑过渡到 [Systemcore](https://community.firstinspires.org/march-updates-on-the-future-robot-controller) 做好了准备。从 2027-2028 赛季正式过渡到 Systemcore 起，AdvantageScope 的所有功能都将在 FTC 中获得官方支持。
+AdvantageScope 提供了多项功能，不仅能让你在现有的 *FIRST*® Tech Challenge 控制系统上获得流畅体验，也为未来赛季平滑过渡到 [Systemcore](https://community.firstinspires.org/march-updates-on-the-future-robot-controller) 做好了准备。从 2027-2028 赛季正式过渡到 Systemcore 起，AdvantageScope 的所有功能都将在 FTC 中获得官方支持。
 
 ## 场地与机器人 {#fields-and-robots}
 
@@ -43,4 +43,4 @@ AdvantageScope 提供了多项功能，不仅能让你在现有的 FIRST Tech Ch
 
 目前社区提供了针对 FTC 优化的非官方 AdvantageScope Lite 发行版：[**AdvantageScope Lite for REV Control System**](https://github.com/j5155/AdvantageScope-Lite-FTC)。请注意，该版本并非官方发行版，AdvantageScope 开发者不对其提供技术支持。
 
-标准版 [AdvantageScope Lite](/more-features/advantagescope-lite) 是专为 Systemcore 和 FIRST 操控站设计的 Web 应用；而上述非官方 FTC 版本则经过专门修改，可直接运行在现有的 FTC 控制系统上。它原生支持通过 FTC Dashboard 协议实时查看数据，无需安装额外软件。
+标准版 [AdvantageScope Lite](/more-features/advantagescope-lite) 是专为 Systemcore 和 _FIRST_ 操控站设计的 Web 应用；而上述非官方 FTC 版本则经过专门修改，可直接运行在现有的 FTC 控制系统上。它原生支持通过 FTC Dashboard 协议实时查看数据，无需安装额外软件。

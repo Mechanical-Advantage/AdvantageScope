@@ -7,7 +7,7 @@ import TabItem from '@theme/TabItem';
 
 # 🌐 Language Support {#language-support}
 
-AdvantageScope supports multiple languages to provide a localized experience for teams worldwide. The following languages are currently available and supported by the AdvantageScope documentation, desktop app, mobile apps (AdvantageScope XR and AdvantageTune), and AdvantageScope Lite (on Systemcore and in the FIRST Driver Station).
+AdvantageScope supports multiple languages to provide a localized experience for teams worldwide. The following languages are currently available and supported by the AdvantageScope documentation, desktop app, mobile apps (AdvantageScope XR and AdvantageTune), and AdvantageScope Lite (on Systemcore and in the *FIRST*® Driver Station).
 
 - English (US)
 - Spanish (Latin America)
@@ -24,7 +24,7 @@ AdvantageScope supports multiple languages to provide a localized experience for
 - Simplified Chinese
 - Traditional Chinese
 
-Thank you to FRC Team 6907 The G.O.A.T. for their help reviewing and improving AdvantageScope translations!
+Thank you to Team 6907 The G.O.A.T. for their help reviewing and improving AdvantageScope translations!
 
 ## Configuration {#configuration}
 

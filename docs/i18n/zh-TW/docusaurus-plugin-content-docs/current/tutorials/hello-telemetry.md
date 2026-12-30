@@ -15,8 +15,8 @@ sidebar_position: 1
 
 :::tip 想找其他內容嗎？
 
-- **FTC 隊伍：** 如果你使用的是現有的 FIRST Tech Challenge 控制系統，請參閱 ✴️ [FTC 相容性](/more-features/ftc-compatibility)指南。
-- **網頁介面：** FIRST Driver Station 與 Systemcore 網頁介面中直接內建了瀏覽器版本的 AdvantageScope。詳細資訊請參閱 💡 [AdvantageScope Lite](/more-features/advantagescope-lite)。
+- **FTC 隊伍：** 如果你使用的是現有的 *FIRST*® Tech Challenge 控制系統，請參閱 ✴️ [FTC 相容性](/more-features/ftc-compatibility)指南。
+- **網頁介面：** _FIRST_ Driver Station 與 Systemcore 網頁介面中直接內建了瀏覽器版本的 AdvantageScope。詳細資訊請參閱 💡 [AdvantageScope Lite](/more-features/advantagescope-lite)。
 - **AdvantageKit：** 專為模擬環境中的決定性重播而設計的進階日誌框架。詳細資訊請參閱[相關文件](https://docs.advantagekit.org)。我們建議先從下方介紹的 WPILib 內建遙測 API 開始。
   :::
 
@@ -182,7 +182,7 @@ _上圖所示為英文介面。_
 
 既然你已經讓基本遙測與日誌記錄運作起來，接著可以將視覺化提升到下一個層次：
 
-- **🤖 [踏上場地：機器人視覺化](/tutorials/to-the-field)：** 學習如何在 FRC 與 FTC 場地模型上視覺化 2D／3D 機器人位置、軌跡與機構。
+- **🤖 [踏上場地：機器人視覺化](/tutorials/to-the-field)：** 學習如何在 _FIRST_ 場地模型上視覺化 2D／3D 機器人位置、軌跡與機構。
 - **[概述](/category/overview)：** 關於管理檔案、導覽快捷鍵與即時串流選項的完整指南。
 - **[單位支援](/tab-reference/line-graph/units)：** 如何將單位中繼資料整合至日誌中以進行更精確的視覺化。
 - **💬 [主控台](/tab-reference/console)：** 視覺化由 WPILib 的 `DataLogManager` 儲存的文字日誌。

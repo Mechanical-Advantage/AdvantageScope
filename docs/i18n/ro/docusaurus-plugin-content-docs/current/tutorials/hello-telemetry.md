@@ -15,8 +15,8 @@ Bine ai venit în AdvantageScope! Telemetria și jurnalizarea datelor sunt capab
 
 :::tip Cauți altceva?
 
-- **Echipe FTC:** Dacă folosești sistemul de control existent FIRST Tech Challenge, consultă ghidul ✴️ [Compatibilitate FTC](/more-features/ftc-compatibility).
-- **Interfață web:** O versiune de AdvantageScope pentru browser este disponibilă direct în FIRST Driver Station și în interfața web Systemcore. Consultă 💡 [AdvantageScope Lite](/more-features/advantagescope-lite) pentru detalii.
+- **Echipe FTC:** Dacă folosești sistemul de control existent *FIRST*® Tech Challenge, consultă ghidul ✴️ [Compatibilitate FTC](/more-features/ftc-compatibility).
+- **Interfață web:** O versiune de AdvantageScope pentru browser este disponibilă direct în _FIRST_ Driver Station și în interfața web Systemcore. Consultă 💡 [AdvantageScope Lite](/more-features/advantagescope-lite) pentru detalii.
 - **AdvantageKit:** Un framework avansat de jurnalizare conceput pentru reluare deterministă în simulare. Consultă [documentația](https://docs.advantagekit.org) pentru detalii. Recomandăm să începi cu API-ul de telemetrie integrat al WPILib, descris mai jos.
   :::
 
@@ -182,7 +182,7 @@ _Mai sus este prezentată interfața în limba engleză._
 
 Acum că ai telemetria de bază și jurnalizarea funcționale, du vizualizarea la nivelul următor:
 
-- **🤖 [Pe teren: vizualizarea robotului](/tutorials/to-the-field):** Învață cum să vizualizezi pozițiile 2D/3D ale robotului, traiectoriile și mecanismele pe modele de teren FRC și FTC.
+- **🤖 [Pe teren: vizualizarea robotului](/tutorials/to-the-field):** Învață cum să vizualizezi pozițiile 2D/3D ale robotului, traiectoriile și mecanismele pe modele de teren _FIRST_.
 - **[Prezentare generală](/category/overview):** Un ghid complet despre gestionarea fișierelor, comenzile rapide de navigare și opțiunile de streaming live.
 - **[Suport pentru unități](/tab-reference/line-graph/units):** Cum să integrezi metadate de unități în logurile tale pentru o vizualizare mai precisă.
 - **💬 [Consolă](/tab-reference/console):** Vizualizează logurile de text salvate de `DataLogManager` din WPILib.

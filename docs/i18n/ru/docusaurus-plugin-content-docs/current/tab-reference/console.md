@@ -6,7 +6,7 @@ sidebar_position: 5
 
 Представление «Консоль» предназначено для просмотра одного строкового поля с данными консоли. Ниже приведены некоторые рекомендуемые поля.
 
-- **DS:/Dscomm/Console** - Сохраняется FIRST Driver Station.
+- **DS:/Dscomm/Console** - Сохраняется *FIRST*® Driver Station.
 - **messages** - Автоматически сохраняется `DataLogManager` из WPILib.
 - **/RealOutputs/Console** - Автоматически сохраняется AdvantageKit во время работы робота.
 - **/ReplayOutputs/Console** - Автоматически сохраняется AdvantageKit во время повторного воспроизведения лога.

@@ -15,8 +15,8 @@ sidebar_position: 1
 
 :::tip هل تبحث عن شيء آخر؟
 
-- **فرق FTC:** إذا كنت تستخدم نظام التحكم الحالي لـ FIRST Tech Challenge، فراجع دليل ✴️ [التوافق مع FTC](/more-features/ftc-compatibility).
-- **واجهة الويب:** تتوفر نسخة متصفح من AdvantageScope مباشرة داخل FIRST Driver Station وواجهة ويب Systemcore. راجع 💡 [AdvantageScope Lite](/more-features/advantagescope-lite) لمزيد من التفاصيل.
+- **فرق FTC:** إذا كنت تستخدم نظام التحكم الحالي لـ *FIRST*® Tech Challenge، فراجع دليل ✴️ [التوافق مع FTC](/more-features/ftc-compatibility).
+- **واجهة الويب:** تتوفر نسخة متصفح من AdvantageScope مباشرة داخل _FIRST_ Driver Station وواجهة ويب Systemcore. راجع 💡 [AdvantageScope Lite](/more-features/advantagescope-lite) لمزيد من التفاصيل.
 - **AdvantageKit:** إطار عمل تسجيل متقدم مصمم لإعادة التشغيل الحتمي في المحاكاة. راجع [الوثائق](https://docs.advantagekit.org) لمزيد من التفاصيل. نوصي بالبدء بواجهة القياس عن بُعد المدمجة في WPILib، الموضحة أدناه.
   :::
 
@@ -182,7 +182,7 @@ _تظهر في الصورة أعلاه الواجهة باللغة الإنجل�
 
 الآن بعد أن أصبح لديك قياس عن بُعد وتسجيل أساسيان قيد التشغيل، انتقل بعرضك إلى المستوى التالي:
 
-- **🤖 [إلى الملعب: عرض الروبوت](/tutorials/to-the-field):** تعلّم كيفية عرض مواقع الروبوت ثنائية وثلاثية الأبعاد والمسارات والآليات على نماذج ملاعب FRC وFTC.
+- **🤖 [إلى الملعب: عرض الروبوت](/tutorials/to-the-field):** تعلّم كيفية عرض مواقع الروبوت ثنائية وثلاثية الأبعاد والمسارات والآليات على نماذج ملاعب _FIRST_.
 - **[نظرة عامة](/category/overview):** دليل شامل حول إدارة الملفات واختصارات التنقل وخيارات البث المباشر.
 - **[دعم الوحدات](/tab-reference/line-graph/units):** كيفية دمج البيانات الوصفية للوحدات في سجلاتك لعرض أكثر دقة.
 - **💬 [وحدة التحكم](/tab-reference/console):** اعرض السجلات النصية المحفوظة بواسطة `DataLogManager` في WPILib.

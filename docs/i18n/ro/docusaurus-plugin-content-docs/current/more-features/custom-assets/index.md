@@ -125,9 +125,9 @@ Folderul trebuie să conțină o imagine numită „image.png”. Fișierul de c
 ```
 
 :::info
-Butoanele, joystick-urile și valorile axelor suportă atât legături [SDL](https://www.libsdl.org) (folosite de actualul FIRST Driver Station), cât și legături NI (folosite de vechiul NI FRC Driver Station). Trebuie să furnizezi cel puțin un set de legături pentru fiecare componentă.
+Butoanele, joystick-urile și valorile axelor suportă atât legături [SDL](https://www.libsdl.org) (folosite de actualul *FIRST*® Driver Station), cât și legături NI (folosite de vechiul NI FRC Driver Station). Trebuie să furnizezi cel puțin un set de legături pentru fiecare componentă.
 
-Pentru legăturile NI, AdvantageScope este compatibil retroactiv cu vechile chei de configurare fără prefix (de ex. `sourceIndex`). **Toate joystick-urile noi ar trebui să utilizeze legături explicite SDL (de ex. `sdlSourceIndex`) pentru compatibilitate cu actualul FIRST Driver Station.**
+Pentru legăturile NI, AdvantageScope este compatibil retroactiv cu vechile chei de configurare fără prefix (de ex. `sourceIndex`). **Toate joystick-urile noi ar trebui să utilizeze legături explicite SDL (de ex. `sdlSourceIndex`) pentru compatibilitate cu actualul _FIRST_ Driver Station.**
 :::
 
 ### Buton unic / valoare POV {#single-button-pov-value}

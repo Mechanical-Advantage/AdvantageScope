@@ -4,7 +4,7 @@ sidebar_position: 2
 
 # 🤖 Het veld op: robotvisualisatie
 
-Nu je basistelemetrie werkt, is het tijd om je robot te visualiseren! AdvantageScope biedt krachtige 2D- en 3D-veldweergaven die odometrie, visionschattingen, trajecten en scharnierende mechanismen tot leven brengen op FRC- en FTC-veldmodellen.
+Nu je basistelemetrie werkt, is het tijd om je robot te visualiseren! AdvantageScope biedt krachtige 2D- en 3D-veldweergaven die odometrie, visionschattingen, trajecten en scharnierende mechanismen tot leven brengen op *FIRST*®-veldmodellen.
 
 In deze tutorial leer je hoe je:
 
@@ -173,7 +173,7 @@ _Hierboven zie je de Engelstalige interface._
 
 Nu je de bewegingen en mechanismen van je robot in 2D en 3D kunt visualiseren:
 
-- **🕹️ [De controle nemen: DS & joysticks](/tutorials/taking-control):** Leer hoe je integreert met het FIRST Driver Station, werkt met DS-logs en controllerinvoer visualiseert.
+- **🕹️ [De controle nemen: DS & joysticks](/tutorials/taking-control):** Leer hoe je integreert met het _FIRST_ Driver Station, werkt met DS-logs en controllerinvoer visualiseert.
 - **👀 [3D-veld](/tab-reference/3d-field):** Een uitgebreide handleiding voor het tabblad 3D-veld, inclusief visualisatie van speelstukken, cameraopties en rendermodi.
 - **[AdvantageScope XR](/tab-reference/3d-field/advantagescope-xr):** Breng de 3D-veldweergave tot leven in augmented reality op iPhone en iPad.
 - **🎬 [Video](/tab-reference/video):** Vergelijk je veldvisualisatie naast elkaar met echte wedstrijdbeelden.

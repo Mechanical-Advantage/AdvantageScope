@@ -4,7 +4,7 @@ sidebar_position: 1
 
 # ✴️ Compatibilidad con FTC {#ftc-compatibility}
 
-AdvantageScope ya incluye funciones para darte una experiencia fluida en el sistema de control actual de FIRST Tech Challenge, mientras prepara el terreno para la transición a [Systemcore](https://community.firstinspires.org/march-updates-on-the-future-robot-controller) en futuras temporadas. A partir de la temporada 2027-2028, con la llegada de Systemcore, todas las funciones de AdvantageScope tendrán soporte oficial en FTC.
+AdvantageScope ya incluye funciones para darte una experiencia fluida en el sistema de control actual de *FIRST*® Tech Challenge, mientras prepara el terreno para la transición a [Systemcore](https://community.firstinspires.org/march-updates-on-the-future-robot-controller) en futuras temporadas. A partir de la temporada 2027-2028, con la llegada de Systemcore, todas las funciones de AdvantageScope tendrán soporte oficial en FTC.
 
 ## Campos y robots {#fields-and-robots}
 
@@ -43,4 +43,4 @@ Recuerda cumplir con la regla R704 durante las competencias. El uso de servicios
 
 Existe una distribución no oficial de [AdvantageScope Lite](/more-features/advantagescope-lite) optimizada para FTC: [**AdvantageScope Lite for REV Control System**](https://github.com/j5155/AdvantageScope-Lite-FTC). Como no es oficial, no cuenta con soporte de los desarrolladores de AdvantageScope.
 
-Mientras que el [AdvantageScope Lite](/more-features/advantagescope-lite) estándar es una aplicación web pensada para Systemcore y la Driver Station de FIRST, esta versión modificada corre directamente en el sistema de control actual de FTC y permite ver datos en vivo por el protocolo de FTC Dashboard sin instalar software adicional.
+Mientras que el [AdvantageScope Lite](/more-features/advantagescope-lite) estándar es una aplicación web pensada para Systemcore y la Driver Station de _FIRST_, esta versión modificada corre directamente en el sistema de control actual de FTC y permite ver datos en vivo por el protocolo de FTC Dashboard sin instalar software adicional.

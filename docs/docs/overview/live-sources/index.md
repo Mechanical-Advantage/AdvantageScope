@@ -7,10 +7,10 @@ All visualizations in AdvantageScope are designed to receive live data from a ro
 - **Systemcore Diagnostics:** This mode connects to the built-in NetworkTables server used by the Systemcore OS, which includes diagnostic data like the robot state and device IO.
 - **Phoenix Diagnostics:** This mode uses HTTP to connect to a Phoenix [diagnostic server](https://pro.docs.ctr-electronics.com/en/latest/docs/troubleshooting/running-diagnostics.html), which allows for data streaming from CTRE CAN devices with [Phoenix 6](https://pro.docs.ctr-electronics.com/en/latest/). This is similar to the [plotting feature](https://pro.docs.ctr-electronics.com/en/latest/docs/tuner/plotting.html) in Phoenix Tuner. See [this page](/overview/live-sources/phoenix-diagnostics) for more information.
 - **RLOG Server:** This protocol is supported by AdvantageKit as an alternative to NetworkTables. The connection is initiated on port 5800 by default.
-- **FTC Dashboard:** This mode integrates with FTC robots publishing data to [FTC Dashboard](https://acmerobotics.github.io/ftc-dashboard).
+- **FTC Dashboard:** This mode integrates with *FIRST*® Tech Challenge robots publishing data to [FTC Dashboard](https://acmerobotics.github.io/ftc-dashboard).
 
 :::info
-AdvantageScope can connect to the FIRST Driver Station to view diagnostic data when running on the same device as the DS application. No configuration is required (see the instructions below).
+AdvantageScope can connect to the _FIRST_ Driver Station to view diagnostic data when running on the same device as the DS application. No configuration is required (see the instructions below).
 :::
 
 ## Starting the Connection {#starting-the-connection}

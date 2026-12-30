@@ -4,7 +4,7 @@ sidebar_position: 2
 
 # 🤖 Al campo: visualización del robot
 
-Ahora que ya tienes telemetría básica funcionando, ¡es momento de visualizar tu robot! AdvantageScope ofrece potentes visores de campo 2D y 3D que dan vida a la odometría, estimaciones de visión, trayectorias y mecanismos articulados sobre modelos de campo de FRC y FTC.
+Ahora que ya tienes telemetría básica funcionando, ¡es momento de visualizar tu robot! AdvantageScope ofrece potentes visores de campo 2D y 3D que dan vida a la odometría, estimaciones de visión, trayectorias y mecanismos articulados sobre modelos de campo de *FIRST*®.
 
 En este tutorial aprenderás a:
 
@@ -173,7 +173,7 @@ _La imagen de arriba muestra la interfaz en inglés._
 
 Ahora que ya puedes visualizar el movimiento y los mecanismos de tu robot en 2D y 3D:
 
-- **🕹️ [Tomando el control: DS y joysticks](/tutorials/taking-control):** Aprende a integrarte con la FIRST Driver Station, trabajar con registros de la DS y visualizar entradas de controles.
+- **🕹️ [Tomando el control: DS y joysticks](/tutorials/taking-control):** Aprende a integrarte con la _FIRST_ Driver Station, trabajar con registros de la DS y visualizar entradas de controles.
 - **👀 [Campo 3D](/tab-reference/3d-field):** Una guía completa de la pestaña Campo 3D, que incluye visualización de elementos de juego, opciones de cámara y modos de renderizado.
 - **[AdvantageScope XR](/tab-reference/3d-field/advantagescope-xr):** Lleva la vista de campo 3D a la realidad aumentada en iPhone y iPad.
 - **🎬 [Video](/tab-reference/video):** Compara tu visualización de campo lado a lado con grabaciones reales de partidos.

@@ -2,10 +2,10 @@
 
 ## Formatos compatibles {#supported-formats}
 
-- **WPILOG (.wpilog)** - Generado por el [registro de datos integrado](https://docs.wpilib.org/es/stable/docs/software/telemetry/datalog.html) de WPILib, AdvantageKit y la Driver Station de FIRST. Puedes usar el [registro universal](/more-features/universal-logging) para capturar registros externos (por ejemplo, de fabricantes) dentro de un archivo WPILOG.
+- **WPILOG (.wpilog)** - Generado por el [registro de datos integrado](https://docs.wpilib.org/es/stable/docs/software/telemetry/datalog.html) de WPILib, AdvantageKit y la Driver Station de *FIRST*®. Puedes usar el [registro universal](/more-features/universal-logging) para capturar registros externos (por ejemplo, de fabricantes) dentro de un archivo WPILOG.
 - **Hoot (.hoot)** - Generado por el [Signal Logger](https://pro.docs.ctr-electronics.com/en/latest/docs/api-reference/api-usage/signal-logging.html) de Phoenix 6 de CTRE.
 - **REVLOG (.revlog)** - Generado por [`StatusLogger`](https://codedocs.revrobotics.com/java/com/revrobotics/util/statuslogger) de REV Robotics.
-- **Road Runner (.log)** - Generado por la biblioteca [Road Runner](https://github.com/acmerobotics/road-runner) para FTC.
+- **Road Runner (.log)** - Generado por la biblioteca [Road Runner](https://github.com/acmerobotics/road-runner) para _FIRST_ Tech Challenge.
 - **CSV (.csv)** - Valores separados por comas que siguen el mismo formato [exportado](/overview/log-files/export) por AdvantageScope en los modos "CSV (Tabla)" o "CSV (Lista)". Consulta [esta sección](#csv-formatting) para ver los detalles.
 - **Registros de NI Driver Station (.dslog y .dsevents)** - Formato heredado generado por la [Driver Station de FRC](https://docs.wpilib.org/es/stable/docs/software/driverstation/driver-station.html) de NI (2010-2026). Al abrir cualquiera de los dos archivos, AdvantageScope busca automáticamente su archivo compañero.
 - **RLOG (.rlog)** - Formato heredado generado por AdvantageKit 2022.
@@ -38,9 +38,9 @@ Para comparar rápidamente campos coincidentes entre registros combinados (o reg
 
 ## Disposición de la Driver Station {#driver-station-layout}
 
-AdvantageScope incluye una disposición integrada diseñada para ver registros y datos en vivo de la Driver Station de FIRST, con pestañas preconfiguradas para métricas de resumen, salida de consola, energía, comunicación, recursos del sistema, uso del bus CAN, joysticks y estadísticas. Consulta la página de [Driver Station de FIRST](/more-features/driver-station) para ver un desglose completo de cada pestaña.
+AdvantageScope incluye una disposición integrada diseñada para ver registros y datos en vivo de la Driver Station de _FIRST_, con pestañas preconfiguradas para métricas de resumen, salida de consola, energía, comunicación, recursos del sistema, uso del bus CAN, joysticks y estadísticas. Consulta la página de [Driver Station de _FIRST_](/more-features/driver-station) para ver un desglose completo de cada pestaña.
 
-Al abrir un archivo WPILOG generado por la Driver Station de FIRST en la versión de escritorio, AdvantageScope te preguntará si deseas abrir el registro en una ventana separada usando la disposición de la Driver Station. También puedes cambiar cualquier ventana a esta disposición manualmente haciendo clic en `Archivo` > `Restablecer a la disposición de DS`. En [AdvantageScope Lite](/more-features/advantagescope-lite) para la Driver Station de FIRST, esta disposición se usa de forma predeterminada (y se puede restaurar haciendo clic en `Pestañas` > `Restablecer disposición predeterminada`).
+Al abrir un archivo WPILOG generado por la Driver Station de _FIRST_ en la versión de escritorio, AdvantageScope te preguntará si deseas abrir el registro en una ventana separada usando la disposición de la Driver Station. También puedes cambiar cualquier ventana a esta disposición manualmente haciendo clic en `Archivo` > `Restablecer a la disposición de DS`. En [AdvantageScope Lite](/more-features/advantagescope-lite) para la Driver Station de _FIRST_, esta disposición se usa de forma predeterminada (y se puede restaurar haciendo clic en `Pestañas` > `Restablecer disposición predeterminada`).
 
 ## Descarga desde el robot {#downloading-from-the-robot}
 

@@ -1,18 +1,19 @@
 ---
 sidebar_position: 3
+sidebar_label: "🎮 Console de pilotage FIRST"
 ---
 
-# 🎮 Console de pilotage FIRST {#first-driver-station}
+# 🎮 Console de pilotage _FIRST_ {#first-driver-station}
 
-AdvantageScope s'intègre étroitement à la [console de pilotage FIRST](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) afin de simplifier la surveillance en direct des matchs et l'analyse des journaux après match. Vous pouvez l'utiliser aussi bien directement dans la console de pilotage FIRST (via [AdvantageScope Lite](/more-features/advantagescope-lite)) que dans l'application de bureau d'AdvantageScope.
+AdvantageScope s'intègre étroitement à la [console de pilotage *FIRST*®](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) afin de simplifier la surveillance en direct des matchs et l'analyse des journaux après match. Vous pouvez l'utiliser aussi bien directement dans la console de pilotage _FIRST_ (via [AdvantageScope Lite](/more-features/advantagescope-lite)) que dans l'application de bureau d'AdvantageScope.
 
 ## Accéder à AdvantageScope depuis la console de pilotage {#accessing-from-ds}
 
-[AdvantageScope Lite](/more-features/advantagescope-lite) est intégré à la console de pilotage FIRST et ne nécessite aucune installation séparée. Pour l'ouvrir, cliquez sur l'icône ⚙️ dans la console de pilotage FIRST et sélectionnez **Open Log Viewer in Browser**, ou accédez directement à `http://localhost:6768/ascope`.
+[AdvantageScope Lite](/more-features/advantagescope-lite) est intégré à la console de pilotage _FIRST_ et ne nécessite aucune installation séparée. Pour l'ouvrir, cliquez sur l'icône ⚙️ dans la console de pilotage _FIRST_ et sélectionnez **Open Log Viewer in Browser**, ou accédez directement à `http://localhost:6768/ascope`.
 
 <img src="/img/tutorials/taking-control-1.webp" alt="Ouverture d'AdvantageScope Lite depuis la console de pilotage FIRST" />
 
-Lorsque vous lancez AdvantageScope depuis la console de pilotage FIRST :
+Lorsque vous lancez AdvantageScope depuis la console de pilotage _FIRST_ :
 
 - AdvantageScope se connecte automatiquement en direct à la console de pilotage et s'ouvre avec la [disposition par défaut de la console de pilotage](#default-layout).
 - Les fichiers `.wpilog` enregistrés par la console de pilotage peuvent être ouverts depuis `Fichier` > `Ouvrir un ou plusieurs journaux...`, et les fichiers journaux externes de la console de pilotage peuvent être ouverts par glisser-déposer dans la fenêtre.
@@ -23,14 +24,14 @@ Lorsque vous lancez AdvantageScope depuis la console de pilotage FIRST :
 
 L'application de bureau d'AdvantageScope prend entièrement en charge les données en direct ainsi que les journaux enregistrés de la console de pilotage :
 
-- Lorsque vous utilisez AdvantageScope sur le même ordinateur que la console de pilotage FIRST, cliquez sur `Fichier` > `Se connecter à la console de pilotage` (ou appuyez sur `Ctrl+Option+Maj+K` sur macOS / `Ctrl+Alt+Maj+K` sur Windows/Linux) pour recevoir en direct les diagnostics de la DS sans aucune configuration.
-- L'ouverture d'un fichier `.wpilog` enregistré par la console de pilotage FIRST vous propose automatiquement de l'ouvrir dans une fenêtre dédiée utilisant la disposition par défaut de la console de pilotage (ou de réutiliser une fenêtre existante dotée de cette disposition).
+- Lorsque vous utilisez AdvantageScope sur le même ordinateur que la console de pilotage _FIRST_, cliquez sur `Fichier` > `Se connecter à la console de pilotage` (ou appuyez sur `Ctrl+Option+Maj+K` sur macOS / `Ctrl+Alt+Maj+K` sur Windows/Linux) pour recevoir en direct les diagnostics de la DS sans aucune configuration.
+- L'ouverture d'un fichier `.wpilog` enregistré par la console de pilotage _FIRST_ vous propose automatiquement de l'ouvrir dans une fenêtre dédiée utilisant la disposition par défaut de la console de pilotage (ou de réutiliser une fenêtre existante dotée de cette disposition).
 - Toute fenêtre de bureau peut être basculée manuellement vers la disposition de la console de pilotage via `Fichier` > `Rétablir la disposition DS`.
 - Les journaux de la console de pilotage peuvent être fusionnés avec des fichiers `.wpilog` du robot via `Fichier` > `Ajouter de nouveaux journaux...` avec alignement automatique des horodatages, ce qui vous permet de comparer directement la télémétrie du robot aux métriques réseau, à la tension de la batterie ou aux événements FMS. Consultez le tutoriel 🕹️ [Prendre le contrôle](/tutorials/taking-control) pour un guide étape par étape.
 
 ## Disposition par défaut de la console de pilotage {#default-layout}
 
-La disposition intégrée de la console de pilotage comprend des onglets préconfigurés adaptés aux champs enregistrés par la console de pilotage FIRST. Chaque onglet utilise des alias lisibles pour les signaux les plus courants.
+La disposition intégrée de la console de pilotage comprend des onglets préconfigurés adaptés aux champs enregistrés par la console de pilotage _FIRST_. Chaque onglet utilise des alias lisibles pour les signaux les plus courants.
 
 :::tip
 Plusieurs onglets incluent des champs de diagnostic supplémentaires qui sont **masqués par défaut** afin de garder la vue initiale claire. Cliquez sur l'icône en forme d'œil à côté d'un champ masqué dans la liste des sources pour l'afficher.

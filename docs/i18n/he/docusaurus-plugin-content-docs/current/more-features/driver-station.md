@@ -1,18 +1,19 @@
 ---
 sidebar_position: 3
+sidebar_label: "🎮 FIRST Driver Station"
 ---
 
-# 🎮 FIRST Driver Station {#first-driver-station}
+# 🎮 _FIRST_ Driver Station {#first-driver-station}
 
-AdvantageScope משתלבת באופן הדוק עם [FIRST Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) כדי לפשט את הניטור החי במהלך משחקים ואת ניתוח קובצי היומן לאחר המשחק. אפשר להשתמש בה הן ישירות בתוך FIRST Driver Station (באמצעות [AdvantageScope Lite](/more-features/advantagescope-lite)) והן דרך אפליקציית שולחן העבודה של AdvantageScope.
+AdvantageScope משתלבת באופן הדוק עם [*FIRST*® Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) כדי לפשט את הניטור החי במהלך משחקים ואת ניתוח קובצי היומן לאחר המשחק. אפשר להשתמש בה הן ישירות בתוך _FIRST_ Driver Station (באמצעות [AdvantageScope Lite](/more-features/advantagescope-lite)) והן דרך אפליקציית שולחן העבודה של AdvantageScope.
 
 ## גישה ל-AdvantageScope מתוך Driver Station {#accessing-from-ds}
 
-[AdvantageScope Lite](/more-features/advantagescope-lite) מובנית בתוך FIRST Driver Station ואינה דורשת התקנה נפרדת. כדי לפתוח אותה, לחצו על סמל ה-⚙️ ב-FIRST Driver Station ובחרו **Open Log Viewer in Browser**, או היכנסו ישירות לכתובת `http://localhost:6768/ascope`.
+[AdvantageScope Lite](/more-features/advantagescope-lite) מובנית בתוך _FIRST_ Driver Station ואינה דורשת התקנה נפרדת. כדי לפתוח אותה, לחצו על סמל ה-⚙️ ב-_FIRST_ Driver Station ובחרו **Open Log Viewer in Browser**, או היכנסו ישירות לכתובת `http://localhost:6768/ascope`.
 
 <img src="/img/tutorials/taking-control-1.webp" alt="פתיחת AdvantageScope Lite מתוך FIRST Driver Station" />
 
-בעת הפעלה מתוך FIRST Driver Station:
+בעת הפעלה מתוך _FIRST_ Driver Station:
 
 - AdvantageScope מתחברת אוטומטית בשידור חי ל-Driver Station ונפתחת עם [פריסת ברירת המחדל של Driver Station](#default-layout).
 - אפשר לפתוח קובצי `.wpilog` שמורים של Driver Station מתוך `קובץ` > `פתיחת יומן(ים)...`, ולפתוח קובצי יומן חיצוניים של Driver Station באמצעות גרירה ושחרור לתוך החלון.
@@ -23,14 +24,14 @@ AdvantageScope משתלבת באופן הדוק עם [FIRST Driver Station](http
 
 אפליקציית שולחן העבודה של AdvantageScope מספקת תמיכה מלאה הן בנתונים חיים מ-Driver Station והן בקובצי יומן שמורים של Driver Station:
 
-- כשמריצים את האפליקציה על אותו מחשב שבו פועל FIRST Driver Station, לחצו על `קובץ` > `התחברות ל-Driver Station` (או הקישו `Ctrl+Option+Shift+K` ב-macOS / `Ctrl+Alt+Shift+K` ב-Windows/Linux) כדי להזרים נתוני אבחון חיים מה-DS ללא צורך בהגדרה נוספת.
-- פתיחת קובץ `.wpilog` שהוקלט על ידי FIRST Driver Station מציעה אוטומטית לפתוח אותו בחלון ייעודי עם פריסת ברירת המחדל של Driver Station (או לעשות שימוש חוזר בחלון קיים עם פריסת DS).
+- כשמריצים את האפליקציה על אותו מחשב שבו פועל _FIRST_ Driver Station, לחצו על `קובץ` > `התחברות ל-Driver Station` (או הקישו `Ctrl+Option+Shift+K` ב-macOS / `Ctrl+Alt+Shift+K` ב-Windows/Linux) כדי להזרים נתוני אבחון חיים מה-DS ללא צורך בהגדרה נוספת.
+- פתיחת קובץ `.wpilog` שהוקלט על ידי _FIRST_ Driver Station מציעה אוטומטית לפתוח אותו בחלון ייעודי עם פריסת ברירת המחדל של Driver Station (או לעשות שימוש חוזר בחלון קיים עם פריסת DS).
 - אפשר להעביר כל חלון שולחן עבודה לפריסת Driver Station באופן ידני דרך `קובץ` > `איפוס לפריסת DS`.
 - אפשר למזג יומני Driver Station עם קובצי `.wpilog` מהרובוט דרך `קובץ` > `הוספת יומן(ים) חדשים...` עם יישור אוטומטי של חותמות הזמן, כך שאפשר להשוות ישירות בין טלמטריית הרובוט לבין מדדי רשת, מתח סוללה או אירועי FMS. להדרכה צעד-אחר-צעד, עיינו במדריך 🕹️ [לוקחים שליטה](/tutorials/taking-control).
 
 ## פריסת ברירת המחדל של Driver Station {#default-layout}
 
-הפריסה המובנית של Driver Station כוללת כרטיסיות מוגדרות מראש המותאמות לשדות שמתעד FIRST Driver Station. כל כרטיסייה משתמשת בכינויים קריאים לאותות נפוצים.
+הפריסה המובנית של Driver Station כוללת כרטיסיות מוגדרות מראש המותאמות לשדות שמתעד _FIRST_ Driver Station. כל כרטיסייה משתמשת בכינויים קריאים לאותות נפוצים.
 
 :::tip
 כמה כרטיסיות כוללות שדות אבחון נוספים ש**מוסתרים כברירת מחדל** כדי לשמור על תצוגה ראשונית נקייה. לחצו על סמל העין ליד כל שדה מוסתר ברשימת המקורות כדי להציג אותו.

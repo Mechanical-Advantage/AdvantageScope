@@ -125,9 +125,9 @@ La carpeta debe incluir una imagen llamada `"image.png"`. El archivo `config.jso
 ```
 
 :::info
-Los botones, joysticks y ejes son compatibles tanto con las asignaciones de [SDL](https://www.libsdl.org) (que usa la FIRST Driver Station actual) como con las de NI (de la antigua NI FRC Driver Station). Cada componente debe tener al menos un conjunto de asignaciones.
+Los botones, joysticks y ejes son compatibles tanto con las asignaciones de [SDL](https://www.libsdl.org) (que usa la *FIRST*® Driver Station actual) como con las de NI (de la antigua NI FRC Driver Station). Cada componente debe tener al menos un conjunto de asignaciones.
 
-Para las asignaciones de NI, AdvantageScope mantiene compatibilidad con las claves antiguas sin prefijo (como `sourceIndex`). **Todo joystick nuevo debe usar asignaciones SDL explícitas (como `sdlSourceIndex`) para funcionar bien con la FIRST Driver Station actual.**
+Para las asignaciones de NI, AdvantageScope mantiene compatibilidad con las claves antiguas sin prefijo (como `sourceIndex`). **Todo joystick nuevo debe usar asignaciones SDL explícitas (como `sdlSourceIndex`) para funcionar bien con la _FIRST_ Driver Station actual.**
 :::
 
 ### Botón individual / valor de POV {#single-button-pov-value}

@@ -2,12 +2,12 @@
 
 ## Ondersteunde formaten {#supported-formats}
 
-- **WPILOG (.wpilog)** - Aangemaakt door WPILib's [ingebouwde datalogging](https://docs.wpilib.org/en/stable/docs/software/telemetry/datalog.html), AdvantageKit en het FIRST Driver Station. Met [universele logging](/more-features/universal-logging) kun je externe logs (bijv. logs van fabrikanten) vastleggen in een WPILOG-bestand.
+- **WPILOG (.wpilog)** - Aangemaakt door WPILib's [ingebouwde datalogging](https://docs.wpilib.org/en/stable/docs/software/telemetry/datalog.html), AdvantageKit en het *FIRST*® Driver Station. Met [universele logging](/more-features/universal-logging) kun je externe logs (bijv. logs van fabrikanten) vastleggen in een WPILOG-bestand.
 - **Hoot (.hoot)** - Aangemaakt door CTRE's Phoenix 6 [Signal Logger](https://pro.docs.ctr-electronics.com/en/latest/docs/api-reference/api-usage/signal-logging.html).
 - **REVLOG (.revlog)** - Aangemaakt door REV Robotics' [`StatusLogger`](https://codedocs.revrobotics.com/java/com/revrobotics/util/statuslogger).
-- **Road Runner (.log)** - Aangemaakt door de [Road Runner](https://github.com/acmerobotics/road-runner)-bibliotheek voor FTC.
+- **Road Runner (.log)** - Aangemaakt door de [Road Runner](https://github.com/acmerobotics/road-runner)-bibliotheek voor _FIRST_ Tech Challenge.
 - **CSV (.csv)** - Kommagescheiden waarden in het formaat dat AdvantageScope [exporteert](/overview/log-files/export) via de modi "CSV (tabel)" of "CSV (lijst)". Zie [hier](#csv-formatting) voor de opmaakregels.
-- **NI Driver Station-logbestanden (.dslog en .dsevents)** - Verouderd formaat van het NI [FRC Driver Station](https://docs.wpilib.org/en/stable/docs/software/driverstation/driver-station.html) (2010-2026). Open je een van beide bestanden, dan zoekt AdvantageScope automatisch het bijbehorende logbestand erbij.
+- **NI Driver Station-logbestanden (.dslog en .dsevents)** - Verouderd formaat van het NI [FRC Driver Station](https://docs.wpilib.org/en/2026/docs/software/driverstation/driver-station.html) (2010-2026). Open je een van beide bestanden, dan zoekt AdvantageScope automatisch het bijbehorende logbestand erbij.
 - **RLOG (.rlog)** - Verouderd formaat van AdvantageKit 2022.
 
 :::info
@@ -38,9 +38,9 @@ Wil je snel overeenkomende velden uit samengevoegde logs (of replaylogs) vergeli
 
 ## Driver Station-indeling {#driver-station-layout}
 
-AdvantageScope bevat een ingebouwde indeling die is ontworpen voor het bekijken van logbestanden en live-data van het FIRST Driver Station, met vooraf geconfigureerde tabbladen voor overzichtsstatistieken, console-uitvoer, voeding, communicatie, systeembronnen, CAN-busgebruik, joysticks en statistieken. Bekijk de pagina [FIRST Driver Station](/more-features/driver-station) voor een volledig overzicht van elk tabblad.
+AdvantageScope bevat een ingebouwde indeling die is ontworpen voor het bekijken van logbestanden en live-data van het _FIRST_ Driver Station, met vooraf geconfigureerde tabbladen voor overzichtsstatistieken, console-uitvoer, voeding, communicatie, systeembronnen, CAN-busgebruik, joysticks en statistieken. Bekijk de pagina [_FIRST_ Driver Station](/more-features/driver-station) voor een volledig overzicht van elk tabblad.
 
-Wanneer je op de desktop een WPILOG-bestand opent dat door het FIRST Driver Station is gegenereerd, vraagt AdvantageScope of je het logbestand wilt openen in een apart venster met de Driver Station-indeling. Je kunt elk venster ook handmatig naar deze indeling overschakelen door te klikken op `Bestand` > `Resetten naar DS-indeling`. In [AdvantageScope Lite](/more-features/advantagescope-lite) voor het FIRST Driver Station wordt deze indeling standaard gebruikt (en kan deze worden hersteld via `Tabbladen` > `Standaardindeling herstellen`).
+Wanneer je op de desktop een WPILOG-bestand opent dat door het _FIRST_ Driver Station is gegenereerd, vraagt AdvantageScope of je het logbestand wilt openen in een apart venster met de Driver Station-indeling. Je kunt elk venster ook handmatig naar deze indeling overschakelen door te klikken op `Bestand` > `Resetten naar DS-indeling`. In [AdvantageScope Lite](/more-features/advantagescope-lite) voor het _FIRST_ Driver Station wordt deze indeling standaard gebruikt (en kan deze worden hersteld via `Tabbladen` > `Standaardindeling herstellen`).
 
 ## Downloaden vanaf de robot {#downloading-from-the-robot}
 

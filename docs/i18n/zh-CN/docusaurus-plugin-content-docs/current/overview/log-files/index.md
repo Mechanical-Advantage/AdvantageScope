@@ -2,10 +2,10 @@
 
 ## 受支持的格式 {#supported-formats}
 
-- **WPILOG (.wpilog)** - 由 WPILib [内置数据日志记录功能](https://docs.wpilib.org/zh-cn/stable/docs/software/telemetry/datalog.html)、AdvantageKit 和 FIRST Driver Station 生成。有关如何从多个来源（包括厂商日志文件）采集数据的详情，请参阅 [通用日志记录](/more-features/universal-logging) 页面。
+- **WPILOG (.wpilog)** - 由 WPILib [内置数据日志记录功能](https://docs.wpilib.org/zh-cn/stable/docs/software/telemetry/datalog.html)、AdvantageKit 和 *FIRST*® Driver Station 生成。有关如何从多个来源（包括厂商日志文件）采集数据的详情，请参阅 [通用日志记录](/more-features/universal-logging) 页面。
 - **Hoot (.hoot)** - 由 CTRE Phoenix 6 [信号日志记录器](https://pro.docs.ctr-electronics.com/en/latest/docs/api-reference/api-usage/signal-logging.html) 生成。
 - **REVLOG (.revlog)** - 由 REV Robotics [`StatusLogger`](https://codedocs.revrobotics.com/java/com/revrobotics/util/statuslogger) 生成。
-- **Road Runner (.log)** - 由 FTC 的 [Road Runner](https://github.com/acmerobotics/road-runner) 库生成。
+- **Road Runner (.log)** - 由 _FIRST_ Tech Challenge 的 [Road Runner](https://github.com/acmerobotics/road-runner) 库生成。
 - **CSV (.csv)** - 逗号分隔值文件，格式需与 AdvantageScope 在“CSV (表格)”或“CSV (列表)”模式下 [导出](/overview/log-files/export) 的文件一致。详情请参阅 [下文](#csv-formatting)。
 - **NI 操控站日志 (.dslog 和 .dsevents)** - 旧版格式，由 NI [FRC Driver Station](https://docs.wpilib.org/zh-cn/stable/docs/software/driverstation/driver-station.html) (2010–2026) 生成。打开其中任意一种文件时，AdvantageScope 都会自动查找对应的另一份日志文件。
 - **RLOG (.rlog)** - 旧版格式，由 AdvantageKit 2022 生成。
@@ -38,9 +38,9 @@ _上图所示为英文界面。_
 
 ## 操控站布局 {#driver-station-layout}
 
-AdvantageScope 内置了一套专为查看 FIRST 操控站（FIRST Driver Station）日志与实时数据而设计的布局，预配置了概览指标、控制台输出、电源、通信、系统资源、CAN 总线利用率、控制器和统计等选项卡。有关各选项卡的完整说明，请参阅 [FIRST 操控站](/more-features/driver-station) 页面。
+AdvantageScope 内置了一套专为查看 _FIRST_ 操控站（_FIRST_ Driver Station）日志与实时数据而设计的布局，预配置了概览指标、控制台输出、电源、通信、系统资源、CAN 总线利用率、控制器和统计等选项卡。有关各选项卡的完整说明，请参阅 [_FIRST_ 操控站](/more-features/driver-station) 页面。
 
-在桌面端打开由 FIRST 操控站生成的 WPILOG 文件时，AdvantageScope 会询问是否使用操控站布局在新窗口中打开该日志。你也可以随时点击 `文件` > `重置为 DS 布局`，手动将任意窗口切换为该布局。在 FIRST 操控站内置的 [AdvantageScope Lite](/more-features/advantagescope-lite) 中，默认即使用该布局（点击 `选项卡` > `重置为默认布局` 即可恢复）。
+在桌面端打开由 _FIRST_ 操控站生成的 WPILOG 文件时，AdvantageScope 会询问是否使用操控站布局在新窗口中打开该日志。你也可以随时点击 `文件` > `重置为 DS 布局`，手动将任意窗口切换为该布局。在 _FIRST_ 操控站内置的 [AdvantageScope Lite](/more-features/advantagescope-lite) 中，默认即使用该布局（点击 `选项卡` > `重置为默认布局` 即可恢复）。
 
 ## 从机器人下载 {#downloading-from-the-robot}
 
@@ -78,6 +78,6 @@ CSV 列名必须为“Timestamp, Key, Value”或“Timestamp, (Key), (Key), etc
 
 ## 操控站布局 {#driver-station-layout}
 
-AdvantageScope 内置了专为查看 FIRST Driver Station 日志和实时数据而设计的布局，预先配置了控制台输出、通信指标、电池电压、CPU 使用率和控制器输入等选项卡。
+AdvantageScope 内置了专为查看 _FIRST_ Driver Station 日志和实时数据而设计的布局，预先配置了控制台输出、通信指标、电池电压、CPU 使用率和控制器输入等选项卡。
 
-在桌面端打开由 FIRST Driver Station 生成的 WPILOG 文件时，AdvantageScope 会提示是否使用操控站布局在独立窗口中打开该日志。你也可以随时点击 `文件` > `重置为 DS 布局`，手动将任意窗口切换为此布局。在适用于 FIRST Driver Station 的 [AdvantageScope Lite](/more-features/advantagescope-lite) 中，此布局为默认布局（可通过点击 `选项卡` > `恢复默认布局` 来还原）。
+在桌面端打开由 _FIRST_ Driver Station 生成的 WPILOG 文件时，AdvantageScope 会提示是否使用操控站布局在独立窗口中打开该日志。你也可以随时点击 `文件` > `重置为 DS 布局`，手动将任意窗口切换为此布局。在适用于 _FIRST_ Driver Station 的 [AdvantageScope Lite](/more-features/advantagescope-lite) 中，此布局为默认布局（可通过点击 `选项卡` > `恢复默认布局` 来还原）。

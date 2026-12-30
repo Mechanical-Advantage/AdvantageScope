@@ -17,7 +17,7 @@ Baixar o AdvantageScope diretamente da Equipe 6328 garante:
 - Uma coleção integrada de modelos de robôs recentes da 6328 para usar na guia 👀 [Campo 3D](/tab-reference/3d-field).
 
 :::info
-Cada versão principal do AdvantageScope é lançada em janeiro, antes do kickoff da FRC, com o número da versão correspondendo ao ano (por exemplo, a v26.0.0 foi lançada em janeiro de 2026). Nos meses que antecedem cada lançamento, também podem sair versões beta e alpha para equipes que queiram testar novos recursos e enviar feedback. **Equipes que usarem essas versões de pré-lançamento podem encontrar problemas e bugs que não existem nas versões estáveis.**
+Cada versão principal do AdvantageScope é lançada em janeiro, antes do kickoff da *FIRST*® Robotics Competition, com o número da versão correspondendo ao ano (por exemplo, a v26.0.0 foi lançada em janeiro de 2026). Nos meses que antecedem cada lançamento, também podem sair versões beta e alpha para equipes que queiram testar novos recursos e enviar feedback. **Equipes que usarem essas versões de pré-lançamento podem encontrar problemas e bugs que não existem nas versões estáveis.**
 :::
 
 ## WPILib {#wpilib}
@@ -33,4 +33,4 @@ Existem distribuições não oficiais do AdvantageScope mantidas por terceiros, 
 - [**AdvantageScope Lite para Sistema de controle REV:**](https://github.com/j5155/AdvantageScope-Lite-FTC) Uma modificação do [AdvantageScope Lite](/more-features/advantagescope-lite) feita para o sistema de controle atual do FTC (anterior ao Systemcore).
 - [**Instalador Homebrew:**](https://formulae.brew.sh/cask/advantagescope) Um cask do Homebrew para instalar o AdvantageScope pela linha de comando no macOS.
 - [**Arch User Repository (AUR):**](https://aur.archlinux.org/packages/advantagescope) Um método alternativo de distribuição para o gerenciador de pacotes pacman (também há uma distribuição oficial do AdvantageScope para Arch [aqui](#6328-downloads)).
-- [**FRC-Nix:**](https://github.com/frc4451/frc-nix) Um conjunto de pacotes Nix e módulos declarativos do NixOS relacionados à FIRST, incluindo o AdvantageScope, para uso com o gerenciador de pacotes Nix e a distribuição Linux NixOS.
+- [**FRC-Nix:**](https://github.com/frc4451/frc-nix) Um conjunto de pacotes Nix e módulos declarativos do NixOS para _FIRST_, incluindo o AdvantageScope, para uso com o gerenciador de pacotes Nix e a distribuição Linux NixOS.

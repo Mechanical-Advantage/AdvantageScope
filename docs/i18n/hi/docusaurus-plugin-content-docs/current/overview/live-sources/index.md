@@ -7,10 +7,10 @@ AdvantageScope में सभी विज़ुअलाइज़ेशन �
 - **Systemcore डायग्नोस्टिक्स:** यह मोड Systemcore OS के बिल्ट-इन NetworkTables सर्वर से कनेक्ट होता है, जिसमें रोबोट की स्थिति और डिवाइस IO जैसा डायग्नोस्टिक डेटा होता है।
 - **Phoenix डायग्नोस्टिक्स:** यह मोड Phoenix [डायग्नोस्टिक सर्वर](https://pro.docs.ctr-electronics.com/en/latest/docs/troubleshooting/running-diagnostics.html) से कनेक्ट करने के लिए HTTP का उपयोग करता है, जिससे [Phoenix 6](https://pro.docs.ctr-electronics.com/en/latest/) वाले CTRE CAN डिवाइस से डेटा स्ट्रीम किया जा सकता है। यह Phoenix Tuner में [प्लॉटिंग फ़ीचर](https://pro.docs.ctr-electronics.com/en/latest/docs/tuner/plotting.html) जैसा ही है। अधिक जानकारी के लिए [यह पेज](/overview/live-sources/phoenix-diagnostics) देखें।
 - **RLOG सर्वर:** यह प्रोटोकॉल NetworkTables के विकल्प के रूप में AdvantageKit द्वारा समर्थित है। कनेक्शन डिफ़ॉल्ट रूप से पोर्ट 5800 पर शुरू होता है।
-- **FTC डैशबोर्ड:** यह मोड [FTC डैशबोर्ड](https://acmerobotics.github.io/ftc-dashboard) पर डेटा पब्लिश करने वाले FTC रोबोट के साथ काम करता है।
+- **FTC डैशबोर्ड:** यह मोड [FTC डैशबोर्ड](https://acmerobotics.github.io/ftc-dashboard) पर डेटा पब्लिश करने वाले *FIRST*® Tech Challenge रोबोट के साथ काम करता है।
 
 :::info
-जब AdvantageScope उसी डिवाइस पर चल रहा हो जिस पर DS एप्लिकेशन है, तो वह डायग्नोस्टिक डेटा देखने के लिए FIRST ड्राइवर स्टेशन से कनेक्ट हो सकता है। इसके लिए किसी कॉन्फ़िगरेशन की ज़रूरत नहीं है (नीचे दिए गए निर्देश देखें)।
+जब AdvantageScope उसी डिवाइस पर चल रहा हो जिस पर DS एप्लिकेशन है, तो वह डायग्नोस्टिक डेटा देखने के लिए _FIRST_ ड्राइवर स्टेशन से कनेक्ट हो सकता है। इसके लिए किसी कॉन्फ़िगरेशन की ज़रूरत नहीं है (नीचे दिए गए निर्देश देखें)।
 :::
 
 ## कनेक्शन शुरू करना {#starting-the-connection}

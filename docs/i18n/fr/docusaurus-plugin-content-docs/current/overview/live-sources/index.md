@@ -7,10 +7,10 @@ En plus des fichiers journaux, toutes les vues d'AdvantageScope peuvent recevoir
 - **Diagnostics Systemcore :** ce mode se connecte au serveur NetworkTables intégré au système d'exploitation Systemcore, qui fournit des données de diagnostic comme l'état du robot et les E/S des appareils.
 - **Diagnostics Phoenix :** ce mode se connecte en HTTP au [serveur de diagnostic](https://pro.docs.ctr-electronics.com/en/latest/docs/troubleshooting/running-diagnostics.html) Phoenix pour diffuser en direct les données des appareils CAN CTRE sous [Phoenix 6](https://pro.docs.ctr-electronics.com/en/latest/), un peu comme l'[outil de tracé](https://pro.docs.ctr-electronics.com/en/latest/docs/tuner/plotting.html) de Phoenix Tuner. Consultez [cette page](/overview/live-sources/phoenix-diagnostics) pour plus de détails.
 - **Serveur RLOG :** une alternative à NetworkTables prise en charge par AdvantageKit. La connexion s'établit par défaut sur le port 5800.
-- **FTC Dashboard :** ce mode s'adresse aux robots FTC qui publient leurs données sur [FTC Dashboard](https://acmerobotics.github.io/ftc-dashboard).
+- **FTC Dashboard :** ce mode s'adresse aux robots *FIRST*® Tech Challenge qui publient leurs données sur [FTC Dashboard](https://acmerobotics.github.io/ftc-dashboard).
 
 :::info
-AdvantageScope peut se connecter à la console de pilotage FIRST (DS) pour afficher ses données de diagnostic lorsqu'elle tourne sur le même ordinateur que la DS. Aucune configuration n'est nécessaire (voir la marche à suivre ci-dessous).
+AdvantageScope peut se connecter à la console de pilotage _FIRST_ (DS) pour afficher ses données de diagnostic lorsqu'elle tourne sur le même ordinateur que la DS. Aucune configuration n'est nécessaire (voir la marche à suivre ci-dessous).
 :::
 
 ## Démarrer la connexion {#starting-the-connection}

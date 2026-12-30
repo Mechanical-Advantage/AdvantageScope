@@ -201,7 +201,7 @@ Assim como os outros dados de pose, as poses de "Câmera" precisam ser _relativa
 
 ## Configuração {#configuration}
 
-Você pode escolher o modelo da arena no menu suspenso. Todos os jogos recentes da FRC e da FTC estão disponíveis. Se o computador tiver desempenho gráfico mais limitado, vale usar os campos "Perene". Já os campos "Eixos" mostram apenas os eixos XYZ na origem com o contorno da arena para dar noção de escala.
+Você pode escolher o modelo da arena no menu suspenso. Todos os jogos recentes da *FIRST*® estão disponíveis. Se o computador tiver desempenho gráfico mais limitado, vale usar os campos "Perene". Já os campos "Eixos" mostram apenas os eixos XYZ na origem com o contorno da arena para dar noção de escala.
 
 :::info
 O sistema de coordenadas usado nesta guia pode ser personalizado. Confira a página de [Sistema de coordenadas](/more-features/coordinate-systems) para ver os detalhes.

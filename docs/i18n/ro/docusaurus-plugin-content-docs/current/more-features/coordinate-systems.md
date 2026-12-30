@@ -10,10 +10,6 @@ AdvantageScope oferă suport pentru mai multe sisteme de coordonate uzuale în f
 
 În mod implicit, sistemul de coordonate este ales automat în funcție de imaginea sau modelul de teren selectat. Dacă vrei să folosești un alt sistem de coordonate pe toate terenurile, deschide fereastra de preferințe din `Aplicație` > `Afișează preferințele...` (Windows/Linux) sau `AdvantageScope` > `Setări...` (macOS) și schimbă opțiunea „Sistem de coordonate”.
 
-:::tip
-Toate opțiunile pentru sistemul de coordonate sunt compatibile atât cu terenurile FRC, cât și cu cele FTC.
-:::
-
 ## Centru/roșu (Systemcore) {#center-red}
 
 Originea se află în centrul terenului, cu axa +X orientată în direcția opusă peretelui alianței roșii, ca în imaginea de mai jos. **Acesta este sistemul de coordonate implicit pentru terenurile FRC începând cu 2027 și pentru terenurile FTC începând cu sezonul 2027-2028.**

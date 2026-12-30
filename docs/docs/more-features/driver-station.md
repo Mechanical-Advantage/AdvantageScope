@@ -1,18 +1,19 @@
 ---
 sidebar_position: 3
+sidebar_label: "🎮 FIRST Driver Station"
 ---
 
-# 🎮 FIRST Driver Station {#first-driver-station}
+# 🎮 _FIRST_ Driver Station {#first-driver-station}
 
-AdvantageScope integrates closely with the [FIRST Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) to simplify live match monitoring and post-match log analysis. It can be used both directly inside the FIRST Driver Station (via [AdvantageScope Lite](/more-features/advantagescope-lite)) and through the AdvantageScope desktop application.
+AdvantageScope integrates closely with the [*FIRST*® Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) to simplify live match monitoring and post-match log analysis. It can be used both directly inside the _FIRST_ Driver Station (via [AdvantageScope Lite](/more-features/advantagescope-lite)) and through the AdvantageScope desktop application.
 
 ## Accessing AdvantageScope from the Driver Station {#accessing-from-ds}
 
-[AdvantageScope Lite](/more-features/advantagescope-lite) is bundled with the FIRST Driver Station and requires no separate installation. To open it, click the ⚙️ icon in the FIRST Driver Station and select **Open Log Viewer in Browser**, or navigate directly to `http://localhost:6768/ascope`.
+[AdvantageScope Lite](/more-features/advantagescope-lite) is bundled with the _FIRST_ Driver Station and requires no separate installation. To open it, click the ⚙️ icon in the _FIRST_ Driver Station and select **Open Log Viewer in Browser**, or navigate directly to `http://localhost:6768/ascope`.
 
 <img src="/img/tutorials/taking-control-1.webp" alt="Opening AdvantageScope Lite from the FIRST Driver Station" />
 
-When launched from the FIRST Driver Station:
+When launched from the _FIRST_ Driver Station:
 
 - AdvantageScope connects live to the Driver Station automatically and opens with the [default Driver Station layout](#default-layout).
 - Saved Driver Station `.wpilog` files can be opened from `File` > `Open Log...`, and external Driver Station log files can be opened by dragging and dropping them onto the window.
@@ -23,14 +24,14 @@ When launched from the FIRST Driver Station:
 
 The AdvantageScope desktop application provides full support for both live Driver Station data and saved Driver Station logs:
 
-- When running on the same computer as the FIRST Driver Station, click `File` > `Connect to Driver Station` (or press `Ctrl+Option+Shift+K` on macOS / `Ctrl+Alt+Shift+K` on Windows/Linux) to stream live DS diagnostics with no configuration required.
-- Opening a `.wpilog` file recorded by the FIRST Driver Station automatically prompts to open it in a dedicated window using the default Driver Station layout (or reuses an existing DS layout window).
+- When running on the same computer as the _FIRST_ Driver Station, click `File` > `Connect to Driver Station` (or press `Ctrl+Option+Shift+K` on macOS / `Ctrl+Alt+Shift+K` on Windows/Linux) to stream live DS diagnostics with no configuration required.
+- Opening a `.wpilog` file recorded by the _FIRST_ Driver Station automatically prompts to open it in a dedicated window using the default Driver Station layout (or reuses an existing DS layout window).
 - Any desktop window can be switched to the Driver Station layout manually via `File` > `Reset to DS Layout`.
 - Driver Station logs can be merged with on-robot `.wpilog` files via `File` > `Add New Log(s)...` with automatic timestamp alignment, allowing you to compare on-robot telemetry directly against network metrics, battery voltage, or FMS events. See the 🕹️ [Taking Control](/tutorials/taking-control) tutorial for a walkthrough.
 
 ## Default Driver Station Layout {#default-layout}
 
-The built-in Driver Station layout includes pre-configured tabs tailored to the fields recorded by the FIRST Driver Station. Each tab uses readable aliases for common signals.
+The built-in Driver Station layout includes pre-configured tabs tailored to the fields recorded by the _FIRST_ Driver Station. Each tab uses readable aliases for common signals.
 
 :::tip
 Several tabs include additional diagnostic fields that are **hidden by default** to keep the initial view uncluttered. Click the eye icon next to any hidden field in the source list to toggle it on.

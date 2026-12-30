@@ -6,7 +6,7 @@ sidebar_position: 5
 
 תצוגת המסוף מציגה שדה מחרוזת (string) אחד המכיל פלט מסוף (Console). הנה כמה שדות מומלצים:
 
-- **DS:/Dscomm/Console** - נשמר על ידי ה-FIRST Driver Station.
+- **DS:/Dscomm/Console** - נשמר על ידי ה-*FIRST*® Driver Station.
 - **messages** - נשמר אוטומטית על ידי `DataLogManager` של WPILib.
 - **/RealOutputs/Console** - נשמר אוטומטית על ידי AdvantageKit בזמן פעולת הרובוט.
 - **/ReplayOutputs/Console** - נשמר אוטומטית על ידי AdvantageKit בזמן שחזור יומן.

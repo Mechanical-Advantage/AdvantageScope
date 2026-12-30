@@ -4,7 +4,7 @@ sidebar_position: 3
 
 # 🕹️ Берём управление: DS и джойстики
 
-Понимание действий оператора и состояния связи крайне важно при отладке проблем на поле. AdvantageScope обеспечивает тесную интеграцию с [FIRST Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation), позволяя отслеживать диагностику в реальном времени, проверять логи Driver Station и визуализировать ввод с контроллеров.
+Понимание действий оператора и состояния связи крайне важно при отладке проблем на поле. AdvantageScope обеспечивает тесную интеграцию с [*FIRST*® Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation), позволяя отслеживать диагностику в реальном времени, проверять логи Driver Station и визуализировать ввод с контроллеров.
 
 В этом руководстве Вы узнаете, как:
 
@@ -14,9 +14,9 @@ sidebar_position: 3
 - Просматривать вывод консоли и сообщения об ошибках на вкладке **💬 Консоль**.
 - Визуализировать ввод с джойстиков и раскладки контроллеров на вкладке **🎮 Джойстики**.
 
-## 1. Доступ к AdvantageScope из FIRST Driver Station
+## 1. Доступ к AdvantageScope из _FIRST_ Driver Station
 
-💡 [AdvantageScope Lite](/more-features/advantagescope-lite) встроен непосредственно в FIRST Driver Station. Его можно открыть, нажав на значок ⚙️ и выбрав «Open Log Viewer in Browser».
+💡 [AdvantageScope Lite](/more-features/advantagescope-lite) встроен непосредственно в _FIRST_ Driver Station. Его можно открыть, нажав на значок ⚙️ и выбрав «Open Log Viewer in Browser».
 
 <img src="/img/tutorials/taking-control-1.webp" alt="Кнопка «Open Log Viewer In Browser» в FIRST Driver Station" />
 
@@ -24,9 +24,9 @@ _Выше показан интерфейс на английском языке
 
 ## 2. Подключение к Driver Station в реальном времени
 
-При запуске на том же ноутбуке, что и FIRST Driver Station, настольное приложение AdvantageScope также может получать телеметрию и диагностику о состоянии Driver Station в реальном времени:
+При запуске на том же ноутбуке, что и _FIRST_ Driver Station, настольное приложение AdvantageScope также может получать телеметрию и диагностику о состоянии Driver Station в реальном времени:
 
-1. Запустите как FIRST Driver Station, так и AdvantageScope.
+1. Запустите как _FIRST_ Driver Station, так и AdvantageScope.
 2. В верхнем меню выберите `Файл` > `Подключиться к Driver Station`.
 3. AdvantageScope подключится к локальной службе Driver Station для потоковой передачи состояния матча, напряжения батареи, состояний джойстиков и т. д. в реальном времени.
 4. Откройте вкладку 📉 [Линейный график](/tab-reference/line-graph) или 🔢 [Таблица](/tab-reference/table), чтобы просмотреть диагностику DS в реальном времени.

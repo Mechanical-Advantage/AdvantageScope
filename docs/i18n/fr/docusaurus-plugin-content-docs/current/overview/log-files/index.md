@@ -2,10 +2,10 @@
 
 ## Formats pris en charge {#supported-formats}
 
-- **WPILOG (.wpilog)** : produit par l'[enregistreur de données intégré](https://docs.wpilib.org/fr/stable/docs/software/telemetry/datalog.html) de WPILib, AdvantageKit et la FIRST Driver Station. Vous pouvez utiliser la [journalisation universelle](/more-features/universal-logging) pour capturer des journaux externes (par exemple des journaux de fabricants) dans un fichier WPILOG.
+- **WPILOG (.wpilog)** : produit par l'[enregistreur de données intégré](https://docs.wpilib.org/fr/stable/docs/software/telemetry/datalog.html) de WPILib, AdvantageKit et la *FIRST*® Driver Station. Vous pouvez utiliser la [journalisation universelle](/more-features/universal-logging) pour capturer des journaux externes (par exemple des journaux de fabricants) dans un fichier WPILOG.
 - **Hoot (.hoot)** : produit par le [_Signal Logger_](https://pro.docs.ctr-electronics.com/en/latest/docs/api-reference/api-usage/signal-logging.html) de Phoenix 6 (CTRE).
 - **REVLOG (.revlog)** : produit par le [`StatusLogger`](https://codedocs.revrobotics.com/java/com/revrobotics/util/statuslogger) de REV Robotics.
-- **Road Runner (.log)** : produit par la bibliothèque [Road Runner](https://github.com/acmerobotics/road-runner) pour FTC.
+- **Road Runner (.log)** : produit par la bibliothèque [Road Runner](https://github.com/acmerobotics/road-runner) pour _FIRST_ Tech Challenge.
 - **CSV (.csv)** : valeurs séparées par des virgules, au même format que celui [exporté](/overview/log-files/export) par AdvantageScope en mode « CSV (Tableau) » ou « CSV (Liste) ». Voir [ci-dessous](#csv-formatting) pour plus de détails.
 - **Journaux de la console de pilotage NI (.dslog et .dsevents)** : ancien format produit par la [console de pilotage FRC](https://docs.wpilib.org/fr/stable/docs/software/driverstation/driver-station.html) de NI (2010-2026). Lorsque vous ouvrez l'un des deux fichiers, AdvantageScope recherche automatiquement le fichier complémentaire.
 - **RLOG (.rlog)** : ancien format produit par AdvantageKit 2022.
@@ -38,9 +38,9 @@ Pour comparer rapidement les champs correspondants entre des journaux fusionnés
 
 ## Disposition Driver Station {#driver-station-layout}
 
-AdvantageScope inclut une disposition intégrée conçue pour afficher les journaux et les données en direct de la console de pilotage FIRST, avec des onglets préconfigurés pour les métriques d'aperçu, la sortie de console, l'alimentation, la communication, les ressources système, l'utilisation du bus CAN, les manettes et les statistiques. Consultez la page [Console de pilotage FIRST](/more-features/driver-station) pour une présentation détaillée de chaque onglet.
+AdvantageScope inclut une disposition intégrée conçue pour afficher les journaux et les données en direct de la console de pilotage _FIRST_, avec des onglets préconfigurés pour les métriques d'aperçu, la sortie de console, l'alimentation, la communication, les ressources système, l'utilisation du bus CAN, les manettes et les statistiques. Consultez la page [Console de pilotage _FIRST_](/more-features/driver-station) pour une présentation détaillée de chaque onglet.
 
-Lors de l'ouverture d'un fichier WPILOG généré par la FIRST Driver Station sur ordinateur, AdvantageScope vous propose d'ouvrir le journal dans une fenêtre distincte utilisant la disposition Driver Station. Vous pouvez également basculer manuellement n'importe quelle fenêtre vers cette disposition en cliquant sur `Fichier` > `Rétablir la disposition DS`. Dans [AdvantageScope Lite](/more-features/advantagescope-lite) pour la FIRST Driver Station, cette disposition est utilisée par défaut (et peut être restaurée en cliquant sur `Onglets` > `Rétablir la disposition par défaut`).
+Lors de l'ouverture d'un fichier WPILOG généré par la _FIRST_ Driver Station sur ordinateur, AdvantageScope vous propose d'ouvrir le journal dans une fenêtre distincte utilisant la disposition Driver Station. Vous pouvez également basculer manuellement n'importe quelle fenêtre vers cette disposition en cliquant sur `Fichier` > `Rétablir la disposition DS`. Dans [AdvantageScope Lite](/more-features/advantagescope-lite) pour la _FIRST_ Driver Station, cette disposition est utilisée par défaut (et peut être restaurée en cliquant sur `Onglets` > `Rétablir la disposition par défaut`).
 
 ## Télécharger depuis le robot {#downloading-from-the-robot}
 

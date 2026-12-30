@@ -7,7 +7,7 @@ import TabItem from '@theme/TabItem';
 
 # 🌐 Dil desteği {#language-support}
 
-AdvantageScope, dünyanın dört bir yanındaki takımlara kendi dillerinde bir deneyim sunmak için birden fazla dili destekler. Aşağıdaki diller şu anda AdvantageScope belgelerinde, masaüstü uygulamasında, mobil uygulamalarda (AdvantageScope XR ve AdvantageTune) ve AdvantageScope Lite'ta (Systemcore üzerinde ve FIRST Driver Station'da) kullanılabilir:
+AdvantageScope, dünyanın dört bir yanındaki takımlara kendi dillerinde bir deneyim sunmak için birden fazla dili destekler. Aşağıdaki diller şu anda AdvantageScope belgelerinde, masaüstü uygulamasında, mobil uygulamalarda (AdvantageScope XR ve AdvantageTune) ve AdvantageScope Lite'ta (Systemcore üzerinde ve *FIRST*® Driver Station'da) kullanılabilir:
 
 - İngilizce (ABD)
 - İspanyolca (Latin Amerika)
@@ -24,7 +24,7 @@ AdvantageScope, dünyanın dört bir yanındaki takımlara kendi dillerinde bir 
 - Basitleştirilmiş Çince
 - Geleneksel Çince
 
-AdvantageScope çevirilerini incelemeye ve geliştirmeye yardımcı olduğu için FRC Team 6907 The G.O.A.T. ekibine teşekkür ederiz!
+AdvantageScope çevirilerini incelemeye ve geliştirmeye yardımcı olduğu için Team 6907 The G.O.A.T. ekibine teşekkür ederiz!
 
 ## Yapılandırma {#configuration}
 

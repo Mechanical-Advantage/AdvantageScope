@@ -199,7 +199,7 @@ Consistent with other pose data, "Camera" poses must be _field relative_, not ro
 
 ## Configuration {#configuration}
 
-The field model can be configured using the dropdown. All recent FRC and FTC games are supported. We recommend using the "Evergreen" fields for devices with limited graphical performance. The "Axes" fields display only XYZ axes at the origin with a field outline for scale.
+The field model can be configured using the dropdown. All recent *FIRST*® games are supported. We recommend using the "Evergreen" fields for devices with limited graphical performance. The "Axes" fields display only XYZ axes at the origin with a field outline for scale.
 
 :::info
 The coordinate system used on the this tab is customizable. See the [coordinate system](/more-features/coordinate-systems) page for details.

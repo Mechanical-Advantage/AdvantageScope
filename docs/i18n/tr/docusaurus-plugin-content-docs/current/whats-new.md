@@ -27,15 +27,15 @@ AdvantageScope 2027, yeni Systemcore robot kontrolcüsü ve WPILib 2027 ile soru
 
 ## 💡 AdvantageScope Lite {#advantagescope-lite}
 
-[AdvantageScope Lite](/more-features/advantagescope-lite), AdvantageScope'un görselleştirme ve analiz araçlarını doğrudan web tarayıcınıza getirir. Hem Systemcore web arayüzünden hem de FIRST Driver Station içinden **kurulum gerektirmeden** erişilebilir.
+[AdvantageScope Lite](/more-features/advantagescope-lite), AdvantageScope'un görselleştirme ve analiz araçlarını doğrudan web tarayıcınıza getirir. Hem Systemcore web arayüzünden hem de *FIRST*® Driver Station içinden **kurulum gerektirmeden** erişilebilir.
 
 <iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demosu" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
-## 🎮 FIRST Driver Station {#first-driver-station}
+## 🎮 _FIRST_ Driver Station {#first-driver-station}
 
-AdvantageScope, maç tanılamasını kolaylaştırmak için yeni [FIRST Driver Station](https://docs.wpilib.org/tr/stable/docs/software/firstdriverstation) ile yakından entegre olur:
+AdvantageScope, maç tanılamasını kolaylaştırmak için yeni [_FIRST_ Driver Station](https://docs.wpilib.org/tr/stable/docs/software/firstdriverstation) ile yakından entegre olur:
 
-- DS tarafından üretilen WPILOG dosyalarını analiz etmek için FIRST Driver Station ayarlar menüsünden doğrudan [AdvantageScope Lite](/more-features/advantagescope-lite)'a erişilebilir.
+- DS tarafından üretilen WPILOG dosyalarını analiz etmek için _FIRST_ Driver Station ayarlar menüsünden doğrudan [AdvantageScope Lite](/more-features/advantagescope-lite)'a erişilebilir.
 - Yerel bir Driver Station'dan gerçek zamanlı maç durumunu, iletişim metriklerini, akü voltajını ve joystick girişlerini sıfır yapılandırmayla aktarmak için masaüstü uygulamasını kullanın.
 - Masaüstünde bir Driver Station `.wpilog` dosyasını açtığınızda, konsol çıktısı, iletişim metrikleri, güç, CPU kullanımı ve joystickler için önceden yapılandırılmış sekmelerle ayrı bir pencere açmanız önerilir ([belgeler](/overview/log-files#driver-station-layout)). Bu düzen, Driver Station için AdvantageScope Lite'ta da varsayılan olarak kullanılır.
 - Otomatik uyarı/hata vurgulama ve [ANSI kaçış dizileri](/tab-reference/console#ansi-formatting) (renkler ve metin stilleri) için tam destekle Driver Station konsol loglarını 💬 [Konsol](/tab-reference/console) sekmesinde görüntüleyin.
@@ -59,7 +59,7 @@ AdvantageScope artık masaüstü uygulamasında, belge sitesinde, mobil uygulama
 Belgeler, takımların WPILib 2027 ve AdvantageScope ile başlamasına yardımcı olmak için tasarlanmış üç bölümlük yeni bir [eğitim serisiyle](/category/tutorials) genişletildi:
 
 1. **👋 [Merhaba, Telemetri!](/tutorials/hello-telemetry):** `DataLogManager` ve `Telemetry` API'sini kurma, canlı bağlanma ve çizgi grafikler, tablolar ve istatistiklerle veri analizi.
-2. **🤖 [Sahaya: Robot Görselleştirme](/tutorials/to-the-field):** FRC ve FTC sahalarında 2B/3B pozları, yörüngeleri ve `Mechanism2d` nesnelerini yayınlama.
+2. **🤖 [Sahaya: Robot Görselleştirme](/tutorials/to-the-field):** _FIRST_ sahalarında 2B/3B pozları, yörüngeleri ve `Mechanism2d` nesnelerini yayınlama.
 3. **🕹️ [Kontrolü Ele Alma: DS ve Joystickler](/tutorials/taking-control):** Canlı Driver Station tanılaması aktarma, robot ve DS loglarını senkronize etme, konsol çıktısını görüntüleme ve kontrolcü girişlerini görselleştirme.
 
 Belgelerdeki kod örnekleri de birden fazla dilde WPILib'in `Telemetry` API'sini tam kapsayacak şekilde güncellendi.

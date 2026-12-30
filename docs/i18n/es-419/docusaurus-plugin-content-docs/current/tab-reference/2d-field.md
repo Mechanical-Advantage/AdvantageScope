@@ -142,7 +142,7 @@ telemetry.update();
 
 ## Configuración {#configuration}
 
-- **Campo:** La imagen de la cancha que quieres usar. Están incluidos todos los juegos recientes de FRC y FTC. Si quieres subir una imagen propia, revisa [Recursos personalizados](/more-features/custom-assets).
+- **Campo:** La imagen de la cancha que quieres usar. Están incluidos todos los juegos recientes de *FIRST*®. Si quieres subir una imagen propia, revisa [Recursos personalizados](/more-features/custom-assets).
 - **Orientación:** Cómo se orienta la imagen del campo dentro del panel del visor.
 - **Tamaño:** El largo del lado del robot (30, 27 o 24 pulg. para FRC; 18, 16 o 14 pulg. para FTC).
 

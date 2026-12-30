@@ -6,7 +6,7 @@ sidebar_position: 5
 
 A guia Console serve para acompanhar um único campo de texto com as mensagens do console do robô. Estes são os campos mais comuns para arrastar para cá:
 
-- **DS:/Dscomm/Console** - Gravado pela Driver Station da FIRST.
+- **DS:/Dscomm/Console** - Gravado pela Driver Station da *FIRST*®.
 - **messages** - Gravado automaticamente pelo `DataLogManager` da WPILib.
 - **/RealOutputs/Console** - Gravado automaticamente pelo AdvantageKit durante a execução no robô.
 - **/ReplayOutputs/Console** - Gravado automaticamente pelo AdvantageKit durante a reprodução (replay) de um log.

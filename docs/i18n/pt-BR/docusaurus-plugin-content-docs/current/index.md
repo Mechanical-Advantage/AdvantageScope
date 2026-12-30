@@ -11,7 +11,7 @@ import DocCardList from "@theme/DocCardList";
 <img src="/img/banner-ltr-light.webp" className="light-only" />
 <img src="/img/banner-ltr-dark.webp" className="dark-only" />
 
-O AdvantageScope é um aplicativo desenvolvido pela [Equipe 6328](https://littletonrobotics.org) para equipes da FIRST fazerem diagnóstico de robôs, análise de logs e visualização de dados. Ele abre arquivos de log nos formatos WPILOG, Hoot (CTRE), REVLOG (REV Robotics), Road Runner, CSV, log da NI DS e RLOG, além de exibir dados do robô ao vivo via NT4, Phoenix, RLOG ou FTC Dashboard. Você pode usar o AdvantageScope com qualquer projeto WPILib, embora ele também seja otimizado para o nosso framework de log replay [AdvantageKit](https://docs.advantagekit.org). Vale lembrar que **você não precisa do AdvantageKit para usar o AdvantageScope**.
+O AdvantageScope é um aplicativo desenvolvido pela [Equipe 6328](https://littletonrobotics.org) para equipes da *FIRST*® fazerem diagnóstico de robôs, análise de logs e visualização de dados. Ele abre arquivos de log nos formatos WPILOG, Hoot (CTRE), REVLOG (REV Robotics), Road Runner, CSV, log da NI DS e RLOG, além de exibir dados do robô ao vivo via NT4, Phoenix, RLOG ou FTC Dashboard. Você pode usar o AdvantageScope com qualquer projeto WPILib, embora ele também seja otimizado para o nosso framework de log replay [AdvantageKit](https://docs.advantagekit.org). Vale lembrar que **você não precisa do AdvantageKit para usar o AdvantageScope**.
 
 <DocCardList
 items={[

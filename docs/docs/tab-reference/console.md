@@ -6,7 +6,7 @@ sidebar_position: 5
 
 The console view is designed to view a single string field with console data. Some suggested fields are listed below.
 
-- **DS:/Dscomm/Console** - Saved by the FIRST Driver Station.
+- **DS:/Dscomm/Console** - Saved by the *FIRST*® Driver Station.
 - **messages** - Saved by WPILib's `DataLogManager` automatically.
 - **/RealOutputs/Console** - Saved by AdvantageKit automatically during robot operation.
 - **/ReplayOutputs/Console** - Saved by AdvantageKit automatically during log replay.

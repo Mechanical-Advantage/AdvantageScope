@@ -2,10 +2,10 @@
 
 ## Formatos suportados {#supported-formats}
 
-- **WPILOG (.wpilog)** - Gerado pelo [logging de dados integrado](https://docs.wpilib.org/pt/stable/docs/software/telemetry/datalog.html) da WPILib, pelo AdvantageKit e pela FIRST Driver Station. O [logging universal](/more-features/universal-logging) pode ser usado para capturar logs externos (por exemplo, logs de fabricantes) em um arquivo WPILOG.
+- **WPILOG (.wpilog)** - Gerado pelo [logging de dados integrado](https://docs.wpilib.org/pt/stable/docs/software/telemetry/datalog.html) da WPILib, pelo AdvantageKit e pela *FIRST*® Driver Station. O [logging universal](/more-features/universal-logging) pode ser usado para capturar logs externos (por exemplo, logs de fabricantes) em um arquivo WPILOG.
 - **Hoot (.hoot)** - Gerado pelo [signal logger](https://pro.docs.ctr-electronics.com/en/latest/docs/api-reference/api-usage/signal-logging.html) do Phoenix 6 da CTRE.
 - **REVLOG (.revlog)** - Gerado pelo [`StatusLogger`](https://codedocs.revrobotics.com/java/com/revrobotics/util/statuslogger) da REV Robotics.
-- **Road Runner (.log)** - Gerado pela biblioteca [Road Runner](https://github.com/acmerobotics/road-runner) para FTC.
+- **Road Runner (.log)** - Gerado pela biblioteca [Road Runner](https://github.com/acmerobotics/road-runner) para _FIRST_ Tech Challenge.
 - **CSV (.csv)** - Valores separados por vírgula no mesmo formato [exportado](/overview/log-files/export) pelo AdvantageScope nos modos "CSV (Tabela)" ou "CSV (Lista)". Veja mais detalhes [aqui](#csv-formatting).
 - **Logs da Driver Station da NI (.dslog e .dsevents)** - Legado, gerado pela [FRC Driver Station](https://docs.wpilib.org/pt/stable/docs/software/driverstation/driver-station.html) da NI (2010–2026). Ao abrir qualquer um dos dois arquivos, o AdvantageScope procura automaticamente o arquivo complementar correspondente.
 - **RLOG (.rlog)** - Legado, gerado pelo AdvantageKit 2022.
@@ -38,9 +38,9 @@ Para comparar rapidamente campos correspondentes entre logs mesclados (ou logs d
 
 ## Layout da Driver Station {#driver-station-layout}
 
-O AdvantageScope inclui um layout integrado projetado para visualizar logs e dados ao vivo da FIRST Driver Station, com guias pré-configuradas para métricas de visão geral, saída do console, energia, comunicação, recursos do sistema, utilização do barramento CAN, joysticks e estatísticas. Consulte a página [FIRST Driver Station](/more-features/driver-station) para ver o detalhamento completo de cada guia.
+O AdvantageScope inclui um layout integrado projetado para visualizar logs e dados ao vivo da _FIRST_ Driver Station, com guias pré-configuradas para métricas de visão geral, saída do console, energia, comunicação, recursos do sistema, utilização do barramento CAN, joysticks e estatísticas. Consulte a página [_FIRST_ Driver Station](/more-features/driver-station) para ver o detalhamento completo de cada guia.
 
-Ao abrir um arquivo WPILOG gerado pela FIRST Driver Station no desktop, o AdvantageScope pergunta se você deseja abrir o log em uma janela separada usando o layout da Driver Station. Qualquer janela também pode ser alternada para esse layout manualmente clicando em `Arquivo` > `Redefinir para o layout da DS`. No [AdvantageScope Lite](/more-features/advantagescope-lite) para a FIRST Driver Station, esse layout é usado por padrão (e pode ser restaurado clicando em `Guias` > `Redefinir para o layout padrão`).
+Ao abrir um arquivo WPILOG gerado pela _FIRST_ Driver Station no desktop, o AdvantageScope pergunta se você deseja abrir o log em uma janela separada usando o layout da Driver Station. Qualquer janela também pode ser alternada para esse layout manualmente clicando em `Arquivo` > `Redefinir para o layout da DS`. No [AdvantageScope Lite](/more-features/advantagescope-lite) para a _FIRST_ Driver Station, esse layout é usado por padrão (e pode ser restaurado clicando em `Guias` > `Redefinir para o layout padrão`).
 
 ## Baixando do robô {#downloading-from-the-robot}
 

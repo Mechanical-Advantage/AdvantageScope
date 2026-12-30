@@ -1,18 +1,19 @@
 ---
 sidebar_position: 3
+sidebar_label: "🎮 FIRST Driver Station"
 ---
 
-# 🎮 FIRST Driver Station {#first-driver-station}
+# 🎮 _FIRST_ Driver Station {#first-driver-station}
 
-AdvantageScope тесно интегрируется с [FIRST Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation), упрощая мониторинг матчей в реальном времени и анализ логов после матча. Приложение можно использовать как непосредственно внутри FIRST Driver Station (через [AdvantageScope Lite](/more-features/advantagescope-lite)), так и через настольное приложение AdvantageScope.
+AdvantageScope тесно интегрируется с [*FIRST*® Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation), упрощая мониторинг матчей в реальном времени и анализ логов после матча. Приложение можно использовать как непосредственно внутри _FIRST_ Driver Station (через [AdvantageScope Lite](/more-features/advantagescope-lite)), так и через настольное приложение AdvantageScope.
 
 ## Доступ к AdvantageScope из Driver Station {#accessing-from-ds}
 
-[AdvantageScope Lite](/more-features/advantagescope-lite) входит в состав FIRST Driver Station и не требует отдельной установки. Чтобы открыть его, нажмите значок ⚙️ в FIRST Driver Station и выберите **Open Log Viewer in Browser**, либо перейдите напрямую по адресу `http://localhost:6768/ascope`.
+[AdvantageScope Lite](/more-features/advantagescope-lite) входит в состав _FIRST_ Driver Station и не требует отдельной установки. Чтобы открыть его, нажмите значок ⚙️ в _FIRST_ Driver Station и выберите **Open Log Viewer in Browser**, либо перейдите напрямую по адресу `http://localhost:6768/ascope`.
 
 <img src="/img/tutorials/taking-control-1.webp" alt="Открытие AdvantageScope Lite из FIRST Driver Station" />
 
-При запуске из FIRST Driver Station:
+При запуске из _FIRST_ Driver Station:
 
 - AdvantageScope автоматически подключается к Driver Station в реальном времени и открывается с [макетом Driver Station по умолчанию](#default-layout).
 - Сохранённые файлы `.wpilog` от Driver Station можно открыть через `Файл` > `Открыть лог(и)...`, а внешние файлы логов Driver Station — перетащив их в окно.
@@ -23,14 +24,14 @@ AdvantageScope тесно интегрируется с [FIRST Driver Station](h
 
 Настольное приложение AdvantageScope полностью поддерживает как данные Driver Station в реальном времени, так и сохранённые логи Driver Station:
 
-- При запуске на одном компьютере с FIRST Driver Station выберите `Файл` > `Подключиться к Driver Station` (или нажмите `Ctrl+Option+Shift+K` на macOS / `Ctrl+Alt+Shift+K` на Windows и Linux), чтобы получать диагностику DS в реальном времени без дополнительной настройки.
-- При открытии файла `.wpilog`, записанного FIRST Driver Station, приложение автоматически предложит открыть его в отдельном окне с макетом Driver Station по умолчанию (или использовать уже открытое окно с макетом DS).
+- При запуске на одном компьютере с _FIRST_ Driver Station выберите `Файл` > `Подключиться к Driver Station` (или нажмите `Ctrl+Option+Shift+K` на macOS / `Ctrl+Alt+Shift+K` на Windows и Linux), чтобы получать диагностику DS в реальном времени без дополнительной настройки.
+- При открытии файла `.wpilog`, записанного _FIRST_ Driver Station, приложение автоматически предложит открыть его в отдельном окне с макетом Driver Station по умолчанию (или использовать уже открытое окно с макетом DS).
 - Любое окно настольного приложения можно переключить на макет Driver Station вручную через `Файл` > `Сбросить к макету DS`.
 - Логи Driver Station можно объединить с файлами `.wpilog` робота через `Файл` > `Добавить логи...` с автоматическим выравниванием временных меток, что позволяет напрямую сравнивать телеметрию робота с сетевыми метриками, напряжением батареи или событиями FMS. Пошаговое руководство см. в разделе 🕹️ [Берём управление](/tutorials/taking-control).
 
 ## Макет Driver Station по умолчанию {#default-layout}
 
-Встроенный макет Driver Station содержит предварительно настроенные вкладки, подобранные под поля, записываемые FIRST Driver Station. В каждой вкладке используются понятные псевдонимы для распространённых сигналов.
+Встроенный макет Driver Station содержит предварительно настроенные вкладки, подобранные под поля, записываемые _FIRST_ Driver Station. В каждой вкладке используются понятные псевдонимы для распространённых сигналов.
 
 :::tip
 Некоторые вкладки содержат дополнительные диагностические поля, которые **скрыты по умолчанию**, чтобы не перегружать начальный вид. Нажмите значок глаза рядом с любым скрытым полем в списке источников, чтобы отобразить его.

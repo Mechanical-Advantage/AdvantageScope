@@ -15,8 +15,8 @@ Bu eğitimde şunları öğreneceksiniz:
 
 :::tip Başka bir şey mi arıyorsunuz?
 
-- **FTC Takımları:** Mevcut FIRST Tech Challenge kontrol sistemini kullanıyorsanız ✴️ [FTC Uyumluluğu](/more-features/ftc-compatibility) rehberine göz atın.
-- **Web Arayüzü:** AdvantageScope'un tarayıcı tabanlı sürümü doğrudan FIRST Driver Station ve Systemcore web arayüzünde mevcuttur. Ayrıntılar için 💡 [AdvantageScope Lite](/more-features/advantagescope-lite) sayfasına bakın.
+- **FTC Takımları:** Mevcut *FIRST*® Tech Challenge kontrol sistemini kullanıyorsanız ✴️ [FTC Uyumluluğu](/more-features/ftc-compatibility) rehberine göz atın.
+- **Web Arayüzü:** AdvantageScope'un tarayıcı tabanlı sürümü doğrudan _FIRST_ Driver Station ve Systemcore web arayüzünde mevcuttur. Ayrıntılar için 💡 [AdvantageScope Lite](/more-features/advantagescope-lite) sayfasına bakın.
 - **AdvantageKit:** Simülasyonda deterministik yeniden oynatma için tasarlanmış gelişmiş bir loglama framework'üdür. Ayrıntılar için [belgelere](https://docs.advantagekit.org) bakın. Aşağıda açıklanan WPILib'in yerleşik telemetri API'siyle başlamanızı öneririz.
   :::
 
@@ -182,7 +182,7 @@ _Yukarıda İngilizce arayüz gösteriliyor._
 
 Artık temel telemetri ve loglama çalıştığına göre, görselleştirmenizi bir üst seviyeye taşıyın:
 
-- **🤖 [Sahaya: Robot Görselleştirme](/tutorials/to-the-field):** FRC ve FTC saha modellerinde 2B/3B robot konumlarını, yörüngeleri ve mekanizmaları nasıl görselleştireceğinizi öğrenin.
+- **🤖 [Sahaya: Robot Görselleştirme](/tutorials/to-the-field):** _FIRST_ saha modellerinde 2B/3B robot konumlarını, yörüngeleri ve mekanizmaları nasıl görselleştireceğinizi öğrenin.
 - **[Genel bakış](/category/overview):** Dosya yönetimi, gezinme kısayolları ve canlı akış seçenekleri hakkında kapsamlı bir rehber.
 - **[Birim desteği](/tab-reference/line-graph/units):** Daha hassas görselleştirme için loglarınıza birim üst verilerini nasıl entegre edeceğinizi öğrenin.
 - **💬 [Konsol](/tab-reference/console):** WPILib'in `DataLogManager` sınıfı tarafından kaydedilen metin loglarını görselleştirin.

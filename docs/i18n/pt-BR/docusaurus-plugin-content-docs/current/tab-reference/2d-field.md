@@ -142,7 +142,7 @@ telemetry.update();
 
 ## Configuração {#configuration}
 
-- **Campo:** Escolhe a imagem da arena. Todos os jogos recentes da FRC e da FTC já vêm incluídos. Se quiser usar uma imagem personalizada, veja a página de [Recursos personalizados](/more-features/custom-assets).
+- **Campo:** Escolhe a imagem da arena. Todos os jogos recentes da *FIRST*® já vêm incluídos. Se quiser usar uma imagem personalizada, veja a página de [Recursos personalizados](/more-features/custom-assets).
 - **Orientação:** Define a rotação da imagem do campo no painel de visualização.
 - **Tamanho:** Ajusta as dimensões do robô (30, 27 ou 24 polegadas para FRC; 18, 16 ou 14 polegadas para FTC).
 

@@ -125,9 +125,9 @@ A pasta precisa conter uma imagem chamada "image.png". O arquivo de configuraç�
 ```
 
 :::info
-Botões, joysticks e valores de eixos aceitam tanto mapeamentos [SDL](https://www.libsdl.org) (usados pela atual FIRST Driver Station) quanto mapeamentos NI (usados pela antiga NI FRC Driver Station). Cada componente precisa ter pelo menos um conjunto de mapeamentos.
+Botões, joysticks e valores de eixos aceitam tanto mapeamentos [SDL](https://www.libsdl.org) (usados pela atual *FIRST*® Driver Station) quanto mapeamentos NI (usados pela antiga NI FRC Driver Station). Cada componente precisa ter pelo menos um conjunto de mapeamentos.
 
-Para mapeamentos NI, o AdvantageScope mantém compatibilidade com as chaves antigas sem prefixo (como `sourceIndex`). **Todos os novos joysticks devem usar mapeamentos SDL explícitos (como `sdlSourceIndex`) para garantir compatibilidade com a atual FIRST Driver Station.**
+Para mapeamentos NI, o AdvantageScope mantém compatibilidade com as chaves antigas sem prefixo (como `sourceIndex`). **Todos os novos joysticks devem usar mapeamentos SDL explícitos (como `sdlSourceIndex`) para garantir compatibilidade com a atual _FIRST_ Driver Station.**
 :::
 
 ### Botão único / valor POV {#single-button-pov-value}

@@ -27,15 +27,15 @@ AdvantageScope 2027 жаңа Systemcore робот контроллерімен 
 
 ## 💡 AdvantageScope Lite {#advantagescope-lite}
 
-[AdvantageScope Lite](/more-features/advantagescope-lite) AdvantageScope визуализация және талдау құралдарын тікелей веб-шолғышыңызға әкеледі. Оған Systemcore веб-интерфейсінен де, FIRST Driver Station ішінен де **ешқандай орнатусыз** қол жеткізуге болады.
+[AdvantageScope Lite](/more-features/advantagescope-lite) AdvantageScope визуализация және талдау құралдарын тікелей веб-шолғышыңызға әкеледі. Оған Systemcore веб-интерфейсінен де, *FIRST*® Driver Station ішінен де **ешқандай орнатусыз** қол жеткізуге болады.
 
 <iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite демонстрациясы" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
-## 🎮 FIRST Driver Station {#first-driver-station}
+## 🎮 _FIRST_ Driver Station {#first-driver-station}
 
-AdvantageScope матч диагностикасын жеңілдету үшін жаңа [FIRST Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) қолданбасымен тығыз біріктірілген:
+AdvantageScope матч диагностикасын жеңілдету үшін жаңа [_FIRST_ Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) қолданбасымен тығыз біріктірілген:
 
-- DS жасаған WPILOG файлдарын талдау үшін [AdvantageScope Lite](/more-features/advantagescope-lite) нұсқасына тікелей FIRST Driver Station параметрлер мәзірінен кіруге болады.
+- DS жасаған WPILOG файлдарын талдау үшін [AdvantageScope Lite](/more-features/advantagescope-lite) нұсқасына тікелей _FIRST_ Driver Station параметрлер мәзірінен кіруге болады.
 - Ешқандай баптаусыз жергілікті Driver Station қолданбасынан нақты уақыттағы матч күйін, байланыс көрсеткіштерін, батарея кернеуін және джойстик кірістерін трансляциялау үшін жұмыс үстелі қолданбасын пайдаланыңыз.
 - Компьютерде Driver Station `.wpilog` файлын ашқан кезде, AdvantageScope консоль шығысы, байланыс көрсеткіштері, қуат, ОПҚ жүктемесі және джойстиктерге арналған алдын ала бапталған қойындылары бар бөлек терезені ашуды ұсынады ([құжаттама](/overview/log-files#driver-station-layout)). Бұл орналасу Driver Station-ға арналған AdvantageScope Lite нұсқасында да әдепкі бойынша қолданылады.
 - Driver Station консоль журналдарын ескертулер/қателерді автоматты түрде бөлектеу және [ANSI басқару тізбектерін](/tab-reference/console#ansi-formatting) (түстер мен мәтін стильдерін) толық қолдау арқылы 💬 [Консоль](/tab-reference/console) қойындысында қараңыз.
@@ -59,7 +59,7 @@ AdvantageScope енді жұмыс үстелі қолданбасында, құ
 Құжаттама командаларға WPILib 2027 және AdvantageScope қолданбаларын бастауға көмектесетін үш бөлімді жаңа [оқулықтар топтамасымен](/category/tutorials) толықтырылды:
 
 1. **👋 [Сәлем, телеметрия!](/tutorials/hello-telemetry):** `DataLogManager` және `Telemetry` API орнату, тікелей қосылу және сызықтық графиктер, кестелер мен статистика арқылы деректерді талдау.
-2. **🤖 [Алаңға: роботты визуализациялау](/tutorials/to-the-field):** FRC және FTC алаңдарында 2D/3D позаларды, траекторияларды және `Mechanism2d` нысандарын жариялау.
+2. **🤖 [Алаңға: роботты визуализациялау](/tutorials/to-the-field):** _FIRST_ алаңдарында 2D/3D позаларды, траекторияларды және `Mechanism2d` нысандарын жариялау.
 3. **🕹️ [Басқаруды қолға алу: DS және джойстиктер](/tutorials/taking-control):** Тікелей Driver Station диагностикасын трансляциялау, робот пен DS журналдарын синхрондау, консоль шығысын қарау және контроллер кірістерін визуализациялау.
 
 Құжаттамадағы код мысалдары да бірнеше бағдарламалау тілдерінде WPILib `Telemetry` API-ін толық қамту үшін жаңартылды.

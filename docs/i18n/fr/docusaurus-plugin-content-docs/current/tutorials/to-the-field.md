@@ -4,7 +4,7 @@ sidebar_position: 2
 
 # 🤖 Sur le terrain : visualisation du robot
 
-Maintenant que votre télémétrie de base fonctionne, il est temps de visualiser votre robot! AdvantageScope propose de puissants visualiseurs de terrain 2D et 3D qui donnent vie à l'odométrie, aux estimations de vision, aux trajectoires et aux mécanismes articulés sur des modèles de terrain FRC et FTC.
+Maintenant que votre télémétrie de base fonctionne, il est temps de visualiser votre robot! AdvantageScope propose de puissants visualiseurs de terrain 2D et 3D qui donnent vie à l'odométrie, aux estimations de vision, aux trajectoires et aux mécanismes articulés sur des modèles de terrain *FIRST*®.
 
 Dans ce tutoriel, vous apprendrez à :
 
@@ -173,7 +173,7 @@ _L'interface en anglais est illustrée ci-dessus._
 
 Maintenant que vous savez visualiser les déplacements et les mécanismes de votre robot en 2D et 3D :
 
-- **🕹️ [Prendre le contrôle : DS et manettes](/tutorials/taking-control) :** Apprenez à intégrer la FIRST Driver Station, à exploiter les journaux de la DS et à visualiser les entrées des manettes.
+- **🕹️ [Prendre le contrôle : DS et manettes](/tutorials/taking-control) :** Apprenez à intégrer la _FIRST_ Driver Station, à exploiter les journaux de la DS et à visualiser les entrées des manettes.
 - **👀 [Terrain 3D](/tab-reference/3d-field) :** Un guide complet sur l'onglet Terrain 3D, incluant la visualisation des éléments de jeu, les options de caméra et les modes de rendu.
 - **[AdvantageScope XR](/tab-reference/3d-field/advantagescope-xr) :** Donnez vie à la vue Terrain 3D en réalité augmentée sur iPhone et iPad.
 - **🎬 [Vidéo](/tab-reference/video) :** Comparez votre visualisation du terrain côte à côte avec des séquences de match réelles.

@@ -7,7 +7,7 @@ import TabItem from '@theme/TabItem';
 
 # 🌐 语言支持 {#language-support}
 
-AdvantageScope 支持多种语言，旨在为全球队伍提供本地化体验。目前，AdvantageScope 文档、桌面应用、移动应用（AdvantageScope XR 和 AdvantageTune）以及 AdvantageScope Lite（运行于 Systemcore 及 FIRST Driver Station 中）均已支持以下语言：
+AdvantageScope 支持多种语言，旨在为全球队伍提供本地化体验。目前，AdvantageScope 文档、桌面应用、移动应用（AdvantageScope XR 和 AdvantageTune）以及 AdvantageScope Lite（运行于 Systemcore 及 *FIRST*® Driver Station 中）均已支持以下语言：
 
 - 英语（美国）
 - 西班牙语（拉丁美洲）
@@ -24,7 +24,7 @@ AdvantageScope 支持多种语言，旨在为全球队伍提供本地化体验�
 - 简体中文
 - 繁体中文
 
-感谢 FRC Team 6907 The G.O.A.T. 协助审校和改进 AdvantageScope 的翻译！
+感谢 Team 6907 The G.O.A.T. 协助审校和改进 AdvantageScope 的翻译！
 
 ## 配置 {#configuration}
 

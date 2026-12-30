@@ -7,7 +7,7 @@ import TabItem from '@theme/TabItem';
 
 # 🌐 תמיכה בשפות {#language-support}
 
-AdvantageScope תומכת במגוון שפות כדי להציע חוויית שימוש מותאמת לקבוצות מכל העולם. השפות הבאות זמינות ונתמכות כיום בתיעוד, באפליקציית שולחן העבודה, באפליקציות המובייל (AdvantageScope XR ו-AdvantageTune) וב-AdvantageScope Lite (ב-Systemcore וב-FIRST Driver Station):
+AdvantageScope תומכת במגוון שפות כדי להציע חוויית שימוש מותאמת לקבוצות מכל העולם. השפות הבאות זמינות ונתמכות כיום בתיעוד, באפליקציית שולחן העבודה, באפליקציות המובייל (AdvantageScope XR ו-AdvantageTune) וב-AdvantageScope Lite (ב-Systemcore וב-*FIRST*® Driver Station):
 
 - אנגלית (ארה"ב)
 - ספרדית (אמריקה הלטינית)
@@ -24,7 +24,7 @@ AdvantageScope תומכת במגוון שפות כדי להציע חוויית �
 - סינית פשוטה
 - סינית מסורתית
 
-תודה ל-FRC Team 6907 The G.O.A.T. על העזרה בסקירה ובשיפור התרגומים של AdvantageScope!
+תודה ל-Team 6907 The G.O.A.T. על העזרה בסקירה ובשיפור התרגומים של AdvantageScope!
 
 ## הגדרות {#configuration}
 

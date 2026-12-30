@@ -27,15 +27,15 @@ AdvantageScope 2027 está diseñado para funcionar sin problemas con el nuevo co
 
 ## 💡 AdvantageScope Lite {#advantagescope-lite}
 
-[AdvantageScope Lite](/more-features/advantagescope-lite) lleva las herramientas de visualización y análisis de AdvantageScope directamente a tu navegador web. Es accesible tanto desde la interfaz web de Systemcore como dentro de la Driver Station de FIRST **sin necesidad de instalación**.
+[AdvantageScope Lite](/more-features/advantagescope-lite) lleva las herramientas de visualización y análisis de AdvantageScope directamente a tu navegador web. Es accesible tanto desde la interfaz web de Systemcore como dentro de la Driver Station de *FIRST*® **sin necesidad de instalación**.
 
 <iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/lHsak9Mmx2M" title="Demostración de AdvantageScope Lite" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
-## 🎮 FIRST Driver Station {#first-driver-station}
+## 🎮 _FIRST_ Driver Station {#first-driver-station}
 
-AdvantageScope se integra estrechamente con la nueva [FIRST Driver Station](https://docs.wpilib.org/es/stable/docs/software/firstdriverstation) para agilizar el diagnóstico de partidos:
+AdvantageScope se integra estrechamente con la nueva [_FIRST_ Driver Station](https://docs.wpilib.org/es/stable/docs/software/firstdriverstation) para agilizar el diagnóstico de partidos:
 
-- Se puede acceder a [AdvantageScope Lite](/more-features/advantagescope-lite) directamente desde el menú de configuración de la FIRST Driver Station para analizar archivos WPILOG generados por la DS.
+- Se puede acceder a [AdvantageScope Lite](/more-features/advantagescope-lite) directamente desde el menú de configuración de la _FIRST_ Driver Station para analizar archivos WPILOG generados por la DS.
 - Usa la aplicación de escritorio para transmitir en tiempo real el estado del partido, métricas de comunicación, voltaje de la batería y entradas de joysticks desde una Driver Station local sin configuración adicional.
 - Al abrir un archivo `.wpilog` de la Driver Station en la versión de escritorio, AdvantageScope pregunta si deseas abrir una ventana dedicada preconfigurada con pestañas para salida de consola, métricas de comunicación, energía, uso de CPU y joysticks ([documentación](/overview/log-files#driver-station-layout)). Esta disposición también se usa de forma predeterminada en AdvantageScope Lite para la Driver Station.
 - Visualiza los registros de consola de la Driver Station en la pestaña 💬 [Consola](/tab-reference/console) con resaltado automático de advertencias/errores y soporte completo para [secuencias de escape ANSI](/tab-reference/console#ansi-formatting) (colores y estilos de texto).
@@ -59,7 +59,7 @@ Las traducciones son un trabajo en progreso creado con el apoyo de inteligencia 
 La documentación se ha ampliado con una nueva [serie de tutoriales](/category/tutorials) de tres partes diseñada para ayudar a los equipos a comenzar con WPILib 2027 y AdvantageScope:
 
 1. **👋 [¡Hola, telemetría!](/tutorials/hello-telemetry):** Configurar `DataLogManager` y la API `Telemetry`, conectarse en vivo y analizar datos con gráficos de líneas, tablas y estadísticas.
-2. **🤖 [Al campo: visualización del robot](/tutorials/to-the-field):** Publicar poses 2D/3D, trayectorias y objetos `Mechanism2d` en campos de FRC y FTC.
+2. **🤖 [Al campo: visualización del robot](/tutorials/to-the-field):** Publicar poses 2D/3D, trayectorias y objetos `Mechanism2d` en campos de _FIRST_.
 3. **🕹️ [Tomando el control: DS y joysticks](/tutorials/taking-control):** Transmitir diagnósticos en vivo de la Driver Station, sincronizar registros del robot y de la DS, ver la salida de la consola y visualizar entradas de controles.
 
 Los ejemplos de código en toda la documentación también se han actualizado con cobertura completa para la API `Telemetry` de WPILib en varios lenguajes.

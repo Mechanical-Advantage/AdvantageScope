@@ -27,17 +27,17 @@ AdvantageScope 2027 专为与全新 Systemcore 机器人控制器和 WPILib 2027
 
 ## 💡 AdvantageScope Lite {#advantagescope-lite}
 
-[AdvantageScope Lite](/more-features/advantagescope-lite) 将 AdvantageScope 的可视化与分析工具直接带入网页浏览器。你可以从 Systemcore 网页界面以及 FIRST Driver Station 内部直接访问它，**无需任何安装**。
+[AdvantageScope Lite](/more-features/advantagescope-lite) 将 AdvantageScope 的可视化与分析工具直接带入网页浏览器。你可以从 Systemcore 网页界面以及 *FIRST*® Driver Station 内部直接访问它，**无需任何安装**。
 
 <iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
-## 🎮 FIRST Driver Station {#first-driver-station}
+## 🎮 _FIRST_ Driver Station {#first-driver-station}
 
-AdvantageScope 与全新 [FIRST Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) 深度集成，简化赛场诊断流程：
+AdvantageScope 与全新 [_FIRST_ Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) 深度集成，简化赛场诊断流程：
 
-- 可直接从 FIRST Driver Station 设置菜单打开 [AdvantageScope Lite](/more-features/advantagescope-lite)，分析由 DS 生成的 WPILOG 文件。
+- 可直接从 _FIRST_ Driver Station 设置菜单打开 [AdvantageScope Lite](/more-features/advantagescope-lite)，分析由 DS 生成的 WPILOG 文件。
 - 使用桌面应用无需任何配置即可从本地操控站实时串流比赛状态、通信指标、电池电压和控制器输入。
-- 在桌面端打开操控站 `.wpilog` 文件时，系统会提示是否在一个预配置好的独立窗口中打开，其中包含控制台输出、通信指标、电源、CPU 使用率和控制器选项卡（[文档](/overview/log-files#driver-station-layout)）。该布局也是 FIRST Driver Station 中 AdvantageScope Lite 的默认布局。
+- 在桌面端打开操控站 `.wpilog` 文件时，系统会提示是否在一个预配置好的独立窗口中打开，其中包含控制台输出、通信指标、电源、CPU 使用率和控制器选项卡（[文档](/overview/log-files#driver-station-layout)）。该布局也是 _FIRST_ Driver Station 中 AdvantageScope Lite 的默认布局。
 - 在 💬 [控制台](/tab-reference/console)选项卡中查看操控站控制台日志，支持自动高亮显示警告/错误，并完整支持 [ANSI 转义序列](/tab-reference/console#ansi-formatting)（颜色和文本样式）。
 
 <img src="/img/tutorials/taking-control-1.webp" alt="从 FIRST Driver Station 打开 AdvantageScope Lite" />
@@ -59,7 +59,7 @@ AdvantageScope 现已在桌面应用、文档网站、移动应用以及 Advanta
 文档现已扩展，新增了一套三部曲[教程系列](/category/tutorials)，帮助队伍快速上手 WPILib 2027 和 AdvantageScope：
 
 1. **👋 [你好，遥测！](/tutorials/hello-telemetry)：** 配置 `DataLogManager` 和 `Telemetry` API、进行实时连接，并使用折线图、表格和统计数据进行分析。
-2. **🤖 [踏上赛场：机器人可视化](/tutorials/to-the-field)：** 在 FRC 和 FTC 场地上发布 2D/3D 位姿、轨迹和 `Mechanism2d` 对象。
+2. **🤖 [踏上赛场：机器人可视化](/tutorials/to-the-field)：** 在 _FIRST_ 场地上发布 2D/3D 位姿、轨迹和 `Mechanism2d` 对象。
 3. **🕹️ [掌握控制：DS 与控制器](/tutorials/taking-control)：** 串流实时操控站诊断数据、同步机器人与 DS 日志、查看控制台输出以及可视化控制器输入。
 
 整个文档中的代码示例也已更新，全面覆盖多种语言的 WPILib `Telemetry` API。

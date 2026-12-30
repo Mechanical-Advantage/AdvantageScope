@@ -27,15 +27,15 @@ AdvantageScope 2027 este construit pentru o funcționare fluidă cu noul control
 
 ## 💡 AdvantageScope Lite {#advantagescope-lite}
 
-[AdvantageScope Lite](/more-features/advantagescope-lite) aduce instrumentele de vizualizare și analiză ale AdvantageScope direct în browserul tău web. Este accesibil atât din interfața web Systemcore, cât și din interiorul FIRST Driver Station, **fără a necesita instalare**.
+[AdvantageScope Lite](/more-features/advantagescope-lite) aduce instrumentele de vizualizare și analiză ale AdvantageScope direct în browserul tău web. Este accesibil atât din interfața web Systemcore, cât și din interiorul *FIRST*® Driver Station, **fără a necesita instalare**.
 
 <iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/lHsak9Mmx2M" title="Demonstrație AdvantageScope Lite" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
-## 🎮 FIRST Driver Station {#first-driver-station}
+## 🎮 _FIRST_ Driver Station {#first-driver-station}
 
-AdvantageScope se integrează strâns cu noua [FIRST Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) pentru a simplifica diagnosticarea meciurilor:
+AdvantageScope se integrează strâns cu noua [_FIRST_ Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) pentru a simplifica diagnosticarea meciurilor:
 
-- [AdvantageScope Lite](/more-features/advantagescope-lite) este accesibil direct din meniul de setări al FIRST Driver Station pentru a analiza fișierele WPILOG produse de DS.
+- [AdvantageScope Lite](/more-features/advantagescope-lite) este accesibil direct din meniul de setări al _FIRST_ Driver Station pentru a analiza fișierele WPILOG produse de DS.
 - Folosește aplicația desktop pentru a transmite în timp real starea meciului, metricile de comunicare, tensiunea bateriei și intrările de la joystick-uri dintr-un Driver Station local fără nicio configurare.
 - Deschiderea unui fișier `.wpilog` al Driver Station pe desktop îți propune să deschizi o fereastră dedicată preconfigurată cu file pentru ieșirea din consolă, metrici de comunicare, alimentare, utilizare CPU și joystick-uri ([documentație](/overview/log-files#driver-station-layout)). Acest aranjament este folosit implicit și în AdvantageScope Lite pentru Driver Station.
 - Vizualizează logurile de consolă ale Driver Station pe fila 💬 [Consolă](/tab-reference/console) cu evidențiere automată a avertismentelor/erorilor și suport complet pentru [secvențele escape ANSI](/tab-reference/console#ansi-formatting) (culori și stiluri de text).
@@ -59,7 +59,7 @@ Traducerile sunt un proces continuu realizat cu sprijinul inteligenței artifici
 Documentația a fost extinsă cu o nouă [serie de tutoriale](/category/tutorials) în trei părți, concepută pentru a ajuta echipele să înceapă cu WPILib 2027 și AdvantageScope:
 
 1. **👋 [Salut, telemetrie!](/tutorials/hello-telemetry):** Configurarea `DataLogManager` și a API-ului `Telemetry`, conectarea live și analizarea datelor cu grafice liniare, tabele și statistici.
-2. **🤖 [Pe teren: vizualizarea robotului](/tutorials/to-the-field):** Publicarea pose-urilor 2D/3D, a traiectoriilor și a obiectelor `Mechanism2d` pe terenurile FRC și FTC.
+2. **🤖 [Pe teren: vizualizarea robotului](/tutorials/to-the-field):** Publicarea pose-urilor 2D/3D, a traiectoriilor și a obiectelor `Mechanism2d` pe terenurile _FIRST_.
 3. **🕹️ [Preluarea controlului: DS și joystick-uri](/tutorials/taking-control):** Transmiterea diagnosticelor live ale Driver Station, sincronizarea logurilor robotului și ale DS, vizualizarea ieșirii din consolă și vizualizarea intrărilor de la controllere.
 
 Exemplele de cod din întreaga documentație au fost, de asemenea, actualizate cu acoperire completă pentru API-ul `Telemetry` al WPILib în mai multe limbaje de programare.

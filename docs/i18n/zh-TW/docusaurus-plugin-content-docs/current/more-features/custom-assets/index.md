@@ -125,9 +125,9 @@ AdvantageScope 會自動簡化模型幾何結構以提升效能，細節程度�
 ```
 
 :::info
-按鈕、搖桿與軸數值同時支援 [SDL](https://www.libsdl.org) 綁定（目前 FIRST Driver Station 所使用）與 NI 綁定（舊版 NI FRC Driver Station 所使用）。每個組件至少必須提供一組綁定設定。
+按鈕、搖桿與軸數值同時支援 [SDL](https://www.libsdl.org) 綁定（目前 *FIRST*® Driver Station 所使用）與 NI 綁定（舊版 NI FRC Driver Station 所使用）。每個組件至少必須提供一組綁定設定。
 
-在 NI 綁定方面，AdvantageScope 向下相容舊版無前綴的設定鍵名（例如 `sourceIndex`）。**所有新增的搖桿設定都應明確使用 SDL 綁定（例如 `sdlSourceIndex`），以確保與目前的 FIRST Driver Station 相容。**
+在 NI 綁定方面，AdvantageScope 向下相容舊版無前綴的設定鍵名（例如 `sourceIndex`）。**所有新增的搖桿設定都應明確使用 SDL 綁定（例如 `sdlSourceIndex`），以確保與目前的 _FIRST_ Driver Station 相容。**
 :::
 
 ### 單一按鈕 / POV 值 {#single-button-pov-value}

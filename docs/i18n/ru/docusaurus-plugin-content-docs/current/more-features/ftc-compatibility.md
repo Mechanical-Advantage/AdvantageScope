@@ -4,7 +4,7 @@ sidebar_position: 1
 
 # ✴️ Совместимость с FTC {#ftc-compatibility}
 
-AdvantageScope включает функции, обеспечивающие удобную работу с существующей системой управления FIRST Tech Challenge и подготавливающие переход на [Systemcore](https://community.firstinspires.org/march-updates-on-the-future-robot-controller) в будущих сезонах. Все возможности AdvantageScope будут официально поддерживаться в FTC после перехода на Systemcore, начиная с сезона 2027–2028 годов.
+AdvantageScope включает функции, обеспечивающие удобную работу с существующей системой управления *FIRST*® Tech Challenge и подготавливающие переход на [Systemcore](https://community.firstinspires.org/march-updates-on-the-future-robot-controller) в будущих сезонах. Все возможности AdvantageScope будут официально поддерживаться в FTC после перехода на Systemcore, начиная с сезона 2027–2028 годов.
 
 ## Поля и роботы {#fields-and-robots}
 
@@ -43,4 +43,4 @@ AdvantageScope включает встроенную поддержку форм
 
 Доступен неофициальный дистрибутив AdvantageScope Lite, оптимизированный для FTC: [**AdvantageScope Lite for REV Control System**](https://github.com/j5155/AdvantageScope-Lite-FTC). Этот дистрибутив является неофициальным и не поддерживается разработчиками AdvantageScope.
 
-В то время как стандартный [AdvantageScope Lite](/more-features/advantagescope-lite) — это веб-приложение, предназначенное для использования на Systemcore и FIRST Driver Station, неофициальный дистрибутив для FTC был специально модифицирован для работы непосредственно в существующей системе управления FTC. Он поддерживает просмотр данных в реальном времени по протоколу FTC Dashboard «из коробки», без установки дополнительного программного обеспечения.
+В то время как стандартный [AdvantageScope Lite](/more-features/advantagescope-lite) — это веб-приложение, предназначенное для использования на Systemcore и _FIRST_ Driver Station, неофициальный дистрибутив для FTC был специально модифицирован для работы непосредственно в существующей системе управления FTC. Он поддерживает просмотр данных в реальном времени по протоколу FTC Dashboard «из коробки», без установки дополнительного программного обеспечения.

@@ -11,7 +11,7 @@ import DocCardList from "@theme/DocCardList";
 <img src="/img/banner-rtl-light.webp" className="light-only" />
 <img src="/img/banner-rtl-dark.webp" className="dark-only" />
 
-AdvantageScope היא אפליקציה לאבחון רובוטים, ניתוח יומנים וויזואליזציית נתונים עבור קבוצות FIRST, שפותחה על ידי [Team 6328](https://littletonrobotics.org). היא קוראת קובצי יומן בפורמטים WPILOG, Hoot (CTRE), REVLOG (REV Robotics), Road Runner, CSV, NI DS log ו-RLOG, ובנוסף מאפשרת לצפות בנתוני רובוט בזמן אמת דרך NT4, Phoenix, RLOG או FTC Dashboard. AdvantageScope מתאימה לכל פרויקט WPILib, וגם מותאמת במיוחד לעבודה עם מערכת שחזור היומנים שלנו [AdvantageKit](https://docs.advantagekit.org). חשוב לציין: **אין צורך ב-AdvantageKit כדי להשתמש ב-AdvantageScope**.
+AdvantageScope היא אפליקציה לאבחון רובוטים, ניתוח יומנים וויזואליזציית נתונים עבור קבוצות *FIRST*®, שפותחה על ידי [Team 6328](https://littletonrobotics.org). היא קוראת קובצי יומן בפורמטים WPILOG, Hoot (CTRE), REVLOG (REV Robotics), Road Runner, CSV, NI DS log ו-RLOG, ובנוסף מאפשרת לצפות בנתוני רובוט בזמן אמת דרך NT4, Phoenix, RLOG או FTC Dashboard. AdvantageScope מתאימה לכל פרויקט WPILib, וגם מותאמת במיוחד לעבודה עם מערכת שחזור היומנים שלנו [AdvantageKit](https://docs.advantagekit.org). חשוב לציין: **אין צורך ב-AdvantageKit כדי להשתמש ב-AdvantageScope**.
 
 <DocCardList
 items={[

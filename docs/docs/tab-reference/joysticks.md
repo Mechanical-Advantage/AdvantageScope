@@ -28,5 +28,5 @@ Select the joystick types in the table at the bottom of the tab. Joystick IDs ra
 AdvantageScope includes a set of common joysticks, including a "Generic Joystick" with all buttons, axes, and POVs in a grid format (seen above). To add a custom joystick, see [Custom Assets](/more-features/custom-assets).
 
 :::warning
-**Joystick data is NOT available via a NetworkTables connection with stock WPILib.** WPILib log files (with [joystick logging enabled](https://docs.wpilib.org/en/stable/docs/software/telemetry/datalog.html#logging-joystick-data)), AdvantageKit logs, AdvantageKit streaming, and FIRST Driver Station data are supported.
+**Joystick data is NOT available via a NetworkTables connection with stock WPILib.** WPILib log files (with [joystick logging enabled](https://docs.wpilib.org/en/stable/docs/software/telemetry/datalog.html#logging-joystick-data)), AdvantageKit logs, AdvantageKit streaming, and *FIRST*® Driver Station data are supported.
 :::

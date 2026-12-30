@@ -2,12 +2,12 @@
 
 ## Formate suportate {#supported-formats}
 
-- **WPILOG (.wpilog)** - Produs de [înregistrarea de date integrată](https://docs.wpilib.org/en/stable/docs/software/telemetry/datalog.html) din WPILib, AdvantageKit și FIRST Driver Station. [Jurnalizarea universală](/more-features/universal-logging) poate fi folosită pentru a captura loguri externe (de ex. loguri ale producătorilor) într-un fișier WPILOG.
+- **WPILOG (.wpilog)** - Produs de [înregistrarea de date integrată](https://docs.wpilib.org/en/stable/docs/software/telemetry/datalog.html) din WPILib, AdvantageKit și *FIRST*® Driver Station. [Jurnalizarea universală](/more-features/universal-logging) poate fi folosită pentru a captura loguri externe (de ex. loguri ale producătorilor) într-un fișier WPILOG.
 - **Hoot (.hoot)** - Produs de [Signal Logger](https://pro.docs.ctr-electronics.com/en/latest/docs/api-reference/api-usage/signal-logging.html) Phoenix 6 de la CTRE.
 - **REVLOG (.revlog)** - Produs de [`StatusLogger`](https://codedocs.revrobotics.com/java/com/revrobotics/util/statuslogger) de la REV Robotics.
-- **Road Runner (.log)** - Produs de biblioteca [Road Runner](https://github.com/acmerobotics/road-runner) pentru FTC.
+- **Road Runner (.log)** - Produs de biblioteca [Road Runner](https://github.com/acmerobotics/road-runner) pentru _FIRST_ Tech Challenge.
 - **CSV (.csv)** - Valori separate prin virgulă, care corespund formatului [exportat](/overview/log-files/export) de AdvantageScope în modurile „CSV (tabel)” sau „CSV (listă)”. Consultă [secțiunea de mai jos](#csv-formatting) pentru detalii.
-- **Loguri NI Driver Station (.dslog și .dsevents)** - Format vechi (legacy), produs de [FRC Driver Station](https://docs.wpilib.org/en/stable/docs/software/driverstation/driver-station.html) de la NI (2010-2026). AdvantageScope caută automat fișierul log corespunzător la deschiderea oricărui tip de log.
+- **Loguri NI Driver Station (.dslog și .dsevents)** - Format vechi (legacy), produs de [FRC Driver Station](https://docs.wpilib.org/en/2026/docs/software/driverstation/driver-station.html) de la NI (2010-2026). AdvantageScope caută automat fișierul log corespunzător la deschiderea oricărui tip de log.
 - **RLOG (.rlog)** - Format vechi (legacy), produs de AdvantageKit 2022.
 
 :::info
@@ -38,9 +38,9 @@ Pentru a compara rapid câmpurile corespondente între loguri combinate (sau log
 
 ## Aranjamentul Driver Station {#driver-station-layout}
 
-AdvantageScope include un aranjament integrat conceput pentru vizualizarea logurilor și a datelor în timp real de la FIRST Driver Station, cu file preconfigurate pentru metrici de prezentare generală, ieșirea din consolă, alimentare, comunicare, resurse de sistem, utilizarea magistralei CAN, joystick-uri și statistici. Consultă pagina [FIRST Driver Station](/more-features/driver-station) pentru o prezentare completă a fiecărei file.
+AdvantageScope include un aranjament integrat conceput pentru vizualizarea logurilor și a datelor în timp real de la _FIRST_ Driver Station, cu file preconfigurate pentru metrici de prezentare generală, ieșirea din consolă, alimentare, comunicare, resurse de sistem, utilizarea magistralei CAN, joystick-uri și statistici. Consultă pagina [_FIRST_ Driver Station](/more-features/driver-station) pentru o prezentare completă a fiecărei file.
 
-Când deschizi un fișier WPILOG generat de FIRST Driver Station pe desktop, AdvantageScope te întreabă dacă dorești să deschizi logul într-o fereastră separată folosind aranjamentul Driver Station. Orice fereastră poate fi comutată manual la acest aranjament dând clic pe `Fișier` > `Resetează la aranjamentul DS`. În [AdvantageScope Lite](/more-features/advantagescope-lite) pentru FIRST Driver Station, acest aranjament este folosit implicit (și poate fi restaurat dând clic pe `Fișier` > `Resetează la aranjamentul implicit`).
+Când deschizi un fișier WPILOG generat de _FIRST_ Driver Station pe desktop, AdvantageScope te întreabă dacă dorești să deschizi logul într-o fereastră separată folosind aranjamentul Driver Station. Orice fereastră poate fi comutată manual la acest aranjament dând clic pe `Fișier` > `Resetează la aranjamentul DS`. În [AdvantageScope Lite](/more-features/advantagescope-lite) pentru _FIRST_ Driver Station, acest aranjament este folosit implicit (și poate fi restaurat dând clic pe `Fișier` > `Resetează la aranjamentul implicit`).
 
 ## Descărcarea de pe robot {#downloading-from-the-robot}
 

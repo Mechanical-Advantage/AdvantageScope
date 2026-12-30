@@ -2,12 +2,12 @@
 
 ## Поддерживаемые форматы {#supported-formats}
 
-- **WPILOG (.wpilog)** - Создаются встроенным [логгером данных](https://docs.wpilib.org/en/stable/docs/software/telemetry/datalog.html) WPILib, AdvantageKit и FIRST Driver Station. [Универсальное логирование](/more-features/universal-logging) можно использовать для захвата внешних логов (например, логов производителей) в файл WPILOG.
+- **WPILOG (.wpilog)** - Создаются встроенным [логгером данных](https://docs.wpilib.org/en/stable/docs/software/telemetry/datalog.html) WPILib, AdvantageKit и *FIRST*® Driver Station. [Универсальное логирование](/more-features/universal-logging) можно использовать для захвата внешних логов (например, логов производителей) в файл WPILOG.
 - **Hoot (.hoot)** - Создаются [сигнальным логированием](https://pro.docs.ctr-electronics.com/en/latest/docs/api-reference/api-usage/signal-logging.html) Phoenix 6 от CTRE.
 - **REVLOG (.revlog)** - Создаются [`StatusLogger`](https://codedocs.revrobotics.com/java/com/revrobotics/util/statuslogger) от REV Robotics.
-- **Road Runner (.log)** - Создаются библиотекой [Road Runner](https://github.com/acmerobotics/road-runner) для FTC.
+- **Road Runner (.log)** - Создаются библиотекой [Road Runner](https://github.com/acmerobotics/road-runner) для _FIRST_ Tech Challenge.
 - **CSV (.csv)** - Значения, разделённые запятыми, соответствующие формату, [экспортируемому](/overview/log-files/export) AdvantageScope в режимах «CSV (таблица)» или «CSV (список)». Подробности см. [здесь](#csv-formatting).
-- **Логи NI Driver Station (.dslog и .dsevents)** - Устаревший формат, создаваемый [FRC Driver Station](https://docs.wpilib.org/en/stable/docs/software/driverstation/driver-station.html) от NI (2010–2026). AdvantageScope автоматически ищет соответствующий файл лога при открытии любого типа лога.
+- **Логи NI Driver Station (.dslog и .dsevents)** - Устаревший формат, создаваемый [FRC Driver Station](https://docs.wpilib.org/en/2026/docs/software/driverstation/driver-station.html) от NI (2010–2026). AdvantageScope автоматически ищет соответствующий файл лога при открытии любого типа лога.
 - **RLOG (.rlog)** - Устаревший формат, создаваемый AdvantageKit 2022.
 
 :::info
@@ -38,9 +38,9 @@ _Выше показан интерфейс на английском языке
 
 ## Макет Driver Station {#driver-station-layout}
 
-AdvantageScope включает встроенный макет, предназначенный для просмотра логов и данных в реальном времени от FIRST Driver Station, с предварительно настроенными вкладками для обзорных метрик, вывода консоли, питания, связи, системных ресурсов, загрузки шины CAN, джойстиков и статистики. Полное описание каждой вкладки см. на странице [FIRST Driver Station](/more-features/driver-station).
+AdvantageScope включает встроенный макет, предназначенный для просмотра логов и данных в реальном времени от _FIRST_ Driver Station, с предварительно настроенными вкладками для обзорных метрик, вывода консоли, питания, связи, системных ресурсов, загрузки шины CAN, джойстиков и статистики. Полное описание каждой вкладки см. на странице [_FIRST_ Driver Station](/more-features/driver-station).
 
-При открытии файла WPILOG, созданного FIRST Driver Station на компьютере, AdvantageScope предложит открыть лог в отдельном окне с использованием макета Driver Station. Любое окно также можно переключить на этот макет вручную, выбрав `Файл` > `Сбросить к макету DS`. В [AdvantageScope Lite](/more-features/advantagescope-lite) для FIRST Driver Station этот макет используется по умолчанию (его можно восстановить, выбрав `Вкладки` > `Сбросить к макету по умолчанию`).
+При открытии файла WPILOG, созданного _FIRST_ Driver Station на компьютере, AdvantageScope предложит открыть лог в отдельном окне с использованием макета Driver Station. Любое окно также можно переключить на этот макет вручную, выбрав `Файл` > `Сбросить к макету DS`. В [AdvantageScope Lite](/more-features/advantagescope-lite) для _FIRST_ Driver Station этот макет используется по умолчанию (его можно восстановить, выбрав `Вкладки` > `Сбросить к макету по умолчанию`).
 
 ## Загрузка с робота {#downloading-from-the-robot}
 

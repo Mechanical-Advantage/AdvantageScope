@@ -15,8 +15,8 @@ Neste tutorial, você aprenderá a:
 
 :::tip Procurando outra coisa?
 
-- **Equipes de FTC:** Se você estiver usando o sistema de controle atual da FIRST Tech Challenge, confira o guia ✴️ [Compatibilidade com FTC](/more-features/ftc-compatibility).
-- **Interface web:** Uma versão para navegador do AdvantageScope está disponível diretamente na FIRST Driver Station e na interface web do Systemcore. Consulte 💡 [AdvantageScope Lite](/more-features/advantagescope-lite) para mais detalhes.
+- **Equipes de FTC:** Se você estiver usando o sistema de controle atual da *FIRST*® Tech Challenge, confira o guia ✴️ [Compatibilidade com FTC](/more-features/ftc-compatibility).
+- **Interface web:** Uma versão para navegador do AdvantageScope está disponível diretamente na _FIRST_ Driver Station e na interface web do Systemcore. Consulte 💡 [AdvantageScope Lite](/more-features/advantagescope-lite) para mais detalhes.
 - **AdvantageKit:** Um framework de logging avançado projetado para replay determinístico em simulação. Consulte a [documentação](https://docs.advantagekit.org) para detalhes. Recomendamos começar com a API de telemetria integrada da WPILib, descrita abaixo.
   :::
 
@@ -182,7 +182,7 @@ _A interface em inglês é exibida acima._
 
 Agora que você já tem telemetria e logging básicos funcionando, leve sua visualização para o próximo nível:
 
-- **🤖 [Para o campo: visualização do robô](/tutorials/to-the-field):** Aprenda a visualizar posições 2D/3D do robô, trajetórias e mecanismos em modelos de campo da FRC e FTC.
+- **🤖 [Para o campo: visualização do robô](/tutorials/to-the-field):** Aprenda a visualizar posições 2D/3D do robô, trajetórias e mecanismos em modelos de campo da _FIRST_.
 - **[Visão geral](/category/overview):** Um guia completo sobre gerenciamento de arquivos, atalhos de navegação e opções de transmissão ao vivo.
 - **[Suporte a unidades](/tab-reference/line-graph/units):** Como integrar metadados de unidades aos seus logs para uma visualização mais precisa.
 - **💬 [Console](/tab-reference/console):** Visualize logs de texto salvos pelo `DataLogManager` da WPILib.

@@ -201,7 +201,7 @@ Net als andere posedata moeten "Camera"-poses _veldrelatief_ zijn, en dus niet r
 
 ## Configuratie {#configuration}
 
-Via het keuzemenu kies je het veldmodel. Alle recente FRC- en FTC-spellen staan erin. Heeft je laptop beperkte grafische kracht? Gebruik dan de "Permanent"-velden. De "Assen"-velden tonen alleen de XYZ-assen bij de oorsprong met een omtrek van het veld voor de schaal.
+Via het keuzemenu kies je het veldmodel. Alle recente *FIRST*®-spellen staan erin. Heeft je laptop beperkte grafische kracht? Gebruik dan de "Permanent"-velden. De "Assen"-velden tonen alleen de XYZ-assen bij de oorsprong met een omtrek van het veld voor de schaal.
 
 :::info
 Je kunt het coördinatenstelsel op dit tabblad zelf instellen. Op de pagina [Coördinatenstelsels](/more-features/coordinate-systems) lees je hoe dat werkt.

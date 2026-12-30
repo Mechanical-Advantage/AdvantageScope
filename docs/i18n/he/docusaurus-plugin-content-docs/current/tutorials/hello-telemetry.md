@@ -15,8 +15,8 @@ sidebar_position: 1
 
 :::tip מחפשים משהו אחר?
 
-- **קבוצות FTC:** אם אתם משתמשים במערכת הבקרה הקיימת של FIRST Tech Challenge, בדקו את המדריך ✴️ [תאימות ל-FTC](/more-features/ftc-compatibility).
-- **ממשק ווב:** גרסת דפדפן של AdvantageScope זמינה ישירות בתוך ה-FIRST Driver Station ובממשק הווב של Systemcore. ראו 💡 [AdvantageScope Lite](/more-features/advantagescope-lite) לפרטים.
+- **קבוצות FTC:** אם אתם משתמשים במערכת הבקרה הקיימת של *FIRST*® Tech Challenge, בדקו את המדריך ✴️ [תאימות ל-FTC](/more-features/ftc-compatibility).
+- **ממשק ווב:** גרסת דפדפן של AdvantageScope זמינה ישירות בתוך ה-_FIRST_ Driver Station ובממשק הווב של Systemcore. ראו 💡 [AdvantageScope Lite](/more-features/advantagescope-lite) לפרטים.
 - **AdvantageKit:** מערכת רישום מתקדמת המיועדת לשחזור דטרמיניסטי בסימולציה. עיינו ב[תיעוד](https://docs.advantagekit.org) לפרטים. אנו ממליצים להתחיל עם ממשק הטלמטריה המובנה של WPILib המתואר להלן.
   :::
 
@@ -182,7 +182,7 @@ _הממשק בתמונה מוצג באנגלית._
 
 כעת כשטלמטריה בסיסית ורישום נתונים פועלים, קחו את הוויזואליזציה לשלב הבא:
 
-- **🤖 [אל המגרש: ויזואליזציית רובוט](/tutorials/to-the-field):** למדו כיצד להציג מיקומי רובוט ב-2D/3D, מסלולים ומנגנונים על דגמי מגרשי FRC ו-FTC.
+- **🤖 [אל המגרש: ויזואליזציית רובוט](/tutorials/to-the-field):** למדו כיצד להציג מיקומי רובוט ב-2D/3D, מסלולים ומנגנונים על דגמי מגרשי _FIRST_.
 - **[סקירה כללית](/category/overview):** מדריך מקיף לניהול קבצים, קיצורי ניווט ואפשרויות הזרמה חיה.
 - **[תמיכה ביחידות](/tab-reference/line-graph/units):** כיצד לשלב מטא-דאטה של יחידות ביומנים לוויזואליזציה מדויקת יותר.
 - **💬 [מסוף](/tab-reference/console):** הציגו יומני טקסט שנשמרו על ידי `DataLogManager` של WPILib.

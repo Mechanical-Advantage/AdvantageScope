@@ -4,7 +4,7 @@ sidebar_position: 1
 
 # ✴️ FTC संगतता {#ftc-compatibility}
 
-AdvantageScope में मौजूदा FIRST Tech Challenge नियंत्रण प्रणाली (control system) पर सहज अनुभव देने के लिए कई फ़ीचर्स शामिल हैं, और साथ ही भविष्य के सीज़न में [Systemcore](https://community.firstinspires.org/march-updates-on-the-future-robot-controller) पर शिफ्ट होने की तैयारी भी की गई है। 2027-2028 सीज़न से Systemcore पर ट्रांज़िशन के बाद AdvantageScope के सभी फ़ीचर्स आधिकारिक रूप से FTC में सपोर्ट किए जाएँगे।
+AdvantageScope में मौजूदा *FIRST*® Tech Challenge नियंत्रण प्रणाली (control system) पर सहज अनुभव देने के लिए कई फ़ीचर्स शामिल हैं, और साथ ही भविष्य के सीज़न में [Systemcore](https://community.firstinspires.org/march-updates-on-the-future-robot-controller) पर शिफ्ट होने की तैयारी भी की गई है। 2027-2028 सीज़न से Systemcore पर ट्रांज़िशन के बाद AdvantageScope के सभी फ़ीचर्स आधिकारिक रूप से FTC में सपोर्ट किए जाएँगे।
 
 ## फील्ड्स और रोबोट्स {#fields-and-robots}
 
@@ -43,4 +43,4 @@ AdvantageScope में WPILOG और NetworkTables जैसे WPILib-सं�
 
 FTC के लिए ऑप्टिमाइज़ किया गया [AdvantageScope लाइट](/more-features/advantagescope-lite) का एक अनऑफिशियल डिस्ट्रीब्यूशन उपलब्ध है: [**REV कंट्रोल सिस्टम के लिए AdvantageScope लाइट**](https://github.com/j5155/AdvantageScope-Lite-FTC)। यह डिस्ट्रीब्यूशन अनऑफिशियल है और AdvantageScope के डेवलपर्स द्वारा समर्थित नहीं है।
 
-जहाँ मानक [AdvantageScope लाइट](/more-features/advantagescope-lite) Systemcore और FIRST ड्राइवर स्टेशन पर उपयोग के लिए डिज़ाइन किया गया एक वेब ऐप है, वहीं इस अनऑफिशियल FTC डिस्ट्रीब्यूशन को खास तौर पर मौजूदा FTC कंट्रोल सिस्टम पर सीधे चलने के लिए मॉडिफाई किया गया है। यह बिना किसी अतिरिक्त सॉफ़्टवेयर के FTC डैशबोर्ड प्रोटोकॉल पर लाइव डेटा देखने को नेटिव रूप से सपोर्ट करता है।
+जहाँ मानक [AdvantageScope लाइट](/more-features/advantagescope-lite) Systemcore और _FIRST_ ड्राइवर स्टेशन पर उपयोग के लिए डिज़ाइन किया गया एक वेब ऐप है, वहीं इस अनऑफिशियल FTC डिस्ट्रीब्यूशन को खास तौर पर मौजूदा FTC कंट्रोल सिस्टम पर सीधे चलने के लिए मॉडिफाई किया गया है। यह बिना किसी अतिरिक्त सॉफ़्टवेयर के FTC डैशबोर्ड प्रोटोकॉल पर लाइव डेटा देखने को नेटिव रूप से सपोर्ट करता है।

@@ -7,10 +7,10 @@ Toate vizualizările din AdvantageScope sunt concepute pentru a primi date în t
 - **Diagnostice Systemcore:** Acest mod se conectează la serverul NetworkTables integrat folosit de sistemul de operare Systemcore, care include date de diagnosticare precum starea robotului și I/O dispozitivelor.
 - **Diagnostice Phoenix:** Acest mod folosește HTTP pentru a se conecta la un [server de diagnosticare](https://pro.docs.ctr-electronics.com/en/latest/docs/troubleshooting/running-diagnostics.html) Phoenix, permițând streamingul de date de la dispozitivele CTRE CAN cu [Phoenix 6](https://pro.docs.ctr-electronics.com/en/latest/). Este similar cu [funcția de reprezentare grafică](https://pro.docs.ctr-electronics.com/en/latest/docs/tuner/plotting.html) din Phoenix Tuner. Consultă [această pagină](/overview/live-sources/phoenix-diagnostics) pentru mai multe informații.
 - **Server RLOG:** Acest protocol este suportat de AdvantageKit ca alternativă la NetworkTables. Conexiunea este inițiată implicit pe portul 5800.
-- **FTC Dashboard:** Acest mod se integrează cu roboții FTC care publică date în [FTC Dashboard](https://acmerobotics.github.io/ftc-dashboard).
+- **FTC Dashboard:** Acest mod se integrează cu roboții *FIRST*® Tech Challenge care publică date în [FTC Dashboard](https://acmerobotics.github.io/ftc-dashboard).
 
 :::info
-AdvantageScope se poate conecta la FIRST Driver Station pentru a vizualiza date de diagnosticare atunci când rulează pe același dispozitiv cu aplicația DS. Nu este necesară nicio configurare (consultă instrucțiunile de mai jos).
+AdvantageScope se poate conecta la _FIRST_ Driver Station pentru a vizualiza date de diagnosticare atunci când rulează pe același dispozitiv cu aplicația DS. Nu este necesară nicio configurare (consultă instrucțiunile de mai jos).
 :::
 
 ## Pornirea conexiunii {#starting-the-connection}

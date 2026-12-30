@@ -11,7 +11,7 @@ import DocCardList from "@theme/DocCardList";
 <img src="/img/banner-ltr-light.webp" className="light-only" />
 <img src="/img/banner-ltr-dark.webp" className="dark-only" />
 
-AdvantageScope — [6328 командасы](https://littletonrobotics.org) FIRST командалары үшін әзірлеген робот диагностикасы, журналдарды қарау мен талдау және деректерді визуализациялау қолданбасы. Ол WPILOG, Hoot (CTRE), REVLOG (REV Robotics), Road Runner, CSV, NI DS log және RLOG пішімдеріндегі журналдарды оқиды, сондай-ақ NT4, Phoenix, RLOG немесе FTC Dashboard трансляциясы арқылы робот деректерін тікелей режимде қарауға мүмкіндік береді. AdvantageScope кез келген WPILib жобасында пайдаланылады, сонымен қатар біздің [AdvantageKit](https://docs.advantagekit.org) журналды қайта ойнату фреймворгымен жұмыс істеуге оңтайландырылған. **AdvantageScope қолданбасын пайдалану үшін AdvantageKit міндетті емес** екенін ескеріңіз.
+AdvantageScope — [6328 командасы](https://littletonrobotics.org) *FIRST*® командалары үшін әзірлеген робот диагностикасы, журналдарды қарау мен талдау және деректерді визуализациялау қолданбасы. Ол WPILOG, Hoot (CTRE), REVLOG (REV Robotics), Road Runner, CSV, NI DS log және RLOG пішімдеріндегі журналдарды оқиды, сондай-ақ NT4, Phoenix, RLOG немесе FTC Dashboard трансляциясы арқылы робот деректерін тікелей режимде қарауға мүмкіндік береді. AdvantageScope кез келген WPILib жобасында пайдаланылады, сонымен қатар біздің [AdvantageKit](https://docs.advantagekit.org) журналды қайта ойнату фреймворгымен жұмыс істеуге оңтайландырылған. **AdvantageScope қолданбасын пайдалану үшін AdvantageKit міндетті емес** екенін ескеріңіз.
 
 <DocCardList
 items={[

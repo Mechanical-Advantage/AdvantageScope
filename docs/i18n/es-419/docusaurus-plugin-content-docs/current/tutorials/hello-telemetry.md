@@ -15,8 +15,8 @@ En este tutorial aprenderás a:
 
 :::tip ¿Buscas algo más?
 
-- **Equipos de FTC:** Si estás usando el sistema de control actual de FIRST Tech Challenge, consulta la guía de ✴️ [Compatibilidad con FTC](/more-features/ftc-compatibility).
-- **Interfaz web:** Hay una versión de AdvantageScope para navegador disponible directamente dentro de la FIRST Driver Station y la interfaz web de Systemcore. Consulta 💡 [AdvantageScope Lite](/more-features/advantagescope-lite) para más detalles.
+- **Equipos de FTC:** Si estás usando el sistema de control actual de *FIRST*® Tech Challenge, consulta la guía de ✴️ [Compatibilidad con FTC](/more-features/ftc-compatibility).
+- **Interfaz web:** Hay una versión de AdvantageScope para navegador disponible directamente dentro de la _FIRST_ Driver Station y la interfaz web de Systemcore. Consulta 💡 [AdvantageScope Lite](/more-features/advantagescope-lite) para más detalles.
 - **AdvantageKit:** Un framework de registro avanzado diseñado para reproducción determinista en simulación. Consulta la [documentación](https://docs.advantagekit.org) para más detalles. Recomendamos comenzar con la API de telemetría integrada de WPILib, descrita a continuación.
   :::
 
@@ -182,7 +182,7 @@ _La imagen de arriba muestra la interfaz en inglés._
 
 Ahora que ya tienes telemetría y registro básicos funcionando, lleva tu visualización al siguiente nivel:
 
-- **🤖 [Al campo: visualización del robot](/tutorials/to-the-field):** Aprende a visualizar posiciones del robot en 2D/3D, trayectorias y mecanismos en modelos de campo de FRC y FTC.
+- **🤖 [Al campo: visualización del robot](/tutorials/to-the-field):** Aprende a visualizar posiciones del robot en 2D/3D, trayectorias y mecanismos en modelos de campo de _FIRST_.
 - **[Descripción general](/category/overview):** Una guía completa sobre gestión de archivos, atajos de navegación y opciones de transmisión en vivo.
 - **[Soporte de unidades](/tab-reference/line-graph/units):** Cómo integrar metadatos de unidades en tus registros para una visualización más precisa.
 - **💬 [Consola](/tab-reference/console):** Visualiza registros de texto guardados por `DataLogManager` de WPILib.

@@ -4,7 +4,7 @@ sidebar_position: 2
 
 # 💡 AdvantageScope Lite {#advantagescope-lite}
 
-AdvantageScope Lite est la version navigateur d'AdvantageScope, accessible directement depuis la console de pilotage FIRST et l'interface web de Systemcore. Elle reprend la plupart des fonctionnalités de base de l'application de bureau, mais certaines options (comme certains types d'onglets ou formats de journaux) ne sont pas disponibles pour des raisons de compatibilité.
+AdvantageScope Lite est la version navigateur d'AdvantageScope, accessible directement depuis la console de pilotage *FIRST*® et l'interface web de Systemcore. Elle reprend la plupart des fonctionnalités de base de l'application de bureau, mais certaines options (comme certains types d'onglets ou formats de journaux) ne sont pas disponibles pour des raisons de compatibilité.
 
 <iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
@@ -21,10 +21,10 @@ Vous pouvez télécharger des archives zip contenant des ensembles de ressources
 
 - [**Ressources FRC par défaut**](https://github.com/Mechanical-Advantage/AdvantageScopeAssets/releases/download/bundles-v1/AllAssetsDefaultFRC.zip) : terrains FRC, exemples de robots FRC et toutes les dispositions de manettes.
 - [**Ressources FTC par défaut**](https://github.com/Mechanical-Advantage/AdvantageScopeAssets/releases/download/bundles-v1/AllAssetsDefaultFTC.zip) : terrains FTC, exemples de robots FTC et toutes les dispositions de manettes.
-- [**Ressources FRC 6328**](https://github.com/Mechanical-Advantage/AdvantageScopeAssets/releases/download/bundles-v1/AllAssetsFRC6328.zip) : ressources exclusives à la distribution [Équipe 6328](/overview/installation#team-6328) d'AdvantageScope.
+- [**Ressources Team 6328**](https://github.com/Mechanical-Advantage/AdvantageScopeAssets/releases/download/bundles-v1/AllAssetsFRC6328.zip) : ressources exclusives à la distribution [Équipe 6328](/overview/installation#team-6328) d'AdvantageScope.
 
 :::
 
 :::tip
-Aucune installation n'est nécessaire pour utiliser AdvantageScope Lite dans la console de pilotage FIRST. Rendez-vous simplement à l'adresse http://localhost:6768/ascope pour vous connecter en direct ou consulter des fichiers journaux. Vous pouvez également ouvrir des fichiers journaux externes de la console de pilotage en les glissant-déposant dans la fenêtre. Consultez la page [Console de pilotage FIRST](/more-features/driver-station) pour en savoir plus sur l'intégration avec la DS et les onglets par défaut.
+Aucune installation n'est nécessaire pour utiliser AdvantageScope Lite dans la console de pilotage _FIRST_. Rendez-vous simplement à l'adresse http://localhost:6768/ascope pour vous connecter en direct ou consulter des fichiers journaux. Vous pouvez également ouvrir des fichiers journaux externes de la console de pilotage en les glissant-déposant dans la fenêtre. Consultez la page [Console de pilotage _FIRST_](/more-features/driver-station) pour en savoir plus sur l'intégration avec la DS et les onglets par défaut.
 :::

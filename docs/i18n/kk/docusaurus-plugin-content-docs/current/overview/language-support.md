@@ -7,7 +7,7 @@ import TabItem from '@theme/TabItem';
 
 # 🌐 Тілдерді қолдау {#language-support}
 
-AdvantageScope дүниежүзіндегі командаларға ыңғайлы болу үшін бірнеше тілді қолдайды. Қазіргі уақытта келесі тілдер AdvantageScope құжаттамасында, жұмыс үстелі қолданбасында, мобильді қолданбаларда (AdvantageScope XR және AdvantageTune) және AdvantageScope Lite нұсқасында (Systemcore жүйесі мен FIRST Driver Station ішінде) қолжетімді:
+AdvantageScope дүниежүзіндегі командаларға ыңғайлы болу үшін бірнеше тілді қолдайды. Қазіргі уақытта келесі тілдер AdvantageScope құжаттамасында, жұмыс үстелі қолданбасында, мобильді қолданбаларда (AdvantageScope XR және AdvantageTune) және AdvantageScope Lite нұсқасында (Systemcore жүйесі мен *FIRST*® Driver Station ішінде) қолжетімді:
 
 - Ағылшын (АҚШ)
 - Испан (Латын Америкасы)
@@ -24,7 +24,7 @@ AdvantageScope дүниежүзіндегі командаларға ыңғай�
 - Қарапайым қытай
 - Дәстүрлі қытай
 
-AdvantageScope аудармаларын тексеруге және жақсартуға көмектескені үшін FRC Team 6907 The G.O.A.T. командасына алғыс айтамыз!
+AdvantageScope аудармаларын тексеруге және жақсартуға көмектескені үшін Team 6907 The G.O.A.T. командасына алғыс айтамыз!
 
 ## Баптау {#configuration}
 

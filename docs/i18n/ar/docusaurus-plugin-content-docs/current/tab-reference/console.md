@@ -6,7 +6,7 @@ sidebar_position: 5
 
 يتيح لك عرض وحدة التحكم استعراض حقل نصي واحد يحتوي على بيانات وحدة التحكم. وفيما يلي بعض الحقول المقترحة:
 
-- **DS:/Dscomm/Console** — يحفظه برنامج FIRST Driver Station.
+- **DS:/Dscomm/Console** — يحفظه برنامج *FIRST*® Driver Station.
 - **messages** — يحفظه `DataLogManager` في WPILib تلقائيًا.
 - **/RealOutputs/Console** — يحفظه AdvantageKit تلقائيًا أثناء تشغيل الروبوت.
 - **/ReplayOutputs/Console** — يحفظه AdvantageKit تلقائيًا أثناء إعادة تشغيل السجل.

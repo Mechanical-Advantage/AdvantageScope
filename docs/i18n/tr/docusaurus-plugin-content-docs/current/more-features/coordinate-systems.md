@@ -10,10 +10,6 @@ AdvantageScope, [🗺️ 2B saha](/tab-reference/2d-field) ve [👀 3B saha](/ta
 
 Varsayılan olarak koordinat sistemi, seçtiğiniz saha görseline veya modeline göre otomatik belirlenir. Tüm sahalarda kullanacağınız farklı bir koordinat sistemi seçmek için `Uygulama` > `Tercihleri göster...` (Windows/Linux) veya `AdvantageScope` > `Ayarlar...` (macOS) menüsünden tercihler penceresini açıp “Koordinat sistemi” ayarını değiştirin.
 
-:::tip
-Tüm koordinat sistemi seçenekleri hem FRC hem de FTC sahalarıyla uyumludur.
-:::
-
 ## Merkez/kırmızı (Systemcore) {#center-red}
 
 Aşağıda gösterildiği gibi orijin sahanın merkezindedir ve +X ekseni kırmızı ittifak duvarının aksi yönüne doğru uzanır. **Bu, 2027'den itibaren FRC sahaları ve 2027-2028'den itibaren FTC sahaları için varsayılan koordinat sistemidir.**

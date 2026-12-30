@@ -4,7 +4,7 @@ sidebar_position: 3
 
 # 🕹️ Assumindo o controle: DS e joysticks
 
-Entender as entradas do piloto e a integridade da comunicação é fundamental ao depurar problemas em campo. O AdvantageScope oferece integração direta com a [FIRST Driver Station](https://docs.wpilib.org/pt/stable/docs/software/firstdriverstation), permitindo monitorar diagnósticos ao vivo, inspecionar logs da Driver Station e visualizar entradas de controles.
+Entender as entradas do piloto e a integridade da comunicação é fundamental ao depurar problemas em campo. O AdvantageScope oferece integração direta com a [*FIRST*® Driver Station](https://docs.wpilib.org/pt/stable/docs/software/firstdriverstation), permitindo monitorar diagnósticos ao vivo, inspecionar logs da Driver Station e visualizar entradas de controles.
 
 Neste tutorial, você aprenderá a:
 
@@ -14,9 +14,9 @@ Neste tutorial, você aprenderá a:
 - Visualizar saídas de console e mensagens de erro na guia **💬 Console**.
 - Visualizar entradas de joysticks e layouts de controles na guia **🎮 Joysticks**.
 
-## 1. Acessando o AdvantageScope pela FIRST Driver Station
+## 1. Acessando o AdvantageScope pela _FIRST_ Driver Station
 
-O 💡 [AdvantageScope Lite](/more-features/advantagescope-lite) está integrado diretamente na FIRST Driver Station. Ele pode ser acessado clicando no ícone ⚙️ e depois em "Open Log Viewer in Browser".
+O 💡 [AdvantageScope Lite](/more-features/advantagescope-lite) está integrado diretamente na _FIRST_ Driver Station. Ele pode ser acessado clicando no ícone ⚙️ e depois em "Open Log Viewer in Browser".
 
 <img src="/img/tutorials/taking-control-1.webp" alt="O botão &quot;Open Log Viewer In Browser&quot; na FIRST Driver Station" />
 
@@ -24,9 +24,9 @@ _A interface em inglês é exibida acima._
 
 ## 2. Conectando-se à Driver Station ao vivo
 
-Quando executado no mesmo notebook que a FIRST Driver Station, o aplicativo para desktop do AdvantageScope também pode transmitir telemetria e diagnósticos ao vivo sobre o estado da Driver Station:
+Quando executado no mesmo notebook que a _FIRST_ Driver Station, o aplicativo para desktop do AdvantageScope também pode transmitir telemetria e diagnósticos ao vivo sobre o estado da Driver Station:
 
-1. Abra a FIRST Driver Station e o AdvantageScope.
+1. Abra a _FIRST_ Driver Station e o AdvantageScope.
 2. No menu superior, selecione `Arquivo` > `Conectar à Driver Station`.
 3. O AdvantageScope se conectará ao serviço local da Driver Station para transmitir em tempo real o estado da partida, tensão da bateria, estados dos joysticks, etc.
 4. Abra a guia 📉 [Gráfico de linha](/tab-reference/line-graph) ou 🔢 [Tabela](/tab-reference/table) para visualizar diagnósticos ao vivo da DS.

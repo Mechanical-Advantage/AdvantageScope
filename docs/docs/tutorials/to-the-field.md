@@ -4,7 +4,7 @@ sidebar_position: 2
 
 # 🤖 To the Field: Robot Visualization
 
-Now that you have basic telemetry running, it's time to visualize your robot! AdvantageScope provides powerful 2D and 3D field viewers that bring odometry, vision estimates, trajectories, and articulated mechanisms to life on FRC & FTC field models.
+Now that you have basic telemetry running, it's time to visualize your robot! AdvantageScope provides powerful 2D and 3D field viewers that bring odometry, vision estimates, trajectories, and articulated mechanisms to life on *FIRST*® field models.
 
 In this tutorial, you will learn how to:
 
@@ -161,7 +161,7 @@ You can project this same `Mechanism2d` directly onto your robot in the 3D field
 
 Now that you can visualize your robot's motion and mechanisms in 2D and 3D:
 
-- **🕹️ [Taking Control: DS & Joysticks](/tutorials/taking-control)**: Learn how to integrate with the FIRST Driver Station, work with DS logs, and visualize controller inputs.
+- **🕹️ [Taking Control: DS & Joysticks](/tutorials/taking-control)**: Learn how to integrate with the _FIRST_ Driver Station, work with DS logs, and visualize controller inputs.
 - **👀 [3D Field](/tab-reference/3d-field)**: A comprehensive guide to the 3D field tab, including game piece visualization, camera options, and rendering modes.
 - **[AdvantageScope XR](/tab-reference/3d-field/advantagescope-xr)**: Bring the 3D field view to life in augmented reality on iPhone and iPad.
 - **🎬 [Video](/tab-reference/video)**: Compare your field visualization side-by-side with real match footage.

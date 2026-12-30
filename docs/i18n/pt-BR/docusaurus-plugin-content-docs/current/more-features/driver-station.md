@@ -1,18 +1,19 @@
 ---
 sidebar_position: 3
+sidebar_label: "🎮 FIRST Driver Station"
 ---
 
-# 🎮 FIRST Driver Station {#first-driver-station}
+# 🎮 _FIRST_ Driver Station {#first-driver-station}
 
-O AdvantageScope integra-se diretamente à [FIRST Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) para simplificar o monitoramento ao vivo de partidas e a análise de logs pós-partida. Você pode usá-lo tanto diretamente dentro da FIRST Driver Station (via [AdvantageScope Lite](/more-features/advantagescope-lite)) quanto pelo aplicativo para computador do AdvantageScope.
+O AdvantageScope integra-se diretamente à [*FIRST*® Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) para simplificar o monitoramento ao vivo de partidas e a análise de logs pós-partida. Você pode usá-lo tanto diretamente dentro da _FIRST_ Driver Station (via [AdvantageScope Lite](/more-features/advantagescope-lite)) quanto pelo aplicativo para computador do AdvantageScope.
 
 ## Acessando o AdvantageScope pela Driver Station {#accessing-from-ds}
 
-O [AdvantageScope Lite](/more-features/advantagescope-lite) já vem integrado à FIRST Driver Station e não requer instalação separada. Para abri-lo, clique no ícone ⚙️ na FIRST Driver Station e selecione **Open Log Viewer in Browser**, ou acesse diretamente `http://localhost:6768/ascope`.
+O [AdvantageScope Lite](/more-features/advantagescope-lite) já vem integrado à _FIRST_ Driver Station e não requer instalação separada. Para abri-lo, clique no ícone ⚙️ na _FIRST_ Driver Station e selecione **Open Log Viewer in Browser**, ou acesse diretamente `http://localhost:6768/ascope`.
 
 <img src="/img/tutorials/taking-control-1.webp" alt="Abrindo o AdvantageScope Lite pela FIRST Driver Station" />
 
-Ao iniciar pela FIRST Driver Station:
+Ao iniciar pela _FIRST_ Driver Station:
 
 - O AdvantageScope se conecta ao vivo à Driver Station automaticamente e abre com o [layout padrão da Driver Station](#default-layout).
 - Arquivos `.wpilog` salvos pela Driver Station podem ser abertos em `Arquivo` > `Abrir log(s)...`, e arquivos de log externos da Driver Station podem ser abertos arrastando-os e soltando-os sobre a janela.
@@ -23,14 +24,14 @@ Ao iniciar pela FIRST Driver Station:
 
 O aplicativo para computador do AdvantageScope oferece suporte completo tanto para dados ao vivo da Driver Station quanto para logs salvos da Driver Station:
 
-- Ao executar no mesmo computador da FIRST Driver Station, clique em `Arquivo` > `Conectar à Driver Station` (ou pressione `Ctrl+Option+Shift+K` no macOS / `Ctrl+Alt+Shift+K` no Windows/Linux) para transmitir diagnósticos da DS ao vivo sem nenhuma configuração.
-- Abrir um arquivo `.wpilog` gravado pela FIRST Driver Station exibe automaticamente a opção de abri-lo em uma janela dedicada usando o layout padrão da Driver Station (ou reutiliza uma janela existente com esse layout).
+- Ao executar no mesmo computador da _FIRST_ Driver Station, clique em `Arquivo` > `Conectar à Driver Station` (ou pressione `Ctrl+Option+Shift+K` no macOS / `Ctrl+Alt+Shift+K` no Windows/Linux) para transmitir diagnósticos da DS ao vivo sem nenhuma configuração.
+- Abrir um arquivo `.wpilog` gravado pela _FIRST_ Driver Station exibe automaticamente a opção de abri-lo em uma janela dedicada usando o layout padrão da Driver Station (ou reutiliza uma janela existente com esse layout).
 - Qualquer janela no computador pode ser alternada manualmente para o layout da Driver Station em `Arquivo` > `Redefinir para o layout da DS`.
 - Os logs da Driver Station podem ser combinados com arquivos `.wpilog` do robô em `Arquivo` > `Adicionar novo(s) log(s)...` com alinhamento automático de timestamps, permitindo comparar a telemetria do robô diretamente com métricas de rede, tensão da bateria ou eventos do FMS. Confira o tutorial 🕹️ [Assumindo o controle](/tutorials/taking-control) para ver um passo a passo.
 
 ## Layout padrão da Driver Station {#default-layout}
 
-O layout integrado da Driver Station inclui guias pré-configuradas voltadas para os campos registrados pela FIRST Driver Station. Cada guia usa apelidos legíveis para os sinais mais comuns.
+O layout integrado da Driver Station inclui guias pré-configuradas voltadas para os campos registrados pela _FIRST_ Driver Station. Cada guia usa apelidos legíveis para os sinais mais comuns.
 
 :::tip
 Várias guias incluem campos de diagnóstico adicionais que ficam **ocultos por padrão** para manter a visualização inicial limpa. Clique no ícone de olho ao lado de qualquer campo oculto na lista de fontes para exibi-lo.

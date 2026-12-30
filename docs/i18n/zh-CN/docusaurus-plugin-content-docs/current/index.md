@@ -11,7 +11,7 @@ import DocCardList from "@theme/DocCardList";
 <img src="/img/banner-ltr-light.webp" className="light-only" />
 <img src="/img/banner-ltr-dark.webp" className="dark-only" />
 
-AdvantageScope 是 [6328 团队](https://littletonrobotics.org) 为 FIRST 队伍开发的机器人诊断、日志分析与数据可视化应用程序。它支持读取 WPILOG、Hoot (CTRE)、REVLOG (REV Robotics)、Road Runner、CSV、NI DS log 和 RLOG 等格式的日志文件，也能通过 NT4、Phoenix、RLOG 或 FTC Dashboard 串流实时查看机器人数据。AdvantageScope 适用于任何 WPILib 项目，同时也针对我们的 [AdvantageKit](https://docs.advantagekit.org) 日志重放框架进行了深度优化。请注意，**使用 AdvantageScope 并非必须搭配 AdvantageKit**。
+AdvantageScope 是 [6328 团队](https://littletonrobotics.org) 为 *FIRST*® 队伍开发的机器人诊断、日志分析与数据可视化应用程序。它支持读取 WPILOG、Hoot (CTRE)、REVLOG (REV Robotics)、Road Runner、CSV、NI DS log 和 RLOG 等格式的日志文件，也能通过 NT4、Phoenix、RLOG 或 FTC Dashboard 串流实时查看机器人数据。AdvantageScope 适用于任何 WPILib 项目，同时也针对我们的 [AdvantageKit](https://docs.advantagekit.org) 日志重放框架进行了深度优化。请注意，**使用 AdvantageScope 并非必须搭配 AdvantageKit**。
 
 <DocCardList
 items={[

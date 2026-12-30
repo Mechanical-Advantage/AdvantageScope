@@ -6,7 +6,7 @@ sidebar_position: 5
 
 Op het tabblad **Console** bekijk je één stringveld met consolemeldingen. Hieronder staan een paar handige velden om te gebruiken:
 
-- **DS:/Dscomm/Console** - Opgeslagen door het FIRST Driver Station.
+- **DS:/Dscomm/Console** - Opgeslagen door het *FIRST*® Driver Station.
 - **messages** - Automatisch opgeslagen door WPILib's `DataLogManager`.
 - **/RealOutputs/Console** - Automatisch opgeslagen door AdvantageKit terwijl de robot draait.
 - **/ReplayOutputs/Console** - Automatisch opgeslagen door AdvantageKit tijdens het opnieuw afspelen van logs.

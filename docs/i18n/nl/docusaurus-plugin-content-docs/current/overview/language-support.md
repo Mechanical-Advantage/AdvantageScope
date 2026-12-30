@@ -7,7 +7,7 @@ import TabItem from '@theme/TabItem';
 
 # 🌐 Taalondersteuning {#language-support}
 
-AdvantageScope ondersteunt meerdere talen zodat teams over de hele wereld de software in hun eigen taal kunnen gebruiken. De volgende talen zijn beschikbaar in de documentatie, de desktopapp, de mobiele apps (AdvantageScope XR en AdvantageTune) en AdvantageScope Lite (op Systemcore en in het FIRST Driver Station):
+AdvantageScope ondersteunt meerdere talen zodat teams over de hele wereld de software in hun eigen taal kunnen gebruiken. De volgende talen zijn beschikbaar in de documentatie, de desktopapp, de mobiele apps (AdvantageScope XR en AdvantageTune) en AdvantageScope Lite (op Systemcore en in het *FIRST*® Driver Station):
 
 - Engels (VS)
 - Spaans (Latijns-Amerika)
@@ -24,7 +24,7 @@ AdvantageScope ondersteunt meerdere talen zodat teams over de hele wereld de sof
 - Vereenvoudigd Chinees
 - Traditioneel Chinees
 
-Bedankt aan FRC Team 6907 The G.O.A.T. voor hun hulp bij het controleren en verbeteren van de vertalingen van AdvantageScope!
+Bedankt aan Team 6907 The G.O.A.T. voor hun hulp bij het controleren en verbeteren van de vertalingen van AdvantageScope!
 
 ## Configuratie {#configuration}
 

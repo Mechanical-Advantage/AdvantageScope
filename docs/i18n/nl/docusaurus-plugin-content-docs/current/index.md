@@ -11,7 +11,7 @@ import DocCardList from "@theme/DocCardList";
 <img src="/img/banner-ltr-light.webp" className="light-only" />
 <img src="/img/banner-ltr-dark.webp" className="dark-only" />
 
-AdvantageScope is een applicatie voor robotdiagnostiek, loganalyse en datavisualisatie voor FIRST-teams, ontwikkeld door [Team 6328](https://littletonrobotics.org). De applicatie leest logs in de formaten WPILOG, Hoot (CTRE), REVLOG (REV Robotics), Road Runner, CSV, NI DS-log en RLOG. Daarnaast kun je live robotdata bekijken via NT4-, Phoenix-, RLOG- of FTC Dashboard-streaming. Je kunt AdvantageScope gebruiken bij elk WPILib-project, maar de applicatie is ook geoptimaliseerd voor ons log-replayframework [AdvantageKit](https://docs.advantagekit.org). Let op: **je hebt AdvantageKit niet nodig om AdvantageScope te gebruiken**.
+AdvantageScope is een applicatie voor robotdiagnostiek, loganalyse en datavisualisatie voor *FIRST*®-teams, ontwikkeld door [Team 6328](https://littletonrobotics.org). De applicatie leest logs in de formaten WPILOG, Hoot (CTRE), REVLOG (REV Robotics), Road Runner, CSV, NI DS-log en RLOG. Daarnaast kun je live robotdata bekijken via NT4-, Phoenix-, RLOG- of FTC Dashboard-streaming. Je kunt AdvantageScope gebruiken bij elk WPILib-project, maar de applicatie is ook geoptimaliseerd voor ons log-replayframework [AdvantageKit](https://docs.advantagekit.org). Let op: **je hebt AdvantageKit niet nodig om AdvantageScope te gebruiken**.
 
 <DocCardList
 items={[
@@ -32,7 +32,7 @@ href: "/category/tab-reference"
 },
 {
 type: "link",
-label: "FIRST Championship-conferentie",
+label: "_FIRST_ Championship-conferentie",
 href: "/overview/champs-conference"
 }
 ]}

@@ -15,8 +15,8 @@ Dans ce tutoriel, vous apprendrez à :
 
 :::tip Vous cherchez autre chose?
 
-- **Équipes FTC :** Si vous utilisez le système de contrôle FIRST Tech Challenge actuel, consultez le guide ✴️ [Compatibilité FTC](/more-features/ftc-compatibility).
-- **Interface web :** Une version navigateur d'AdvantageScope est disponible directement dans la FIRST Driver Station et l'interface web de Systemcore. Consultez 💡 [AdvantageScope Lite](/more-features/advantagescope-lite) pour plus de détails.
+- **Équipes FTC :** Si vous utilisez le système de contrôle *FIRST*® Tech Challenge actuel, consultez le guide ✴️ [Compatibilité FTC](/more-features/ftc-compatibility).
+- **Interface web :** Une version navigateur d'AdvantageScope est disponible directement dans la _FIRST_ Driver Station et l'interface web de Systemcore. Consultez 💡 [AdvantageScope Lite](/more-features/advantagescope-lite) pour plus de détails.
 - **AdvantageKit :** Un framework de journalisation avancé conçu pour le rejeu déterministe en simulation. Consultez la [documentation](https://docs.advantagekit.org) pour plus de détails. Nous vous recommandons de commencer par l'API de télémétrie intégrée de WPILib, décrite ci-dessous.
   :::
 
@@ -182,7 +182,7 @@ _L'interface en anglais est illustrée ci-dessus._
 
 Maintenant que la télémétrie et la journalisation de base fonctionnent, passez au niveau supérieur :
 
-- **🤖 [Sur le terrain : visualisation du robot](/tutorials/to-the-field) :** Apprenez à visualiser les positions 2D/3D du robot, les trajectoires et les mécanismes sur des modèles de terrain FRC et FTC.
+- **🤖 [Sur le terrain : visualisation du robot](/tutorials/to-the-field) :** Apprenez à visualiser les positions 2D/3D du robot, les trajectoires et les mécanismes sur des modèles de terrain _FIRST_.
 - **[Présentation](/category/overview) :** Un guide complet sur la gestion des fichiers, les raccourcis de navigation et les options de diffusion en direct.
 - **[Prise en charge des unités](/tab-reference/line-graph/units) :** Comment intégrer des métadonnées d'unité dans vos journaux pour une visualisation plus précise.
 - **💬 [Console](/tab-reference/console) :** Visualisez les journaux texte enregistrés par `DataLogManager` de WPILib.

@@ -4,7 +4,7 @@ sidebar_position: 1
 
 # ✴️ Compatibilité FTC {#ftc-compatibility}
 
-AdvantageScope propose des fonctionnalités conçues pour offrir une expérience fluide sur le système de contrôle actuel de la FIRST Tech Challenge, tout en préparant la transition vers [Systemcore](https://community.firstinspires.org/march-updates-on-the-future-robot-controller) pour les prochaines saisons. À partir de la saison 2027-2028 et du passage à Systemcore, l'ensemble des fonctionnalités d'AdvantageScope seront officiellement prises en charge en FTC.
+AdvantageScope propose des fonctionnalités conçues pour offrir une expérience fluide sur le système de contrôle actuel de la *FIRST*® Tech Challenge, tout en préparant la transition vers [Systemcore](https://community.firstinspires.org/march-updates-on-the-future-robot-controller) pour les prochaines saisons. À partir de la saison 2027-2028 et du passage à Systemcore, l'ensemble des fonctionnalités d'AdvantageScope seront officiellement prises en charge en FTC.
 
 ## Terrains et robots {#fields-and-robots}
 
@@ -43,4 +43,4 @@ En compétition, veillez à respecter la règle R704. Les services de télémesu
 
 Une version non officielle d'[AdvantageScope Lite](/more-features/advantagescope-lite) optimisée pour FTC est disponible : [**AdvantageScope Lite for REV Control System**](https://github.com/j5155/AdvantageScope-Lite-FTC). Comme il s'agit d'une distribution non officielle, elle n'est pas prise en charge par les développeurs d'AdvantageScope.
 
-Alors que la version standard d'[AdvantageScope Lite](/more-features/advantagescope-lite) est une application web pensée pour Systemcore et la console de pilotage FIRST, cette distribution non officielle est spécialement modifiée pour tourner directement sur le système de contrôle FTC actuel. Elle permet notamment de visualiser des données en direct via le protocole FTC Dashboard sans installer de logiciel supplémentaire.
+Alors que la version standard d'[AdvantageScope Lite](/more-features/advantagescope-lite) est une application web pensée pour Systemcore et la console de pilotage _FIRST_, cette distribution non officielle est spécialement modifiée pour tourner directement sur le système de contrôle FTC actuel. Elle permet notamment de visualiser des données en direct via le protocole FTC Dashboard sans installer de logiciel supplémentaire.

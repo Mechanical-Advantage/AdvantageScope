@@ -7,10 +7,10 @@
 - **Диагностика Systemcore:** Этот режим подключается к встроенному серверу NetworkTables, используемому ОС Systemcore, который включает диагностические данные, такие как состояние робота и ввод-вывод устройств.
 - **Диагностика Phoenix:** Этот режим использует HTTP для подключения к [диагностическому серверу](https://pro.docs.ctr-electronics.com/en/latest/docs/troubleshooting/running-diagnostics.html) Phoenix, что позволяет осуществлять потоковую передачу данных с CAN-устройств CTRE с помощью [Phoenix 6](https://pro.docs.ctr-electronics.com/en/latest/). Это похоже на [функцию построения графиков](https://pro.docs.ctr-electronics.com/en/latest/docs/tuner/plotting.html) в Phoenix Tuner. См. [эту страницу](/overview/live-sources/phoenix-diagnostics) для получения дополнительной информации.
 - **Сервер RLOG:** Этот протокол поддерживается AdvantageKit в качестве альтернативы NetworkTables. Соединение инициируется по порту 5800 по умолчанию.
-- **FTC Dashboard:** Этот режим интегрируется с роботами FTC, публикующими данные в [FTC Dashboard](https://acmerobotics.github.io/ftc-dashboard).
+- **FTC Dashboard:** Этот режим интегрируется с роботами *FIRST*® Tech Challenge, публикующими данные в [FTC Dashboard](https://acmerobotics.github.io/ftc-dashboard).
 
 :::info
-AdvantageScope может подключаться к FIRST Driver Station для просмотра диагностических данных при запуске на том же устройстве, что и приложение DS. Конфигурация не требуется (см. инструкции ниже).
+AdvantageScope может подключаться к _FIRST_ Driver Station для просмотра диагностических данных при запуске на том же устройстве, что и приложение DS. Конфигурация не требуется (см. инструкции ниже).
 :::
 
 ## Запуск подключения {#starting-the-connection}

@@ -4,7 +4,7 @@ sidebar_position: 1
 
 # ✴️ FTC үйлесімділігі {#ftc-compatibility}
 
-AdvantageScope алдағы маусымдарда [Systemcore](https://community.firstinspires.org/march-updates-on-the-future-robot-controller) жүйесіне көшуге дайындық жасай отырып, қазіргі FIRST Tech Challenge басқару жүйесінде де ыңғайлы жұмыс істеуге арналған мүмкіндіктерді қамтиды. 2027–2028 маусымынан бастап Systemcore жүйесіне көшкеннен кейін, FTC жарыстарында AdvantageScope қолданбасының барлық мүмкіндігі ресми түрде қолдау табады.
+AdvantageScope алдағы маусымдарда [Systemcore](https://community.firstinspires.org/march-updates-on-the-future-robot-controller) жүйесіне көшуге дайындық жасай отырып, қазіргі *FIRST*® Tech Challenge басқару жүйесінде де ыңғайлы жұмыс істеуге арналған мүмкіндіктерді қамтиды. 2027–2028 маусымынан бастап Systemcore жүйесіне көшкеннен кейін, FTC жарыстарында AdvantageScope қолданбасының барлық мүмкіндігі ресми түрде қолдау табады.
 
 ## Алаңдар және роботтар {#fields-and-robots}
 
@@ -43,4 +43,4 @@ AdvantageScope қолданбасында WPILOG және NetworkTables сияқ
 
 FTC жарыстарына оңтайландырылған [AdvantageScope Lite](/more-features/advantagescope-lite) нұсқасының бейресми дистрибутиві қолжетімді: [**AdvantageScope Lite for REV Control System**](https://github.com/j5155/AdvantageScope-Lite-FTC). Бұл дистрибутив бейресми және оған AdvantageScope әзірлеушілері қолдау көрсетпейді.
 
-Стандартты [AdvantageScope Lite](/more-features/advantagescope-lite) нұсқасы Systemcore жүйесінде және FIRST Driver Station бағдарламасында пайдалануға арналған веб-қолданба болса, бейресми FTC дистрибутиві қазіргі FTC басқару жүйесінде тікелей жұмыс істеу үшін арнайы бейімделген. Ол қосымша бағдарламалық жасақтаманы қажет етпей, FTC Dashboard хаттамасы арқылы тікелей деректерді қарауды кіріктірілген түрде қолдайды.
+Стандартты [AdvantageScope Lite](/more-features/advantagescope-lite) нұсқасы Systemcore жүйесінде және _FIRST_ Driver Station бағдарламасында пайдалануға арналған веб-қолданба болса, бейресми FTC дистрибутиві қазіргі FTC басқару жүйесінде тікелей жұмыс істеу үшін арнайы бейімделген. Ол қосымша бағдарламалық жасақтаманы қажет етпей, FTC Dashboard хаттамасы арқылы тікелей деректерді қарауды кіріктірілген түрде қолдайды.

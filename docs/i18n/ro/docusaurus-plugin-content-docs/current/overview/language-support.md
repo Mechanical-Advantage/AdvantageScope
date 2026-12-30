@@ -7,7 +7,7 @@ import TabItem from '@theme/TabItem';
 
 # 🌐 Suport lingvistic {#language-support}
 
-AdvantageScope suportă mai multe limbi pentru a oferi o experiență localizată echipelor din întreaga lume. Următoarele limbi sunt disponibile în prezent și sunt suportate de documentația AdvantageScope, aplicația desktop, aplicațiile mobile (AdvantageScope XR și AdvantageTune) și AdvantageScope Lite (pe Systemcore și în FIRST Driver Station):
+AdvantageScope suportă mai multe limbi pentru a oferi o experiență localizată echipelor din întreaga lume. Următoarele limbi sunt disponibile în prezent și sunt suportate de documentația AdvantageScope, aplicația desktop, aplicațiile mobile (AdvantageScope XR și AdvantageTune) și AdvantageScope Lite (pe Systemcore și în *FIRST*® Driver Station):
 
 - Engleză (SUA)
 - Spaniolă (America Latină)
@@ -24,7 +24,7 @@ AdvantageScope suportă mai multe limbi pentru a oferi o experiență localizat�
 - Chineză simplificată
 - Chineză tradițională
 
-Mulțumim echipei FRC Team 6907 The G.O.A.T. pentru ajutorul acordat în revizuirea și îmbunătățirea traducerilor AdvantageScope!
+Mulțumim echipei Team 6907 The G.O.A.T. pentru ajutorul acordat în revizuirea și îmbunătățirea traducerilor AdvantageScope!
 
 ## Configurare {#configuration}
 

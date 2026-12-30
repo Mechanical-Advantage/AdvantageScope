@@ -2,12 +2,12 @@
 
 ## التنسيقات المدعومة {#supported-formats}
 
-- **WPILOG (.wpilog)** - ينتجه [نظام تسجيل البيانات المدمج](https://docs.wpilib.org/en/stable/docs/software/telemetry/datalog.html) في WPILib و AdvantageKit و FIRST Driver Station. ويمكن استخدام [التسجيل الشامل](/more-features/universal-logging) لالتقاط السجلات الخارجية (مثل سجلات الشركات المصنعة) في ملف WPILOG.
+- **WPILOG (.wpilog)** - ينتجه [نظام تسجيل البيانات المدمج](https://docs.wpilib.org/en/stable/docs/software/telemetry/datalog.html) في WPILib و AdvantageKit و *FIRST*® Driver Station. ويمكن استخدام [التسجيل الشامل](/more-features/universal-logging) لالتقاط السجلات الخارجية (مثل سجلات الشركات المصنعة) في ملف WPILOG.
 - **Hoot (.hoot)** - ينتجه [مسجل الإشارات](https://pro.docs.ctr-electronics.com/en/latest/docs/api-reference/api-usage/signal-logging.html) Phoenix 6 من CTRE.
 - **REVLOG (.revlog)** - ينتجه [`StatusLogger`](https://codedocs.revrobotics.com/java/com/revrobotics/util/statuslogger) من REV Robotics.
-- **Road Runner (.log)** - تنتجه مكتبة [Road Runner](https://github.com/acmerobotics/road-runner) لـ FTC.
+- **Road Runner (.log)** - تنتجه مكتبة [Road Runner](https://github.com/acmerobotics/road-runner) لـ _FIRST_ Tech Challenge.
 - **CSV (.csv)** - قيم مفصولة بفواصل، تطابق التنسيق الذي [يصدّره](/overview/log-files/export) AdvantageScope في وضعَي «CSV (جدول)» أو «CSV (قائمة)». راجع [هنا](#csv-formatting) للاطلاع على التفاصيل.
-- **سجلات NI Driver Station (.dslog و .dsevents)** - تنسيق قديم، ينتجه [FRC Driver Station](https://docs.wpilib.org/en/stable/docs/software/driverstation/driver-station.html) من NI (2010–2026). يبحث AdvantageScope تلقائيًا عن ملف السجل المقابل عند فتح أي من نوعَي السجلات.
+- **سجلات NI Driver Station (.dslog و .dsevents)** - تنسيق قديم، ينتجه [FRC Driver Station](https://docs.wpilib.org/en/2026/docs/software/driverstation/driver-station.html) من NI (2010–2026). يبحث AdvantageScope تلقائيًا عن ملف السجل المقابل عند فتح أي من نوعَي السجلات.
 - **RLOG (.rlog)** - تنسيق قديم، ينتجه AdvantageKit 2022.
 
 :::info
@@ -38,9 +38,9 @@ _تظهر في الصورة أعلاه الواجهة باللغة الإنجل�
 
 ## تخطيط محطة السائق {#driver-station-layout}
 
-يتضمن AdvantageScope تخطيطًا مدمجًا مصممًا لعرض السجلات والبيانات المباشرة من FIRST Driver Station، مع علامات تبويب مهيأة مسبقًا لمقاييس النظرة العامة ومخرجات وحدة التحكم والطاقة والاتصالات وموارد النظام واستخدام ناقل CAN وأذرع التحكم والإحصائيات. راجع صفحة [محطة السائق FIRST](/more-features/driver-station) للحصول على شرح مفصل لكل علامة تبويب.
+يتضمن AdvantageScope تخطيطًا مدمجًا مصممًا لعرض السجلات والبيانات المباشرة من _FIRST_ Driver Station، مع علامات تبويب مهيأة مسبقًا لمقاييس النظرة العامة ومخرجات وحدة التحكم والطاقة والاتصالات وموارد النظام واستخدام ناقل CAN وأذرع التحكم والإحصائيات. راجع صفحة [محطة السائق _FIRST_](/more-features/driver-station) للحصول على شرح مفصل لكل علامة تبويب.
 
-عند فتح ملف WPILOG تم إنشاؤه بواسطة FIRST Driver Station على سطح المكتب، يسألك AdvantageScope عما إذا كنت تريد فتح السجل في نافذة منفصلة باستخدام تخطيط محطة السائق. كما يمكن تبديل أي نافذة إلى هذا التخطيط يدويًا بالنقر على `ملف` > `إعادة التعيين إلى تخطيط DS`. في [AdvantageScope Lite](/more-features/advantagescope-lite) الخاص بـ FIRST Driver Station، يُستخدم هذا التخطيط افتراضيًا (ويمكن استعادته بالنقر على `علامات التبويب` > `إعادة التعيين إلى التخطيط الافتراضي`).
+عند فتح ملف WPILOG تم إنشاؤه بواسطة _FIRST_ Driver Station على سطح المكتب، يسألك AdvantageScope عما إذا كنت تريد فتح السجل في نافذة منفصلة باستخدام تخطيط محطة السائق. كما يمكن تبديل أي نافذة إلى هذا التخطيط يدويًا بالنقر على `ملف` > `إعادة التعيين إلى تخطيط DS`. في [AdvantageScope Lite](/more-features/advantagescope-lite) الخاص بـ _FIRST_ Driver Station، يُستخدم هذا التخطيط افتراضيًا (ويمكن استعادته بالنقر على `علامات التبويب` > `إعادة التعيين إلى التخطيط الافتراضي`).
 
 ## التنزيل من الروبوت {#downloading-from-the-robot}
 

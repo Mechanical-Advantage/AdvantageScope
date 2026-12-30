@@ -4,7 +4,7 @@ sidebar_position: 1
 
 # ✴️ التوافق مع FTC {#ftc-compatibility}
 
-يوفر AdvantageScope ميزات تمنحك تجربة سلسة على نظام التحكم الحالي في FIRST Tech Challenge، مع التمهيد للانتقال إلى [Systemcore](https://community.firstinspires.org/march-updates-on-the-future-robot-controller) في المواسم القادمة. وستحظى جميع ميزات AdvantageScope بدعم رسمي كامل في FTC بعد الانتقال إلى Systemcore بدءًا من موسم 2027-2028.
+يوفر AdvantageScope ميزات تمنحك تجربة سلسة على نظام التحكم الحالي في *FIRST*® Tech Challenge، مع التمهيد للانتقال إلى [Systemcore](https://community.firstinspires.org/march-updates-on-the-future-robot-controller) في المواسم القادمة. وستحظى جميع ميزات AdvantageScope بدعم رسمي كامل في FTC بعد الانتقال إلى Systemcore بدءًا من موسم 2027-2028.
 
 ## الملاعب والروبوتات {#fields-and-robots}
 
@@ -43,4 +43,4 @@ sidebar_position: 1
 
 يتوفر توزيع غير رسمي من [AdvantageScope Lite](/more-features/advantagescope-lite) مُحسَّن لـ FTC باسم [**AdvantageScope Lite for REV Control System**](https://github.com/j5155/AdvantageScope-Lite-FTC). هذا التوزيع غير رسمي ولا يدعمه مطورو AdvantageScope.
 
-فبينما صُمّم تطبيق الويب [AdvantageScope Lite](/more-features/advantagescope-lite) القياسي للعمل على Systemcore ومحطة السائق (FIRST Driver Station)، عُدِّل التوزيع غير الرسمي لـ FTC خصيصًا ليعمل مباشرةً على نظام التحكم الحالي لـ FTC، وهو يدعم أصلًا عرض البيانات المباشرة عبر بروتوكول FTC Dashboard دون الحاجة إلى برامج إضافية.
+فبينما صُمّم تطبيق الويب [AdvantageScope Lite](/more-features/advantagescope-lite) القياسي للعمل على Systemcore ومحطة السائق (_FIRST_ Driver Station)، عُدِّل التوزيع غير الرسمي لـ FTC خصيصًا ليعمل مباشرةً على نظام التحكم الحالي لـ FTC، وهو يدعم أصلًا عرض البيانات المباشرة عبر بروتوكول FTC Dashboard دون الحاجة إلى برامج إضافية.

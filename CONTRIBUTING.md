@@ -2,7 +2,7 @@
 
 Thank you for your interest in contributing to **AdvantageScope**! This project is maintained by **Littleton Robotics** and the community, and is distributed as part of the **WPILib** project. To ensure that AdvantageScope remains reliable for all teams, we have established a set of guidelines for contributions.
 
-Please remember to behave with **Gracious Professionalism** in all interactions. Any questions or concerns can be directed to software@team6328.org.
+Please remember to behave with **Gracious Professionalism®** in all interactions. Any questions or concerns can be directed to software@team6328.org.
 
 ## General Contribution Rules
 
@@ -40,11 +40,11 @@ _Note: The `postinstall` script will automatically handle downloading supplement
 
 ## Building Distributions
 
-AdvantageScope can be built in three different distribution modes: **FRC 6328** (default), **WPILib** (bundled with the WPILib installer), and **Lite** (web version). This is controlled by the `ASCOPE_DISTRIBUTION` environment variable.
+AdvantageScope can be built in three different distribution modes: **Team 6328** (default), **WPILib** (bundled with the WPILib installer), and **Lite** (web version). This is controlled by the `ASCOPE_DISTRIBUTION` environment variable.
 
 To build a specific distribution, export the variable _before_ running the build command:
 
-- **FRC 6328 (Default):**
+- **Team 6328 (Default):**
 
 ```bash
 export ASCOPE_DISTRIBUTION=FRC6328

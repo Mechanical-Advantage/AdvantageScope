@@ -4,7 +4,7 @@ sidebar_position: 2
 
 # 🤖 Sahaya: Robot görselleştirme
 
-Artık temel telemetri çalıştığına göre, robotunuzu görselleştirme zamanı! AdvantageScope; FRC ve FTC saha modellerinde odometriyi, görüntü işleme tahminlerini, yörüngeleri ve eklemli mekanizmaları hayata geçiren güçlü 2B ve 3B saha görüntüleyicileri sunar.
+Artık temel telemetri çalıştığına göre, robotunuzu görselleştirme zamanı! AdvantageScope; *FIRST*® saha modellerinde odometriyi, görüntü işleme tahminlerini, yörüngeleri ve eklemli mekanizmaları hayata geçiren güçlü 2B ve 3B saha görüntüleyicileri sunar.
 
 Bu eğitimde şunları öğreneceksiniz:
 
@@ -173,7 +173,7 @@ _Yukarıda İngilizce arayüz gösteriliyor._
 
 Artık robotunuzun hareketini ve mekanizmalarını 2B ve 3B olarak görselleştirebildiğinize göre:
 
-- **🕹️ [Kontrolü Ele Alma: DS ve Joystickler](/tutorials/taking-control):** FIRST Driver Station ile nasıl entegre olunacağını, DS loglarıyla nasıl çalışılacağını ve kontrolcü girişlerinin nasıl görselleştirileceğini öğrenin.
+- **🕹️ [Kontrolü Ele Alma: DS ve Joystickler](/tutorials/taking-control):** _FIRST_ Driver Station ile nasıl entegre olunacağını, DS loglarıyla nasıl çalışılacağını ve kontrolcü girişlerinin nasıl görselleştirileceğini öğrenin.
 - **👀 [3B saha](/tab-reference/3d-field):** Oyun objesi görselleştirme, kamera seçenekleri ve işleme modları dahil 3B saha sekmesi için kapsamlı bir rehber.
 - **[AdvantageScope XR](/tab-reference/3d-field/advantagescope-xr):** iPhone ve iPad'de artırılmış gerçeklikle 3B saha görünümünü hayata geçirin.
 - **🎬 [Video](/tab-reference/video):** Saha görselleştirmenizi gerçek maç görüntüleriyle yan yana karşılaştırın.

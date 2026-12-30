@@ -6,7 +6,7 @@ sidebar_position: 5
 
 控制台视图用于查看包含控制台输出的单个字符串字段。以下是一些常用的推荐字段：
 
-- **DS:/Dscomm/Console** — 由 FIRST Driver Station 保存。
+- **DS:/Dscomm/Console** — 由 *FIRST*® Driver Station 保存。
 - **messages** — 由 WPILib 内置数据日志记录功能保存。
 - **/RealOutputs/Console** — 机器人实际运行时由 AdvantageKit 自动保存。
 - **/ReplayOutputs/Console** — 日志重放时由 AdvantageKit 自动保存。

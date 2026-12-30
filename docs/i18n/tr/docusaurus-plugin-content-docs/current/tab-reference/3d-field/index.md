@@ -201,7 +201,7 @@ Diğer poz verileriyle uyumlu olarak, “Kamera” pozları robota göre değil,
 
 ## Yapılandırma {#configuration}
 
-Saha modelini açılır menüden seçebilirsiniz. Son dönemdeki tüm FRC ve FTC oyunları desteklenir. Grafik performansı sınırlı cihazlarda “Kalıcı” sahalarını kullanmanızı öneririz. “Eksenler” sahaları ise ölçek için bir saha taslağıyla birlikte yalnızca orijinde XYZ eksenlerini gösterir.
+Saha modelini açılır menüden seçebilirsiniz. Son dönemdeki tüm *FIRST*® oyunları desteklenir. Grafik performansı sınırlı cihazlarda “Kalıcı” sahalarını kullanmanızı öneririz. “Eksenler” sahaları ise ölçek için bir saha taslağıyla birlikte yalnızca orijinde XYZ eksenlerini gösterir.
 
 :::info
 Bu sekmede kullanılan koordinat sistemini özelleştirebilirsiniz. Ayrıntılar için [koordinat sistemi](/more-features/coordinate-systems) sayfasına bakın.

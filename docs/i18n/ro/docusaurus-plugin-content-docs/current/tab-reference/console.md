@@ -6,7 +6,7 @@ sidebar_position: 5
 
 Vizualizarea de consolă este concepută pentru a afișa un singur câmp de tip șir de caractere (string) cu date de consolă. Mai jos găsești câteva câmpuri sugerate:
 
-- **DS:/Dscomm/Console** - Salvat de FIRST Driver Station.
+- **DS:/Dscomm/Console** - Salvat de *FIRST*® Driver Station.
 - **messages** - Salvat automat de `DataLogManager` din WPILib.
 - **/RealOutputs/Console** - Salvat automat de AdvantageKit în timpul funcționării robotului.
 - **/ReplayOutputs/Console** - Salvat automat de AdvantageKit în timpul reluării logului.

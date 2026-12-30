@@ -142,7 +142,7 @@ telemetry.update();
 
 ## Configuratie {#configuration}
 
-- **Veld:** De veldafbeelding die je wilt gebruiken. Alle recente FRC- en FTC-spellen worden ondersteund. Wil je een eigen veldafbeelding toevoegen? Kijk dan bij [Aangepaste assets](/more-features/custom-assets).
+- **Veld:** De veldafbeelding die je wilt gebruiken. Alle recente *FIRST*®-spellen worden ondersteund. Wil je een eigen veldafbeelding toevoegen? Kijk dan bij [Aangepaste assets](/more-features/custom-assets).
 - **Oriëntatie:** Hoe de veldafbeelding in het weergavepaneel is gedraaid.
 - **Grootte:** De zijlengte van de robot (30, 27 of 24 inch voor FRC; 18, 16 of 14 inch voor FTC).
 

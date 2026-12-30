@@ -2,12 +2,12 @@
 
 ## Қолдау көрсетілетін пішімдер {#supported-formats}
 
-- **WPILOG (.wpilog)** — WPILib [кірістірілген деректерді тіркеу](https://docs.wpilib.org/en/stable/docs/software/telemetry/datalog.html) құралы, AdvantageKit және FIRST Driver Station арқылы жасалады. Сыртқы журналдарды (мысалы, өндіруші журналдарын) WPILOG файлына жазу үшін [әмбебап журналдауды](/more-features/universal-logging) пайдалануға болады.
+- **WPILOG (.wpilog)** — WPILib [кірістірілген деректерді тіркеу](https://docs.wpilib.org/en/stable/docs/software/telemetry/datalog.html) құралы, AdvantageKit және *FIRST*® Driver Station арқылы жасалады. Сыртқы журналдарды (мысалы, өндіруші журналдарын) WPILOG файлына жазу үшін [әмбебап журналдауды](/more-features/universal-logging) пайдалануға болады.
 - **Hoot (.hoot)** — CTRE Phoenix 6 [сигнал тіркеушісі](https://pro.docs.ctr-electronics.com/en/latest/docs/api-reference/api-usage/signal-logging.html) арқылы жасалады.
 - **REVLOG (.revlog)** — REV Robotics компаниясының [`StatusLogger`](https://codedocs.revrobotics.com/java/com/revrobotics/util/statuslogger) құралы арқылы жасалады.
-- **Road Runner (.log)** — FTC жарысына арналған [Road Runner](https://github.com/acmerobotics/road-runner) кітапханасы арқылы жасалады.
+- **Road Runner (.log)** — _FIRST_ Tech Challenge жарысына арналған [Road Runner](https://github.com/acmerobotics/road-runner) кітапханасы арқылы жасалады.
 - **CSV (.csv)** — Үтірмен бөлінген мәндер; AdvantageScope «CSV (Кесте)» немесе «CSV (Тізім)» режимдерінде [экспорттайтын](/overview/log-files/export) пішімге сәйкес келеді. Толығырақ [осы жерден](#csv-formatting) қараңыз.
-- **NI Driver Station журналдары (.dslog және .dsevents)** — Ескі пішім, NI компаниясының [FRC Driver Station](https://docs.wpilib.org/en/stable/docs/software/driverstation/driver-station.html) құралымен жасалған (2010–2026). AdvantageScope осы екі журнал түрінің бірін ашқанда, сәйкес екінші файлды автоматты түрде іздейді.
+- **NI Driver Station журналдары (.dslog және .dsevents)** — Ескі пішім, NI компаниясының [FRC Driver Station](https://docs.wpilib.org/en/2026/docs/software/driverstation/driver-station.html) құралымен жасалған (2010–2026). AdvantageScope осы екі журнал түрінің бірін ашқанда, сәйкес екінші файлды автоматты түрде іздейді.
 - **RLOG (.rlog)** — Ескі пішім, AdvantageKit 2022 арқылы жасалған.
 
 :::info
@@ -38,9 +38,9 @@ _Жоғарыда ағылшын тіліндегі интерфейс көрс�
 
 ## Driver Station орналасуы {#driver-station-layout}
 
-AdvantageScope құрамында FIRST Driver Station журналдары мен тікелей деректерін қарауға арналған кірістірілген орналасу бар; онда шолу көрсеткіштері, консоль шығысы, қуат, коммуникация, жүйе ресурстары, CAN шинасының жүктемесі, джойстиктер және статистика үшін алдын ала бапталған қойындылар қамтылған. Әр қойындының толық сипаттамасын [FIRST Driver Station](/more-features/driver-station) бетінен қараңыз.
+AdvantageScope құрамында _FIRST_ Driver Station журналдары мен тікелей деректерін қарауға арналған кірістірілген орналасу бар; онда шолу көрсеткіштері, консоль шығысы, қуат, коммуникация, жүйе ресурстары, CAN шинасының жүктемесі, джойстиктер және статистика үшін алдын ала бапталған қойындылар қамтылған. Әр қойындының толық сипаттамасын [_FIRST_ Driver Station](/more-features/driver-station) бетінен қараңыз.
 
-Компьютерде FIRST Driver Station жасаған WPILOG файлын ашқан кезде, AdvantageScope журналды Driver Station орналасуын пайдаланып бөлек терезеде ашуды ұсынады. Кез келген терезені `Файл` > `DS орналасуына қалпына келтіру` тармағын басу арқылы осы орналасуға қолмен ауыстыруға болады. FIRST Driver Station жүйесіне арналған [AdvantageScope Lite](/more-features/advantagescope-lite) нұсқасында бұл орналасу әдепкі бойынша қолданылады (және оны `Қойындылар` > `Әдепкі орналасуды қалпына келтіру` тармағын басу арқылы қалпына келтіруге болады).
+Компьютерде _FIRST_ Driver Station жасаған WPILOG файлын ашқан кезде, AdvantageScope журналды Driver Station орналасуын пайдаланып бөлек терезеде ашуды ұсынады. Кез келген терезені `Файл` > `DS орналасуына қалпына келтіру` тармағын басу арқылы осы орналасуға қолмен ауыстыруға болады. _FIRST_ Driver Station жүйесіне арналған [AdvantageScope Lite](/more-features/advantagescope-lite) нұсқасында бұл орналасу әдепкі бойынша қолданылады (және оны `Қойындылар` > `Әдепкі орналасуды қалпына келтіру` тармағын басу арқылы қалпына келтіруге болады).
 
 ## Роботтан жүктеп алу {#downloading-from-the-robot}
 

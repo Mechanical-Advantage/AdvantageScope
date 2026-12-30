@@ -7,10 +7,10 @@
 - **Systemcore 诊断：** 连接到 Systemcore 操作系统内置的 NetworkTables 服务器，获取机器人状态、设备 IO 等诊断数据。
 - **Phoenix 诊断：** 通过 HTTP 连接到 Phoenix [诊断服务器](https://pro.docs.ctr-electronics.com/en/latest/docs/troubleshooting/running-diagnostics.html)，实时串流来自 [Phoenix 6](https://pro.docs.ctr-electronics.com/en/latest/) CTRE CAN 设备的信号，体验类似 Phoenix Tuner 中的 [绘图功能](https://pro.docs.ctr-electronics.com/en/latest/docs/tuner/plotting.html)。详情请参阅 [Phoenix 诊断页面](/overview/live-sources/phoenix-diagnostics)。
 - **RLOG 服务器：** AdvantageKit 支持的协议，可作为 NetworkTables 的替代方案，默认通过 5800 端口建立连接。
-- **FTC Dashboard：** 适用于将遥测数据发布到 [FTC Dashboard](https://acmerobotics.github.io/ftc-dashboard) 的 FTC 机器人。
+- **FTC Dashboard：** 适用于将遥测数据发布到 [FTC Dashboard](https://acmerobotics.github.io/ftc-dashboard) 的 *FIRST*® Tech Challenge 机器人。
 
 :::info
-当 AdvantageScope 与 FIRST Driver Station 运行在同一台设备上时，无需任何配置即可直接连接操控站查看诊断数据（操作步骤见下文）。
+当 AdvantageScope 与 _FIRST_ Driver Station 运行在同一台设备上时，无需任何配置即可直接连接操控站查看诊断数据（操作步骤见下文）。
 :::
 
 ## 启动连接 {#starting-the-connection}

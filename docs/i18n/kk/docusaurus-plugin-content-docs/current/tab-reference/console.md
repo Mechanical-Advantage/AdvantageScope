@@ -6,7 +6,7 @@ sidebar_position: 5
 
 Консоль көрінісі консоль деректері бар бір жолдық өрісті қарауға арналған. Төменде ұсынылатын өрістердің бірнешеуі келтірілген.
 
-- **DS:/Dscomm/Console** — FIRST Driver Station бағдарламасы сақтайды.
+- **DS:/Dscomm/Console** — *FIRST*® Driver Station бағдарламасы сақтайды.
 - **messages** — WPILib `DataLogManager` арқылы автоматты түрде сақталады.
 - **/RealOutputs/Console** — Робот жұмыс істеп тұрғанда AdvantageKit автоматты түрде сақтайды.
 - **/ReplayOutputs/Console** — Журналды қайталау кезінде AdvantageKit автоматты түрде сақтайды.

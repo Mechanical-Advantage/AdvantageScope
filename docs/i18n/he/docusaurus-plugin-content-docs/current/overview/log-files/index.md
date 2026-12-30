@@ -2,12 +2,12 @@
 
 ## פורמטים נתמכים {#supported-formats}
 
-- **WPILOG (.wpilog)** - נוצר על ידי [מערכת תיעוד הנתונים המובנית](https://docs.wpilib.org/en/stable/docs/software/telemetry/datalog.html) של WPILib, על ידי AdvantageKit ועל ידי ה-FIRST Driver Station. אפשר להשתמש ב-[רישום אוניברסלי](/more-features/universal-logging) כדי ללכוד יומנים חיצוניים (למשל יומני יצרנים) לתוך קובץ WPILOG.
+- **WPILOG (.wpilog)** - נוצר על ידי [מערכת תיעוד הנתונים המובנית](https://docs.wpilib.org/en/stable/docs/software/telemetry/datalog.html) של WPILib, על ידי AdvantageKit ועל ידי ה-*FIRST*® Driver Station. אפשר להשתמש ב-[רישום אוניברסלי](/more-features/universal-logging) כדי ללכוד יומנים חיצוניים (למשל יומני יצרנים) לתוך קובץ WPILOG.
 - **Hoot (.hoot)** - נוצר על ידי [מקליט האותות (Signal Logger)](https://pro.docs.ctr-electronics.com/en/latest/docs/api-reference/api-usage/signal-logging.html) ב-Phoenix 6 של CTRE.
 - **REVLOG (.revlog)** - נוצר על ידי [`StatusLogger`](https://codedocs.revrobotics.com/java/com/revrobotics/util/statuslogger) של REV Robotics.
-- **Road Runner (.log)** - נוצר על ידי ספריית [Road Runner](https://github.com/acmerobotics/road-runner) עבור FTC.
+- **Road Runner (.log)** - נוצר על ידי ספריית [Road Runner](https://github.com/acmerobotics/road-runner) עבור _FIRST_ Tech Challenge.
 - **CSV (.csv)** - ערכים מופרדים בפסיקים, בפורמט התואם לזה ש-AdvantageScope [מייצאת](/overview/log-files/export) במצבים "CSV (טבלה)" או "CSV (רשימה)". פרטים נוספים מופיעים [כאן](#csv-formatting).
-- **יומני NI Driver Station (.dslog ו-.dsevents)** - פורמט מדור קודם שנוצר על ידי ה-[FRC Driver Station](https://docs.wpilib.org/en/stable/docs/software/driverstation/driver-station.html) של NI (2010–2026). כשפותחים אחד מהקבצים האלה, AdvantageScope מחפשת אוטומטית את הקובץ המשלים לו.
+- **יומני NI Driver Station (.dslog ו-.dsevents)** - פורמט מדור קודם שנוצר על ידי ה-[FRC Driver Station](https://docs.wpilib.org/en/2026/docs/software/driverstation/driver-station.html) של NI (2010–2026). כשפותחים אחד מהקבצים האלה, AdvantageScope מחפשת אוטומטית את הקובץ המשלים לו.
 - **RLOG (.rlog)** - פורמט מדור קודם שנוצר על ידי AdvantageKit 2022.
 
 :::info
@@ -38,9 +38,9 @@ _הממשק בתמונה מוצג באנגלית._
 
 ## פריסת Driver Station {#driver-station-layout}
 
-AdvantageScope כוללת פריסה מובנית המיועדת לצפייה ביומנים ובנתונים חיים מתוך FIRST Driver Station, עם כרטיסיות מוגדרות מראש עבור מדדי סקירה כללית, פלט מסוף, חשמל, תקשורת, משאבי מערכת, ניצולת אפיק CAN, ג'ויסטיקים וסטטיסטיקה. לפירוט מלא של כל כרטיסייה, עיינו בעמוד [FIRST Driver Station](/more-features/driver-station).
+AdvantageScope כוללת פריסה מובנית המיועדת לצפייה ביומנים ובנתונים חיים מתוך _FIRST_ Driver Station, עם כרטיסיות מוגדרות מראש עבור מדדי סקירה כללית, פלט מסוף, חשמל, תקשורת, משאבי מערכת, ניצולת אפיק CAN, ג'ויסטיקים וסטטיסטיקה. לפירוט מלא של כל כרטיסייה, עיינו בעמוד [_FIRST_ Driver Station](/more-features/driver-station).
 
-בעת פתיחת קובץ WPILOG שנוצר על ידי FIRST Driver Station בגרסת שולחן העבודה, AdvantageScope מציעה לפתוח את היומן בחלון נפרד באמצעות פריסת ה-Driver Station. אפשר גם להעביר כל חלון לפריסה זו ידנית על ידי לחיצה על `קובץ` > `איפוס לפריסת DS`. ב-[AdvantageScope Lite](/more-features/advantagescope-lite) עבור FIRST Driver Station, פריסה זו משמשת כברירת מחדל (וניתן לשחזר אותה בלחיצה על `כרטיסיות` > `איפוס לפריסת ברירת המחדל`).
+בעת פתיחת קובץ WPILOG שנוצר על ידי _FIRST_ Driver Station בגרסת שולחן העבודה, AdvantageScope מציעה לפתוח את היומן בחלון נפרד באמצעות פריסת ה-Driver Station. אפשר גם להעביר כל חלון לפריסה זו ידנית על ידי לחיצה על `קובץ` > `איפוס לפריסת DS`. ב-[AdvantageScope Lite](/more-features/advantagescope-lite) עבור _FIRST_ Driver Station, פריסה זו משמשת כברירת מחדל (וניתן לשחזר אותה בלחיצה על `כרטיסיות` > `איפוס לפריסת ברירת המחדל`).
 
 ## הורדה מהרובוט {#downloading-from-the-robot}
 

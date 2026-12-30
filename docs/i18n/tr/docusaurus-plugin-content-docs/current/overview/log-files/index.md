@@ -2,10 +2,10 @@
 
 ## Desteklenen formatlar {#supported-formats}
 
-- **WPILOG (.wpilog)** - WPILib'in [yerleşik veri loglama sistemi](https://docs.wpilib.org/tr/stable/docs/software/telemetry/datalog.html), AdvantageKit ve FIRST Driver Station bu formatta kayıt alır. Harici logları (örneğin üretici loglarını) bir WPILOG dosyasına yakalamak için [evrensel loglama](/more-features/universal-logging) kullanılabilir.
+- **WPILOG (.wpilog)** - WPILib'in [yerleşik veri loglama sistemi](https://docs.wpilib.org/tr/stable/docs/software/telemetry/datalog.html), AdvantageKit ve *FIRST*® Driver Station bu formatta kayıt alır. Harici logları (örneğin üretici loglarını) bir WPILOG dosyasına yakalamak için [evrensel loglama](/more-features/universal-logging) kullanılabilir.
 - **Hoot (.hoot)** - CTRE'nin Phoenix 6 [sinyal loglayıcısı](https://pro.docs.ctr-electronics.com/en/latest/docs/api-reference/api-usage/signal-logging.html) bu formatta kayıt alır.
 - **REVLOG (.revlog)** - REV Robotics'in [`StatusLogger`](https://codedocs.revrobotics.com/java/com/revrobotics/util/statuslogger) aracı bu formatta kayıt alır.
-- **Road Runner (.log)** - FTC için geliştirilen [Road Runner](https://github.com/acmerobotics/road-runner) kütüphanesi bu formatta kayıt alır.
+- **Road Runner (.log)** - _FIRST_ Tech Challenge için geliştirilen [Road Runner](https://github.com/acmerobotics/road-runner) kütüphanesi bu formatta kayıt alır.
 - **CSV (.csv)** - AdvantageScope'un “CSV (Tablo)” veya “CSV (Liste)” modlarında [dışa aktardığı](/overview/log-files/export) formatla uyumlu, virgülle ayrılmış değerler dosyasıdır. Ayrıntılar için [buraya](#csv-formatting) göz atın.
 - **NI Driver Station logları (.dslog ve .dsevents)** - NI [FRC Driver Station](https://docs.wpilib.org/tr/stable/docs/software/driverstation/driver-station.html) (2010–2026) ile kaydedilen eski formattır. İki log türünden birini açtığınızda AdvantageScope karşılık gelen diğer dosyayı otomatik olarak bulur.
 - **RLOG (.rlog)** - AdvantageKit 2022'nin ürettiği eski formattır.
@@ -38,9 +38,9 @@ Birleştirilmiş loglardaki (veya replay loglarındaki) eşleşen alanları hız
 
 ## Driver Station düzeni {#driver-station-layout}
 
-AdvantageScope, genel bakış metrikleri, konsol çıktısı, güç, iletişim, sistem kaynakları, CAN veri yolu kullanımı, joystickler ve istatistikler için önceden yapılandırılmış sekmelerle FIRST Driver Station'dan gelen logları ve canlı verileri görüntülemek üzere tasarlanmış yerleşik bir düzen içerir. Her sekmenin ayrıntılı açıklaması için [FIRST Driver Station](/more-features/driver-station) sayfasına bakın.
+AdvantageScope, genel bakış metrikleri, konsol çıktısı, güç, iletişim, sistem kaynakları, CAN veri yolu kullanımı, joystickler ve istatistikler için önceden yapılandırılmış sekmelerle _FIRST_ Driver Station'dan gelen logları ve canlı verileri görüntülemek üzere tasarlanmış yerleşik bir düzen içerir. Her sekmenin ayrıntılı açıklaması için [_FIRST_ Driver Station](/more-features/driver-station) sayfasına bakın.
 
-Masaüstünde FIRST Driver Station tarafından oluşturulan bir WPILOG dosyasını açtığınızda, AdvantageScope logu Driver Station düzenini kullanarak ayrı bir pencerede açmak isteyip istemediğinizi sorar. Herhangi bir pencere `Dosya` > `DS düzenine sıfırla` seçeneğine tıklanarak da manuel olarak bu düzene geçirilebilir. FIRST Driver Station için [AdvantageScope Lite](/more-features/advantagescope-lite)'ta bu düzen varsayılan olarak kullanılır (ve `Sekmeler` > `Varsayılan düzene sıfırla` seçeneğine tıklanarak geri yüklenebilir).
+Masaüstünde _FIRST_ Driver Station tarafından oluşturulan bir WPILOG dosyasını açtığınızda, AdvantageScope logu Driver Station düzenini kullanarak ayrı bir pencerede açmak isteyip istemediğinizi sorar. Herhangi bir pencere `Dosya` > `DS düzenine sıfırla` seçeneğine tıklanarak da manuel olarak bu düzene geçirilebilir. _FIRST_ Driver Station için [AdvantageScope Lite](/more-features/advantagescope-lite)'ta bu düzen varsayılan olarak kullanılır (ve `Sekmeler` > `Varsayılan düzene sıfırla` seçeneğine tıklanarak geri yüklenebilir).
 
 ## Robottan indirme {#downloading-from-the-robot}
 

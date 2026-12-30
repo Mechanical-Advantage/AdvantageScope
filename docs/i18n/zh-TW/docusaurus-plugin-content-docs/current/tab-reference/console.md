@@ -6,7 +6,7 @@ sidebar_position: 5
 
 「主控台」分頁專用於檢視包含主控台資料的單一字串欄位。以下列出幾種常見的建議欄位：
 
-- **DS:/Dscomm/Console** - 由 FIRST Driver Station 自動儲存。
+- **DS:/Dscomm/Console** - 由 *FIRST*® Driver Station 自動儲存。
 - **messages** - 由 WPILib 內建資料記錄功能儲存。
 - **/RealOutputs/Console** - 在機器人運作期間由 AdvantageKit 自動儲存。
 - **/ReplayOutputs/Console** - 在日誌重播期間由 AdvantageKit 自動儲存。

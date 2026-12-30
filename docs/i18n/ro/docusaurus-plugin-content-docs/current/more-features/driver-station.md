@@ -1,18 +1,19 @@
 ---
 sidebar_position: 3
+sidebar_label: "🎮 FIRST Driver Station"
 ---
 
-# 🎮 FIRST Driver Station {#first-driver-station}
+# 🎮 _FIRST_ Driver Station {#first-driver-station}
 
-AdvantageScope se integrează strâns cu [FIRST Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) pentru a simplifica monitorizarea live a meciurilor și analiza logurilor după meci. Îl poți folosi atât direct în FIRST Driver Station (prin [AdvantageScope Lite](/more-features/advantagescope-lite)), cât și prin aplicația desktop AdvantageScope.
+AdvantageScope se integrează strâns cu [*FIRST*® Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) pentru a simplifica monitorizarea live a meciurilor și analiza logurilor după meci. Îl poți folosi atât direct în _FIRST_ Driver Station (prin [AdvantageScope Lite](/more-features/advantagescope-lite)), cât și prin aplicația desktop AdvantageScope.
 
 ## Accesarea AdvantageScope din Driver Station {#accessing-from-ds}
 
-[AdvantageScope Lite](/more-features/advantagescope-lite) este inclus în FIRST Driver Station și nu necesită nicio instalare separată. Ca să îl deschizi, dă clic pe pictograma ⚙️ din FIRST Driver Station și selectează **Open Log Viewer in Browser**, sau accesează direct `http://localhost:6768/ascope`.
+[AdvantageScope Lite](/more-features/advantagescope-lite) este inclus în _FIRST_ Driver Station și nu necesită nicio instalare separată. Ca să îl deschizi, dă clic pe pictograma ⚙️ din _FIRST_ Driver Station și selectează **Open Log Viewer in Browser**, sau accesează direct `http://localhost:6768/ascope`.
 
 <img src="/img/tutorials/taking-control-1.webp" alt="Deschiderea AdvantageScope Lite din FIRST Driver Station" />
 
-Când îl lansezi din FIRST Driver Station:
+Când îl lansezi din _FIRST_ Driver Station:
 
 - AdvantageScope se conectează automat live la Driver Station și se deschide cu [aranjamentul implicit Driver Station](#default-layout).
 - Fișierele `.wpilog` salvate de Driver Station pot fi deschise din `Fișier` > `Deschide log(uri)...`, iar fișierele log externe de Driver Station pot fi deschise trăgându-le și plasându-le în fereastră.
@@ -23,14 +24,14 @@ Când îl lansezi din FIRST Driver Station:
 
 Aplicația desktop AdvantageScope oferă suport complet atât pentru date live de la Driver Station, cât și pentru loguri salvate de Driver Station:
 
-- Când rulezi pe același computer ca FIRST Driver Station, dă clic pe `Fișier` > `Conectează-te la Driver Station` (sau apasă `Ctrl+Option+Shift+K` pe macOS / `Ctrl+Alt+Shift+K` pe Windows/Linux) pentru a primi diagnostice DS live fără nicio configurare.
-- Deschiderea unui fișier `.wpilog` înregistrat de FIRST Driver Station te întreabă automat dacă vrei să îl deschizi într-o fereastră dedicată cu aranjamentul implicit Driver Station (sau să reutilizezi o fereastră existentă cu aranjament DS).
+- Când rulezi pe același computer ca _FIRST_ Driver Station, dă clic pe `Fișier` > `Conectează-te la Driver Station` (sau apasă `Ctrl+Option+Shift+K` pe macOS / `Ctrl+Alt+Shift+K` pe Windows/Linux) pentru a primi diagnostice DS live fără nicio configurare.
+- Deschiderea unui fișier `.wpilog` înregistrat de _FIRST_ Driver Station te întreabă automat dacă vrei să îl deschizi într-o fereastră dedicată cu aranjamentul implicit Driver Station (sau să reutilizezi o fereastră existentă cu aranjament DS).
 - Orice fereastră desktop poate fi comutată manual la aranjamentul Driver Station din `Fișier` > `Resetează la aranjamentul DS`.
 - Logurile Driver Station pot fi combinate cu fișiere `.wpilog` de pe robot prin `Fișier` > `Adaugă log(uri) noi...` cu aliniere automată a marcajelor de timp, permițându-ți să compari telemetria de pe robot direct cu metricile de rețea, tensiunea bateriei sau evenimentele FMS. Consultă tutorialul 🕹️ [Preluarea controlului](/tutorials/taking-control) pentru un ghid pas cu pas.
 
 ## Aranjamentul implicit Driver Station {#default-layout}
 
-Aranjamentul integrat Driver Station include file preconfigurate adaptate câmpurilor înregistrate de FIRST Driver Station. Fiecare filă folosește aliasuri ușor de citit pentru semnalele comune.
+Aranjamentul integrat Driver Station include file preconfigurate adaptate câmpurilor înregistrate de _FIRST_ Driver Station. Fiecare filă folosește aliasuri ușor de citit pentru semnalele comune.
 
 :::tip
 Mai multe file includ câmpuri de diagnosticare suplimentare care sunt **ascunse implicit** pentru a păstra vizualizarea inițială aerisită. Dă clic pe pictograma ochi de lângă orice câmp ascuns din lista de surse pentru a-l afișa.

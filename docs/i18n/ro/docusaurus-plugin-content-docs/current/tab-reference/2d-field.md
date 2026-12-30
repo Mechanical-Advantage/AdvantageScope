@@ -142,7 +142,7 @@ telemetry.update();
 
 ## Configurare {#configuration}
 
-- **Teren:** Imaginea terenului pe care vrei să o folosești. Toate jocurile recente FRC și FTC sunt suportate. Pentru a adăuga o imagine de teren personalizată, consultă [Resurse personalizate](/more-features/custom-assets).
+- **Teren:** Imaginea terenului pe care vrei să o folosești. Toate jocurile recente *FIRST*® sunt suportate. Pentru a adăuga o imagine de teren personalizată, consultă [Resurse personalizate](/more-features/custom-assets).
 - **Orientare:** Orientarea imaginii terenului în panoul de vizualizare.
 - **Dimensiune:** Lungimea laturii robotului (30/27/24 inch pentru FRC, 18/16/14 inch pentru FTC).
 

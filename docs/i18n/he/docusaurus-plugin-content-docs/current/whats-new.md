@@ -27,15 +27,15 @@ AdvantageScope 2027 בנויה לפעולה חלקה עם בקר הרובוט ה
 
 ## 💡 AdvantageScope Lite {#advantagescope-lite}
 
-[AdvantageScope Lite](/more-features/advantagescope-lite) מביאה את כלי הוויזואליזציה והניתוח של AdvantageScope ישירות לדפדפן האינטרנט שלכם. היא נגישה הן מממשק הווב של Systemcore והן מתוך FIRST Driver Station **ללא צורך בהתקנה**.
+[AdvantageScope Lite](/more-features/advantagescope-lite) מביאה את כלי הוויזואליזציה והניתוח של AdvantageScope ישירות לדפדפן האינטרנט שלכם. היא נגישה הן מממשק הווב של Systemcore והן מתוך *FIRST*® Driver Station **ללא צורך בהתקנה**.
 
 <iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/lHsak9Mmx2M" title="הדגמת AdvantageScope Lite" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
-## 🎮 FIRST Driver Station {#first-driver-station}
+## 🎮 _FIRST_ Driver Station {#first-driver-station}
 
-AdvantageScope משתלבת באופן הדוק עם [FIRST Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) החדשה כדי לייעל את אבחון המשחקים:
+AdvantageScope משתלבת באופן הדוק עם [_FIRST_ Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) החדשה כדי לייעל את אבחון המשחקים:
 
-- [AdvantageScope Lite](/more-features/advantagescope-lite) נגישה ישירות מתפריט ההגדרות של FIRST Driver Station לניתוח קובצי WPILOG שנוצרו על ידי ה-DS.
+- [AdvantageScope Lite](/more-features/advantagescope-lite) נגישה ישירות מתפריט ההגדרות של _FIRST_ Driver Station לניתוח קובצי WPILOG שנוצרו על ידי ה-DS.
 - השתמשו באפליקציית שולחן העבודה כדי להזרים בזמן אמת את מצב המשחק, מדדי תקשורת, מתח סוללה וקלט ג'ויסטיקים מ-Driver Station מקומי ללא כל הגדרה.
 - פתיחת קובץ `.wpilog` של Driver Station בגרסת שולחן העבודה מציעה לפתוח חלון ייעודי המוגדר מראש עם כרטיסיות לפלט מסוף, מדדי תקשורת, הספק, ניצולת CPU וג'ויסטיקים ([תיעוד](/overview/log-files#driver-station-layout)). פריסה זו משמשת כברירת מחדל גם ב-AdvantageScope Lite עבור ה-Driver Station.
 - צפו ביומני המסוף של ה-Driver Station בכרטיסיית 💬 [מסוף](/tab-reference/console) עם הדגשה אוטומטית של אזהרות/שגיאות ותמיכה מלאה ב[רצפי בריחה של ANSI](/tab-reference/console#ansi-formatting) (צבעים וסגנונות טקסט).
@@ -59,7 +59,7 @@ AdvantageScope זמינה כעת ב-**14 שפות** באפליקציית שול�
 התיעוד הורחב עם [סדרת מדריכים](/category/tutorials) חדשה בת שלושה חלקים שנועדה לעזור לקבוצות להתחיל עם WPILib 2027 ו-AdvantageScope:
 
 1. **👋 [שלום, טלמטריה!](/tutorials/hello-telemetry):** הגדרת `DataLogManager` ו-`Telemetry` API, התחברות בשידור חי וניתוח נתונים באמצעות גרפים קוויים, טבלאות וסטטיסטיקה.
-2. **🤖 [אל המגרש: ויזואליזציית רובוט](/tutorials/to-the-field):** פרסום תנוחות 2D/3D, מסלולים מתוכננים ואובייקטי `Mechanism2d` במגרשי FRC ו-FTC.
+2. **🤖 [אל המגרש: ויזואליזציית רובוט](/tutorials/to-the-field):** פרסום תנוחות 2D/3D, מסלולים מתוכננים ואובייקטי `Mechanism2d` במגרשי _FIRST_.
 3. **🕹️ [לוקחים שליטה: DS וג'ויסטיקים](/tutorials/taking-control):** הזרמת דיאגנוסטיקה חיה של Driver Station, סנכרון יומני רובוט ו-DS, צפייה בפלט המסוף והצגת קלט בקרים.
 
 דוגמאות הקוד ברחבי התיעוד עודכנו גם הן עם כיסוי מלא של `Telemetry` API של WPILib במספר שפות תכנות.

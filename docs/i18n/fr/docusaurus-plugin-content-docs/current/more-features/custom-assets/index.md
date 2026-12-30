@@ -125,9 +125,9 @@ Le dossier doit contenir une image nommée « image.png ». Le fichier de conf
 ```
 
 :::info
-Les boutons, joysticks et axes prennent en charge à la fois les liaisons [SDL](https://www.libsdl.org) (utilisées par la console de pilotage FIRST actuelle) et les liaisons NI (utilisées par l'ancienne console de pilotage FRC NI). Vous devez fournir au moins un jeu de liaisons pour chaque composant.
+Les boutons, joysticks et axes prennent en charge à la fois les liaisons [SDL](https://www.libsdl.org) (utilisées par la console de pilotage *FIRST*® actuelle) et les liaisons NI (utilisées par l'ancienne console de pilotage FRC NI). Vous devez fournir au moins un jeu de liaisons pour chaque composant.
 
-Pour les liaisons NI, AdvantageScope reste rétrocompatible avec les anciennes clés sans préfixe (par ex. `sourceIndex`). **Pour toute nouvelle manette, utilisez des liaisons SDL explicites (par ex. `sdlSourceIndex`) afin d'assurer la compatibilité avec la console de pilotage FIRST actuelle.**
+Pour les liaisons NI, AdvantageScope reste rétrocompatible avec les anciennes clés sans préfixe (par ex. `sourceIndex`). **Pour toute nouvelle manette, utilisez des liaisons SDL explicites (par ex. `sdlSourceIndex`) afin d'assurer la compatibilité avec la console de pilotage _FIRST_ actuelle.**
 :::
 
 ### Bouton unique / Valeur POV {#single-button-pov-value}

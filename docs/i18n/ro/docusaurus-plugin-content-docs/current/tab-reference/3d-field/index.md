@@ -201,7 +201,7 @@ La fel ca în cazul celorlalte date de pose, pose-urile de tip „Cameră” tre
 
 ## Configurare {#configuration}
 
-Poți selecta modelul terenului din meniul derulant. Toate jocurile recente FRC și FTC sunt suportate. Pentru dispozitivele cu performanță grafică limitată, îți recomandăm terenurile „Permanent”. Terenurile „Axe” afișează doar axele XYZ la origine, împreună cu un contur al terenului pentru scară.
+Poți selecta modelul terenului din meniul derulant. Toate jocurile recente *FIRST*® sunt suportate. Pentru dispozitivele cu performanță grafică limitată, îți recomandăm terenurile „Permanent”. Terenurile „Axe” afișează doar axele XYZ la origine, împreună cu un contur al terenului pentru scară.
 
 :::info
 Sistemul de coordonate folosit în această filă poate fi personalizat. Consultă pagina [Sisteme de coordonate](/more-features/coordinate-systems) pentru detalii.

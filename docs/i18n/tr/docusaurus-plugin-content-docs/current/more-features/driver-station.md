@@ -1,18 +1,19 @@
 ---
 sidebar_position: 3
+sidebar_label: "🎮 FIRST Driver Station"
 ---
 
-# 🎮 FIRST Driver Station {#first-driver-station}
+# 🎮 _FIRST_ Driver Station {#first-driver-station}
 
-AdvantageScope, canlı maç takibini ve maç sonrası log analizini kolaylaştırmak için [FIRST Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) ile sıkı bir entegrasyon sunar. Hem doğrudan FIRST Driver Station içinde ([AdvantageScope Lite](/more-features/advantagescope-lite) aracılığıyla) hem de AdvantageScope masaüstü uygulamasında kullanabilirsiniz.
+AdvantageScope, canlı maç takibini ve maç sonrası log analizini kolaylaştırmak için [*FIRST*® Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) ile sıkı bir entegrasyon sunar. Hem doğrudan _FIRST_ Driver Station içinde ([AdvantageScope Lite](/more-features/advantagescope-lite) aracılığıyla) hem de AdvantageScope masaüstü uygulamasında kullanabilirsiniz.
 
 ## Driver Station üzerinden AdvantageScope'a erişme {#accessing-from-ds}
 
-[AdvantageScope Lite](/more-features/advantagescope-lite), FIRST Driver Station ile birlikte gelir ve ayrı bir kurulum gerektirmez. Açmak için FIRST Driver Station'daki ⚙️ simgesine tıklayıp **Open Log Viewer in Browser** seçeneğini seçin veya doğrudan `http://localhost:6768/ascope` adresine gidin.
+[AdvantageScope Lite](/more-features/advantagescope-lite), _FIRST_ Driver Station ile birlikte gelir ve ayrı bir kurulum gerektirmez. Açmak için _FIRST_ Driver Station'daki ⚙️ simgesine tıklayıp **Open Log Viewer in Browser** seçeneğini seçin veya doğrudan `http://localhost:6768/ascope` adresine gidin.
 
 <img src="/img/tutorials/taking-control-1.webp" alt="FIRST Driver Station üzerinden AdvantageScope Lite'ı açma" />
 
-FIRST Driver Station üzerinden başlatıldığında:
+_FIRST_ Driver Station üzerinden başlatıldığında:
 
 - AdvantageScope otomatik olarak Driver Station'a canlı bağlanır ve [varsayılan Driver Station düzeni](#default-layout) ile açılır.
 - Kayıtlı Driver Station `.wpilog` dosyalarını `Dosya` > `Log aç...` menüsünden açabilir, harici Driver Station log dosyalarını ise pencereye sürükleyip bırakabilirsiniz.
@@ -23,14 +24,14 @@ FIRST Driver Station üzerinden başlatıldığında:
 
 AdvantageScope masaüstü uygulaması hem canlı Driver Station verilerini hem de kayıtlı Driver Station loglarını tam olarak destekler:
 
-- FIRST Driver Station ile aynı bilgisayarda çalışırken, herhangi bir yapılandırma yapmadan canlı DS tanılama verilerini almak için `Dosya` > `Driver Station'a bağlan` seçeneğine tıklayın (veya macOS'ta `Ctrl+Option+Shift+K` / Windows ve Linux'ta `Ctrl+Alt+Shift+K` tuşlarına basın).
-- FIRST Driver Station'ın kaydettiği bir `.wpilog` dosyasını açtığınızda AdvantageScope, dosyayı varsayılan Driver Station düzenini kullanan ayrı bir pencerede açmayı (veya mevcut bir DS düzeni penceresini yeniden kullanmayı) otomatik olarak önerir.
+- _FIRST_ Driver Station ile aynı bilgisayarda çalışırken, herhangi bir yapılandırma yapmadan canlı DS tanılama verilerini almak için `Dosya` > `Driver Station'a bağlan` seçeneğine tıklayın (veya macOS'ta `Ctrl+Option+Shift+K` / Windows ve Linux'ta `Ctrl+Alt+Shift+K` tuşlarına basın).
+- _FIRST_ Driver Station'ın kaydettiği bir `.wpilog` dosyasını açtığınızda AdvantageScope, dosyayı varsayılan Driver Station düzenini kullanan ayrı bir pencerede açmayı (veya mevcut bir DS düzeni penceresini yeniden kullanmayı) otomatik olarak önerir.
 - Herhangi bir masaüstü penceresini `Dosya` > `DS düzenine sıfırla` seçeneğiyle manuel olarak Driver Station düzenine geçirebilirsiniz.
 - Driver Station loglarını `Dosya` > `Yeni log ekle...` üzerinden otomatik zaman damgası hizalamasıyla robot `.wpilog` dosyalarıyla birleştirebilir, böylece robot telemetrisini ağ metrikleri, akü voltajı veya FMS olaylarıyla doğrudan karşılaştırabilirsiniz. Adım adım anlatım için 🕹️ [Kontrolü ele alma](/tutorials/taking-control) rehberine göz atın.
 
 ## Varsayılan Driver Station düzeni {#default-layout}
 
-Yerleşik Driver Station düzeni, FIRST Driver Station'ın kaydettiği alanlara göre önceden yapılandırılmış sekmeler içerir. Her sekme, yaygın sinyaller için kolay okunur takma adlar kullanır.
+Yerleşik Driver Station düzeni, _FIRST_ Driver Station'ın kaydettiği alanlara göre önceden yapılandırılmış sekmeler içerir. Her sekme, yaygın sinyaller için kolay okunur takma adlar kullanır.
 
 :::tip
 Bazı sekmeler, başlangıç görünümünü sade tutmak için **varsayılan olarak gizli** ek tanılama alanları içerir. Gizli bir alanı görünür yapmak için kaynak listesinde yanındaki göz simgesine tıklayın.

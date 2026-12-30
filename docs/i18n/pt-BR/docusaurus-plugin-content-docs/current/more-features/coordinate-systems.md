@@ -10,10 +10,6 @@ O AdvantageScope oferece suporte a vários sistemas de coordenadas comuns nas gu
 
 Por padrão, o AdvantageScope escolhe o sistema de coordenadas automaticamente de acordo com a imagem ou o modelo de campo selecionado. Se você quiser usar outro sistema de coordenadas em todos os campos, abra a janela de preferências em `App` > `Mostrar preferências...` (Windows/Linux) ou `AdvantageScope` > `Configurações...` (macOS) e altere a opção "Sistema de coordenadas".
 
-:::tip
-Todas as opções de sistema de coordenadas funcionam tanto com campos da FRC quanto com campos da FTC.
-:::
-
 ## Centro/vermelho (Systemcore) {#center-red}
 
 A origem fica no centro do campo, com o eixo +X apontando no sentido oposto à parede da aliança vermelha, como mostra a imagem abaixo. **Esse é o sistema de coordenadas padrão para campos da FRC a partir de 2027 e campos da FTC a partir da temporada 2027-2028.**

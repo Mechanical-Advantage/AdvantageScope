@@ -1,18 +1,19 @@
 ---
 sidebar_position: 3
+sidebar_label: "🎮 FIRST 駕駛站"
 ---
 
-# 🎮 FIRST 駕駛站 {#first-driver-station}
+# 🎮 _FIRST_ 駕駛站 {#first-driver-station}
 
-AdvantageScope 與 [FIRST 駕駛站 (FIRST Driver Station)](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) 緊密整合，讓比賽即時監控與賽後日誌分析更加輕鬆。你既可以直接在 FIRST 駕駛站中使用（透過 [AdvantageScope Lite](/more-features/advantagescope-lite)），也可以透過 AdvantageScope 桌面應用程式操作。
+AdvantageScope 與 [*FIRST*® 駕駛站 (_FIRST_ Driver Station)](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) 緊密整合，讓比賽即時監控與賽後日誌分析更加輕鬆。你既可以直接在 _FIRST_ 駕駛站中使用（透過 [AdvantageScope Lite](/more-features/advantagescope-lite)），也可以透過 AdvantageScope 桌面應用程式操作。
 
 ## 從駕駛站開啟 AdvantageScope {#accessing-from-ds}
 
-[AdvantageScope Lite](/more-features/advantagescope-lite) 已內建於 FIRST 駕駛站中，不需要另外安裝。若要開啟，請點擊 FIRST 駕駛站中的 ⚙️ 圖示並選擇 **Open Log Viewer in Browser**，或直接前往 `http://localhost:6768/ascope`。
+[AdvantageScope Lite](/more-features/advantagescope-lite) 已內建於 _FIRST_ 駕駛站中，不需要另外安裝。若要開啟，請點擊 _FIRST_ 駕駛站中的 ⚙️ 圖示並選擇 **Open Log Viewer in Browser**，或直接前往 `http://localhost:6768/ascope`。
 
 <img src="/img/tutorials/taking-control-1.webp" alt="從 FIRST 駕駛站開啟 AdvantageScope Lite" />
 
-從 FIRST 駕駛站啟動後：
+從 _FIRST_ 駕駛站啟動後：
 
 - AdvantageScope 會自動即時連線到駕駛站，並以[預設駕駛站佈局](#default-layout)開啟。
 - 你可以從 `檔案` > `開啟日誌...` 開啟已儲存的駕駛站 `.wpilog` 檔案，也可以將外部駕駛站日誌檔案直接拖放到視窗中開啟。
@@ -23,14 +24,14 @@ AdvantageScope 與 [FIRST 駕駛站 (FIRST Driver Station)](https://docs.wpilib.
 
 AdvantageScope 桌面應用程式完整支援駕駛站即時資料與已儲存的駕駛站日誌：
 
-- 與 FIRST 駕駛站執行於同一台電腦時，點擊 `檔案` > `連線到駕駛站`（或在 macOS 上按 `Ctrl+Option+Shift+K` / 在 Windows 與 Linux 上按 `Ctrl+Alt+Shift+K`），無須任何設定即可即時接收 DS 診斷資料。
-- 開啟由 FIRST 駕駛站錄製的 `.wpilog` 檔案時，程式會自動詢問是否要使用預設駕駛站佈局在獨立視窗中開啟（或重複使用現有的 DS 佈局視窗）。
+- 與 _FIRST_ 駕駛站執行於同一台電腦時，點擊 `檔案` > `連線到駕駛站`（或在 macOS 上按 `Ctrl+Option+Shift+K` / 在 Windows 與 Linux 上按 `Ctrl+Alt+Shift+K`），無須任何設定即可即時接收 DS 診斷資料。
+- 開啟由 _FIRST_ 駕駛站錄製的 `.wpilog` 檔案時，程式會自動詢問是否要使用預設駕駛站佈局在獨立視窗中開啟（或重複使用現有的 DS 佈局視窗）。
 - 任何桌面視窗都可以透過 `檔案` > `重設為 DS 佈局` 手動切換為駕駛站佈局。
 - 透過 `檔案` > `新增日誌...` 可將駕駛站日誌與機器人上的 `.wpilog` 檔案合併，並自動對齊時間戳記，讓你直接將機器人遙測資料與網路指標、電池電壓或 FMS 事件進行對照。詳細操作請參閱 🕹️ [掌握控制](/tutorials/taking-control) 教學。
 
 ## 預設駕駛站佈局 {#default-layout}
 
-內建的駕駛站佈局包含多個預先設定的分頁，專門對應 FIRST 駕駛站所記錄的欄位，並為常見訊號提供清楚易讀的別名。
+內建的駕駛站佈局包含多個預先設定的分頁，專門對應 _FIRST_ 駕駛站所記錄的欄位，並為常見訊號提供清楚易讀的別名。
 
 :::tip
 為了讓初始畫面保持簡潔，數個分頁中包含**預設隱藏**的額外診斷欄位。點擊來源清單中任何隱藏欄位旁的眼睛圖示，即可切換顯示。

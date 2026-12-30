@@ -4,7 +4,7 @@ sidebar_position: 3
 
 # 🕹️ 掌握控制：DS 与控制器
 
-在排查赛场上的问题时，了解驾驶员输入与通信健康状况至关重要。AdvantageScope 与 [FIRST Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) 无缝集成，让你可以监控实时诊断数据、检查操控站日志并可视化控制器输入。
+在排查赛场上的问题时，了解驾驶员输入与通信健康状况至关重要。AdvantageScope 与 [*FIRST*® Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) 无缝集成，让你可以监控实时诊断数据、检查操控站日志并可视化控制器输入。
 
 在本教程中，你将学习如何：
 
@@ -14,9 +14,9 @@ sidebar_position: 3
 - 在 **💬 控制台**选项卡中查看控制台输出和错误消息。
 - 在 **🎮 控制器**选项卡中可视化控制器输入和布局。
 
-## 1. 从 FIRST Driver Station 访问 AdvantageScope
+## 1. 从 _FIRST_ Driver Station 访问 AdvantageScope
 
-💡 [AdvantageScope Lite](/more-features/advantagescope-lite) 已直接集成到 FIRST Driver Station 中。点击 ⚙️ 图标，然后选择“Open Log Viewer in Browser”即可访问。
+💡 [AdvantageScope Lite](/more-features/advantagescope-lite) 已直接集成到 _FIRST_ Driver Station 中。点击 ⚙️ 图标，然后选择“Open Log Viewer in Browser”即可访问。
 
 <img src="/img/tutorials/taking-control-1.webp" alt="FIRST Driver Station 中的 Open Log Viewer In Browser 按钮" />
 
@@ -24,9 +24,9 @@ _上图所示为英文界面。_
 
 ## 2. 实时连接到操控站
 
-当与 FIRST Driver Station 运行在同一台笔记本电脑上时，AdvantageScope 桌面应用还可以实时串流操控站状态的遥测与诊断信息：
+当与 _FIRST_ Driver Station 运行在同一台笔记本电脑上时，AdvantageScope 桌面应用还可以实时串流操控站状态的遥测与诊断信息：
 
-1. 同时启动 FIRST Driver Station 和 AdvantageScope。
+1. 同时启动 _FIRST_ Driver Station 和 AdvantageScope。
 2. 在顶部菜单中选择 `文件` > `连接到操控站`。
 3. AdvantageScope 将连接到本地操控站服务，实时串流比赛状态、电池电压、控制器状态等数据。
 4. 打开 📉 [折线图](/tab-reference/line-graph)或 🔢 [表格](/tab-reference/table)选项卡，查看实时 DS 诊断数据。

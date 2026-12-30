@@ -11,7 +11,7 @@ import DocCardList from "@theme/DocCardList";
 <img src="/img/banner-ltr-light.webp" className="light-only" />
 <img src="/img/banner-ltr-dark.webp" className="dark-only" />
 
-AdvantageScope, [Team 6328](https://littletonrobotics.org) द्वारा FIRST टीमों के लिए विकसित एक रोबोट डायग्नोस्टिक्स, लॉग समीक्षा/विश्लेषण और डेटा विज़ुअलाइज़ेशन एप्लिकेशन है। यह WPILOG, Hoot (CTRE), REVLOG (REV Robotics), Road Runner, CSV, NI DS लॉग और RLOG फ़ाइल फ़ॉर्मेट में लॉग पढ़ता है, साथ ही NT4, Phoenix, RLOG या FTC डैशबोर्ड स्ट्रीमिंग के ज़रिए लाइव रोबोट डेटा देखने की सुविधा भी देता है। AdvantageScope का उपयोग किसी भी WPILib प्रोजेक्ट के साथ किया जा सकता है, लेकिन यह हमारे [AdvantageKit](https://docs.advantagekit.org) लॉग रीप्ले फ्रेमवर्क के लिए भी ऑप्टिमाइज़ किया गया है। ध्यान दें कि **AdvantageScope का उपयोग करने के लिए AdvantageKit ज़रूरी नहीं है**।
+AdvantageScope, [Team 6328](https://littletonrobotics.org) द्वारा *FIRST*® टीमों के लिए विकसित एक रोबोट डायग्नोस्टिक्स, लॉग समीक्षा/विश्लेषण और डेटा विज़ुअलाइज़ेशन एप्लिकेशन है। यह WPILOG, Hoot (CTRE), REVLOG (REV Robotics), Road Runner, CSV, NI DS लॉग और RLOG फ़ाइल फ़ॉर्मेट में लॉग पढ़ता है, साथ ही NT4, Phoenix, RLOG या FTC डैशबोर्ड स्ट्रीमिंग के ज़रिए लाइव रोबोट डेटा देखने की सुविधा भी देता है। AdvantageScope का उपयोग किसी भी WPILib प्रोजेक्ट के साथ किया जा सकता है, लेकिन यह हमारे [AdvantageKit](https://docs.advantagekit.org) लॉग रीप्ले फ्रेमवर्क के लिए भी ऑप्टिमाइज़ किया गया है। ध्यान दें कि **AdvantageScope का उपयोग करने के लिए AdvantageKit ज़रूरी नहीं है**।
 
 <DocCardList
 items={[

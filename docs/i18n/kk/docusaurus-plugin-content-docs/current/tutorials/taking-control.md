@@ -4,7 +4,7 @@ sidebar_position: 3
 
 # 🕹️ Басқаруды қолға алу: DS және джойстиктер
 
-Жүргізуші кірістері мен байланыс күйін түсіну алаңдағы ақауларды жөндеу кезінде өте маңызды. AdvantageScope [FIRST Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) қолданбасымен үздіксіз біріктіріліп, тікелей диагностиканы бақылауға, Driver Station журналдарын тексеруге және контроллер кірістерін визуализациялауға мүмкіндік береді.
+Жүргізуші кірістері мен байланыс күйін түсіну алаңдағы ақауларды жөндеу кезінде өте маңызды. AdvantageScope [*FIRST*® Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) қолданбасымен үздіксіз біріктіріліп, тікелей диагностиканы бақылауға, Driver Station журналдарын тексеруге және контроллер кірістерін визуализациялауға мүмкіндік береді.
 
 Бұл оқулықта сіз мыналарды үйренесіз:
 
@@ -14,9 +14,9 @@ sidebar_position: 3
 - **💬 Консоль** қойындысында консоль шығыстары мен қате хабарламаларын көруді.
 - **🎮 Джойстиктер** қойындысында джойстик кірістері мен контроллер орналасуларын визуализациялауды.
 
-## 1. FIRST Driver Station ішінен AdvantageScope-қа кіру
+## 1. _FIRST_ Driver Station ішінен AdvantageScope-қа кіру
 
-💡 [AdvantageScope Lite](/more-features/advantagescope-lite) тікелей FIRST Driver Station ішіне кіріктірілген. Оған ⚙️ белгішесін, содан кейін «Open Log Viewer in Browser» тармағын басу арқылы кіруге болады.
+💡 [AdvantageScope Lite](/more-features/advantagescope-lite) тікелей _FIRST_ Driver Station ішіне кіріктірілген. Оған ⚙️ белгішесін, содан кейін «Open Log Viewer in Browser» тармағын басу арқылы кіруге болады.
 
 <img src="/img/tutorials/taking-control-1.webp" alt="FIRST Driver Station ішіндегі «Open Log Viewer In Browser» батырмасы" />
 
@@ -24,9 +24,9 @@ _Жоғарыда ағылшын тіліндегі интерфейс көрс�
 
 ## 2. Driver Station-ға тікелей қосылу
 
-FIRST Driver Station орнатылған ноутбукта іске қосылған кезде, AdvantageScope жұмыс үстелі қолданбасы да Driver Station күйі туралы тікелей телеметрия мен диагностиканы трансляциялай алады:
+_FIRST_ Driver Station орнатылған ноутбукта іске қосылған кезде, AdvantageScope жұмыс үстелі қолданбасы да Driver Station күйі туралы тікелей телеметрия мен диагностиканы трансляциялай алады:
 
-1. FIRST Driver Station және AdvantageScope қолданбаларын іске қосыңыз.
+1. _FIRST_ Driver Station және AdvantageScope қолданбаларын іске қосыңыз.
 2. Жоғарғы мәзірден `Файл` > `Driver Station қолданбасына қосылу` тармағын таңдаңыз.
 3. AdvantageScope нақты уақыттағы матч күйін, батарея кернеуін, джойстик күйлерін және т.б. трансляциялау үшін жергілікті Driver Station қызметіне қосылады.
 4. Тікелей DS диагностикасын көру үшін 📉 [Сызықтық график](/tab-reference/line-graph) немесе 🔢 [Кесте](/tab-reference/table) қойындысын ашыңыз.

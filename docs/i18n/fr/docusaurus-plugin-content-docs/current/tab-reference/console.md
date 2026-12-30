@@ -6,7 +6,7 @@ sidebar_position: 5
 
 La vue Console sert à afficher un champ de type chaîne de caractères contenant des messages de console. Voici les champs les plus courants :
 
-- **DS:/Dscomm/Console** : enregistré par la console de pilotage FIRST.
+- **DS:/Dscomm/Console** : enregistré par la console de pilotage *FIRST*®.
 - **messages** : enregistré automatiquement par `DataLogManager` de WPILib.
 - **/RealOutputs/Console** : enregistré automatiquement par AdvantageKit pendant le fonctionnement du robot.
 - **/ReplayOutputs/Console** : enregistré automatiquement par AdvantageKit pendant la relecture d'un journal.

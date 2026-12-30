@@ -1,18 +1,19 @@
 ---
 sidebar_position: 3
+sidebar_label: "🎮 FIRST Driver Station"
 ---
 
-# 🎮 FIRST Driver Station {#first-driver-station}
+# 🎮 _FIRST_ Driver Station {#first-driver-station}
 
-AdvantageScope integreert nauw met het [FIRST Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) om live wedstrijdmonitoring en loganalyse na de wedstrijd te vereenvoudigen. Je kunt AdvantageScope zowel rechtstreeks in het FIRST Driver Station gebruiken (via [AdvantageScope Lite](/more-features/advantagescope-lite)) als via de desktopapplicatie van AdvantageScope.
+AdvantageScope integreert nauw met het [*FIRST*® Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) om live wedstrijdmonitoring en loganalyse na de wedstrijd te vereenvoudigen. Je kunt AdvantageScope zowel rechtstreeks in het _FIRST_ Driver Station gebruiken (via [AdvantageScope Lite](/more-features/advantagescope-lite)) als via de desktopapplicatie van AdvantageScope.
 
 ## AdvantageScope openen vanuit het Driver Station {#accessing-from-ds}
 
-[AdvantageScope Lite](/more-features/advantagescope-lite) wordt standaard meegeleverd met het FIRST Driver Station en vereist geen aparte installatie. Klik om te openen op het ⚙️-icoon in het FIRST Driver Station en kies **Open Log Viewer in Browser**, of ga rechtstreeks naar `http://localhost:6768/ascope`.
+[AdvantageScope Lite](/more-features/advantagescope-lite) wordt standaard meegeleverd met het _FIRST_ Driver Station en vereist geen aparte installatie. Klik om te openen op het ⚙️-icoon in het _FIRST_ Driver Station en kies **Open Log Viewer in Browser**, of ga rechtstreeks naar `http://localhost:6768/ascope`.
 
 <img src="/img/tutorials/taking-control-1.webp" alt="AdvantageScope Lite openen vanuit het FIRST Driver Station" />
 
-Wanneer je AdvantageScope start vanuit het FIRST Driver Station:
+Wanneer je AdvantageScope start vanuit het _FIRST_ Driver Station:
 
 - Maakt AdvantageScope automatisch live verbinding met het Driver Station en opent met de [standaard Driver Station-indeling](#default-layout).
 - Kun je opgeslagen `.wpilog`-bestanden van het Driver Station openen via `Bestand` > `Logbestand(en) openen...`, en externe Driver Station-logbestanden openen door ze naar het venster te slepen.
@@ -23,14 +24,14 @@ Wanneer je AdvantageScope start vanuit het FIRST Driver Station:
 
 De desktopapplicatie van AdvantageScope biedt volledige ondersteuning voor zowel live Driver Station-gegevens als opgeslagen Driver Station-logbestanden:
 
-- Wanneer je op dezelfde computer werkt als het FIRST Driver Station, klik je op `Bestand` > `Verbinden met Driver Station` (of druk je op `Ctrl+Option+Shift+K` op macOS / `Ctrl+Alt+Shift+K` op Windows/Linux) om zonder configuratie live DS-diagnostiek te streamen.
-- Wanneer je een `.wpilog`-bestand opent dat is opgenomen door het FIRST Driver Station, wordt automatisch gevraagd of je het wilt openen in een apart venster met de standaard Driver Station-indeling (of een bestaand venster met DS-indeling wilt hergebruiken).
+- Wanneer je op dezelfde computer werkt als het _FIRST_ Driver Station, klik je op `Bestand` > `Verbinden met Driver Station` (of druk je op `Ctrl+Option+Shift+K` op macOS / `Ctrl+Alt+Shift+K` op Windows/Linux) om zonder configuratie live DS-diagnostiek te streamen.
+- Wanneer je een `.wpilog`-bestand opent dat is opgenomen door het _FIRST_ Driver Station, wordt automatisch gevraagd of je het wilt openen in een apart venster met de standaard Driver Station-indeling (of een bestaand venster met DS-indeling wilt hergebruiken).
 - Je kunt elk desktopvenster handmatig overschakelen naar de Driver Station-indeling via `Bestand` > `Resetten naar DS-indeling`.
 - Driver Station-logbestanden kunnen worden samengevoegd met `.wpilog`-bestanden van de robot via `Bestand` > `Nieuw(e) logbestand(en) toevoegen...` met automatische tijdstempeluitlijning, zodat je robottelemetrie rechtstreeks kunt vergelijken met netwerkmetingen, batterijspanning of FMS-gebeurtenissen. Bekijk de tutorial 🕹️ [De controle nemen](/tutorials/taking-control) voor een stap-voor-stapuitleg.
 
 ## Standaard Driver Station-indeling {#default-layout}
 
-De ingebouwde Driver Station-indeling bevat vooraf geconfigureerde tabbladen die zijn afgestemd op de velden die het FIRST Driver Station vastlegt. Elk tabblad gebruikt duidelijke aliassen voor veelvoorkomende signalen.
+De ingebouwde Driver Station-indeling bevat vooraf geconfigureerde tabbladen die zijn afgestemd op de velden die het _FIRST_ Driver Station vastlegt. Elk tabblad gebruikt duidelijke aliassen voor veelvoorkomende signalen.
 
 :::tip
 Verschillende tabbladen bevatten extra diagnostische velden die **standaard verborgen** zijn om de beginweergave overzichtelijk te houden. Klik op het oogicoon naast een verborgen veld in de bronlijst om het zichtbaar te maken.

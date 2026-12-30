@@ -27,15 +27,15 @@ AdvantageScope 2027 is built for seamless operation with the new Systemcore robo
 
 ## 💡 AdvantageScope Lite {#advantagescope-lite}
 
-[AdvantageScope Lite](/more-features/advantagescope-lite) brings AdvantageScope's visualization and analysis tools directly to your web browser. It's accessible both from the Systemcore web interface and inside the FIRST Driver Station with **no installation required**.
+[AdvantageScope Lite](/more-features/advantagescope-lite) brings AdvantageScope's visualization and analysis tools directly to your web browser. It's accessible both from the Systemcore web interface and inside the *FIRST*® Driver Station with **no installation required**.
 
 <iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
-## 🎮 FIRST Driver Station {#first-driver-station}
+## 🎮 _FIRST_ Driver Station {#first-driver-station}
 
-AdvantageScope integrates closely with the new [FIRST Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) to streamline match diagnostics:
+AdvantageScope integrates closely with the new [_FIRST_ Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) to streamline match diagnostics:
 
-- [AdvantageScope Lite](/more-features/advantagescope-lite) is accessible directly from the FIRST Driver Station settings menu to analyze WPILOG files produced by the DS.
+- [AdvantageScope Lite](/more-features/advantagescope-lite) is accessible directly from the _FIRST_ Driver Station settings menu to analyze WPILOG files produced by the DS.
 - Use the desktop app to stream real-time match state, comms metrics, battery voltage, and joystick inputs from a local Driver Station with zero configuration.
 - Opening a Driver Station `.wpilog` file on desktop prompts to open a dedicated window pre-configured with tabs for console output, communication metrics, power, CPU usage, and joysticks ([docs](/overview/log-files#driver-station-layout)). This layout is also used by default in AdvantageScope Lite for the Driver Station.
 - View Driver Station console logs on the 💬 [Console](/tab-reference/console) tab with automatic warning/error highlighting and full support for [ANSI escape sequences](/tab-reference/console#ansi-formatting) (colors and text styles).
@@ -57,7 +57,7 @@ Translations are a work in progress created with the support of AI and community
 The documentation has been expanded with a new three-part [tutorial series](/category/tutorials) designed to help teams get started with WPILib 2027 and AdvantageScope:
 
 1. **👋 [Hello, Telemetry!](/tutorials/hello-telemetry):** Setting up `DataLogManager` and the `Telemetry` API, connecting live, and analyzing data with line graphs, tables, and statistics.
-2. **🤖 [To the Field: Robot Visualization](/tutorials/to-the-field):** Publishing 2D/3D poses, trajectories, and `Mechanism2d` objects on FRC and FTC fields.
+2. **🤖 [To the Field: Robot Visualization](/tutorials/to-the-field):** Publishing 2D/3D poses, trajectories, and `Mechanism2d` objects on _FIRST_ fields.
 3. **🕹️ [Taking Control: DS & Joysticks](/tutorials/taking-control):** Streaming live Driver Station diagnostics, synchronizing robot and DS logs, viewing console output, and visualizing controller inputs.
 
 Code examples across the documentation have also been updated with full coverage for WPILib's `Telemetry` API across multiple languages.

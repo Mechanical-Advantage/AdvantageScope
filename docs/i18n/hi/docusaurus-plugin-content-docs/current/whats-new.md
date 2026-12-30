@@ -27,15 +27,15 @@ AdvantageScope 2027 नए Systemcore रोबोट कंट्रोलर �
 
 ## 💡 AdvantageScope लाइट {#advantagescope-lite}
 
-[AdvantageScope लाइट](/more-features/advantagescope-lite) AdvantageScope के विज़ुअलाइज़ेशन और विश्लेषण टूल्स को सीधे आपके वेब ब्राउज़र में लाता है। यह Systemcore वेब इंटरफ़ेस और FIRST ड्राइवर स्टेशन के अंदर से **बिना किसी इंस्टॉलेशन** के उपलब्ध है।
+[AdvantageScope लाइट](/more-features/advantagescope-lite) AdvantageScope के विज़ुअलाइज़ेशन और विश्लेषण टूल्स को सीधे आपके वेब ब्राउज़र में लाता है। यह Systemcore वेब इंटरफ़ेस और *FIRST*® ड्राइवर स्टेशन के अंदर से **बिना किसी इंस्टॉलेशन** के उपलब्ध है।
 
 <iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
-## 🎮 FIRST ड्राइवर स्टेशन {#first-driver-station}
+## 🎮 _FIRST_ ड्राइवर स्टेशन {#first-driver-station}
 
-मैच डायग्नोस्टिक्स को सुव्यवस्थित करने के लिए AdvantageScope नए [FIRST ड्राइवर स्टेशन](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) के साथ गहराई से एकीकृत होता है:
+मैच डायग्नोस्टिक्स को सुव्यवस्थित करने के लिए AdvantageScope नए [_FIRST_ ड्राइवर स्टेशन](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) के साथ गहराई से एकीकृत होता है:
 
-- DS द्वारा बनाई गई WPILOG फ़ाइलों का विश्लेषण करने के लिए [AdvantageScope लाइट](/more-features/advantagescope-lite) सीधे FIRST ड्राइवर स्टेशन सेटिंग्स मेनू से उपलब्ध है।
+- DS द्वारा बनाई गई WPILOG फ़ाइलों का विश्लेषण करने के लिए [AdvantageScope लाइट](/more-features/advantagescope-lite) सीधे _FIRST_ ड्राइवर स्टेशन सेटिंग्स मेनू से उपलब्ध है।
 - बिना किसी कॉन्फ़िगरेशन के लोकल ड्राइवर स्टेशन से रीयल-टाइम मैच स्टेट, कॉम्स मेट्रिक्स, बैटरी वोल्टेज और जॉयस्टिक इनपुट स्ट्रीम करने के लिए डेस्कटॉप ऐप का उपयोग करें।
 - डेस्कटॉप पर ड्राइवर स्टेशन `.wpilog` फ़ाइल खोलने पर कंसोल आउटपुट, संचार मेट्रिक्स, पावर, CPU उपयोग और जॉयस्टिक टैब्स के साथ पहले से कॉन्फ़िगर की गई एक समर्पित विंडो खोलने का प्रॉम्प्ट आता है ([डॉक्स](/overview/log-files#driver-station-layout))। यह लेआउट ड्राइवर स्टेशन के लिए AdvantageScope लाइट में भी डिफ़ॉल्ट रूप से उपयोग होता है।
 - स्वचालित चेतावनी/त्रुटि हाइलाइटिंग और [ANSI एस्केप सीक्वेंस](/tab-reference/console#ansi-formatting) (रंग और टेक्स्ट शैलियाँ) के पूर्ण समर्थन के साथ 💬 [कंसोल](/tab-reference/console) टैब पर ड्राइवर स्टेशन कंसोल लॉग देखें।
@@ -59,7 +59,7 @@ AdvantageScope अब डेस्कटॉप एप्लिकेशन, ड�
 टीमों को WPILib 2027 और AdvantageScope के साथ शुरुआत करने में मदद करने के लिए डॉक्यूमेंटेशन को एक नई तीन-भागों वाली [ट्यूटोरियल श्रृंखला](/category/tutorials) के साथ विस्तारित किया गया है:
 
 1. **👋 [हैलो, टेलीमेट्री!](/tutorials/hello-telemetry):** `DataLogManager` और `Telemetry` API सेट अप करना, लाइव कनेक्ट करना, और लाइन ग्राफ, टेबल तथा आंकड़ों के साथ डेटा का विश्लेषण करना।
-2. **🤖 [फील्ड पर चलें: रोबोट विज़ुअलाइज़ेशन](/tutorials/to-the-field):** FRC और FTC फ़ील्ड्स पर 2D/3D पोज़, ट्रैजेक्टरी और `Mechanism2d` ऑब्जेक्ट्स पब्लिश करना।
+2. **🤖 [फील्ड पर चलें: रोबोट विज़ुअलाइज़ेशन](/tutorials/to-the-field):** _FIRST_ फ़ील्ड्स पर 2D/3D पोज़, ट्रैजेक्टरी और `Mechanism2d` ऑब्जेक्ट्स पब्लिश करना।
 3. **🕹️ [नियंत्रण लें: DS और जॉयस्टिक्स](/tutorials/taking-control):** लाइव ड्राइवर स्टेशन डायग्नोस्टिक्स स्ट्रीम करना, रोबोट और DS लॉग सिंक्रनाइज़ करना, कंसोल आउटपुट देखना और कंट्रोलर इनपुट विज़ुअलाइज़ करना।
 
 कई भाषाओं में WPILib के `Telemetry` API के पूर्ण कवरेज के साथ पूरे डॉक्यूमेंटेशन में कोड उदाहरण भी अपडेट किए गए हैं।

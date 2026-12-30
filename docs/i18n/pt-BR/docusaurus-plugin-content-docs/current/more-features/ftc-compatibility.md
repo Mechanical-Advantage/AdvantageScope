@@ -4,7 +4,7 @@ sidebar_position: 1
 
 # ✴️ Compatibilidade com FTC {#ftc-compatibility}
 
-O AdvantageScope traz recursos pensados para oferecer uma experiência fluida no sistema de controle atual do FIRST Tech Challenge, ao mesmo tempo em que prepara o terreno para a transição ao [Systemcore](https://community.firstinspires.org/march-updates-on-the-future-robot-controller) nas próximas temporadas. A partir da temporada 2027-2028, com a chegada oficial do Systemcore, todos os recursos do AdvantageScope passarão a ter suporte oficial na FTC.
+O AdvantageScope traz recursos pensados para oferecer uma experiência fluida no sistema de controle atual do *FIRST*® Tech Challenge, ao mesmo tempo em que prepara o terreno para a transição ao [Systemcore](https://community.firstinspires.org/march-updates-on-the-future-robot-controller) nas próximas temporadas. A partir da temporada 2027-2028, com a chegada oficial do Systemcore, todos os recursos do AdvantageScope passarão a ter suporte oficial na FTC.
 
 ## Campos e robôs {#fields-and-robots}
 
@@ -43,4 +43,4 @@ Fique atento à regra R704 durante as competições! Serviços de telemetria de 
 
 Existe uma distribuição não oficial do [AdvantageScope Lite](/more-features/advantagescope-lite) otimizada para a FTC: [**AdvantageScope Lite for REV Control System**](https://github.com/j5155/AdvantageScope-Lite-FTC). Vale lembrar que essa versão não é oficial e não conta com suporte dos desenvolvedores do AdvantageScope.
 
-Enquanto o [AdvantageScope Lite](/more-features/advantagescope-lite) padrão é um aplicativo web feito para rodar no Systemcore e na Driver Station da FIRST, essa distribuição não oficial foi adaptada para rodar diretamente no sistema de controle atual da FTC. Com ela, você consegue acompanhar dados ao vivo pelo protocolo do FTC Dashboard nativamente, sem precisar instalar nenhum software extra.
+Enquanto o [AdvantageScope Lite](/more-features/advantagescope-lite) padrão é um aplicativo web feito para rodar no Systemcore e na Driver Station da _FIRST_, essa distribuição não oficial foi adaptada para rodar diretamente no sistema de controle atual da FTC. Com ela, você consegue acompanhar dados ao vivo pelo protocolo do FTC Dashboard nativamente, sem precisar instalar nenhum software extra.

@@ -124,9 +124,9 @@ In de map moet een afbeelding met de naam "image.png" staan. Het configuratiebes
 ```
 
 :::info
-Knoppen, joysticks en aswaarden ondersteunen zowel [SDL](https://www.libsdl.org)-koppelingen (gebruikt door het huidige FIRST Driver Station) als NI-koppelingen (gebruikt door het oude NI FRC Driver Station). Elk component moet minstens één set koppelingen hebben.
+Knoppen, joysticks en aswaarden ondersteunen zowel [SDL](https://www.libsdl.org)-koppelingen (gebruikt door het huidige *FIRST*® Driver Station) als NI-koppelingen (gebruikt door het oude NI FRC Driver Station). Elk component moet minstens één set koppelingen hebben.
 
-Voor NI-koppelingen is AdvantageScope achterwaarts compatibel met de oude sleutels zonder prefix (zoals `sourceIndex`). **Alle nieuwe joysticks moeten expliciete SDL-koppelingen gebruiken (zoals `sdlSourceIndex`) voor compatibiliteit met het huidige FIRST Driver Station.**
+Voor NI-koppelingen is AdvantageScope achterwaarts compatibel met de oude sleutels zonder prefix (zoals `sourceIndex`). **Alle nieuwe joysticks moeten expliciete SDL-koppelingen gebruiken (zoals `sdlSourceIndex`) voor compatibiliteit met het huidige _FIRST_ Driver Station.**
 :::
 
 ### Enkele knop / POV-waarde {#single-button-pov-value}

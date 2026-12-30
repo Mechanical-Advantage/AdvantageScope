@@ -4,7 +4,7 @@ sidebar_position: 1
 
 # ✴️ FTC-compatibiliteit {#ftc-compatibility}
 
-AdvantageScope werkt nu al soepel samen met het huidige besturingssysteem van de FIRST Tech Challenge en bereidt je tegelijk voor op de overstap naar [Systemcore](https://community.firstinspires.org/march-updates-on-the-future-robot-controller) in de komende seizoenen. Vanaf seizoen 2027-2028, na de overgang naar Systemcore, worden alle functies van AdvantageScope officieel voor FTC ondersteund.
+AdvantageScope werkt nu al soepel samen met het huidige besturingssysteem van de *FIRST*® Tech Challenge en bereidt je tegelijk voor op de overstap naar [Systemcore](https://community.firstinspires.org/march-updates-on-the-future-robot-controller) in de komende seizoenen. Vanaf seizoen 2027-2028, na de overgang naar Systemcore, worden alle functies van AdvantageScope officieel voor FTC ondersteund.
 
 ## Velden en robots {#fields-and-robots}
 
@@ -43,4 +43,4 @@ Let erop dat je tijdens wedstrijden voldoet aan regel R704. Externe telemetriedi
 
 Er is ook een onofficiële versie van [AdvantageScope Lite](/more-features/advantagescope-lite) die speciaal voor FTC is aangepast: [**AdvantageScope Lite voor REV Control System**](https://github.com/j5155/AdvantageScope-Lite-FTC). Deze versie is onofficieel en wordt niet door de ontwikkelaars van AdvantageScope ondersteund.
 
-De gewone [AdvantageScope Lite](/more-features/advantagescope-lite) is een webapp voor Systemcore en het FIRST Driver Station, terwijl deze onofficiële FTC-versie speciaal is aangepast om direct op het huidige FTC-besturingssysteem te draaien. Je kunt er zonder extra software live data mee bekijken via het FTC Dashboard-protocol.
+De gewone [AdvantageScope Lite](/more-features/advantagescope-lite) is een webapp voor Systemcore en het _FIRST_ Driver Station, terwijl deze onofficiële FTC-versie speciaal is aangepast om direct op het huidige FTC-besturingssysteem te draaien. Je kunt er zonder extra software live data mee bekijken via het FTC Dashboard-protocol.

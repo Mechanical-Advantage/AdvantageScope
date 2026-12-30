@@ -142,7 +142,7 @@ telemetry.update();
 
 ## Yapılandırma {#configuration}
 
-- **Saha:** Kullanılacak saha görseli. Son dönemdeki tüm FRC ve FTC oyunları desteklenir. Özel bir saha görseli eklemek için [Özel Varlıklar](/more-features/custom-assets) bölümüne bakın.
+- **Saha:** Kullanılacak saha görseli. Son dönemdeki tüm *FIRST*® oyunları desteklenir. Özel bir saha görseli eklemek için [Özel Varlıklar](/more-features/custom-assets) bölümüne bakın.
 - **Yönelim:** Görüntüleyici panelindeki saha görselinin yönelimi.
 - **Boyut:** Robotun kenar uzunluğu (FRC için 30/27/24 inç, FTC için 18/16/14 inç).
 

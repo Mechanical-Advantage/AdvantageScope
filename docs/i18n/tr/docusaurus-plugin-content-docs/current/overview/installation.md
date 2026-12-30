@@ -17,7 +17,7 @@ AdvantageScope'u doğrudan Takım 6328'den indirdiğinizde şu avantajlara sahip
 - 👀 [3B saha](/tab-reference/3d-field) sekmesinde kullanabileceğiniz güncel 6328 robot modellerinden oluşan yerleşik bir koleksiyon
 
 :::info
-AdvantageScope'un her ana sürümü, FRC sezon açılışından (kickoff) önce ocak ayında, yıla karşılık gelen bir sürüm numarasıyla yayınlanır (örneğin v26.0.0, Ocak 2026'da yayınlandı). Yeni özellikleri denemek ve geri bildirim vermek isteyen takımlar için her ana sürüm öncesindeki aylarda alfa ve beta sürümleri de paylaşılabilir. **Bu ön sürümleri kullanan takımların kararlı sürümlerde olmayan sorunlarla ve hatalarla karşılaşabileceğini unutmayın.**
+AdvantageScope'un her ana sürümü, *FIRST*® Robotics Competition sezon açılışından (kickoff) önce ocak ayında, yıla karşılık gelen bir sürüm numarasıyla yayınlanır (örneğin v26.0.0, Ocak 2026'da yayınlandı). Yeni özellikleri denemek ve geri bildirim vermek isteyen takımlar için her ana sürüm öncesindeki aylarda alfa ve beta sürümleri de paylaşılabilir. **Bu ön sürümleri kullanan takımların kararlı sürümlerde olmayan sorunlarla ve hatalarla karşılaşabileceğini unutmayın.**
 :::
 
 ## WPILib {#wpilib}
@@ -33,4 +33,4 @@ AdvantageScope'un resmi olmayan dağıtımları da çeşitli kaynaklarda mevcutt
 - [**REV Kontrol Sistemi için AdvantageScope Lite:**](https://github.com/j5155/AdvantageScope-Lite-FTC) Mevcut (Systemcore öncesi) FTC kontrol sisteminde kullanılmak üzere [AdvantageScope Lite](/more-features/advantagescope-lite) uygulamasının bir uyarlamasıdır.
 - [**Homebrew Yükleyicisi:**](https://formulae.brew.sh/cask/advantagescope) macOS'ta komut satırından AdvantageScope kurmak için kullanılan bir Homebrew cask paketidir.
 - [**Arch Kullanıcı Deposu (AUR):**](https://aur.archlinux.org/packages/advantagescope) pacman paket yöneticisiyle kullanabileceğiniz alternatif bir dağıtım yöntemidir (AdvantageScope'un resmi Arch dağıtımına [buradan](#6328-downloads) ulaşabilirsiniz).
-- [**FRC-Nix:**](https://github.com/frc4451/frc-nix) Nix paket yöneticisi ve NixOS Linux dağıtımı için AdvantageScope'u da içeren, FIRST ile ilgili bir dizi Nix paketi ve bildirimsel NixOS modülüdür.
+- [**FRC-Nix:**](https://github.com/frc4451/frc-nix) Nix paket yöneticisi ve NixOS Linux dağıtımı için AdvantageScope'u da içeren, _FIRST_ için bir dizi Nix paketi ve bildirimsel NixOS modülüdür.

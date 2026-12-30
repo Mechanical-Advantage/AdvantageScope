@@ -4,7 +4,7 @@ sidebar_position: 2
 
 # 💡 AdvantageScope Lite {#advantagescope-lite}
 
-AdvantageScope Lite, FIRST Driver Station'dan ve Systemcore web arayüzünden erişilebilen AdvantageScope'un tarayıcı tabanlı bir sürümüdür. AdvantageScope masaüstü uygulamasındaki temel özelliklerin çoğu AdvantageScope Lite'ta da bulunur. Ancak uyumluluk kısıtlamaları nedeniyle bazı sekme türleri, loglama formatları ve bunlara bağlı birkaç özellik burada yer almaz.
+AdvantageScope Lite, *FIRST*® Driver Station'dan ve Systemcore web arayüzünden erişilebilen AdvantageScope'un tarayıcı tabanlı bir sürümüdür. AdvantageScope masaüstü uygulamasındaki temel özelliklerin çoğu AdvantageScope Lite'ta da bulunur. Ancak uyumluluk kısıtlamaları nedeniyle bazı sekme türleri, loglama formatları ve bunlara bağlı birkaç özellik burada yer almaz.
 
 <iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
@@ -21,10 +21,10 @@ Sık kullanılan varlık paketlerini içeren zip dosyalarını aşağıdaki bağ
 
 - [**Varsayılan FRC varlıkları**](https://github.com/Mechanical-Advantage/AdvantageScopeAssets/releases/download/bundles-v1/AllAssetsDefaultFRC.zip): FRC sahaları, FRC örnek robotları ve tüm joystick düzenleri.
 - [**Varsayılan FTC varlıkları**](https://github.com/Mechanical-Advantage/AdvantageScopeAssets/releases/download/bundles-v1/AllAssetsDefaultFTC.zip): FTC sahaları, FTC örnek robotları ve tüm joystick düzenleri.
-- [**FRC 6328 varlıkları**](https://github.com/Mechanical-Advantage/AdvantageScopeAssets/releases/download/bundles-v1/AllAssetsFRC6328.zip): AdvantageScope'un [Takım 6328 dağıtımına](/overview/installation#team-6328) özel varlıklar.
+- [**Team 6328 varlıkları**](https://github.com/Mechanical-Advantage/AdvantageScopeAssets/releases/download/bundles-v1/AllAssetsFRC6328.zip): AdvantageScope'un [Takım 6328 dağıtımına](/overview/installation#team-6328) özel varlıklar.
 
 :::
 
 :::tip
-FIRST Driver Station'da AdvantageScope Lite'ı kullanmak için kurulum yapmanız gerekmez. Canlı bağlanmak veya log dosyalarını incelemek için http://localhost:6768/ascope adresine gidin. Harici Driver Station log dosyalarını pencereye sürükleyip bırakarak da açabilirsiniz. DS entegrasyonu ve varsayılan sekmeler hakkında ayrıntılar için [FIRST Driver Station](/more-features/driver-station) sayfasına bakın.
+_FIRST_ Driver Station'da AdvantageScope Lite'ı kullanmak için kurulum yapmanız gerekmez. Canlı bağlanmak veya log dosyalarını incelemek için http://localhost:6768/ascope adresine gidin. Harici Driver Station log dosyalarını pencereye sürükleyip bırakarak da açabilirsiniz. DS entegrasyonu ve varsayılan sekmeler hakkında ayrıntılar için [_FIRST_ Driver Station](/more-features/driver-station) sayfasına bakın.
 :::

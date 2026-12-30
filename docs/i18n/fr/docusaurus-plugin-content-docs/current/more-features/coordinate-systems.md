@@ -10,10 +10,6 @@ AdvantageScope prend en charge plusieurs systèmes de coordonnées courants dans
 
 Par défaut, le système de coordonnées s'adapte automatiquement à l'image ou au modèle de terrain sélectionné. Si vous souhaitez imposer un même système de coordonnées sur tous les terrains, ouvrez les préférences via `App` > `Afficher les préférences...` (Windows/Linux) ou `AdvantageScope` > `Paramètres...` (macOS) et modifiez l'option « Système de coordonnées ».
 
-:::tip
-Toutes les options de système de coordonnées sont compatibles aussi bien avec les terrains FRC que FTC.
-:::
-
 ## Centre/rouge (Systemcore) {#center-red}
 
 L'origine est placée au centre du terrain, avec l'axe +X dirigé à l'opposé du mur de l'alliance rouge, comme illustré ci-dessous. **C'est le système de coordonnées par défaut pour les terrains FRC à partir de 2027 et les terrains FTC à partir de la saison 2027-2028.**

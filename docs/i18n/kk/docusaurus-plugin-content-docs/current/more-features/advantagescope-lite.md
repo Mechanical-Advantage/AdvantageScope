@@ -4,7 +4,7 @@ sidebar_position: 2
 
 # 💡 AdvantageScope Lite {#advantagescope-lite}
 
-AdvantageScope Lite — FIRST Driver Station бағдарламасынан және Systemcore веб-интерфейсінен қолжетімді AdvantageScope қолданбасының браузерлік нұсқасы. AdvantageScope жұмыс үстелі қолданбасының негізгі мүмкіндіктерінің көбі AdvantageScope Lite нұсқасында да бар. Дегенмен үйлесімділік шектеулеріне байланысты кейбір мүмкіндіктер (соның ішінде жекелеген қойынды түрлері, журнал пішімдері және олармен байланысты функциялар) қамтылмаған.
+AdvantageScope Lite — *FIRST*® Driver Station бағдарламасынан және Systemcore веб-интерфейсінен қолжетімді AdvantageScope қолданбасының браузерлік нұсқасы. AdvantageScope жұмыс үстелі қолданбасының негізгі мүмкіндіктерінің көбі AdvantageScope Lite нұсқасында да бар. Дегенмен үйлесімділік шектеулеріне байланысты кейбір мүмкіндіктер (соның ішінде жекелеген қойынды түрлері, журнал пішімдері және олармен байланысты функциялар) қамтылмаған.
 
 <iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/lHsak9Mmx2M" title="AdvantageScope Lite Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
@@ -21,10 +21,10 @@ Systemcore жүйесіне арналған AdvantageScope Lite нұсқасы�
 
 - [**Әдепкі FRC активтері**](https://github.com/Mechanical-Advantage/AdvantageScopeAssets/releases/download/bundles-v1/AllAssetsDefaultFRC.zip): FRC алаңдары, FRC мысал роботтары және барлық джойстик орналасулары.
 - [**Әдепкі FTC активтері**](https://github.com/Mechanical-Advantage/AdvantageScopeAssets/releases/download/bundles-v1/AllAssetsDefaultFTC.zip): FTC алаңдары, FTC мысал роботтары және барлық джойстик орналасулары.
-- [**FRC 6328 активтері**](https://github.com/Mechanical-Advantage/AdvantageScopeAssets/releases/download/bundles-v1/AllAssetsFRC6328.zip): AdvantageScope бағдарламасының [6328 командасының дистрибуциясына](/overview/installation#6328-downloads) ғана тән активтер.
+- [**Team 6328 активтері**](https://github.com/Mechanical-Advantage/AdvantageScopeAssets/releases/download/bundles-v1/AllAssetsFRC6328.zip): AdvantageScope бағдарламасының [6328 командасының дистрибуциясына](/overview/installation#6328-downloads) ғана тән активтер.
 
 :::
 
 :::tip
-FIRST Driver Station қолданбасында AdvantageScope Lite нұсқасын пайдалану үшін бөлек орнату қажет емес. Тікелей қосылу немесе журнал файлдарын қарау үшін http://localhost:6768/ascope мекенжайына өтіңіз. Сондай-ақ сыртқы Driver Station журнал файлдарын терезеге сүйреп апарып ашуға болады. DS интеграциясы мен әдепкі қойындылар туралы толығырақ [FIRST Driver Station](/more-features/driver-station) бетінен қараңыз.
+_FIRST_ Driver Station қолданбасында AdvantageScope Lite нұсқасын пайдалану үшін бөлек орнату қажет емес. Тікелей қосылу немесе журнал файлдарын қарау үшін http://localhost:6768/ascope мекенжайына өтіңіз. Сондай-ақ сыртқы Driver Station журнал файлдарын терезеге сүйреп апарып ашуға болады. DS интеграциясы мен әдепкі қойындылар туралы толығырақ [_FIRST_ Driver Station](/more-features/driver-station) бетінен қараңыз.
 :::

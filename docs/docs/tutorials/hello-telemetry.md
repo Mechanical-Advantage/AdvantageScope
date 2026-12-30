@@ -15,8 +15,8 @@ In this tutorial, you will learn how to:
 
 :::tip Looking for something else?
 
-- **FTC Teams:** If you are using the existing FIRST Tech Challenge control system, check out the ✴️ [FTC Compatibility](/more-features/ftc-compatibility) guide.
-- **Web Interface:** A browser-based version of AdvantageScope is available directly inside the FIRST Driver Station and Systemcore web interface. See 💡 [AdvantageScope Lite](/more-features/advantagescope-lite) for details.
+- **FTC Teams:** If you are using the existing *FIRST*® Tech Challenge control system, check out the ✴️ [FTC Compatibility](/more-features/ftc-compatibility) guide.
+- **Web Interface:** A browser-based version of AdvantageScope is available directly inside the _FIRST_ Driver Station and Systemcore web interface. See 💡 [AdvantageScope Lite](/more-features/advantagescope-lite) for details.
 - **AdvantageKit:** An advanced logging framework designed for deterministic replay in simulation. See the [documentation](https://docs.advantagekit.org) for details. We recommend starting with WPILib's built-in telemetry API, which is described below.
   :::
 
@@ -168,7 +168,7 @@ After testing or running a match, you can download `.wpilog` files from the robo
 
 Now that you have basic telemetry and logging running, take your visualization to the next level:
 
-- **🤖 [To the Field: Robot Visualization](/tutorials/to-the-field)**: Learn how to visualize 2D/3D robot positions, trajectories, and mechanisms on FRC & FTC field models.
+- **🤖 [To the Field: Robot Visualization](/tutorials/to-the-field)**: Learn how to visualize 2D/3D robot positions, trajectories, and mechanisms on _FIRST_ field models.
 - **[Overview](/category/overview)**: A comprehensive guide on managing files, navigation shortcuts, and live streaming options.
 - **[Unit Support](/tab-reference/line-graph/units)**: How to integrate unit metadata into your logs for more precise visualization.
 - **💬 [Console](/tab-reference/console)**: Visualize text logs saved by WPILib's `DataLogManager`.

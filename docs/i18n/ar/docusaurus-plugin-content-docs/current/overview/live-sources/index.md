@@ -7,10 +7,10 @@
 - **تشخيصات Systemcore:** يتصل هذا الوضع بخادم NetworkTables المدمج الذي يستخدمه نظام التشغيل Systemcore، والذي يتضمن بيانات تشخيصية مثل حالة الروبوت وإدخال/إخراج الأجهزة.
 - **تشخيصات Phoenix:** يستخدم هذا الوضع HTTP للاتصال بـ [خادم تشخيصات](https://pro.docs.ctr-electronics.com/en/latest/docs/troubleshooting/running-diagnostics.html) Phoenix، مما يتيح بث البيانات من أجهزة CTRE CAN باستخدام [Phoenix 6](https://pro.docs.ctr-electronics.com/en/latest/). يشبه ذلك [ميزة الرسم البياني](https://pro.docs.ctr-electronics.com/en/latest/docs/tuner/plotting.html) في Phoenix Tuner. راجع [هذه الصفحة](/overview/live-sources/phoenix-diagnostics) لمزيد من المعلومات.
 - **خادم RLOG:** يدعم AdvantageKit هذا البروتوكول كبديل لـ NetworkTables، ويبدأ الاتصال على المنفذ 5800 افتراضيًا.
-- **FTC Dashboard:** يتكامل هذا الوضع مع روبوتات FTC التي تنشر البيانات إلى [FTC Dashboard](https://acmerobotics.github.io/ftc-dashboard).
+- **FTC Dashboard:** يتكامل هذا الوضع مع روبوتات *FIRST*® Tech Challenge التي تنشر البيانات إلى [FTC Dashboard](https://acmerobotics.github.io/ftc-dashboard).
 
 :::info
-يمكن لـ AdvantageScope الاتصال بـ FIRST Driver Station لعرض البيانات التشخيصية عند التشغيل على نفس الجهاز مع تطبيق DS. لا يلزم أي تكوين (راجع التعليمات أدناه).
+يمكن لـ AdvantageScope الاتصال بـ _FIRST_ Driver Station لعرض البيانات التشخيصية عند التشغيل على نفس الجهاز مع تطبيق DS. لا يلزم أي تكوين (راجع التعليمات أدناه).
 :::
 
 ## بدء الاتصال {#starting-the-connection}

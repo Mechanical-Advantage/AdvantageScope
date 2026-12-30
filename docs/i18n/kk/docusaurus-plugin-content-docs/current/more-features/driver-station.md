@@ -1,18 +1,19 @@
 ---
 sidebar_position: 3
+sidebar_label: "🎮 FIRST Driver Station"
 ---
 
-# 🎮 FIRST Driver Station {#first-driver-station}
+# 🎮 _FIRST_ Driver Station {#first-driver-station}
 
-AdvantageScope қолданбасы матчты тікелей бақылауды және матчтан кейінгі журналды талдауды жеңілдету үшін [FIRST Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) бағдарламасымен тығыз интеграцияланады. Оны FIRST Driver Station ішінде тікелей ([AdvantageScope Lite](/more-features/advantagescope-lite) арқылы) немесе AdvantageScope жұмыс үстелі қолданбасы арқылы пайдалануға болады.
+AdvantageScope қолданбасы матчты тікелей бақылауды және матчтан кейінгі журналды талдауды жеңілдету үшін [*FIRST*® Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) бағдарламасымен тығыз интеграцияланады. Оны _FIRST_ Driver Station ішінде тікелей ([AdvantageScope Lite](/more-features/advantagescope-lite) арқылы) немесе AdvantageScope жұмыс үстелі қолданбасы арқылы пайдалануға болады.
 
 ## Driver Station бағдарламасынан AdvantageScope қолданбасын ашу {#accessing-from-ds}
 
-[AdvantageScope Lite](/more-features/advantagescope-lite) нұсқасы FIRST Driver Station құрамына кіреді және бөлек орнатуды қажет етпейді. Оны ашу үшін FIRST Driver Station ішіндегі ⚙️ белгішесін басып, **Open Log Viewer in Browser** тармағын таңдаңыз немесе тікелей `http://localhost:6768/ascope` мекенжайына өтіңіз.
+[AdvantageScope Lite](/more-features/advantagescope-lite) нұсқасы _FIRST_ Driver Station құрамына кіреді және бөлек орнатуды қажет етпейді. Оны ашу үшін _FIRST_ Driver Station ішіндегі ⚙️ белгішесін басып, **Open Log Viewer in Browser** тармағын таңдаңыз немесе тікелей `http://localhost:6768/ascope` мекенжайына өтіңіз.
 
 <img src="/img/tutorials/taking-control-1.webp" alt="FIRST Driver Station бағдарламасынан AdvantageScope Lite ашу" />
 
-FIRST Driver Station ішінен іске қосқан кезде:
+_FIRST_ Driver Station ішінен іске қосқан кезде:
 
 - AdvantageScope автоматты түрде Driver Station бағдарламасына тікелей қосылады және [әдепкі Driver Station орналасуымен](#default-layout) ашылады.
 - Сақталған Driver Station `.wpilog` файлдарын `Файл` > `Журнал(дар)ды ашу...` арқылы ашуға, ал сыртқы Driver Station журнал файлдарын терезеге сүйреп апарып ашуға болады.
@@ -23,14 +24,14 @@ FIRST Driver Station ішінен іске қосқан кезде:
 
 AdvantageScope жұмыс үстелі қолданбасы тікелей Driver Station деректерін де, сақталған Driver Station журналдарын да толық қолдайды:
 
-- FIRST Driver Station бағдарламасымен бір компьютерде жұмыс істегенде, ешқандай баптаусыз тікелей DS диагностикасын алу үшін `Файл` > `Driver Station қолданбасына қосылу` тармағын басыңыз (немесе macOS жүйесінде `Ctrl+Option+Shift+K`, Windows/Linux жүйесінде `Ctrl+Alt+Shift+K` пернелер тіркесімін басыңыз).
-- FIRST Driver Station жазған `.wpilog` файлын ашқан кезде, қолданба оны әдепкі Driver Station орналасуы бар бөлек терезеде ашуды (немесе бар DS орналасуы бар терезені пайдалануды) автоматты түрде ұсынады.
+- _FIRST_ Driver Station бағдарламасымен бір компьютерде жұмыс істегенде, ешқандай баптаусыз тікелей DS диагностикасын алу үшін `Файл` > `Driver Station қолданбасына қосылу` тармағын басыңыз (немесе macOS жүйесінде `Ctrl+Option+Shift+K`, Windows/Linux жүйесінде `Ctrl+Alt+Shift+K` пернелер тіркесімін басыңыз).
+- _FIRST_ Driver Station жазған `.wpilog` файлын ашқан кезде, қолданба оны әдепкі Driver Station орналасуы бар бөлек терезеде ашуды (немесе бар DS орналасуы бар терезені пайдалануды) автоматты түрде ұсынады.
 - Кез келген жұмыс үстелі терезесін `Файл` > `DS орналасуына қалпына келтіру` арқылы Driver Station орналасуына қолмен ауыстыруға болады.
 - Driver Station журналдарын `Файл` > `Жаңа журнал(дар)ды қосу...` арқылы уақыт белгілерін автоматты түрде теңестіре отырып, роботтың `.wpilog` файлдарымен біріктіруге болады; бұл робот телеметриясын желі көрсеткіштерімен, батарея кернеуімен немесе FMS оқиғаларымен тікелей салыстыруға мүмкіндік береді. Қадамдық нұсқаулық үшін 🕹️ [Басқаруды қолға алу](/tutorials/taking-control) сабағын қараңыз.
 
 ## Әдепкі Driver Station орналасуы {#default-layout}
 
-Кірістірілген Driver Station орналасуы FIRST Driver Station жазатын өрістерге бейімделген алдын ала бапталған қойындылардан тұрады. Әр қойынды кең таралған сигналдар үшін оқуға ыңғайлы лақап атауларды пайдаланады.
+Кірістірілген Driver Station орналасуы _FIRST_ Driver Station жазатын өрістерге бейімделген алдын ала бапталған қойындылардан тұрады. Әр қойынды кең таралған сигналдар үшін оқуға ыңғайлы лақап атауларды пайдаланады.
 
 :::tip
 Бірнеше қойындыда бастапқы көріністі таза ұстау үшін **әдепкі бойынша жасырылған** қосымша диагностикалық өрістер бар. Оларды көрсету үшін дереккөздер тізіміндегі кез келген жасырын өрістің жанындағы көз белгішесін басыңыз.

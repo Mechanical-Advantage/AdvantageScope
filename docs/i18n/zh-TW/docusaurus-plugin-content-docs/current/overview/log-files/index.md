@@ -2,12 +2,12 @@
 
 ## 支援的格式 {#supported-formats}
 
-- **WPILOG (.wpilog)** - 由 WPILib 的[內建資料記錄](https://docs.wpilib.org/en/stable/docs/software/telemetry/datalog.html)、AdvantageKit 與 FIRST Driver Station 產生。若想了解如何從多個來源（包含廠商日誌檔案）擷取資料，請參閱[通用日誌記錄](/more-features/universal-logging)頁面。
+- **WPILOG (.wpilog)** - 由 WPILib 的[內建資料記錄](https://docs.wpilib.org/en/stable/docs/software/telemetry/datalog.html)、AdvantageKit 與 *FIRST*® Driver Station 產生。若想了解如何從多個來源（包含廠商日誌檔案）擷取資料，請參閱[通用日誌記錄](/more-features/universal-logging)頁面。
 - **Hoot (.hoot)** - 由 CTRE 的 Phoenix 6 [訊號記錄器](https://pro.docs.ctr-electronics.com/en/latest/docs/api-reference/api-usage/signal-logging.html)產生。
 - **REVLOG (.revlog)** - 由 REV Robotics 的 [`StatusLogger`](https://codedocs.revrobotics.com/java/com/revrobotics/util/statuslogger) 產生。
-- **Road Runner (.log)** - 由用於 FTC 的 [Road Runner](https://github.com/acmerobotics/road-runner) 函式庫產生。
+- **Road Runner (.log)** - 由用於 _FIRST_ Tech Challenge 的 [Road Runner](https://github.com/acmerobotics/road-runner) 函式庫產生。
 - **CSV (.csv)** - 逗號分隔值，符合 AdvantageScope 在「CSV（表格）」或「CSV（清單）」模式下[匯出](/overview/log-files/export)的格式。詳細資訊請參閱[此處](#csv-formatting)。
-- **NI 駕駛站日誌 (.dslog 與 .dsevents)** - 舊版格式，由 NI 的 [FRC Driver Station](https://docs.wpilib.org/en/stable/docs/software/driverstation/driver-station.html) (2010-2026) 產生。開啟任一種日誌時，AdvantageScope 會自動搜尋並配對另一份檔案。
+- **NI 駕駛站日誌 (.dslog 與 .dsevents)** - 舊版格式，由 NI 的 [FRC Driver Station](https://docs.wpilib.org/en/2026/docs/software/driverstation/driver-station.html) (2010-2026) 產生。開啟任一種日誌時，AdvantageScope 會自動搜尋並配對另一份檔案。
 - **RLOG (.rlog)** - 舊版格式，由 AdvantageKit 2022 產生。
 
 :::info
@@ -38,9 +38,9 @@ _上圖所示為英文介面。_
 
 ## 駕駛站佈局 {#driver-station-layout}
 
-AdvantageScope 內建專為檢視 FIRST 駕駛站 (FIRST Driver Station) 日誌與即時資料所設計的佈局，預先設定了概覽指標、主控台輸出、電源、通訊、系統資源、CAN 匯流排使用率、搖桿與統計資料等分頁。各分頁的完整說明請參閱 [FIRST 駕駛站](/more-features/driver-station) 頁面。
+AdvantageScope 內建專為檢視 _FIRST_ 駕駛站 (_FIRST_ Driver Station) 日誌與即時資料所設計的佈局，預先設定了概覽指標、主控台輸出、電源、通訊、系統資源、CAN 匯流排使用率、搖桿與統計資料等分頁。各分頁的完整說明請參閱 [_FIRST_ 駕駛站](/more-features/driver-station) 頁面。
 
-在桌面版開啟由 FIRST 駕駛站產生的 WPILOG 檔案時，AdvantageScope 會詢問是否要使用駕駛站佈局在獨立視窗中開啟該日誌。你也可以點擊 `檔案` > `重設為 DS 佈局`，手動將任何視窗切換為此佈局。在 FIRST 駕駛站內建的 [AdvantageScope Lite](/more-features/advantagescope-lite) 中，預設即採用此佈局（點擊 `分頁` > `重設為預設佈局` 即可還原）。
+在桌面版開啟由 _FIRST_ 駕駛站產生的 WPILOG 檔案時，AdvantageScope 會詢問是否要使用駕駛站佈局在獨立視窗中開啟該日誌。你也可以點擊 `檔案` > `重設為 DS 佈局`，手動將任何視窗切換為此佈局。在 _FIRST_ 駕駛站內建的 [AdvantageScope Lite](/more-features/advantagescope-lite) 中，預設即採用此佈局（點擊 `分頁` > `重設為預設佈局` 即可還原）。
 
 ## 從機器人下載 {#downloading-from-the-robot}
 
@@ -78,6 +78,6 @@ CSV 欄位名稱必須為「Timestamp, Key, Value」或「Timestamp, (Key), (Key
 
 ## 駕駛站佈局 {#driver-station-layout}
 
-AdvantageScope 內建專為檢視 FIRST Driver Station 日誌與即時資料而設計的佈局，預先配置了主控台輸出、通訊指標、電池電壓、CPU 使用率與搖桿輸入等分頁。
+AdvantageScope 內建專為檢視 _FIRST_ Driver Station 日誌與即時資料而設計的佈局，預先配置了主控台輸出、通訊指標、電池電壓、CPU 使用率與搖桿輸入等分頁。
 
-在桌面版開啟由 FIRST Driver Station 產生的 WPILOG 檔案時，AdvantageScope 會提示是否要使用駕駛站佈局在獨立視窗中開啟該日誌。你也可以隨時點擊 `檔案` > `重設為 DS 佈局`，手動將任何視窗切換為此佈局。在適用於 FIRST Driver Station 的 [AdvantageScope Lite](/more-features/advantagescope-lite) 中，預設即使用此佈局（可透過點擊 `分頁` > `重設為預設佈局` 來還原）。
+在桌面版開啟由 _FIRST_ Driver Station 產生的 WPILOG 檔案時，AdvantageScope 會提示是否要使用駕駛站佈局在獨立視窗中開啟該日誌。你也可以隨時點擊 `檔案` > `重設為 DS 佈局`，手動將任何視窗切換為此佈局。在適用於 _FIRST_ Driver Station 的 [AdvantageScope Lite](/more-features/advantagescope-lite) 中，預設即使用此佈局（可透過點擊 `分頁` > `重設為預設佈局` 來還原）。

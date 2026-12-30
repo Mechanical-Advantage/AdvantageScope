@@ -125,9 +125,9 @@ Klasörde “image.png” adında bir görsel bulunmalıdır. Yapılandırma dos
 ```
 
 :::info
-Düğmeler, joystickler ve eksen değerleri hem [SDL](https://www.libsdl.org) bağlamalarını (mevcut FIRST Driver Station'ın kullandığı) hem de NI bağlamalarını (eski NI FRC Driver Station'ın kullandığı) destekler. Her bileşen için en az bir bağlama seti tanımlanmalıdır.
+Düğmeler, joystickler ve eksen değerleri hem [SDL](https://www.libsdl.org) bağlamalarını (mevcut *FIRST*® Driver Station'ın kullandığı) hem de NI bağlamalarını (eski NI FRC Driver Station'ın kullandığı) destekler. Her bileşen için en az bir bağlama seti tanımlanmalıdır.
 
-NI bağlamaları için AdvantageScope, ön eksiz eski yapılandırma anahtarlarıyla (örneğin `sourceIndex`) geriye dönük uyumludur. **Tüm yeni joystickler, mevcut FIRST Driver Station ile uyumlu olması için açık SDL bağlamalarını (örneğin `sdlSourceIndex`) kullanmalıdır.**
+NI bağlamaları için AdvantageScope, ön eksiz eski yapılandırma anahtarlarıyla (örneğin `sourceIndex`) geriye dönük uyumludur. **Tüm yeni joystickler, mevcut _FIRST_ Driver Station ile uyumlu olması için açık SDL bağlamalarını (örneğin `sdlSourceIndex`) kullanmalıdır.**
 :::
 
 ### Tek düğme / POV değeri {#single-button-pov-value}

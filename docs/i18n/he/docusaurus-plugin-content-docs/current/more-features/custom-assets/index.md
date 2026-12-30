@@ -125,9 +125,9 @@ AdvantageScope מגיעה עם מאגר ברירת מחדל של תמונות מ
 ```
 
 :::info
-לחצנים, ג'ויסטיקים וצירים תומכים הן במיפויי [SDL](https://www.libsdl.org) (שבהם משתמשת ה-FIRST Driver Station הנוכחית) והן במיפויי NI (שבהם השתמשה ה-NI FRC Driver Station הישנה). יש לספק לפחות סט מיפויים אחד לכל רכיב.
+לחצנים, ג'ויסטיקים וצירים תומכים הן במיפויי [SDL](https://www.libsdl.org) (שבהם משתמשת ה-*FIRST*® Driver Station הנוכחית) והן במיפויי NI (שבהם השתמשה ה-NI FRC Driver Station הישנה). יש לספק לפחות סט מיפויים אחד לכל רכיב.
 
-עבור מיפויי NI, AdvantageScope שומרת על תאימות לאחור עם מפתחות התצורה הישנים ללא קידומת (כמו `sourceIndex`). **בכל ג'ויסטיק חדש יש להשתמש במיפויי SDL מפורשים (כמו `sdlSourceIndex`) כדי להבטיח תאימות ל-FIRST Driver Station הנוכחית.**
+עבור מיפויי NI, AdvantageScope שומרת על תאימות לאחור עם מפתחות התצורה הישנים ללא קידומת (כמו `sourceIndex`). **בכל ג'ויסטיק חדש יש להשתמש במיפויי SDL מפורשים (כמו `sdlSourceIndex`) כדי להבטיח תאימות ל-_FIRST_ Driver Station הנוכחית.**
 :::
 
 ### לחצן יחיד / ערך POV {#single-button-pov-value}

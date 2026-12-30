@@ -4,7 +4,7 @@ sidebar_position: 3
 
 # 🕹️ تولي التحكم: DS وأذرع التحكم
 
-يعد فهم مدخلات السائق وصحة الاتصال أمرًا بالغ الأهمية عند تصحيح المشكلات على الملعب. يوفر AdvantageScope تكاملًا سلسًا مع [FIRST Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation)، مما يتيح لك مراقبة التشخيصات المباشرة وفحص سجلات محطة السائق وعرض مدخلات وحدات التحكم.
+يعد فهم مدخلات السائق وصحة الاتصال أمرًا بالغ الأهمية عند تصحيح المشكلات على الملعب. يوفر AdvantageScope تكاملًا سلسًا مع [*FIRST*® Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation)، مما يتيح لك مراقبة التشخيصات المباشرة وفحص سجلات محطة السائق وعرض مدخلات وحدات التحكم.
 
 في هذا الدرس التعليمي، ستتعلم كيفية:
 
@@ -14,9 +14,9 @@ sidebar_position: 3
 - عرض مخرجات وحدة التحكم ورسائل الخطأ في علامة تبويب **💬 وحدة التحكم**.
 - عرض مدخلات أذرع التحكم وتخطيطات وحدات التحكم في علامة تبويب **🎮 أذرع التحكم**.
 
-## 1. الوصول إلى AdvantageScope من FIRST Driver Station
+## 1. الوصول إلى AdvantageScope من _FIRST_ Driver Station
 
-💡 [AdvantageScope Lite](/more-features/advantagescope-lite) مدمج مباشرة في FIRST Driver Station. يمكن الوصول إليه بالنقر على أيقونة ⚙️ ثم «Open Log Viewer in Browser».
+💡 [AdvantageScope Lite](/more-features/advantagescope-lite) مدمج مباشرة في _FIRST_ Driver Station. يمكن الوصول إليه بالنقر على أيقونة ⚙️ ثم «Open Log Viewer in Browser».
 
 <img src="/img/tutorials/taking-control-1.webp" alt="زر «Open Log Viewer In Browser» في FIRST Driver Station" />
 
@@ -24,9 +24,9 @@ _تظهر في الصورة أعلاه الواجهة باللغة الإنجل�
 
 ## 2. الاتصال بمحطة السائق مباشرة
 
-عند التشغيل على الكمبيوتر المحمول نفسه الذي يعمل عليه FIRST Driver Station، يمكن لتطبيق AdvantageScope لسطح المكتب أيضًا بث القياس عن بُعد والتشخيصات المباشرة حول حالة محطة السائق:
+عند التشغيل على الكمبيوتر المحمول نفسه الذي يعمل عليه _FIRST_ Driver Station، يمكن لتطبيق AdvantageScope لسطح المكتب أيضًا بث القياس عن بُعد والتشخيصات المباشرة حول حالة محطة السائق:
 
-1. شغّل كلًا من FIRST Driver Station وAdvantageScope.
+1. شغّل كلًا من _FIRST_ Driver Station وAdvantageScope.
 2. في القائمة العلوية، حدد `ملف` > `الاتصال بمحطة السائق`.
 3. سيتصل AdvantageScope بخدمة محطة السائق المحلية لبث حالة المباراة وجهد البطارية وحالات أذرع التحكم وغيرها في الوقت الفعلي.
 4. افتح علامة تبويب 📉 [رسم بياني خطي](/tab-reference/line-graph) أو 🔢 [جدول](/tab-reference/table) لعرض تشخيصات DS المباشرة.

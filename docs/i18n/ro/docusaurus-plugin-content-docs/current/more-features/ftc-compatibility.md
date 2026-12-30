@@ -4,7 +4,7 @@ sidebar_position: 1
 
 # ✴️ Compatibilitate FTC {#ftc-compatibility}
 
-AdvantageScope include funcționalități care oferă o experiență fluidă pe sistemul de control actual FIRST Tech Challenge, pregătind în același timp tranziția către [Systemcore](https://community.firstinspires.org/march-updates-on-the-future-robot-controller) în sezoanele viitoare. Toate funcționalitățile AdvantageScope vor fi suportate oficial în FTC după trecerea la Systemcore, începând cu sezonul 2027-2028.
+AdvantageScope include funcționalități care oferă o experiență fluidă pe sistemul de control actual *FIRST*® Tech Challenge, pregătind în același timp tranziția către [Systemcore](https://community.firstinspires.org/march-updates-on-the-future-robot-controller) în sezoanele viitoare. Toate funcționalitățile AdvantageScope vor fi suportate oficial în FTC după trecerea la Systemcore, începând cu sezonul 2027-2028.
 
 ## Terenuri și roboți {#fields-and-robots}
 
@@ -43,4 +43,4 @@ Respectă regula R704 la competiții. Serviciile de telemetrie terțe, precum FT
 
 Este disponibilă o distribuție neoficială a [AdvantageScope Lite](/more-features/advantagescope-lite) optimizată pentru FTC: [**AdvantageScope Lite for REV Control System**](https://github.com/j5155/AdvantageScope-Lite-FTC). Această distribuție este neoficială și nu este susținută de dezvoltatorii AdvantageScope.
 
-În timp ce versiunea standard [AdvantageScope Lite](/more-features/advantagescope-lite) este o aplicație web creată pentru Systemcore și FIRST Driver Station, distribuția neoficială pentru FTC este modificată special ca să ruleze direct pe sistemul de control FTC actual. Aceasta suportă nativ vizualizarea datelor live prin protocolul FTC Dashboard, fără să ai nevoie de alt software.
+În timp ce versiunea standard [AdvantageScope Lite](/more-features/advantagescope-lite) este o aplicație web creată pentru Systemcore și _FIRST_ Driver Station, distribuția neoficială pentru FTC este modificată special ca să ruleze direct pe sistemul de control FTC actual. Aceasta suportă nativ vizualizarea datelor live prin protocolul FTC Dashboard, fără să ai nevoie de alt software.

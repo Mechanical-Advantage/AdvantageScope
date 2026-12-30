@@ -10,10 +10,6 @@ AdvantageScope ondersteunt verschillende veelgebruikte coördinatenstelsels op d
 
 Standaard kiest AdvantageScope automatisch het coördinatenstelsel dat bij de gekozen veldafbeelding of het gekozen veldmodel past. Wil je op alle velden hetzelfde vaste coördinatenstelsel gebruiken? Open dan de voorkeuren via `App` > `Voorkeuren tonen...` (Windows/Linux) of `AdvantageScope` > `Instellingen...` (macOS) en wijzig de optie "Coördinatenstelsel".
 
-:::tip
-Alle coördinatenstelsels werken op zowel FRC- als FTC-velden.
-:::
-
 ## Midden/rood (Systemcore) {#center-red}
 
 De oorsprong ligt in het midden van het veld en de +X-as wijst van de rode alliantiemuur af, zoals je hieronder ziet. **Dit is het standaardcoördinatenstelsel voor FRC-velden vanaf 2027 en FTC-velden vanaf 2027-2028.**

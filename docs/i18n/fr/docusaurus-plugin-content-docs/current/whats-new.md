@@ -27,15 +27,15 @@ AdvantageScope 2027 est conçu pour fonctionner de manière fluide avec le nouve
 
 ## 💡 AdvantageScope Lite {#advantagescope-lite}
 
-[AdvantageScope Lite](/more-features/advantagescope-lite) apporte les outils de visualisation et d'analyse d'AdvantageScope directement dans votre navigateur web. Il est accessible depuis l'interface web de Systemcore ainsi que dans la FIRST Driver Station, **sans aucune installation requise**.
+[AdvantageScope Lite](/more-features/advantagescope-lite) apporte les outils de visualisation et d'analyse d'AdvantageScope directement dans votre navigateur web. Il est accessible depuis l'interface web de Systemcore ainsi que dans la *FIRST*® Driver Station, **sans aucune installation requise**.
 
 <iframe width="100%" style={{"aspect-ratio": "16 / 9"}} src="https://www.youtube-nocookie.com/embed/lHsak9Mmx2M" title="Démonstration d'AdvantageScope Lite" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
-## 🎮 FIRST Driver Station {#first-driver-station}
+## 🎮 _FIRST_ Driver Station {#first-driver-station}
 
-AdvantageScope s'intègre étroitement avec la nouvelle [FIRST Driver Station](https://docs.wpilib.org/fr/stable/docs/software/firstdriverstation) pour simplifier les diagnostics de match :
+AdvantageScope s'intègre étroitement avec la nouvelle [_FIRST_ Driver Station](https://docs.wpilib.org/fr/stable/docs/software/firstdriverstation) pour simplifier les diagnostics de match :
 
-- [AdvantageScope Lite](/more-features/advantagescope-lite) est accessible directement depuis le menu des paramètres de la FIRST Driver Station pour analyser les fichiers WPILOG produits par la DS.
+- [AdvantageScope Lite](/more-features/advantagescope-lite) est accessible directement depuis le menu des paramètres de la _FIRST_ Driver Station pour analyser les fichiers WPILOG produits par la DS.
 - Utilisez l'application de bureau pour diffuser en temps réel l'état du match, les métriques de communication, la tension de la batterie et les entrées des manettes depuis une console de pilotage locale sans aucune configuration.
 - L'ouverture d'un fichier `.wpilog` de la console de pilotage sur ordinateur vous propose d'ouvrir une fenêtre dédiée préconfigurée avec des onglets pour la sortie console, les métriques de communication, l'alimentation, l'utilisation du processeur et les manettes ([documentation](/overview/log-files#driver-station-layout)). Cette disposition est également utilisée par défaut dans AdvantageScope Lite pour la Driver Station.
 - Consultez les journaux de console de la Driver Station dans l'onglet 💬 [Console](/tab-reference/console) avec mise en évidence automatique des avertissements/erreurs et prise en charge complète des [séquences d'échappement ANSI](/tab-reference/console#ansi-formatting) (couleurs et styles de texte).
@@ -59,7 +59,7 @@ Les traductions sont un travail en cours réalisé avec l'aide de l'intelligence
 La documentation a été enrichie avec une nouvelle [série de tutoriels](/category/tutorials) en trois parties conçue pour aider les équipes à démarrer avec WPILib 2027 et AdvantageScope :
 
 1. **👋 [Bonjour, télémétrie!](/tutorials/hello-telemetry) :** Configurer `DataLogManager` et l'API `Telemetry`, se connecter en direct et analyser les données avec des graphiques linéaires, des tableaux et des statistiques.
-2. **🤖 [Sur le terrain : visualisation du robot](/tutorials/to-the-field) :** Publier des poses 2D/3D, des trajectoires et des objets `Mechanism2d` sur des terrains FRC et FTC.
+2. **🤖 [Sur le terrain : visualisation du robot](/tutorials/to-the-field) :** Publier des poses 2D/3D, des trajectoires et des objets `Mechanism2d` sur des terrains _FIRST_.
 3. **🕹️ [Prendre le contrôle : DS et manettes](/tutorials/taking-control) :** Diffuser les diagnostics en direct de la console de pilotage, synchroniser les journaux du robot et de la DS, afficher la sortie console et visualiser les entrées des manettes.
 
 Les exemples de code dans toute la documentation ont également été mis à jour pour couvrir l'API `Telemetry` de WPILib dans plusieurs langages.

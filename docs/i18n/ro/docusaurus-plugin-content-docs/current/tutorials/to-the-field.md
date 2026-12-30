@@ -4,7 +4,7 @@ sidebar_position: 2
 
 # 🤖 Pe teren: vizualizarea robotului
 
-Acum că ai telemetria de bază funcțională, este timpul să îți vizualizezi robotul! AdvantageScope oferă vizualizatoare puternice de teren 2D și 3D care aduc la viață odometria, estimările de viziune, traiectoriile și mecanismele articulate pe modele de teren FRC și FTC.
+Acum că ai telemetria de bază funcțională, este timpul să îți vizualizezi robotul! AdvantageScope oferă vizualizatoare puternice de teren 2D și 3D care aduc la viață odometria, estimările de viziune, traiectoriile și mecanismele articulate pe modele de teren *FIRST*®.
 
 În acest tutorial vei învăța cum să:
 
@@ -173,7 +173,7 @@ _Mai sus este prezentată interfața în limba engleză._
 
 Acum că poți vizualiza mișcarea și mecanismele robotului în 2D și 3D:
 
-- **🕹️ [Preluarea controlului: DS și joystick-uri](/tutorials/taking-control):** Învață cum să te integrezi cu FIRST Driver Station, să lucrezi cu logurile DS și să vizualizezi intrările de la controllere.
+- **🕹️ [Preluarea controlului: DS și joystick-uri](/tutorials/taking-control):** Învață cum să te integrezi cu _FIRST_ Driver Station, să lucrezi cu logurile DS și să vizualizezi intrările de la controllere.
 - **👀 [Teren 3D](/tab-reference/3d-field):** Un ghid complet al filei Teren 3D, inclusiv vizualizarea pieselor de joc, opțiunile camerei și modurile de randare.
 - **[AdvantageScope XR](/tab-reference/3d-field/advantagescope-xr):** Adu vizualizarea terenului 3D la viață în realitate augmentată pe iPhone și iPad.
 - **🎬 [Video](/tab-reference/video):** Compară vizualizarea terenului alături de filmări reale ale meciurilor.

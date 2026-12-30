@@ -4,7 +4,7 @@ sidebar_position: 2
 
 # 🤖 踏上場地：機器人視覺化
 
-既然基本遙測已經運作起來，現在該來視覺化你的機器人了！AdvantageScope 提供強大的 2D 與 3D 場地檢視器，能在 FRC 與 FTC 場地模型上生動呈現里程計、視覺估計、軌跡與連桿機構。
+既然基本遙測已經運作起來，現在該來視覺化你的機器人了！AdvantageScope 提供強大的 2D 與 3D 場地檢視器，能在 *FIRST*® 場地模型上生動呈現里程計、視覺估計、軌跡與連桿機構。
 
 在這篇教學課程中，你將學會如何：
 
@@ -173,7 +173,7 @@ _上圖所示為英文介面。_
 
 既然你已經能在 2D 與 3D 中視覺化機器人的動作與機構：
 
-- **🕹️ [掌握控制：DS 與搖桿](/tutorials/taking-control)：** 學習如何與 FIRST Driver Station 整合、處理 DS 日誌並視覺化控制器輸入。
+- **🕹️ [掌握控制：DS 與搖桿](/tutorials/taking-control)：** 學習如何與 _FIRST_ Driver Station 整合、處理 DS 日誌並視覺化控制器輸入。
 - **👀 [3D 場地](/tab-reference/3d-field)：** 3D 場地分頁的完整指南，包含遊戲物件視覺化、攝影機選項與渲染模式。
 - **[AdvantageScope XR](/tab-reference/3d-field/advantagescope-xr)：** 在 iPhone 與 iPad 上透過擴增實境生動呈現 3D 場地檢視。
 - **🎬 [影片](/tab-reference/video)：** 將場地視覺化與真實比賽影片並排比較。

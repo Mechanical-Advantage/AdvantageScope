@@ -7,10 +7,10 @@ AdvantageScope қолданбасындағы барлық визуализац�
 - **Systemcore диагностикасы:** Бұл режим Systemcore ОЖ қолданатын кірістірілген NetworkTables серверіне қосылады; онда робот күйі мен құрылғылардың Е/Ш сияқты диагностикалық деректер болады.
 - **Phoenix диагностикасы:** Бұл режим Phoenix [диагностикалық серверіне](https://pro.docs.ctr-electronics.com/en/latest/docs/troubleshooting/running-diagnostics.html) қосылу үшін HTTP пайдаланады, бұл [Phoenix 6](https://pro.docs.ctr-electronics.com/en/latest/) орнатылған CTRE CAN құрылғыларынан деректерді ағынмен алуға мүмкіндік береді. Бұл Phoenix Tuner ішіндегі [график салу мүмкіндігіне](https://pro.docs.ctr-electronics.com/en/latest/docs/tuner/plotting.html) ұқсас. Толығырақ [осы беттен](/overview/live-sources/phoenix-diagnostics) қараңыз.
 - **RLOG сервері:** Бұл хаттаманы AdvantageKit NetworkTables баламасы ретінде қолдайды. Қосылым әдепкі бойынша 5800 портында орнатылады.
-- **FTC Dashboard:** Бұл режим деректерді [FTC Dashboard](https://acmerobotics.github.io/ftc-dashboard) жүйесіне жариялайтын FTC роботтарымен жұмыс істейді.
+- **FTC Dashboard:** Бұл режим деректерді [FTC Dashboard](https://acmerobotics.github.io/ftc-dashboard) жүйесіне жариялайтын *FIRST*® Tech Challenge роботтарымен жұмыс істейді.
 
 :::info
-AdvantageScope DS қолданбасымен бір құрылғыда іске қосылған кезде, диагностикалық деректерді қарау үшін FIRST Driver Station жүйесіне қосыла алады. Ешқандай қосымша баптау қажет емес (төмендегі нұсқауларды қараңыз).
+AdvantageScope DS қолданбасымен бір құрылғыда іске қосылған кезде, диагностикалық деректерді қарау үшін _FIRST_ Driver Station жүйесіне қосыла алады. Ешқандай қосымша баптау қажет емес (төмендегі нұсқауларды қараңыз).
 :::
 
 ## Қосылымды бастау {#starting-the-connection}

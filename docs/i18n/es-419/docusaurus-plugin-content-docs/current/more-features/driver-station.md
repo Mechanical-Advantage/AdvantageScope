@@ -1,18 +1,19 @@
 ---
 sidebar_position: 3
+sidebar_label: "🎮 Driver Station de FIRST"
 ---
 
-# 🎮 Driver Station de FIRST {#first-driver-station}
+# 🎮 Driver Station de _FIRST_ {#first-driver-station}
 
-AdvantageScope se integra estrechamente con la [Driver Station de FIRST](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) para simplificar el monitoreo en vivo de partidos y el análisis posterior de registros. Puedes usarla tanto directamente dentro de la Driver Station de FIRST (mediante [AdvantageScope Lite](/more-features/advantagescope-lite)) como a través de la aplicación de escritorio de AdvantageScope.
+AdvantageScope se integra estrechamente con la [Driver Station de *FIRST*®](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) para simplificar el monitoreo en vivo de partidos y el análisis posterior de registros. Puedes usarla tanto directamente dentro de la Driver Station de _FIRST_ (mediante [AdvantageScope Lite](/more-features/advantagescope-lite)) como a través de la aplicación de escritorio de AdvantageScope.
 
 ## Acceso a AdvantageScope desde la Driver Station {#accessing-from-ds}
 
-[AdvantageScope Lite](/more-features/advantagescope-lite) viene incluido con la Driver Station de FIRST y no requiere ninguna instalación adicional. Para abrirlo, haz clic en el ícono ⚙️ en la Driver Station de FIRST y selecciona **Open Log Viewer in Browser**, o abre directamente `http://localhost:6768/ascope` en tu navegador.
+[AdvantageScope Lite](/more-features/advantagescope-lite) viene incluido con la Driver Station de _FIRST_ y no requiere ninguna instalación adicional. Para abrirlo, haz clic en el ícono ⚙️ en la Driver Station de _FIRST_ y selecciona **Open Log Viewer in Browser**, o abre directamente `http://localhost:6768/ascope` en tu navegador.
 
 <img src="/img/tutorials/taking-control-1.webp" alt="Apertura de AdvantageScope Lite desde la Driver Station de FIRST" />
 
-Al iniciar AdvantageScope desde la Driver Station de FIRST:
+Al iniciar AdvantageScope desde la Driver Station de _FIRST_:
 
 - AdvantageScope se conecta en vivo a la Driver Station automáticamente y se abre con la [disposición predeterminada de la Driver Station](#default-layout).
 - Puedes abrir archivos `.wpilog` guardados de la Driver Station desde `Archivo` > `Abrir registro(s)...`, y también puedes abrir archivos de registro externos de la Driver Station arrastrándolos y soltándolos sobre la ventana.
@@ -23,14 +24,14 @@ Al iniciar AdvantageScope desde la Driver Station de FIRST:
 
 La aplicación de escritorio de AdvantageScope ofrece soporte completo tanto para datos en vivo de la Driver Station como para registros guardados de la Driver Station:
 
-- Si ejecutas AdvantageScope en la misma computadora que la Driver Station de FIRST, haz clic en `Archivo` > `Conectar a la Driver Station` (o presiona `Ctrl+Option+Shift+K` en macOS / `Ctrl+Alt+Shift+K` en Windows/Linux) para recibir diagnósticos de la DS en vivo sin ninguna configuración adicional.
-- Al abrir un archivo `.wpilog` grabado por la Driver Station de FIRST, AdvantageScope te preguntará automáticamente si deseas abrirlo en una ventana dedicada con la disposición predeterminada de la Driver Station (o reutilizará una ventana existente con dicha disposición).
+- Si ejecutas AdvantageScope en la misma computadora que la Driver Station de _FIRST_, haz clic en `Archivo` > `Conectar a la Driver Station` (o presiona `Ctrl+Option+Shift+K` en macOS / `Ctrl+Alt+Shift+K` en Windows/Linux) para recibir diagnósticos de la DS en vivo sin ninguna configuración adicional.
+- Al abrir un archivo `.wpilog` grabado por la Driver Station de _FIRST_, AdvantageScope te preguntará automáticamente si deseas abrirlo en una ventana dedicada con la disposición predeterminada de la Driver Station (o reutilizará una ventana existente con dicha disposición).
 - Puedes cambiar manualmente cualquier ventana de escritorio a la disposición de la Driver Station desde `Archivo` > `Restablecer a la disposición de DS`.
 - Los registros de la Driver Station se pueden combinar con archivos `.wpilog` del robot mediante `Archivo` > `Agregar nuevo(s) registro(s)...` con alineación automática de marcas de tiempo, lo que te permite comparar la telemetría del robot directamente con las métricas de red, el voltaje de la batería o los eventos del FMS. Consulta el tutorial 🕹️ [Tomando el control](/tutorials/taking-control) para ver una guía paso a paso.
 
 ## Disposición predeterminada de la Driver Station {#default-layout}
 
-La disposición integrada de la Driver Station incluye pestañas preconfiguradas adaptadas a los campos registrados por la Driver Station de FIRST. Cada pestaña utiliza alias legibles para las señales más comunes.
+La disposición integrada de la Driver Station incluye pestañas preconfiguradas adaptadas a los campos registrados por la Driver Station de _FIRST_. Cada pestaña utiliza alias legibles para las señales más comunes.
 
 :::tip
 Varias pestañas incluyen campos de diagnóstico adicionales que están **ocultos de forma predeterminada** para mantener limpia la vista inicial. Haz clic en el ícono de ojo junto a cualquier campo oculto en la lista de fuentes para mostrarlo.

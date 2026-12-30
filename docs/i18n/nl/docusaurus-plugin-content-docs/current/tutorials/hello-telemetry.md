@@ -15,8 +15,8 @@ In deze tutorial leer je hoe je:
 
 :::tip Op zoek naar iets anders?
 
-- **FTC-teams:** Als je het huidige FIRST Tech Challenge-besturingssysteem gebruikt, bekijk dan de handleiding ✴️ [FTC-compatibiliteit](/more-features/ftc-compatibility).
-- **Webinterface:** Een browserversie van AdvantageScope is rechtstreeks beschikbaar in het FIRST Driver Station en de Systemcore-webinterface. Zie 💡 [AdvantageScope Lite](/more-features/advantagescope-lite) voor details.
+- **FTC-teams:** Als je het huidige *FIRST*® Tech Challenge-besturingssysteem gebruikt, bekijk dan de handleiding ✴️ [FTC-compatibiliteit](/more-features/ftc-compatibility).
+- **Webinterface:** Een browserversie van AdvantageScope is rechtstreeks beschikbaar in het _FIRST_ Driver Station en de Systemcore-webinterface. Zie 💡 [AdvantageScope Lite](/more-features/advantagescope-lite) voor details.
 - **AdvantageKit:** Een geavanceerd loggingframework ontworpen voor deterministische replay in simulatie. Raadpleeg de [documentatie](https://docs.advantagekit.org) voor details. We raden aan te beginnen met de ingebouwde telemetrie-API van WPILib, die hieronder wordt beschreven.
   :::
 
@@ -182,7 +182,7 @@ _Hierboven zie je de Engelstalige interface._
 
 Nu je basistelemetrie en logging hebt draaien, kun je je visualisatie naar een hoger niveau tillen:
 
-- **🤖 [Het veld op: robotvisualisatie](/tutorials/to-the-field):** Leer hoe je 2D/3D-robotposities, trajecten en mechanismen visualiseert op FRC- en FTC-veldmodellen.
+- **🤖 [Het veld op: robotvisualisatie](/tutorials/to-the-field):** Leer hoe je 2D/3D-robotposities, trajecten en mechanismen visualiseert op _FIRST_-veldmodellen.
 - **[Overzicht](/category/overview):** Een uitgebreide handleiding over bestandsbeheer, navigatiesneltoetsen en opties voor live streaming.
 - **[Ondersteuning voor eenheden](/tab-reference/line-graph/units):** Hoe je eenheidsmetadata in je logs opneemt voor nauwkeurigere visualisatie.
 - **💬 [Console](/tab-reference/console):** Visualiseer tekstlogs die door WPILib's `DataLogManager` zijn opgeslagen.

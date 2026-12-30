@@ -142,7 +142,7 @@ telemetry.update();
 
 ## Configuration {#configuration}
 
-- **Terrain :** l'image du terrain à afficher. Tous les jeux FRC et FTC récents sont inclus. Pour ajouter une image personnalisée, consultez la page [Ressources personnalisées](/more-features/custom-assets).
+- **Terrain :** l'image du terrain à afficher. Tous les jeux *FIRST*® récents sont inclus. Pour ajouter une image personnalisée, consultez la page [Ressources personnalisées](/more-features/custom-assets).
 - **Orientation :** l'orientation du terrain dans le volet de visualisation.
 - **Taille :** la longueur du côté du robot (30, 27 ou 24 pouces en FRC; 18, 16 ou 14 pouces en FTC).
 

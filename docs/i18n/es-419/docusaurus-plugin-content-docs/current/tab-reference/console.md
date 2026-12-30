@@ -6,7 +6,7 @@ sidebar_position: 5
 
 La pestaña **Consola** sirve para leer un único campo de texto (`string`) con mensajes de consola. Aquí tienes algunos campos recomendados:
 
-- **DS:/Dscomm/Console** - Guardado por la FIRST Driver Station.
+- **DS:/Dscomm/Console** - Guardado por la *FIRST*® Driver Station.
 - **messages** - Guardado automáticamente por `DataLogManager` de WPILib.
 - **/RealOutputs/Console** - Guardado automáticamente por AdvantageKit mientras corre el robot.
 - **/ReplayOutputs/Console** - Guardado automáticamente por AdvantageKit al reproducir un registro.

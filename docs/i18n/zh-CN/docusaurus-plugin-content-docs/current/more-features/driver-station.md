@@ -1,18 +1,19 @@
 ---
 sidebar_position: 3
+sidebar_label: "🎮 FIRST 操控站"
 ---
 
-# 🎮 FIRST 操控站 {#first-driver-station}
+# 🎮 _FIRST_ 操控站 {#first-driver-station}
 
-AdvantageScope 与 [FIRST 操控站 (FIRST Driver Station)](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) 深度集成，可简化比赛实时监控与赛后日志分析。你既可以直接在 FIRST 操控站内使用（通过 [AdvantageScope Lite](/more-features/advantagescope-lite)），也可以通过 AdvantageScope 桌面应用使用。
+AdvantageScope 与 [*FIRST*® 操控站 (_FIRST_ Driver Station)](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation) 深度集成，可简化比赛实时监控与赛后日志分析。你既可以直接在 _FIRST_ 操控站内使用（通过 [AdvantageScope Lite](/more-features/advantagescope-lite)），也可以通过 AdvantageScope 桌面应用使用。
 
 ## 从操控站访问 AdvantageScope {#accessing-from-ds}
 
-[AdvantageScope Lite](/more-features/advantagescope-lite) 已内置于 FIRST 操控站中，无需单独安装。点击 FIRST 操控站中的 ⚙️ 图标并选择 **Open Log Viewer in Browser**，或直接在浏览器中访问 `http://localhost:6768/ascope` 即可打开。
+[AdvantageScope Lite](/more-features/advantagescope-lite) 已内置于 _FIRST_ 操控站中，无需单独安装。点击 _FIRST_ 操控站中的 ⚙️ 图标并选择 **Open Log Viewer in Browser**，或直接在浏览器中访问 `http://localhost:6768/ascope` 即可打开。
 
 <img src="/img/tutorials/taking-control-1.webp" alt="从 FIRST 操控站打开 AdvantageScope Lite" />
 
-从 FIRST 操控站启动后：
+从 _FIRST_ 操控站启动后：
 
 - AdvantageScope 会自动实时连接到操控站，并以 [默认操控站布局](#default-layout) 打开。
 - 你可以通过 `文件` > `打开日志...` 打开已保存的操控站 `.wpilog` 文件，也可以直接将外部操控站日志文件拖放到窗口中打开。
@@ -23,14 +24,14 @@ AdvantageScope 与 [FIRST 操控站 (FIRST Driver Station)](https://docs.wpilib.
 
 AdvantageScope 桌面应用完整支持操控站实时数据与已保存的操控站日志：
 
-- 与 FIRST 操控站运行在同一台电脑上时，点击 `文件` > `连接到操控站`（或在 macOS 上按 `Ctrl+Option+Shift+K` / 在 Windows 和 Linux 上按 `Ctrl+Alt+Shift+K`），无需任何配置即可实时接收 DS 诊断数据。
-- 打开 FIRST 操控站录制的 `.wpilog` 文件时，应用会自动提示你使用默认操控站布局在独立窗口中打开（或复用已有的 DS 布局窗口）。
+- 与 _FIRST_ 操控站运行在同一台电脑上时，点击 `文件` > `连接到操控站`（或在 macOS 上按 `Ctrl+Option+Shift+K` / 在 Windows 和 Linux 上按 `Ctrl+Alt+Shift+K`），无需任何配置即可实时接收 DS 诊断数据。
+- 打开 _FIRST_ 操控站录制的 `.wpilog` 文件时，应用会自动提示你使用默认操控站布局在独立窗口中打开（或复用已有的 DS 布局窗口）。
 - 任意桌面窗口均可通过 `文件` > `重置为 DS 布局` 手动切换为操控站布局。
 - 通过 `文件` > `添加新日志...` 可将操控站日志与机器人上的 `.wpilog` 文件合并，并自动对齐时间戳，让你将机器人遥测数据与网络指标、电池电压或 FMS 事件直接对比。详细步骤请参阅 🕹️ [掌握控制](/tutorials/taking-control) 教程。
 
 ## 默认操控站布局 {#default-layout}
 
-内置的操控站布局包含多张预配置选项卡，专门针对 FIRST 操控站记录的字段进行优化，并为常见信号设置了直观易读的别名。
+内置的操控站布局包含多张预配置选项卡，专门针对 _FIRST_ 操控站记录的字段进行优化，并为常见信号设置了直观易读的别名。
 
 :::tip
 为了保持初始界面简洁，部分选项卡中的额外诊断字段**默认处于隐藏状态**。点击来源列表中任意隐藏字段旁边的眼睛图标即可显示。

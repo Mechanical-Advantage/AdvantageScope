@@ -4,7 +4,7 @@ sidebar_position: 3
 
 # 🕹️ לוקחים שליטה: DS וג'ויסטיקים
 
-הבנת קלט הנהגים ותקינות התקשורת היא קריטית בעת ניפוי תקלות על המגרש. AdvantageScope מספקת אינטגרציה חלקה עם [FIRST Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation), המאפשרת לנטר דיאגנוסטיקה חיה, לבדוק יומני Driver Station ולהציג קלט בקרים.
+הבנת קלט הנהגים ותקינות התקשורת היא קריטית בעת ניפוי תקלות על המגרש. AdvantageScope מספקת אינטגרציה חלקה עם [*FIRST*® Driver Station](https://docs.wpilib.org/en/stable/docs/software/firstdriverstation), המאפשרת לנטר דיאגנוסטיקה חיה, לבדוק יומני Driver Station ולהציג קלט בקרים.
 
 במדריך זה תלמדו כיצד:
 
@@ -14,9 +14,9 @@ sidebar_position: 3
 - לצפות בפלט המסוף ובהודעות שגיאה בכרטיסיית **💬 מסוף**.
 - להציג קלט ג'ויסטיקים ופריסות בקרים בכרטיסיית **🎮 ג'ויסטיקים**.
 
-## 1. גישה ל-AdvantageScope מתוך FIRST Driver Station
+## 1. גישה ל-AdvantageScope מתוך _FIRST_ Driver Station
 
-💡 [AdvantageScope Lite](/more-features/advantagescope-lite) משולבת ישירות בתוך FIRST Driver Station. ניתן לגשת אליה בלחיצה על סמל ⚙️ ולאחר מכן על "Open Log Viewer in Browser".
+💡 [AdvantageScope Lite](/more-features/advantagescope-lite) משולבת ישירות בתוך _FIRST_ Driver Station. ניתן לגשת אליה בלחיצה על סמל ⚙️ ולאחר מכן על "Open Log Viewer in Browser".
 
 <img src="/img/tutorials/taking-control-1.webp" alt="הכפתור &quot;Open Log Viewer In Browser&quot; ב-FIRST Driver Station" />
 
@@ -24,9 +24,9 @@ _הממשק בתמונה מוצג באנגלית._
 
 ## 2. התחברות ל-Driver Station בשידור חי
 
-כאשר AdvantageScope רצה על אותו מחשב נייד כמו ה-FIRST Driver Station, אפליקציית שולחן העבודה יכולה גם להזרים טלמטריה ודיאגנוסטיקה חיה על מצב ה-Driver Station:
+כאשר AdvantageScope רצה על אותו מחשב נייד כמו ה-_FIRST_ Driver Station, אפליקציית שולחן העבודה יכולה גם להזרים טלמטריה ודיאגנוסטיקה חיה על מצב ה-Driver Station:
 
-1. הפעילו הן את FIRST Driver Station והן את AdvantageScope.
+1. הפעילו הן את _FIRST_ Driver Station והן את AdvantageScope.
 2. בתפריט העליון, בחרו `קובץ` > `התחברות ל-Driver Station`.
 3. AdvantageScope תתחבר לשירות ה-Driver Station המקומי כדי להזרים בזמן אמת את מצב המשחק, מתח הסוללה, מצבי ג'ויסטיקים וכו'.
 4. פתחו את כרטיסיית 📉 [גרף קווי](/tab-reference/line-graph) או 🔢 [טבלה](/tab-reference/table) כדי לצפות בדיאגנוסטיקת DS חיה.
