@@ -47,8 +47,8 @@ export interface V3LogCommand {
    */
   isDefaultCommand?: boolean;
 
-  // last_time_ms and total_time_ms do change over time, and would necessitate tracking individual data points
-  // but for the time being, we discard them for the sake of performance
+  // last_time_ms and total_time_ms change over time, so they are stored as per-snapshot slot fields
+  // (slots/<n>/lastTimeMs and slots/<n>/totalTimeMs) rather than on this interval object
 }
 
 /**
