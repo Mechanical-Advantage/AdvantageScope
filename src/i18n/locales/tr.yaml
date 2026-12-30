@@ -249,7 +249,7 @@ dsLayout:
   batteryVoltage: "Akü voltajı"
   robotCpu: "Robot CPU"
   robotState: "Robot durumu"
-  robotConnected: "Robot bağlı"
+  robotConnected: "TCP bağlı"
   robotCodeReady: "Robot kodu hazır"
   brownout: "Voltaj düşüşü"
   watchdogFault: "Watchdog hatası"
@@ -270,7 +270,7 @@ dsLayout:
   robotFreeMemory: "Robot boş belleği"
   robotFreeStorage: "Robot boş depolama alanı"
   highVoltageBattery: "Yüksek voltajlı akü"
-  canBus: "CAN veri yolu {{index}}"
+  canBus: "CAN S{{index}}"
 
 sourceList:
   editSettings: "Ayarları düzenle"

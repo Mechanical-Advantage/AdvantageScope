@@ -1,5 +1,6 @@
 ---
 sidebar_position: 3
+title: "🎮 FIRST Driver Station"
 sidebar_label: "🎮 FIRST Driver Station"
 ---
 
@@ -45,19 +46,19 @@ The **Overview** tab is a 📉 [Line Graph](/tab-reference/line-graph) providing
 
 ### Console {#console}
 
-The **Console** tab is a 💬 [Console](/tab-reference/console) view bound to `DS:/Dscomm/Console` showing robot console output and Driver Station event messages. Warning and error highlighting is enabled by default alongside full support for [ANSI escape sequences](/tab-reference/console#ansi-formatting). Clicking any line jumps the synchronized timeline across all tabs to that timestamp.
+The **Console** tab is a 💬 [Console](/tab-reference/console) view bound to `DS:/Dscomm/Console` showing robot console output and Driver Station event messages. Clicking any line jumps the synchronized timeline across all tabs to that timestamp.
 
 <img src="/img/more-features/driver-station/en-US/driver-station-2.webp" alt="Console tab in the default Driver Station layout" />
 
 ### Power {#power}
 
-The **Power** tab is a 📉 [Line Graph](/tab-reference/line-graph) focused on power draw and voltage stability. Battery voltage (`0–20 V`) is shown on the left axis against all 24 individual power distribution channel currents (`0–80 A`) on the right axis, with discrete indicators along the bottom for brownouts and high-voltage battery warnings.
+The **Power** tab is a 📉 [Line Graph](/tab-reference/line-graph) focused on power draw and voltage stability. Battery voltage (`0–20 V`) is shown on the left axis against all 24 individual power distribution channel currents (`0–80 A`) on the right axis, with discrete indicators along the bottom.
 
 <img src="/img/more-features/driver-station/en-US/driver-station-3.webp" alt="Power tab in the default Driver Station layout" />
 
 ### Communication {#communication}
 
-The **Communication** tab is a 📉 [Line Graph](/tab-reference/line-graph) for diagnosing network health between the Driver Station, robot, radio, and FMS. Round-trip packet time (`ms`) is plotted on the left axis and lost packets on the right axis, with discrete lanes tracking TCP robot connection, user code readiness, and FMS connection. FMS trip time, FMS lost packets, and robot/radio/FMS ping reachability are also pre-loaded and hidden by default.
+The **Communication** tab is a 📉 [Line Graph](/tab-reference/line-graph) for diagnosing network health between the Driver Station, robot, radio, and FMS. Round-trip packet time (`ms`) is plotted on the left axis and lost packets on the right axis, with discrete indicators tracking TCP connection, user code readiness, and FMS connection. FMS trip time, FMS lost packets, and robot/radio/FMS ping reachability are also pre-loaded and hidden by default.
 
 <img src="/img/more-features/driver-station/en-US/driver-station-4.webp" alt="Communication tab in the default Driver Station layout" />
 
@@ -69,7 +70,7 @@ The **System** tab is a 📉 [Line Graph](/tab-reference/line-graph) monitoring 
 
 ### CAN {#can}
 
-The **CAN** tab is a 📉 [Line Graph](/tab-reference/line-graph) showing utilization (`0–100%`) on the left axis for **CAN Bus 0** through **CAN Bus 4**, making it easy to spot bus saturation or traffic spikes during heavy mechanism activity.
+The **CAN** tab is a 📉 [Line Graph](/tab-reference/line-graph) showing CAN utilization (`0–100%`) on the left axis for **CAN S0** through **CAN S4**.
 
 <img src="/img/more-features/driver-station/en-US/driver-station-6.webp" alt="CAN tab in the default Driver Station layout" />
 
@@ -81,12 +82,12 @@ The **Joysticks** tab is a 🎮 [Joysticks](/tab-reference/joysticks) view for r
 
 ### Battery Stats {#battery-stats}
 
-The **Battery Stats** tab is a 📊 [Statistics](/tab-reference/statistics) view showing the distribution histogram (`0–20 V`, `0.5 V` step size) and summary metrics for battery voltage across all **enabled** periods in the log.
+The **Battery Stats** tab is a 📊 [Statistics](/tab-reference/statistics) view showing the distribution histogram and summary metrics for battery voltage across all **enabled** periods in the log.
 
 <img src="/img/more-features/driver-station/en-US/driver-station-8.webp" alt="Battery Stats tab in the default Driver Station layout" />
 
 ### Utilization Stats {#utilization-stats}
 
-The **Utilization Stats** tab is a 📊 [Statistics](/tab-reference/statistics) view showing the distribution histogram (`0–100%`, `5%` step size) and summary metrics during **enabled** periods for robot CPU and DS CPU utilization, with **CAN Bus 0** through **CAN Bus 4** pre-loaded and hidden by default.
+The **Utilization Stats** tab is a 📊 [Statistics](/tab-reference/statistics) view showing the distribution histogram and summary metrics during **enabled** periods for robot CPU and DS CPU utilization, with **CAN S0** through **CAN S4** pre-loaded and hidden by default.
 
 <img src="/img/more-features/driver-station/en-US/driver-station-9.webp" alt="Utilization Stats tab in the default Driver Station layout" />

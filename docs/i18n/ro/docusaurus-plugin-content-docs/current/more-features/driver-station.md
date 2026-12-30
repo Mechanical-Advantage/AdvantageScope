@@ -1,5 +1,6 @@
 ---
 sidebar_position: 3
+title: "🎮 FIRST Driver Station"
 sidebar_label: "🎮 FIRST Driver Station"
 ---
 
@@ -45,19 +46,19 @@ Fila **Prezentare generală** este un 📉 [Grafic liniar](/tab-reference/line-g
 
 ### Consolă {#console}
 
-Fila **Consolă** este o vizualizare 💬 [Consolă](/tab-reference/console) legată la `DS:/Dscomm/Console` care afișează ieșirea din consolă a robotului și mesajele de evenimente Driver Station. Evidențierea avertismentelor și erorilor este activată implicit, alături de suport complet pentru [secvențe de escape ANSI](/tab-reference/console#ansi-formatting). Dacă dai clic pe orice linie, axa timpului sincronizată din toate filele sare la acel marcaj de timp.
+Fila **Consolă** este o vizualizare 💬 [Consolă](/tab-reference/console) legată la `DS:/Dscomm/Console` care afișează ieșirea din consolă a robotului și mesajele de evenimente Driver Station. Dacă dai clic pe orice linie, axa timpului sincronizată din toate filele sare la acel marcaj de timp.
 
 <img src="/img/more-features/driver-station/ro/driver-station-2.webp" alt="Fila Consolă din aranjamentul implicit Driver Station" />
 
 ### Alimentare {#power}
 
-Fila **Alimentare** este un 📉 [Grafic liniar](/tab-reference/line-graph) axat pe consumul de energie și stabilitatea tensiunii. Tensiunea bateriei (`0–20 V`) este afișată pe axa din stânga împreună cu curenții tuturor celor 24 de canale individuale de distribuție a energiei (`0–80 A`) pe axa din dreapta, cu indicatori discreți în partea de jos pentru căderi de tensiune și avertismente privind bateria cu tensiune ridicată.
+Fila **Alimentare** este un 📉 [Grafic liniar](/tab-reference/line-graph) axat pe consumul de energie și stabilitatea tensiunii. Tensiunea bateriei (`0–20 V`) este afișată pe axa din stânga împreună cu curenții tuturor celor 24 de canale individuale de distribuție a energiei (`0–80 A`) pe axa din dreapta, cu indicatori discreți în partea de jos.
 
 <img src="/img/more-features/driver-station/ro/driver-station-3.webp" alt="Fila Alimentare din aranjamentul implicit Driver Station" />
 
 ### Comunicare {#communication}
 
-Fila **Comunicare** este un 📉 [Grafic liniar](/tab-reference/line-graph) pentru diagnosticarea stării rețelei dintre Driver Station, robot, radio și FMS. Timpul dus-întors al pachetelor (`ms`) este reprezentat pe axa din stânga, iar pachetele pierdute pe axa din dreapta, cu benzi discrete care urmăresc conexiunea TCP cu robotul, starea de pregătire a codului robotului și conexiunea FMS. Timpul dus-întors FMS, pachetele pierdute FMS și disponibilitatea ping pentru robot, radio și FMS sunt, de asemenea, preîncărcate și ascunse implicit.
+Fila **Comunicare** este un 📉 [Grafic liniar](/tab-reference/line-graph) pentru diagnosticarea stării rețelei dintre Driver Station, robot, radio și FMS. Timpul dus-întors al pachetelor (`ms`) este reprezentat pe axa din stânga, iar pachetele pierdute pe axa din dreapta, cu indicatori discreți care urmăresc conexiunea TCP, starea de pregătire a codului robotului și conexiunea FMS. Timpul dus-întors FMS, pachetele pierdute FMS și disponibilitatea ping pentru robot, radio și FMS sunt, de asemenea, preîncărcate și ascunse implicit.
 
 <img src="/img/more-features/driver-station/ro/driver-station-4.webp" alt="Fila Comunicare din aranjamentul implicit Driver Station" />
 
@@ -69,7 +70,7 @@ Fila **Sistem** este un 📉 [Grafic liniar](/tab-reference/line-graph) care mon
 
 ### CAN {#can}
 
-Fila **CAN** este un 📉 [Grafic liniar](/tab-reference/line-graph) care afișează utilizarea (`0–100%`) pe axa din stânga pentru **Magistrală CAN 0** până la **Magistrală CAN 4**, ușurând identificarea saturării magistralei sau a vârfurilor de trafic în timpul activității intense a mecanismelor.
+Fila **CAN** este un 📉 [Grafic liniar](/tab-reference/line-graph) care afișează utilizarea CAN (`0–100%`) pe axa din stânga pentru **CAN S0** până la **CAN S4**.
 
 <img src="/img/more-features/driver-station/ro/driver-station-6.webp" alt="Fila CAN din aranjamentul implicit Driver Station" />
 
@@ -81,12 +82,12 @@ Fila **Joystick-uri** este o vizualizare 🎮 [Joystick-uri](/tab-reference/joys
 
 ### Statistici baterie {#battery-stats}
 
-Fila **Statistici baterie** este o vizualizare 📊 [Statistici](/tab-reference/statistics) care afișează histograma de distribuție (`0–20 V`, pas de `0,5 V`) și metricile rezumative pentru tensiunea bateriei pe toate perioadele **activate** din log.
+Fila **Statistici baterie** este o vizualizare 📊 [Statistici](/tab-reference/statistics) care afișează histograma de distribuție și metricile rezumative pentru tensiunea bateriei pe toate perioadele **activate** din log.
 
 <img src="/img/more-features/driver-station/ro/driver-station-8.webp" alt="Fila Statistici baterie din aranjamentul implicit Driver Station" />
 
 ### Statistici utilizare {#utilization-stats}
 
-Fila **Statistici utilizare** este o vizualizare 📊 [Statistici](/tab-reference/statistics) care afișează histograma de distribuție (`0–100%`, pas de `5%`) și metricile rezumative în perioadele **activate** pentru utilizarea CPU robot și CPU DS, cu **Magistrală CAN 0** până la **Magistrală CAN 4** preîncărcate și ascunse implicit.
+Fila **Statistici utilizare** este o vizualizare 📊 [Statistici](/tab-reference/statistics) care afișează histograma de distribuție și metricile rezumative în perioadele **activate** pentru utilizarea CPU robot și CPU DS, cu **CAN S0** până la **CAN S4** preîncărcate și ascunse implicit.
 
 <img src="/img/more-features/driver-station/ro/driver-station-9.webp" alt="Fila Statistici utilizare din aranjamentul implicit Driver Station" />

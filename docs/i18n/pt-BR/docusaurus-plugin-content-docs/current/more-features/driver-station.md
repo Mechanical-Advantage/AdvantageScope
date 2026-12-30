@@ -1,5 +1,6 @@
 ---
 sidebar_position: 3
+title: "🎮 FIRST Driver Station"
 sidebar_label: "🎮 FIRST Driver Station"
 ---
 
@@ -45,19 +46,19 @@ A guia **Visão geral** é um 📉 [Gráfico de linha](/tab-reference/line-graph
 
 ### Console {#console}
 
-A guia **Console** é uma visualização de 💬 [Console](/tab-reference/console) vinculada a `DS:/Dscomm/Console` que exibe a saída do console do robô e as mensagens de eventos da Driver Station. O destaque de avisos e erros vem ativado por padrão, com suporte completo a [sequências de escape ANSI](/tab-reference/console#ansi-formatting). Clicar em qualquer linha move a linha do tempo sincronizada de todas as guias para aquele timestamp.
+A guia **Console** é uma visualização de 💬 [Console](/tab-reference/console) vinculada a `DS:/Dscomm/Console` que exibe a saída do console do robô e as mensagens de eventos da Driver Station. Clicar em qualquer linha move a linha do tempo sincronizada de todas as guias para aquele timestamp.
 
 <img src="/img/more-features/driver-station/pt-BR/driver-station-2.webp" alt="Guia Console no layout padrão da Driver Station" />
 
 ### Energia {#power}
 
-A guia **Energia** é um 📉 [Gráfico de linha](/tab-reference/line-graph) focado no consumo elétrico e na estabilidade da tensão. A tensão da bateria (`0–20 V`) aparece no eixo esquerdo junto às correntes individuais de todos os 24 canais de distribuição de energia (`0–80 A`) no eixo direito, com indicadores discretos na parte inferior para quedas de tensão e avisos de bateria de alta tensão.
+A guia **Energia** é um 📉 [Gráfico de linha](/tab-reference/line-graph) focado no consumo elétrico e na estabilidade da tensão. A tensão da bateria (`0–20 V`) aparece no eixo esquerdo junto às correntes individuais de todos os 24 canais de distribuição de energia (`0–80 A`) no eixo direito, com indicadores discretos na parte inferior.
 
 <img src="/img/more-features/driver-station/pt-BR/driver-station-3.webp" alt="Guia Energia no layout padrão da Driver Station" />
 
 ### Comunicação {#communication}
 
-A guia **Comunicação** é um 📉 [Gráfico de linha](/tab-reference/line-graph) para diagnosticar a saúde da rede entre a Driver Station, o robô, o rádio e o FMS. O tempo de ida e volta dos pacotes (`ms`) é plotado no eixo esquerdo e os pacotes perdidos no eixo direito, com faixas discretas acompanhando a conexão TCP com o robô, a prontidão do código do robô e a conexão com o FMS. O tempo de ida e volta do FMS, os pacotes perdidos do FMS e a acessibilidade por ping do robô, do rádio e do FMS também vêm pré-carregados e ocultos por padrão.
+A guia **Comunicação** é um 📉 [Gráfico de linha](/tab-reference/line-graph) para diagnosticar a saúde da rede entre a Driver Station, o robô, o rádio e o FMS. O tempo de ida e volta dos pacotes (`ms`) é plotado no eixo esquerdo e os pacotes perdidos no eixo direito, com indicadores discretos acompanhando a conexão TCP, a prontidão do código do robô e a conexão com o FMS. O tempo de ida e volta do FMS, os pacotes perdidos do FMS e a acessibilidade por ping do robô, do rádio e do FMS também vêm pré-carregados e ocultos por padrão.
 
 <img src="/img/more-features/driver-station/pt-BR/driver-station-4.webp" alt="Guia Comunicação no layout padrão da Driver Station" />
 
@@ -69,7 +70,7 @@ A guia **Sistema** é um 📉 [Gráfico de linha](/tab-reference/line-graph) que
 
 ### CAN {#can}
 
-A guia **CAN** é um 📉 [Gráfico de linha](/tab-reference/line-graph) que exibe a utilização (`0–100%`) no eixo esquerdo para **Barramento CAN 0** até **Barramento CAN 4**, facilitando identificar saturação do barramento ou picos de tráfego durante intensa atividade dos mecanismos.
+A guia **CAN** é um 📉 [Gráfico de linha](/tab-reference/line-graph) que exibe a utilização CAN (`0–100%`) no eixo esquerdo para **CAN S0** até **CAN S4**.
 
 <img src="/img/more-features/driver-station/pt-BR/driver-station-6.webp" alt="Guia CAN no layout padrão da Driver Station" />
 
@@ -81,12 +82,12 @@ A guia **Joysticks** é uma visualização de 🎮 [Joysticks](/tab-reference/jo
 
 ### Estatísticas da bateria {#battery-stats}
 
-A guia **Estatísticas da bateria** é uma visualização de 📊 [Estatísticas](/tab-reference/statistics) que mostra o histograma de distribuição (`0–20 V`, passo de `0,5 V`) e métricas resumidas da tensão da bateria em todos os períodos **habilitados** do log.
+A guia **Estatísticas da bateria** é uma visualização de 📊 [Estatísticas](/tab-reference/statistics) que mostra o histograma de distribuição e métricas resumidas da tensão da bateria em todos os períodos **habilitados** do log.
 
 <img src="/img/more-features/driver-station/pt-BR/driver-station-8.webp" alt="Guia Estatísticas da bateria no layout padrão da Driver Station" />
 
 ### Estatísticas de utilização {#utilization-stats}
 
-A guia **Estatísticas de utilização** é uma visualização de 📊 [Estatísticas](/tab-reference/statistics) que mostra o histograma de distribuição (`0–100%`, passo de `5%`) e métricas resumidas durante períodos **habilitados** para a utilização de CPU do robô e CPU da DS, com **Barramento CAN 0** até **Barramento CAN 4** pré-carregados e ocultos por padrão.
+A guia **Estatísticas de utilização** é uma visualização de 📊 [Estatísticas](/tab-reference/statistics) que mostra o histograma de distribuição e métricas resumidas durante períodos **habilitados** para a utilização de CPU do robô e CPU da DS, com **CAN S0** até **CAN S4** pré-carregados e ocultos por padrão.
 
 <img src="/img/more-features/driver-station/pt-BR/driver-station-9.webp" alt="Guia Estatísticas de utilização no layout padrão da Driver Station" />

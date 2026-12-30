@@ -1,5 +1,6 @@
 ---
 sidebar_position: 3
+title: "🎮 FIRST Driver Station"
 sidebar_label: "🎮 FIRST Driver Station"
 ---
 
@@ -45,19 +46,19 @@ Bazı sekmeler, başlangıç görünümünü sade tutmak için **varsayılan ola
 
 ### Konsol {#console}
 
-**Konsol** sekmesi, `DS:/Dscomm/Console` alanına bağlı bir 💬 [Konsol](/tab-reference/console) görünümüdür ve robot konsol çıktısıyla Driver Station olay mesajlarını gösterir. [ANSI kaçış dizileri](/tab-reference/console#ansi-formatting) için tam desteğin yanı sıra uyarı ve hata vurgulama varsayılan olarak etkindir. Herhangi bir satıra tıkladığınızda tüm sekmelerdeki senkronize zaman çizelgesi o zaman damgasına atlar.
+**Konsol** sekmesi, `DS:/Dscomm/Console` alanına bağlı bir 💬 [Konsol](/tab-reference/console) görünümüdür ve robot konsol çıktısıyla Driver Station olay mesajlarını gösterir. Herhangi bir satıra tıkladığınızda tüm sekmelerdeki senkronize zaman çizelgesi o zaman damgasına atlar.
 
 <img src="/img/more-features/driver-station/tr/driver-station-2.webp" alt="Varsayılan Driver Station düzenindeki Konsol sekmesi" />
 
 ### Güç {#power}
 
-**Güç** sekmesi, güç tüketimi ve voltaj kararlılığına odaklanan bir 📉 [Çizgi grafik](/tab-reference/line-graph) görünümüdür. Sol eksende akü voltajı (`0–20 V`), sağ eksende ise 24 ayrı güç dağıtım kanalının akımları (`0–80 A`) yer alır; alt kısımda voltaj düşüşleri ve yüksek voltajlı akü uyarıları için ayrık göstergeler bulunur.
+**Güç** sekmesi, güç tüketimi ve voltaj kararlılığına odaklanan bir 📉 [Çizgi grafik](/tab-reference/line-graph) görünümüdür. Sol eksende akü voltajı (`0–20 V`), sağ eksende ise 24 ayrı güç dağıtım kanalının akımları (`0–80 A`) yer alır; alt kısımda ayrık göstergeler bulunur.
 
 <img src="/img/more-features/driver-station/tr/driver-station-3.webp" alt="Varsayılan Driver Station düzenindeki Güç sekmesi" />
 
 ### İletişim {#communication}
 
-**İletişim** sekmesi, Driver Station, robot, radyo ve FMS arasındaki ağ sağlığını analiz etmek için kullanılan bir 📉 [Çizgi grafik](/tab-reference/line-graph) görünümüdür. Sol eksende paket gidiş-dönüş süresi (`ms`), sağ eksende kayıp paketler çizilir; alt kısımdaki ayrık şeritler TCP robot bağlantısını, robot kodunun hazır olup olmadığını ve FMS bağlantısını takip eder. FMS gidiş-dönüş süresi, FMS kayıp paketleri ve robot/radyo/FMS ping erişilebilirliği de önceden yüklüdür ve varsayılan olarak gizlidir.
+**İletişim** sekmesi, Driver Station, robot, radyo ve FMS arasındaki ağ sağlığını analiz etmek için kullanılan bir 📉 [Çizgi grafik](/tab-reference/line-graph) görünümüdür. Sol eksende paket gidiş-dönüş süresi (`ms`), sağ eksende kayıp paketler çizilir; alt kısımdaki ayrık göstergeler TCP bağlantısını, robot kodunun hazır olup olmadığını ve FMS bağlantısını takip eder. FMS gidiş-dönüş süresi, FMS kayıp paketleri ve robot/radyo/FMS ping erişilebilirliği de önceden yüklüdür ve varsayılan olarak gizlidir.
 
 <img src="/img/more-features/driver-station/tr/driver-station-4.webp" alt="Varsayılan Driver Station düzenindeki İletişim sekmesi" />
 
@@ -69,7 +70,7 @@ Bazı sekmeler, başlangıç görünümünü sade tutmak için **varsayılan ola
 
 ### CAN {#can}
 
-**CAN** sekmesi, sol eksende **CAN veri yolu 0** ile **CAN veri yolu 4** arasındaki kullanım oranlarını (`%0–100`) gösteren bir 📉 [Çizgi grafik](/tab-reference/line-graph) görünümüdür. Yoğun mekanizma çalışması sırasında veri yolu doygunluğunu veya trafik sıçramalarını kolayca fark etmenizi sağlar.
+**CAN** sekmesi, sol eksende **CAN S0** ile **CAN S4** arasındaki CAN kullanım oranlarını (`%0–100`) gösteren bir 📉 [Çizgi grafik](/tab-reference/line-graph) görünümüdür.
 
 <img src="/img/more-features/driver-station/tr/driver-station-6.webp" alt="Varsayılan Driver Station düzenindeki CAN sekmesi" />
 
@@ -81,12 +82,12 @@ Bazı sekmeler, başlangıç görünümünü sade tutmak için **varsayılan ola
 
 ### Akü istatistikleri {#battery-stats}
 
-**Akü istatistikleri** sekmesi, logdaki tüm **etkin** dönemler boyunca akü voltajının dağılım histogramını (`0–20 V`, `0.5 V` adım boyutu) ve özet metriklerini gösteren bir 📊 [İstatistikler](/tab-reference/statistics) görünümüdür.
+**Akü istatistikleri** sekmesi, logdaki tüm **etkin** dönemler boyunca akü voltajının dağılım histogramını ve özet metriklerini gösteren bir 📊 [İstatistikler](/tab-reference/statistics) görünümüdür.
 
 <img src="/img/more-features/driver-station/tr/driver-station-8.webp" alt="Varsayılan Driver Station düzenindeki Akü istatistikleri sekmesi" />
 
 ### Kullanım istatistikleri {#utilization-stats}
 
-**Kullanım istatistikleri** sekmesi, **etkin** dönemler boyunca robot CPU ve DS CPU kullanımının dağılım histogramını (`%0–100`, `%5` adım boyutu) ve özet metriklerini gösteren bir 📊 [İstatistikler](/tab-reference/statistics) görünümüdür. **CAN veri yolu 0** ile **CAN veri yolu 4** arasındaki alanlar önceden yüklüdür ve varsayılan olarak gizlidir.
+**Kullanım istatistikleri** sekmesi, **etkin** dönemler boyunca robot CPU ve DS CPU kullanımının dağılım histogramını ve özet metriklerini gösteren bir 📊 [İstatistikler](/tab-reference/statistics) görünümüdür. **CAN S0** ile **CAN S4** arasındaki alanlar önceden yüklüdür ve varsayılan olarak gizlidir.
 
 <img src="/img/more-features/driver-station/tr/driver-station-9.webp" alt="Varsayılan Driver Station düzenindeki Kullanım istatistikleri sekmesi" />

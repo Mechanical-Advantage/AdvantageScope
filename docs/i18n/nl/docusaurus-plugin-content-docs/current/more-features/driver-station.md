@@ -1,5 +1,6 @@
 ---
 sidebar_position: 3
+title: "🎮 FIRST Driver Station"
 sidebar_label: "🎮 FIRST Driver Station"
 ---
 
@@ -45,19 +46,19 @@ Het tabblad **Overzicht** is een 📉 [Lijngrafiek](/tab-reference/line-graph) m
 
 ### Console {#console}
 
-Het tabblad **Console** is een 💬 [Console](/tab-reference/console)-weergave gekoppeld aan `DS:/Dscomm/Console` die console-uitvoer van de robot en gebeurtenismeldingen van het Driver Station toont. Markering van waarschuwingen en fouten is standaard ingeschakeld, met volledige ondersteuning voor [ANSI-escapereeksen](/tab-reference/console#ansi-formatting). Als je op een regel klikt, springt de gesynchroniseerde tijdlijn in alle tabbladen naar dat tijdstempel.
+Het tabblad **Console** is een 💬 [Console](/tab-reference/console)-weergave gekoppeld aan `DS:/Dscomm/Console` die console-uitvoer van de robot en gebeurtenismeldingen van het Driver Station toont. Als je op een regel klikt, springt de gesynchroniseerde tijdlijn in alle tabbladen naar dat tijdstempel.
 
 <img src="/img/more-features/driver-station/nl/driver-station-2.webp" alt="Tabblad Console in de standaard Driver Station-indeling" />
 
 ### Voeding {#power}
 
-Het tabblad **Voeding** is een 📉 [Lijngrafiek](/tab-reference/line-graph) gericht op stroomverbruik en spanningsstabiliteit. De batterijspanning (`0–20 V`) staat op de linkeras naast alle 24 afzonderlijke stroomverdelingskanalen (`0–80 A`) op de rechteras, met discrete indicatoren onderaan voor brownouts en waarschuwingen voor een hoogspanningsbatterij.
+Het tabblad **Voeding** is een 📉 [Lijngrafiek](/tab-reference/line-graph) gericht op stroomverbruik en spanningsstabiliteit. De batterijspanning (`0–20 V`) staat op de linkeras naast alle 24 afzonderlijke stroomverdelingskanalen (`0–80 A`) op de rechteras, met discrete indicatoren onderaan.
 
 <img src="/img/more-features/driver-station/nl/driver-station-3.webp" alt="Tabblad Voeding in de standaard Driver Station-indeling" />
 
 ### Communicatie {#communication}
 
-Het tabblad **Communicatie** is een 📉 [Lijngrafiek](/tab-reference/line-graph) voor het diagnosticeren van de netwerkstatus tussen het Driver Station, de robot, de radio en het FMS. De roundtriptijd van pakketten (`ms`) staat op de linkeras en verloren pakketten op de rechteras, met discrete banen voor de TCP-verbinding met de robot, gereedheid van de robotcode en de FMS-verbinding. FMS-roundtriptijd, verloren FMS-pakketten en ping-bereikbaarheid van robot, radio en FMS zijn ook vooraf geladen en standaard verborgen.
+Het tabblad **Communicatie** is een 📉 [Lijngrafiek](/tab-reference/line-graph) voor het diagnosticeren van de netwerkstatus tussen het Driver Station, de robot, de radio en het FMS. De roundtriptijd van pakketten (`ms`) staat op de linkeras en verloren pakketten op de rechteras, met discrete indicatoren voor de TCP-verbinding, gereedheid van de robotcode en de FMS-verbinding. FMS-roundtriptijd, verloren FMS-pakketten en ping-bereikbaarheid van robot, radio en FMS zijn ook vooraf geladen en standaard verborgen.
 
 <img src="/img/more-features/driver-station/nl/driver-station-4.webp" alt="Tabblad Communicatie in de standaard Driver Station-indeling" />
 
@@ -69,7 +70,7 @@ Het tabblad **Systeem** is een 📉 [Lijngrafiek](/tab-reference/line-graph) voo
 
 ### CAN {#can}
 
-Het tabblad **CAN** is een 📉 [Lijngrafiek](/tab-reference/line-graph) met het gebruik (`0–100%`) op de linkeras voor **CAN-bus 0** tot en met **CAN-bus 4**, zodat je eenvoudig busverzadiging of verkeerspieken tijdens intensief gebruik van mechanismen kunt herkennen.
+Het tabblad **CAN** is een 📉 [Lijngrafiek](/tab-reference/line-graph) met het CAN-gebruik (`0–100%`) op de linkeras voor **CAN S0** tot en met **CAN S4**.
 
 <img src="/img/more-features/driver-station/nl/driver-station-6.webp" alt="Tabblad CAN in de standaard Driver Station-indeling" />
 
@@ -81,12 +82,12 @@ Het tabblad **Joysticks** is een 🎮 [Joysticks](/tab-reference/joysticks)-weer
 
 ### Batterijstatistieken {#battery-stats}
 
-Het tabblad **Batterijstatistieken** is een 📊 [Statistieken](/tab-reference/statistics)-weergave met het verdelingshistogram (`0–20 V`, stapgrootte `0,5 V`) en samenvattende statistieken voor de batterijspanning tijdens alle **ingeschakelde** perioden in het logbestand.
+Het tabblad **Batterijstatistieken** is een 📊 [Statistieken](/tab-reference/statistics)-weergave met het verdelingshistogram en samenvattende statistieken voor de batterijspanning tijdens alle **ingeschakelde** perioden in het logbestand.
 
 <img src="/img/more-features/driver-station/nl/driver-station-8.webp" alt="Tabblad Batterijstatistieken in de standaard Driver Station-indeling" />
 
 ### Gebruiksstatistieken {#utilization-stats}
 
-Het tabblad **Gebruiksstatistieken** is een 📊 [Statistieken](/tab-reference/statistics)-weergave met het verdelingshistogram (`0–100%`, stapgrootte `5%`) en samenvattende statistieken tijdens **ingeschakelde** perioden voor het gebruik van robot-CPU en DS-CPU, met **CAN-bus 0** tot en met **CAN-bus 4** vooraf geladen en standaard verborgen.
+Het tabblad **Gebruiksstatistieken** is een 📊 [Statistieken](/tab-reference/statistics)-weergave met het verdelingshistogram en samenvattende statistieken tijdens **ingeschakelde** perioden voor het gebruik van robot-CPU en DS-CPU, met **CAN S0** tot en met **CAN S4** vooraf geladen en standaard verborgen.
 
 <img src="/img/more-features/driver-station/nl/driver-station-9.webp" alt="Tabblad Gebruiksstatistieken in de standaard Driver Station-indeling" />

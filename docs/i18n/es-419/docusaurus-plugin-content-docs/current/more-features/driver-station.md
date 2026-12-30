@@ -1,5 +1,6 @@
 ---
 sidebar_position: 3
+title: "🎮 Driver Station de FIRST"
 sidebar_label: "🎮 Driver Station de FIRST"
 ---
 
@@ -45,19 +46,19 @@ La pestaña **Resumen** es un 📉 [Gráfico de líneas](/tab-reference/line-gra
 
 ### Consola {#console}
 
-La pestaña **Consola** es una vista de 💬 [Consola](/tab-reference/console) vinculada a `DS:/Dscomm/Console` que muestra la salida de consola del robot y los mensajes de eventos de la Driver Station. El resaltado de advertencias y errores viene activado de forma predeterminada junto con soporte completo para [secuencias de escape ANSI](/tab-reference/console#ansi-formatting). Al hacer clic en cualquier línea, la línea de tiempo sincronizada de todas las pestañas salta a esa marca de tiempo.
+La pestaña **Consola** es una vista de 💬 [Consola](/tab-reference/console) vinculada a `DS:/Dscomm/Console` que muestra la salida de consola del robot y los mensajes de eventos de la Driver Station. Al hacer clic en cualquier línea, la línea de tiempo sincronizada de todas las pestañas salta a esa marca de tiempo.
 
 <img src="/img/more-features/driver-station/es-419/driver-station-2.webp" alt="Pestaña Consola en la disposición predeterminada de la Driver Station" />
 
 ### Energía {#power}
 
-La pestaña **Energía** es un 📉 [Gráfico de líneas](/tab-reference/line-graph) enfocado en el consumo eléctrico y la estabilidad del voltaje. Muestra el voltaje de la batería (`0–20 V`) en el eje izquierdo junto con las corrientes de los 24 canales individuales de distribución de energía (`0–80 A`) en el eje derecho, además de indicadores discretos en la parte inferior para caídas de voltaje y advertencias de batería de alto voltaje.
+La pestaña **Energía** es un 📉 [Gráfico de líneas](/tab-reference/line-graph) enfocado en el consumo eléctrico y la estabilidad del voltaje. Muestra el voltaje de la batería (`0–20 V`) en el eje izquierdo junto con las corrientes de los 24 canales individuales de distribución de energía (`0–80 A`) en el eje derecho, además de indicadores discretos en la parte inferior.
 
 <img src="/img/more-features/driver-station/es-419/driver-station-3.webp" alt="Pestaña Energía en la disposición predeterminada de la Driver Station" />
 
 ### Comunicación {#communication}
 
-La pestaña **Comunicación** es un 📉 [Gráfico de líneas](/tab-reference/line-graph) para diagnosticar el estado de la red entre la Driver Station, el robot, la radio y el FMS. El tiempo de ida y vuelta de los paquetes (`ms`) se grafica en el eje izquierdo y los paquetes perdidos en el eje derecho, con carriles discretos que registran la conexión TCP con el robot, si el código de usuario está listo y la conexión con el FMS. El tiempo de ida y vuelta de FMS, los paquetes perdidos de FMS y el alcance de ping al robot, la radio y el FMS también vienen precargados y ocultos de forma predeterminada.
+La pestaña **Comunicación** es un 📉 [Gráfico de líneas](/tab-reference/line-graph) para diagnosticar el estado de la red entre la Driver Station, el robot, la radio y el FMS. El tiempo de ida y vuelta de los paquetes (`ms`) se grafica en el eje izquierdo y los paquetes perdidos en el eje derecho, con indicadores discretos que registran la conexión TCP, si el código de usuario está listo y la conexión con el FMS. El tiempo de ida y vuelta de FMS, los paquetes perdidos de FMS y el alcance de ping al robot, la radio y el FMS también vienen precargados y ocultos de forma predeterminada.
 
 <img src="/img/more-features/driver-station/es-419/driver-station-4.webp" alt="Pestaña Comunicación en la disposición predeterminada de la Driver Station" />
 
@@ -69,7 +70,7 @@ La pestaña **Sistema** es un 📉 [Gráfico de líneas](/tab-reference/line-gra
 
 ### CAN {#can}
 
-La pestaña **CAN** es un 📉 [Gráfico de líneas](/tab-reference/line-graph) que muestra el porcentaje de utilización (`0–100%`) en el eje izquierdo para **Bus CAN 0** hasta **Bus CAN 4**, lo que facilita detectar saturación del bus o picos de tráfico durante momentos de alta actividad de los mecanismos.
+La pestaña **CAN** es un 📉 [Gráfico de líneas](/tab-reference/line-graph) que muestra el porcentaje de utilización de CAN (`0–100%`) en el eje izquierdo para **CAN S0** hasta **CAN S4**.
 
 <img src="/img/more-features/driver-station/es-419/driver-station-6.webp" alt="Pestaña CAN en la disposición predeterminada de la Driver Station" />
 
@@ -81,12 +82,12 @@ La pestaña **Joysticks** es una vista de 🎮 [Joysticks](/tab-reference/joysti
 
 ### Estadísticas de batería {#battery-stats}
 
-La pestaña **Estadísticas de batería** es una vista de 📊 [Estadísticas](/tab-reference/statistics) que muestra el histograma de distribución (`0–20 V`, tamaño de paso de `0.5 V`) y métricas resumidas del voltaje de la batería durante todos los períodos **habilitados** del registro.
+La pestaña **Estadísticas de batería** es una vista de 📊 [Estadísticas](/tab-reference/statistics) que muestra el histograma de distribución y métricas resumidas del voltaje de la batería durante todos los períodos **habilitados** del registro.
 
 <img src="/img/more-features/driver-station/es-419/driver-station-8.webp" alt="Pestaña Estadísticas de batería en la disposición predeterminada de la Driver Station" />
 
 ### Estadísticas de utilización {#utilization-stats}
 
-La pestaña **Estadísticas de utilización** es una vista de 📊 [Estadísticas](/tab-reference/statistics) que muestra el histograma de distribución (`0–100%`, tamaño de paso de `5%`) y métricas resumidas durante los períodos **habilitados** para el uso de CPU del robot y CPU de la DS, con **Bus CAN 0** hasta **Bus CAN 4** precargados y ocultos de forma predeterminada.
+La pestaña **Estadísticas de utilización** es una vista de 📊 [Estadísticas](/tab-reference/statistics) que muestra el histograma de distribución y métricas resumidas durante los períodos **habilitados** para el uso de CPU del robot y CPU de la DS, con **CAN S0** hasta **CAN S4** precargados y ocultos de forma predeterminada.
 
 <img src="/img/more-features/driver-station/es-419/driver-station-9.webp" alt="Pestaña Estadísticas de utilización en la disposición predeterminada de la Driver Station" />

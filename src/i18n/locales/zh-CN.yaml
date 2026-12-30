@@ -248,7 +248,7 @@ dsLayout:
   batteryVoltage: "电池电压"
   robotCpu: "机器人 CPU"
   robotState: "机器人状态"
-  robotConnected: "机器人已连接"
+  robotConnected: "TCP 已连接"
   robotCodeReady: "机器人代码就绪"
   brownout: "欠压保护"
   watchdogFault: "看门狗故障"
@@ -269,7 +269,7 @@ dsLayout:
   robotFreeMemory: "机器人可用内存"
   robotFreeStorage: "机器人可用存储"
   highVoltageBattery: "电池电压过高"
-  canBus: "CAN 总线 {{index}}"
+  canBus: "CAN S{{index}}"
 
 sourceList:
   editSettings: "编辑设置"

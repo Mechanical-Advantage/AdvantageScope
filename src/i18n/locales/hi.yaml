@@ -252,7 +252,7 @@ dsLayout:
   batteryVoltage: "बैटरी वोल्टेज"
   robotCpu: "रोबोट CPU"
   robotState: "रोबोट स्थिति"
-  robotConnected: "रोबोट कनेक्टेड"
+  robotConnected: "TCP कनेक्टेड"
   robotCodeReady: "रोबोट कोड तैयार"
   brownout: "ब्राउनआउट"
   watchdogFault: "वॉचडॉग फ़ॉल्ट"
@@ -273,7 +273,7 @@ dsLayout:
   robotFreeMemory: "रोबोट फ्री मेमोरी"
   robotFreeStorage: "रोबोट फ्री स्टोरेज"
   highVoltageBattery: "हाई-वोल्टेज बैटरी"
-  canBus: "CAN बस {{index}}"
+  canBus: "CAN S{{index}}"
 
 sourceList:
   editSettings: "सेटिंग्स संपादित करें"

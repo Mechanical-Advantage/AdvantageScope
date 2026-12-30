@@ -260,7 +260,7 @@ dsLayout:
   batteryVoltage: "Напряжение батареи"
   robotCpu: "ЦП робота"
   robotState: "Состояние робота"
-  robotConnected: "Робот подключён"
+  robotConnected: "TCP подключён"
   robotCodeReady: "Код робота готов"
   brownout: "Просадка напряжения"
   watchdogFault: "Сбой сторожевого таймера"
@@ -281,7 +281,7 @@ dsLayout:
   robotFreeMemory: "Свободная память робота"
   robotFreeStorage: "Свободное место на роботе"
   highVoltageBattery: "Высоковольтная батарея"
-  canBus: "Шина CAN {{index}}"
+  canBus: "CAN S{{index}}"
 
 sourceList:
   editSettings: "Изменить настройки"

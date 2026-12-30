@@ -252,7 +252,7 @@ dsLayout:
   batteryVoltage: "Batterijspanning"
   robotCpu: "Robot-CPU"
   robotState: "Robotstatus"
-  robotConnected: "Robot verbonden"
+  robotConnected: "TCP verbonden"
   robotCodeReady: "Robotcode gereed"
   brownout: "Brownout"
   watchdogFault: "Watchdog-fout"
@@ -273,7 +273,7 @@ dsLayout:
   robotFreeMemory: "Vrij geheugen robot"
   robotFreeStorage: "Vrije opslag robot"
   highVoltageBattery: "Hoogspanningsbatterij"
-  canBus: "CAN-bus {{index}}"
+  canBus: "CAN S{{index}}"
 
 sourceList:
   editSettings: "Instellingen bewerken"

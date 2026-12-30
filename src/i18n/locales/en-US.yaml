@@ -254,7 +254,7 @@ dsLayout:
   batteryVoltage: "Battery Voltage" # Display alias for robot battery voltage in the default DS layout
   robotCpu: "Robot CPU" # Display alias for robot CPU utilization in the default DS layout
   robotState: "Robot State" # Display alias for Driver Station robot state in the default DS layout
-  robotConnected: "Robot Connected" # Display alias for TCP robot connection status in the default DS layout
+  robotConnected: "TCP Connected" # Display alias for TCP robot connection status in the default DS layout
   robotCodeReady: "Robot Code Ready" # Display alias for robot code ready status in the default DS layout
   brownout: "Brownout" # Display alias for robot brownout status in the default DS layout
   watchdogFault: "Watchdog Fault" # Display alias for robot watchdog not fed status in the default DS layout
@@ -275,7 +275,7 @@ dsLayout:
   robotFreeMemory: "Robot Free Memory" # Display alias for robot free memory in the default DS layout
   robotFreeStorage: "Robot Free Storage" # Display alias for robot free storage in the default DS layout
   highVoltageBattery: "High-Voltage Battery" # Display alias for high-voltage battery warning in the default DS layout
-  canBus: "CAN Bus {{index}}" # Display alias for a CAN bus utilization field in the default DS layout
+  canBus: "CAN S{{index}}" # Display alias for a CAN bus utilization field in the default DS layout
 
 sourceList:
   editSettings: "Edit settings" # Tooltip for sidebar source list edit settings button

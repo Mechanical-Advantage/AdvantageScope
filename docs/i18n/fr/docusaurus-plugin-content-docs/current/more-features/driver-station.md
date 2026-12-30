@@ -1,5 +1,6 @@
 ---
 sidebar_position: 3
+title: "🎮 Console de pilotage FIRST"
 sidebar_label: "🎮 Console de pilotage FIRST"
 ---
 
@@ -45,19 +46,19 @@ L'onglet **Aperçu** est un 📉 [Graphique linéaire](/tab-reference/line-graph
 
 ### Console {#console}
 
-L'onglet **Console** est une vue 💬 [Console](/tab-reference/console) liée à `DS:/Dscomm/Console` qui affiche la sortie de console du robot et les messages d'événements de la console de pilotage. La mise en évidence des avertissements et des erreurs est activée par défaut, avec une prise en charge complète des [séquences d'échappement ANSI](/tab-reference/console#ansi-formatting). Cliquer sur n'importe quelle ligne déplace la chronologie synchronisée de tous les onglets à cet horodatage.
+L'onglet **Console** est une vue 💬 [Console](/tab-reference/console) liée à `DS:/Dscomm/Console` qui affiche la sortie de console du robot et les messages d'événements de la console de pilotage. Cliquer sur n'importe quelle ligne déplace la chronologie synchronisée de tous les onglets à cet horodatage.
 
 <img src="/img/more-features/driver-station/fr/driver-station-2.webp" alt="Onglet Console dans la disposition par défaut de la console de pilotage" />
 
 ### Alimentation {#power}
 
-L'onglet **Alimentation** est un 📉 [Graphique linéaire](/tab-reference/line-graph) axé sur la consommation électrique et la stabilité de la tension. La tension de la batterie (`0–20 V`) s'affiche sur l'axe de gauche face aux courants individuels des 24 canaux de distribution d'alimentation (`0–80 A`) sur l'axe de droite, avec des indicateurs discrets en bas pour les baisses de tension et les avertissements de batterie haute tension.
+L'onglet **Alimentation** est un 📉 [Graphique linéaire](/tab-reference/line-graph) axé sur la consommation électrique et la stabilité de la tension. La tension de la batterie (`0–20 V`) s'affiche sur l'axe de gauche face aux courants individuels des 24 canaux de distribution d'alimentation (`0–80 A`) sur l'axe de droite, avec des indicateurs discrets en bas.
 
 <img src="/img/more-features/driver-station/fr/driver-station-3.webp" alt="Onglet Alimentation dans la disposition par défaut de la console de pilotage" />
 
 ### Communication {#communication}
 
-L'onglet **Communication** est un 📉 [Graphique linéaire](/tab-reference/line-graph) destiné à diagnostiquer l'état du réseau entre la console de pilotage, le robot, la radio et le FMS. Le temps aller-retour des paquets (`ms`) est tracé sur l'axe de gauche et les paquets perdus sur l'axe de droite, avec des pistes discrètes suivant la connexion TCP au robot, la disponibilité du code du robot et la connexion FMS. Le temps aller-retour FMS, les paquets perdus FMS ainsi que l'accessibilité par _ping_ du robot, de la radio et du FMS sont également préchargés et masqués par défaut.
+L'onglet **Communication** est un 📉 [Graphique linéaire](/tab-reference/line-graph) destiné à diagnostiquer l'état du réseau entre la console de pilotage, le robot, la radio et le FMS. Le temps aller-retour des paquets (`ms`) est tracé sur l'axe de gauche et les paquets perdus sur l'axe de droite, avec des indicateurs discrets suivant la connexion TCP, la disponibilité du code du robot et la connexion FMS. Le temps aller-retour FMS, les paquets perdus FMS ainsi que l'accessibilité par _ping_ du robot, de la radio et du FMS sont également préchargés et masqués par défaut.
 
 <img src="/img/more-features/driver-station/fr/driver-station-4.webp" alt="Onglet Communication dans la disposition par défaut de la console de pilotage" />
 
@@ -69,7 +70,7 @@ L'onglet **Système** est un 📉 [Graphique linéaire](/tab-reference/line-grap
 
 ### CAN {#can}
 
-L'onglet **CAN** est un 📉 [Graphique linéaire](/tab-reference/line-graph) affichant l'utilisation (`0–100 %`) sur l'axe de gauche pour **Bus CAN 0** à **Bus CAN 4**, ce qui permet de repérer facilement une saturation du bus ou des pics de trafic lors d'une forte sollicitation des mécanismes.
+L'onglet **CAN** est un 📉 [Graphique linéaire](/tab-reference/line-graph) affichant l'utilisation CAN (`0–100 %`) sur l'axe de gauche pour **CAN S0** à **CAN S4**.
 
 <img src="/img/more-features/driver-station/fr/driver-station-6.webp" alt="Onglet CAN dans la disposition par défaut de la console de pilotage" />
 
@@ -81,12 +82,12 @@ L'onglet **Manettes** est une vue 🎮 [Manettes](/tab-reference/joysticks) perm
 
 ### Statistiques de batterie {#battery-stats}
 
-L'onglet **Statistiques de batterie** est une vue 📊 [Statistiques](/tab-reference/statistics) présentant l'histogramme de distribution (`0–20 V`, pas de `0,5 V`) et les métriques de synthèse de la tension de la batterie sur toutes les périodes **activées** du journal.
+L'onglet **Statistiques de batterie** est une vue 📊 [Statistiques](/tab-reference/statistics) présentant l'histogramme de distribution et les métriques de synthèse de la tension de la batterie sur toutes les périodes **activées** du journal.
 
 <img src="/img/more-features/driver-station/fr/driver-station-8.webp" alt="Onglet Statistiques de batterie dans la disposition par défaut de la console de pilotage" />
 
 ### Statistiques d'utilisation {#utilization-stats}
 
-L'onglet **Statistiques d'utilisation** est une vue 📊 [Statistiques](/tab-reference/statistics) présentant l'histogramme de distribution (`0–100 %`, pas de `5 %`) et les métriques de synthèse pendant les périodes **activées** pour l'utilisation du CPU du robot et du CPU de la DS, avec **Bus CAN 0** à **Bus CAN 4** préchargés et masqués par défaut.
+L'onglet **Statistiques d'utilisation** est une vue 📊 [Statistiques](/tab-reference/statistics) présentant l'histogramme de distribution et les métriques de synthèse pendant les périodes **activées** pour l'utilisation du CPU du robot et du CPU de la DS, avec **CAN S0** à **CAN S4** préchargés et masqués par défaut.
 
 <img src="/img/more-features/driver-station/fr/driver-station-9.webp" alt="Onglet Statistiques d'utilisation dans la disposition par défaut de la console de pilotage" />

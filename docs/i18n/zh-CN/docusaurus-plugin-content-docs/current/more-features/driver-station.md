@@ -1,5 +1,6 @@
 ---
 sidebar_position: 3
+title: "🎮 FIRST 操控站"
 sidebar_label: "🎮 FIRST 操控站"
 ---
 
@@ -45,19 +46,19 @@ AdvantageScope 桌面应用完整支持操控站实时数据与已保存的操�
 
 ### 控制台 {#console}
 
-**控制台**选项卡是一个绑定到 `DS:/Dscomm/Console` 的 💬 [控制台](/tab-reference/console) 视图，用于显示机器人控制台输出与操控站事件消息。警告和错误高亮默认开启，同时完整支持 [ANSI 转义序列](/tab-reference/console#ansi-formatting)。点击任意一行，即可将所有选项卡的同步时间轴跳转到该时间戳。
+**控制台**选项卡是一个绑定到 `DS:/Dscomm/Console` 的 💬 [控制台](/tab-reference/console) 视图，用于显示机器人控制台输出与操控站事件消息。点击任意一行，即可将所有选项卡的同步时间轴跳转到该时间戳。
 
 <img src="/img/more-features/driver-station/zh-CN/driver-station-2.webp" alt="默认操控站布局中的控制台选项卡" />
 
 ### 电源 {#power}
 
-**电源**选项卡是一个 📉 [折线图](/tab-reference/line-graph)，专注于功耗与电压稳定性分析。左侧坐标轴显示电池电压（`0–20 V`），右侧坐标轴显示全部 24 个配电通道的电流（`0–80 A`），底部还带有欠压保护与电池电压过高警告的离散指示条。
+**电源**选项卡是一个 📉 [折线图](/tab-reference/line-graph)，专注于功耗与电压稳定性分析。左侧坐标轴显示电池电压（`0–20 V`），右侧坐标轴显示全部 24 个配电通道的电流（`0–80 A`），底部还带有离散指示条。
 
 <img src="/img/more-features/driver-station/zh-CN/driver-station-3.webp" alt="默认操控站布局中的电源选项卡" />
 
 ### 通信 {#communication}
 
-**通信**选项卡是一个 📉 [折线图](/tab-reference/line-graph)，用于诊断操控站、机器人、无线电与 FMS 之间的网络状况。左侧坐标轴绘制数据包往返时间（`ms`），右侧坐标轴绘制丢失数据包数量，底部离散轨道则跟踪机器人 TCP 连接、机器人代码就绪状态和 FMS 连接。FMS 往返时间、FMS 丢失数据包，以及机器人/无线电/FMS 的 Ping 连通性也已预加载，默认处于隐藏状态。
+**通信**选项卡是一个 📉 [折线图](/tab-reference/line-graph)，用于诊断操控站、机器人、无线电与 FMS 之间的网络状况。左侧坐标轴绘制数据包往返时间（`ms`），右侧坐标轴绘制丢失数据包数量，底部离散指示条则跟踪 TCP 连接、机器人代码就绪状态和 FMS 连接。FMS 往返时间、FMS 丢失数据包，以及机器人/无线电/FMS 的 Ping 连通性也已预加载，默认处于隐藏状态。
 
 <img src="/img/more-features/driver-station/zh-CN/driver-station-4.webp" alt="默认操控站布局中的通信选项卡" />
 
@@ -69,7 +70,7 @@ AdvantageScope 桌面应用完整支持操控站实时数据与已保存的操�
 
 ### CAN {#can}
 
-**CAN** 选项卡是一个 📉 [折线图](/tab-reference/line-graph)，在左侧坐标轴显示 **CAN 总线 0** 至 **CAN 总线 4** 的利用率（`0–100%`），便于在机构高负载运行时快速发现总线饱和或流量尖峰。
+**CAN** 选项卡是一个 📉 [折线图](/tab-reference/line-graph)，在左侧坐标轴显示 **CAN S0** 至 **CAN S4** 的 CAN 利用率（`0–100%`）。
 
 <img src="/img/more-features/driver-station/zh-CN/driver-station-6.webp" alt="默认操控站布局中的 CAN 选项卡" />
 
@@ -81,12 +82,12 @@ AdvantageScope 桌面应用完整支持操控站实时数据与已保存的操�
 
 ### 电池统计 {#battery-stats}
 
-**电池统计**选项卡是一个 📊 [统计](/tab-reference/statistics) 视图，展示日志中所有**启用**阶段内电池电压的分布直方图（`0–20 V`，步长 `0.5 V`）及汇总指标。
+**电池统计**选项卡是一个 📊 [统计](/tab-reference/statistics) 视图，展示日志中所有**启用**阶段内电池电压的分布直方图及汇总指标。
 
 <img src="/img/more-features/driver-station/zh-CN/driver-station-8.webp" alt="默认操控站布局中的电池统计选项卡" />
 
 ### 利用率统计 {#utilization-stats}
 
-**利用率统计**选项卡是一个 📊 [统计](/tab-reference/statistics) 视图，展示**启用**阶段内机器人 CPU 与 DS CPU 利用率的分布直方图（`0–100%`，步长 `5%`）及汇总指标；**CAN 总线 0** 至 **CAN 总线 4** 也已预加载，默认处于隐藏状态。
+**利用率统计**选项卡是一个 📊 [统计](/tab-reference/statistics) 视图，展示**启用**阶段内机器人 CPU 与 DS CPU 利用率的分布直方图及汇总指标；**CAN S0** 至 **CAN S4** 也已预加载，默认处于隐藏状态。
 
 <img src="/img/more-features/driver-station/zh-CN/driver-station-9.webp" alt="默认操控站布局中的利用率统计选项卡" />

@@ -256,7 +256,7 @@ dsLayout:
   batteryVoltage: "Tensiune baterie"
   robotCpu: "CPU robot"
   robotState: "Stare robot"
-  robotConnected: "Robot conectat"
+  robotConnected: "TCP conectat"
   robotCodeReady: "Cod robot pregătit"
   brownout: "Cădere de tensiune"
   watchdogFault: "Eroare watchdog"
@@ -277,7 +277,7 @@ dsLayout:
   robotFreeMemory: "Memorie liberă robot"
   robotFreeStorage: "Stocare liberă robot"
   highVoltageBattery: "Baterie cu tensiune ridicată"
-  canBus: "Magistrală CAN {{index}}"
+  canBus: "CAN S{{index}}"
 
 sourceList:
   editSettings: "Editare setări"

@@ -268,7 +268,7 @@ dsLayout:
   batteryVoltage: "جهد البطارية"
   robotCpu: "معالج الروبوت"
   robotState: "حالة الروبوت"
-  robotConnected: "الروبوت متصل"
+  robotConnected: "TCP متصل"
   robotCodeReady: "كود الروبوت جاهز"
   brownout: "انخفاض الجهد"
   watchdogFault: "عطل مؤقت المراقبة"
@@ -289,7 +289,7 @@ dsLayout:
   robotFreeMemory: "الذاكرة المتاحة للروبوت"
   robotFreeStorage: "مساحة التخزين المتاحة للروبوت"
   highVoltageBattery: "بطارية عالية الجهد"
-  canBus: "ناقل CAN {{index}}"
+  canBus: "CAN S{{index}}"
 
 sourceList:
   editSettings: "تعديل الإعدادات"

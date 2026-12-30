@@ -249,7 +249,7 @@ dsLayout:
   batteryVoltage: "電池電壓"
   robotCpu: "機器人 CPU"
   robotState: "機器人狀態"
-  robotConnected: "機器人已連線"
+  robotConnected: "TCP 已連線"
   robotCodeReady: "機器人程式碼就緒"
   brownout: "欠壓保護"
   watchdogFault: "Watchdog 故障"
@@ -270,7 +270,7 @@ dsLayout:
   robotFreeMemory: "機器人可用記憶體"
   robotFreeStorage: "機器人可用儲存空間"
   highVoltageBattery: "高電壓電池"
-  canBus: "CAN 匯流排 {{index}}"
+  canBus: "CAN S{{index}}"
 
 sourceList:
   editSettings: "編輯設定"

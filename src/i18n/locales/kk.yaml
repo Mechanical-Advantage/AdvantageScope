@@ -253,7 +253,7 @@ dsLayout:
   batteryVoltage: "Батарея кернеуі"
   robotCpu: "Робот CPU"
   robotState: "Робот күйі"
-  robotConnected: "Робот қосылған"
+  robotConnected: "TCP қосылған"
   robotCodeReady: "Робот коды дайын"
   brownout: "Кернеудің түсуі"
   watchdogFault: "Watchdog ақауы"
@@ -274,7 +274,7 @@ dsLayout:
   robotFreeMemory: "Роботтың бос жады"
   robotFreeStorage: "Роботтың бос сақтау орны"
   highVoltageBattery: "Жоғары кернеулі батарея"
-  canBus: "CAN шинасы {{index}}"
+  canBus: "CAN S{{index}}"
 
 sourceList:
   editSettings: "Параметрлерді өңдеу"

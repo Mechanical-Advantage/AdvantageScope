@@ -252,7 +252,7 @@ dsLayout:
   batteryVoltage: "Tensão da bateria"
   robotCpu: "CPU do robô"
   robotState: "Estado do robô"
-  robotConnected: "Robô conectado"
+  robotConnected: "TCP conectado"
   robotCodeReady: "Código do robô pronto"
   brownout: "Queda de tensão"
   watchdogFault: "Falha de watchdog"
@@ -273,7 +273,7 @@ dsLayout:
   robotFreeMemory: "Memória livre do robô"
   robotFreeStorage: "Armazenamento livre do robô"
   highVoltageBattery: "Bateria de alta tensão"
-  canBus: "Barramento CAN {{index}}"
+  canBus: "CAN S{{index}}"
 
 sourceList:
   editSettings: "Editar configurações"

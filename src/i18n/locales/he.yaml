@@ -256,7 +256,7 @@ dsLayout:
   batteryVoltage: "מתח סוללה"
   robotCpu: "מעבד רובוט"
   robotState: "מצב רובוט"
-  robotConnected: "רובוט מחובר"
+  robotConnected: "TCP מחובר"
   robotCodeReady: "קוד רובוט מוכן"
   brownout: "נפילת מתח"
   watchdogFault: "תקלת Watchdog"
@@ -277,7 +277,7 @@ dsLayout:
   robotFreeMemory: "זיכרון פנוי ברובוט"
   robotFreeStorage: "אחסון פנוי ברובוט"
   highVoltageBattery: "סוללה במתח גבוה"
-  canBus: "אפיק CAN {{index}}"
+  canBus: "CAN S{{index}}"
 
 sourceList:
   editSettings: "עריכת הגדרות"

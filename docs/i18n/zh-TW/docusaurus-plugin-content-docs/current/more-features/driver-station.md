@@ -1,5 +1,6 @@
 ---
 sidebar_position: 3
+title: "🎮 FIRST 駕駛站"
 sidebar_label: "🎮 FIRST 駕駛站"
 ---
 
@@ -45,19 +46,19 @@ AdvantageScope 桌面應用程式完整支援駕駛站即時資料與已儲存�
 
 ### 主控台 {#console}
 
-**主控台**分頁是綁定至 `DS:/Dscomm/Console` 的 💬 [主控台](/tab-reference/console) 檢視，顯示機器人主控台輸出與駕駛站事件訊息。預設已啟用警告與錯誤醒目提示，並完整支援 [ANSI 跳脫序列](/tab-reference/console#ansi-formatting)。點擊任何一行，即可將所有分頁的同步時間軸跳轉至該時間戳記。
+**主控台**分頁是綁定至 `DS:/Dscomm/Console` 的 💬 [主控台](/tab-reference/console) 檢視，顯示機器人主控台輸出與駕駛站事件訊息。點擊任何一行，即可將所有分頁的同步時間軸跳轉至該時間戳記。
 
 <img src="/img/more-features/driver-station/zh-TW/driver-station-2.webp" alt="預設駕駛站佈局中的主控台分頁" />
 
 ### 電源 {#power}
 
-**電源**分頁是一個 📉 [折線圖](/tab-reference/line-graph)，聚焦於耗電量與電壓穩定度。左側座標軸顯示電池電壓（`0–20 V`），右側座標軸顯示全部 24 個配電通道的電流（`0–80 A`），底部則有欠壓保護與高電壓電池警告的離散指標。
+**電源**分頁是一個 📉 [折線圖](/tab-reference/line-graph)，聚焦於耗電量與電壓穩定度。左側座標軸顯示電池電壓（`0–20 V`），右側座標軸顯示全部 24 個配電通道的電流（`0–80 A`），底部則有離散指標。
 
 <img src="/img/more-features/driver-station/zh-TW/driver-station-3.webp" alt="預設駕駛站佈局中的電源分頁" />
 
 ### 通訊 {#communication}
 
-**通訊**分頁是一個 📉 [折線圖](/tab-reference/line-graph)，用於診斷駕駛站、機器人、無線電與 FMS 之間的網路狀態。左側座標軸繪製封包往返時間（`ms`），右側座標軸繪製遺失封包數，底部的離散軌道則追蹤機器人 TCP 連線、機器人程式碼就緒狀態與 FMS 連線。FMS 往返時間、FMS 遺失封包，以及機器人／無線電／FMS 的 Ping 可達性也已預先載入，並預設隱藏。
+**通訊**分頁是一個 📉 [折線圖](/tab-reference/line-graph)，用於診斷駕駛站、機器人、無線電與 FMS 之間的網路狀態。左側座標軸繪製封包往返時間（`ms`），右側座標軸繪製遺失封包數，底部的離散指標則追蹤 TCP 連線、機器人程式碼就緒狀態與 FMS 連線。FMS 往返時間、FMS 遺失封包，以及機器人／無線電／FMS 的 Ping 可達性也已預先載入，並預設隱藏。
 
 <img src="/img/more-features/driver-station/zh-TW/driver-station-4.webp" alt="預設駕駛站佈局中的通訊分頁" />
 
@@ -69,7 +70,7 @@ AdvantageScope 桌面應用程式完整支援駕駛站即時資料與已儲存�
 
 ### CAN {#can}
 
-**CAN** 分頁是一個 📉 [折線圖](/tab-reference/line-graph)，在左側座標軸顯示 **CAN 匯流排 0** 至 **CAN 匯流排 4** 的使用率（`0–100%`），讓你輕鬆發現在機構高負載運作時的匯流排飽和或流量尖峰。
+**CAN** 分頁是一個 📉 [折線圖](/tab-reference/line-graph)，在左側座標軸顯示 **CAN S0** 至 **CAN S4** 的 CAN 使用率（`0–100%`）。
 
 <img src="/img/more-features/driver-station/zh-TW/driver-station-6.webp" alt="預設駕駛站佈局中的 CAN 分頁" />
 
@@ -81,12 +82,12 @@ AdvantageScope 桌面應用程式完整支援駕駛站即時資料與已儲存�
 
 ### 電池統計 {#battery-stats}
 
-**電池統計**分頁是 📊 [統計資料](/tab-reference/statistics) 檢視，顯示日誌中所有**已啟用**時段內電池電壓的分佈直方圖（`0–20 V`，組距 `0.5 V`）與摘要指標。
+**電池統計**分頁是 📊 [統計資料](/tab-reference/statistics) 檢視，顯示日誌中所有**已啟用**時段內電池電壓的分佈直方圖與摘要指標。
 
 <img src="/img/more-features/driver-station/zh-TW/driver-station-8.webp" alt="預設駕駛站佈局中的電池統計分頁" />
 
 ### 使用率統計 {#utilization-stats}
 
-**使用率統計**分頁是 📊 [統計資料](/tab-reference/statistics) 檢視，顯示**已啟用**時段內機器人 CPU 與 DS CPU 使用率的分佈直方圖（`0–100%`，組距 `5%`）與摘要指標，同時預先載入並預設隱藏 **CAN 匯流排 0** 至 **CAN 匯流排 4**。
+**使用率統計**分頁是 📊 [統計資料](/tab-reference/statistics) 檢視，顯示**已啟用**時段內機器人 CPU 與 DS CPU 使用率的分佈直方圖與摘要指標，同時預先載入並預設隱藏 **CAN S0** 至 **CAN S4**。
 
 <img src="/img/more-features/driver-station/zh-TW/driver-station-9.webp" alt="預設駕駛站佈局中的使用率統計分頁" />
