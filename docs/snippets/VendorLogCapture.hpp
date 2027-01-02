@@ -1,4 +1,4 @@
-// Copyright (c) 2021-2026 Littleton Robotics. All rights reserved.
+// Copyright (c) 2021-2027 Littleton Robotics. All rights reserved.
 //
 // Redistribution and use in source and binary forms, with or without
 // modification, are permitted provided that the following conditions are met:
@@ -94,7 +94,7 @@ public:
 private:
   static constexpr size_t CHUNK_SIZE = 65536;
   static constexpr int MAX_CHUNKS_PER_CYCLE = 4;
-  static constexpr size_t MIN_FREE_BUFFER_BYTES = 262144; // 256 KB
+  static constexpr size_t MIN_FREE_BUFFER_BYTES = 262144;  // 256 KB
   static constexpr uint64_t MAX_UNCAPTURED_BYTES = 524288; // 0.5 MB
 
   using FileKey =

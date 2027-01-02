@@ -1,4 +1,4 @@
-// Copyright (c) 2021-2026 Littleton Robotics
+// Copyright (c) 2021-2027 Littleton Robotics
 // http://github.com/Mechanical-Advantage
 //
 // Use of this source code is governed by a BSD
@@ -110,8 +110,8 @@ void* run(void* buffer, int bufferSize) {
                     malloc(sizeof(uint32_t) * slowSchemaEntriesCapacity);
               } else if (slowSchemaEntriesCount >= slowSchemaEntriesCapacity) {
                 uint32_t newCapacity = slowSchemaEntriesCapacity * 2;
-                uint32_t* newEntries = realloc(
-                    slowSchemaEntries, sizeof(uint32_t) * newCapacity);
+                uint32_t* newEntries =
+                    realloc(slowSchemaEntries, sizeof(uint32_t) * newCapacity);
                 if (newEntries != NULL) {
                   slowSchemaEntries = newEntries;
                   slowSchemaEntriesCapacity = newCapacity;

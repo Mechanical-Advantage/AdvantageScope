@@ -4,7 +4,7 @@ sidebar_position: 1
 
 # 开源许可证 {#open-source-license}
 
-Copyright (c) 2021-2026 Littleton Robotics. All rights reserved.
+Copyright (c) 2021-2027 Littleton Robotics. All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
 modification, are permitted provided that the following conditions are met:
