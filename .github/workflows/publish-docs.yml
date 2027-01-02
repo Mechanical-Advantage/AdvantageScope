@@ -44,6 +44,21 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+      - name: Prevent mirror search indexing
+        run: |
+          cat << 'EOF' > docs/build/_headers
+          https://ascope.littletonrobotics.org/*
+            X-Robots-Tag: noindex
+
+          https://*.pages.dev/*
+            X-Robots-Tag: noindex
+          EOF
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy ./docs/build --project-name=advantagescope-docs --branch=main
 
   algolia-crawl:
     name: Algolia Crawl

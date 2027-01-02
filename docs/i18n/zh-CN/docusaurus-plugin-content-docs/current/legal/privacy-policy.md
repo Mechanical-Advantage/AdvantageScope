@@ -6,11 +6,11 @@ sidebar_position: 2
 
 AdvantageScope is a volunteer-run project that is owned and published by the Littleton STEM Educational Foundation ("Littleton Robotics"), a non-profit organization based in the United States.
 
-_This policy was last modified on December 23rd, 2026._
+_This policy was last modified on January 2nd, 2027._
 
 ## Information We Collect {#information-we-collect}
 
-Littleton Robotics does not collect personal information or directly collect data from users of the AdvantageScope application, AdvantageScope XR mobile application, AdvantageScope Lite software, or online documentation site ([docs.advantagescope.org](https://docs.advantagescope.org)).
+Littleton Robotics does not collect personal information or directly collect data from users of the AdvantageScope application, AdvantageScope XR mobile application, AdvantageScope Lite software, or online documentation site ([docs.advantagescope.org](https://docs.advantagescope.org) and [ascope.littletonrobotics.org](https://ascope.littletonrobotics.org)).
 
 The AdvantageScope documentation provides optional vendor log capture code snippets that users may choose to copy into their own robot code. When included in a robot project running on Systemcore, these snippets report limited, non-personal metrics ("usage reporting") through WPILib's usage reporting API indicating that the utility is enabled and its version. This information is only shared with and stored by the Field Management System (FMS) when the robot is connected to a competition field at a *FIRST*® Robotics Competition event. It is associated only with the team rather than any individual, and _FIRST_ publicly shares an anonymized version with team numbers removed after each season to help inform future development. See the [WPILib privacy policy](https://docs.wpilib.org/en/stable/docs/legal/privacy-policy.html) for more details.
 
@@ -22,7 +22,9 @@ Littleton Robotics does not knowingly collect personally identifying information
 
 ## Third-Party Data Collection {#third-party-data-collection}
 
-The AdvantageScope repository and documentation site are hosted by GitHub, which publishes a [privacy policy](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) that applies when interacting with these services.
+The AdvantageScope repository and documentation site ([docs.advantagescope.org](https://docs.advantagescope.org)) are hosted by GitHub, which publishes a [privacy policy](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) that applies when interacting with these services.
+
+The documentation mirror ([ascope.littletonrobotics.org](https://ascope.littletonrobotics.org)) is hosted by Cloudflare, which publishes a [privacy policy](https://www.cloudflare.com/privacypolicy/) that applies when interacting with this service.
 
 The search feature of the online AdvantageScope documentation uses Algolia, which publishes a [privacy policy](https://www.algolia.com/policies/privacy/) that applies when interacting with this service.
 
